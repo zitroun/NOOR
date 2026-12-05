@@ -1288,6 +1288,9 @@ class MainActivity : Activity() {
         @JavascriptInterface fun getBubbleExtrasJson(): String = JSONObject()
             .put("mode", prefs.getString("bubbleMode", "custom"))
             .put("mainBubbleColor", prefs.getString("mainBubbleColor", "#176B5B"))
+            .put("scalePercent", prefs.getInt("bubbleScalePercent", 100).coerceIn(80, 140))
+            .put("alphaPercent", prefs.getInt("bubbleAlphaPercent", 100).coerceIn(50, 100))
+            .put("freeMove", prefs.getBoolean("bubbleFreeMove", false))
             .put("hideFullscreen", prefs.getBoolean("bubbleHideFullscreenEnabled", false))
             .put("hintsEnabled", prefs.getBoolean("bubbleHintsEnabled", true))
             .put("accessibility", AccessibilityChecks.isEnabled(this@MainActivity))
@@ -1304,6 +1307,15 @@ class MainActivity : Activity() {
                 prefs.edit().putString("mainBubbleColor", clean.uppercase(java.util.Locale.ROOT)).apply()
                 FloatingBubbleService.refreshLiveIndicator()
             }
+        }
+        @JavascriptInterface fun setBubbleAppearance(scalePercent: Int, alphaPercent: Int, freeMove: Boolean) {
+            prefs.edit().putInt("bubbleScalePercent", scalePercent.coerceIn(80, 140))
+                .putInt("bubbleAlphaPercent", alphaPercent.coerceIn(50, 100))
+                .putBoolean("bubbleFreeMove", freeMove).apply()
+            try {
+                val i = Intent(this@MainActivity, FloatingBubbleService::class.java).apply { action = FloatingBubbleService.ACTION_REFRESH_BUBBLE_CONFIG }
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) startForegroundService(i) else startService(i)
+            } catch (_: Exception) { }
         }
         @JavascriptInterface fun setBubbleHintsEnabled(enabled: Boolean) {
             prefs.edit().putBoolean("bubbleHintsEnabled", enabled).apply()
