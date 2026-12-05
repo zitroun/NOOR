@@ -2709,22 +2709,7 @@ class FloatingBubbleService : Service() {
                 // avoiding a destroyed/recreated window, white flash, and overlapping overlays.
                 val root = assistantPanel as? LinearLayout
                 (root?.getChildAt(0) as? LinearLayout)?.let { bar ->
-                    (bar.getChildAt(0) as? TextView)?.text = when (command) {
-                        "prayer" -> "نور · الصلاة والأذان"
-                        "adhkar" -> "نور · الأذكار اليومية"
-                        "worship" -> "نور · القرآن والورد"
-                        "calendar" -> "نور · التقويم الهجري"
-                        "qibla" -> "نور · اتجاه القبلة"
-                        "plan" -> "نور · الخدمات الإسلامية"
-                        "behavior" -> "نور · الخدمات الإسلامية"
-                        "habits" -> "نور · الخدمات الإسلامية"
-                        "family" -> "نور · الخدمات الإسلامية"
-                        "settings" -> "نور · الإعدادات"
-                        "voice" -> "نور · المساعد الإسلامي"
-                        "content" -> "نور · إسلاميات ومناسبات"
-                        "eye" -> "نور · المساعد الإسلامي"
-                        else -> "نور · المساعد الإسلامي"
-                    }
+                    (bar.getChildAt(0) as? TextView)?.text = overlayTitleFor(command)
                 }
                 // The ribbon belongs to the previous panel; hide it rather than show stale actions.
                 root?.getChildAt(1)?.visibility = View.GONE
