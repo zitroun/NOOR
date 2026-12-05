@@ -194,7 +194,7 @@ class FloatingBubbleService : Service() {
                     view.post { syncAdhanMuteBubble(); syncAssistantStopBubble(); syncReminderOverlay(lp) }
                 }
             }
-            view.alpha = 0.78f
+            view.alpha = bubbleAlpha() * 0.78f
         }
     }
 
@@ -205,7 +205,7 @@ class FloatingBubbleService : Service() {
         lp.x = origin.first
         lp.y = origin.second
         bubbleAutoHiddenOrigin = null
-        view.alpha = 1f
+        view.alpha = bubbleAlpha()
         try { windowManager.updateViewLayout(view, lp) } catch (_: Exception) { }
         view.post { syncAdhanMuteBubble(); syncAssistantStopBubble(); syncReminderOverlay(lp) }
     }
@@ -289,7 +289,7 @@ class FloatingBubbleService : Service() {
                     (Build.VERSION.SDK_INT < Build.VERSION_CODES.M || Settings.canDrawOverlays(this)) &&
                     !prefs().getBoolean("bubbleHideGamesEnabled", false) && !prefs().getBoolean("bubbleHideFullscreenEnabled", false)) {
                     setBubbleHiddenByFullscreen(false)
-                    if (bubble == null) showBubble()
+                    if (bubble == null) showBubble() else refreshBubbleAppearance()
                 }
                 updateLivePrayerCountdown()
             }
@@ -334,7 +334,7 @@ class FloatingBubbleService : Service() {
         prefs().edit().putBoolean("adhanPlaying", active).apply()
         if (active) {
             handler.removeCallbacks(fadeBubbleWhenIdle)
-            bubble?.alpha = 1f
+            applyBubbleAlpha()
             // ACTION_ANSWERED can hide the main bubble without stopping this service.
             ensureBubbleForTimedEvent()
             bubble?.invalidate()
@@ -825,7 +825,7 @@ class FloatingBubbleService : Service() {
         currentReminderText = body.take(700)
         reminderCardVisible = true
         handler.removeCallbacks(fadeBubbleWhenIdle)
-        bubble?.alpha = 1f
+        applyBubbleAlpha()
         ensureReminderViews()
         reminderCardView?.visibility = View.VISIBLE
         reminderArrowView?.visibility = View.VISIBLE
@@ -1011,7 +1011,7 @@ class FloatingBubbleService : Service() {
 
     private fun setAssistantSpeaking(active: Boolean) {
         assistantSpeaking = active
-        if (active) { handler.removeCallbacks(fadeBubbleWhenIdle); bubble?.alpha = 1f }
+        if (active) { handler.removeCallbacks(fadeBubbleWhenIdle); applyBubbleAlpha() }
         bubble?.let { (it as? MainBubbleView)?.setSpeaking(active) }
         if (active && !reminderSpeechActive) showAssistantStopBubble() else hideAssistantStopBubble()
         if (!active) scheduleIdleBubbleFade()
@@ -1149,7 +1149,7 @@ class FloatingBubbleService : Service() {
         bubbleHiddenByFullscreen = hidden
         bubble?.visibility = if (hidden) View.INVISIBLE else View.VISIBLE
         if (hidden) { hideQuickMenu(); quickAsk?.hide(); bubbleHint?.dismiss() }
-        if (!hidden) bubble?.alpha = 1f
+        if (!hidden) applyBubbleAlpha()
     }
 
     private fun quickAskRect(): Rect {
@@ -1309,7 +1309,7 @@ class FloatingBubbleService : Service() {
     private fun showQuickMenu(anchor: WindowManager.LayoutParams) {
         if (quickMenu != null) { hideQuickMenu(); return }
         val d = resources.displayMetrics.density
-        val item = (56 * d).toInt()
+        val item = (56 * d * bubbleScale()).toInt()
         val radius = (prefs().getInt("bubbleOrbitRadiusDp", 116).coerceIn(100, 150) * d).toInt()
         orbitRotation = prefs().getFloat("bubbleOrbitRotation", orbitRotation.toFloat()).toDouble()
         val size = (radius * 2 + item + 12*d).toInt()
@@ -1494,6 +1494,31 @@ class FloatingBubbleService : Service() {
     }
 
     private fun prefs() = getSharedPreferences("noor_native", MODE_PRIVATE)
+    private var appliedBubbleScale = 1f
+    private fun bubbleScale(): Float = prefs().getInt("bubbleScalePercent", 100).coerceIn(80, 140) / 100f
+    private fun bubbleAlpha(): Float = prefs().getInt("bubbleAlphaPercent", 100).coerceIn(50, 100) / 100f
+    private fun applyBubbleAlpha() { bubble?.alpha = bubbleAlpha() }
+    private fun refreshBubbleAppearance() {
+        val view = bubble as? MainBubbleView ?: return
+        val lp = params ?: return
+        val nextScale = bubbleScale()
+        val ratio = (nextScale / appliedBubbleScale.coerceIn(0.8f, 1.4f)).coerceIn(0.55f, 1.75f)
+        val centerX = lp.x + lp.width / 2
+        val centerY = lp.y + lp.height / 2
+        lp.width = (lp.width * ratio).toInt().coerceAtLeast((36 * resources.displayMetrics.density).toInt())
+        lp.height = (lp.height * ratio).toInt().coerceAtLeast((36 * resources.displayMetrics.density).toInt())
+        val (screenW, screenH) = realScreenSize()
+        lp.x = (centerX - lp.width / 2).coerceIn(0, (screenW - lp.width).coerceAtLeast(0))
+        lp.y = (centerY - lp.height / 2).coerceIn(0, (screenH - navigationBarBottomInset(screenW, screenH) - lp.height).coerceAtLeast(0))
+        if (!prefs().getBoolean("bubbleFreeMove", false)) {
+            val edge = edgeDistances((lp.x + lp.width / 2).toFloat(), (lp.y + lp.height / 2).toFloat(), screenW, screenH).minByOrNull { it.second }?.first ?: "left"
+            dockMainBubble(view, lp, edge, screenW, screenH, lp.x + lp.width / 2, lp.y + lp.height / 2)
+        }
+        appliedBubbleScale = nextScale
+        applyBubbleAlpha()
+        try { windowManager.updateViewLayout(view, lp) } catch (_: Exception) { }
+        view.post { syncAdhanMuteBubble(); syncAssistantStopBubble(); syncReminderOverlay(lp) }
+    }
 
     /** Prefer a natural network Arabic voice; retain an installed offline Arabic voice as a real fallback. */
     private fun configureAssistantVoice() {
@@ -1813,9 +1838,10 @@ class FloatingBubbleService : Service() {
                                screenW: Int, screenH: Int, anchorX: Int, anchorY: Int) {
         val d = resources.displayMetrics.density
         val landscape = screenW > screenH
-        val circle = (58 * d).toInt()
-        val thickness = (52 * d).toInt()
-        val capsuleLength = (90 * d).toInt()
+        val scale = bubbleScale()
+        val circle = (58 * d * scale).toInt()
+        val thickness = (52 * d * scale).toInt()
+        val capsuleLength = (90 * d * scale).toInt()
         val navigation = navigationBarGeometry(screenW, screenH)
         val cutoutWidth = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
             try { windowManager.defaultDisplay.cutout?.boundingRects?.filter { it.width() > 0 && it.height() > 0 }?.maxByOrNull { it.width() * it.height() }?.width() ?: 0 } catch (_: Exception) { 0 }
@@ -1984,8 +2010,9 @@ class FloatingBubbleService : Service() {
             try { windowManager.defaultDisplay.cutout?.boundingRects?.maxByOrNull { it.width() * it.height() }?.width() ?: 0 } catch (_: Exception) { 0 }
         } else 0
         val opening = (cutoutWidth + (24 * d).toInt()).coerceIn((42*d).toInt(), (78*d).toInt())
-        val dockWidth = opening + (30 * d).toInt()
-        val dockHeight = (52 * d).toInt()
+        val initialScale = bubbleScale()
+        val dockWidth = ((opening + (30 * d).toInt()) * initialScale).toInt()
+        val dockHeight = (52 * d * initialScale).toInt()
         val view = MainBubbleView(this).apply {
             capsuleEdge = "top"
             contentDescription = "فقاعة نور؛ أثناء تحدث المساعد اضغط لإيقاف الصوت، والضغط المطوّل للاستماع"
@@ -2034,13 +2061,15 @@ class FloatingBubbleService : Service() {
         }
         view.setBadge(dueTaskCount())
         view.setBubbleMode(bubbleState)
+        view.alpha = bubbleAlpha()
+        appliedBubbleScale = initialScale
         rememberBubbleAnchor(lastConfigOrientation, lp, screenW, screenH)
         view.setOnTouchListener { v, event ->
             when (event.action) {
                 MotionEvent.ACTION_DOWN -> {
                     handler.removeCallbacks(fadeBubbleWhenIdle)
                     restoreAutoHiddenBubble()
-                    v.alpha = 1f
+                    v.alpha = bubbleAlpha()
                     if (assistantSpeaking) {
                         speakingTapConsumed = true
                         pendingMainTap?.let { handler.removeCallbacks(it) }
@@ -2125,7 +2154,9 @@ class FloatingBubbleService : Service() {
                         val centerY = lp.y + lp.height / 2
                         val distances = edgeDistances(centerX.toFloat(), centerY.toFloat(), currentW, currentH)
                         val edge = distances.minByOrNull { it.second }?.first ?: "left"
-                        dockMainBubble(view, lp, edge, currentW, currentH, centerX, centerY)
+                        if (!prefs().getBoolean("bubbleFreeMove", false)) {
+                            dockMainBubble(view, lp, edge, currentW, currentH, centerX, centerY)
+                        }
                         rememberBubbleAnchor(if (currentW > currentH) Configuration.ORIENTATION_LANDSCAPE else Configuration.ORIENTATION_PORTRAIT, lp, currentW, currentH)
                         try { windowManager.updateViewLayout(v, lp) } catch (_: Exception) {}
                         v.post { if (quickMenu != null) syncQuickMenuToAnchor(lp); syncReminderOverlay(lp); syncAdhanMuteBubble(); syncAssistantStopBubble() }
@@ -2210,7 +2241,7 @@ class FloatingBubbleService : Service() {
         val (w, h) = realScreenSize()
         dockMainBubble(view, lp, "left", w, h, 0, h / 2)
         bubbleAutoHiddenOrigin = null
-        view.alpha = 1f
+        view.alpha = bubbleAlpha()
         try { windowManager.updateViewLayout(view, lp) } catch (_: Exception) { }
         rememberBubbleAnchor(if (w > h) Configuration.ORIENTATION_LANDSCAPE else Configuration.ORIENTATION_PORTRAIT, lp, w, h)
         prefs().edit()
@@ -2745,7 +2776,7 @@ class FloatingBubbleService : Service() {
             setBackgroundColor(Color.rgb(23, 107, 91))
         }
         val title = TextView(this).apply {
-            text = "نور · اسألي هنا"
+            text = overlayTitleFor(command)
             textSize = 15f
             setTextColor(Color.WHITE)
             typeface = Typeface.DEFAULT_BOLD
@@ -2989,22 +3020,7 @@ class FloatingBubbleService : Service() {
             assistantPanel = root
             savePanelGeometry()
             activeOverlayCommand = command
-            val target = when(command) {
-                "settings" -> "settings"
-                "behavior" -> "behavior"
-                "plan" -> "tasks"
-                "family" -> "family"
-                "prayer" -> "prayer"
-                "adhkar" -> "adhkar"
-                "worship" -> "worship"
-                "calendar" -> "calendar"
-                "qibla" -> "qibla"
-                "habits" -> "prayer"
-                "eye" -> "settings"
-                "voice" -> "assistant"
-                "content" -> "more"
-                else -> "assistant"
-            }
+            val target = overlayTargetFor(command)
             web.loadUrl("file:///android_asset/index.html")
             web.postVisualStateCallback(0L, object : WebView.VisualStateCallback() {
                 override fun onComplete(requestId: Long) {
@@ -3025,6 +3041,20 @@ class FloatingBubbleService : Service() {
             }
             startActivity(launch)
         }
+    }
+
+    private fun overlayTitleFor(command: String): String = when (command) {
+        "settings" -> "نور · الإعدادات"
+        "prayer" -> "نور · الصلاة والأذان"
+        "adhkar" -> "نور · الأذكار"
+        "worship" -> "نور · القرآن والورد"
+        "calendar" -> "نور · التقويم الهجري"
+        "qibla" -> "نور · اتجاه القبلة"
+        "content" -> "نور · إسلاميات ومناسبات"
+        "eye" -> "نور · راحة العين"
+        "voice", "ask", "question", "followup" -> "نور · المساعد الإسلامي"
+        "closeWindows" -> "نور · إغلاق النوافذ"
+        else -> "نور · " + miniWindowTitle(command)
     }
 
     private fun overlayTargetFor(command: String): String = when (command) {
