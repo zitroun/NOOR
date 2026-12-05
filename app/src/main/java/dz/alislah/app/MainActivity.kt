@@ -1301,7 +1301,7 @@ class MainActivity : Activity() {
         @JavascriptInterface fun setMainBubbleColor(color: String) {
             val clean = color.trim()
             if (clean.matches(Regex("#[0-9a-fA-F]{6}"))) {
-                prefs.edit().putString("mainBubbleColor", clean.uppercase(Locale.ROOT)).apply()
+                prefs.edit().putString("mainBubbleColor", clean.uppercase(java.util.Locale.ROOT)).apply()
                 FloatingBubbleService.refreshLiveIndicator()
             }
         }

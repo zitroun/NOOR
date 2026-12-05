@@ -1633,7 +1633,7 @@ class FloatingBubbleService : Service() {
         var capsuleEdge: String = "top"
         val dockedAtCamera: Boolean get() = capsuleEdge != "circle"
         private val fill = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply {
-            color = Color.rgb(23, 107, 91)
+            color = try { Color.parseColor(prefs().getString("mainBubbleColor", "#176B5B")) } catch (_: Exception) { Color.rgb(23, 107, 91) }
             style = android.graphics.Paint.Style.FILL
         }
         private val stroke = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply {
