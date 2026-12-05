@@ -3,7 +3,7 @@ name: Import NOOR source archive
 on:
   push:
     paths:
-      - "NOOR-Android-1.1.0-source.zip"
+      - "NOOR-Android-1.1.0-source*.zip"
   workflow_dispatch:
 
 permissions:
@@ -22,17 +22,46 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          ARCHIVE="NOOR-Android-1.1.0-source.zip"
-          test -f "$ARCHIVE"
-          if unzip -Z1 "$ARCHIVE" | grep -Eq '(^/|(^|/)\.\.(/|$))'; then
-            echo "Unsafe archive path detected."
+          shopt -s nullglob
+          archives=(NOOR-Android-1.1.0-source*.zip)
+          if [ "${#archives[@]}" -eq 0 ]; then
+            echo "No NOOR source ZIP archive found."
             exit 1
           fi
-          unzip -Z1 "$ARCHIVE" | grep -q '^NOOR-Android/'
-          mkdir -p /tmp/noor-import
-          unzip -q "$ARCHIVE" -d /tmp/noor-import
-          test -d /tmp/noor-import/NOOR-Android
-          cp -a /tmp/noor-import/NOOR-Android/. .
+          ARCHIVE="${archives[0]}"
+          python3 - "$ARCHIVE" <<'PY'
+          import os, sys, zipfile, shutil
+          archive = sys.argv[1]
+          target = "/tmp/noor-import"
+          os.makedirs(target, exist_ok=True)
+          with zipfile.ZipFile(archive) as z:
+              names = [n for n in z.namelist() if n and not n.endswith("/")]
+              if not names:
+                  raise SystemExit("Archive is empty.")
+              for name in names:
+                  normalized = name.replace("\\\\", "/")
+                  if normalized.startswith("/") or any(p == ".." for p in normalized.split("/")):
+                      raise SystemExit("Unsafe archive path detected.")
+              roots = {n.split("/")[0] for n in names}
+              strip = next(iter(roots)) + "/" if len(roots) == 1 and all("/" in n for n in names) else ""
+              for info in z.infolist():
+                  name = info.filename.replace("\\\\", "/")
+                  if not name or name.endswith("/"):
+                      continue
+                  if strip and not name.startswith(strip):
+                      continue
+                  rel = name[len(strip):] if strip else name
+                  if not rel:
+                      continue
+                  dest = os.path.realpath(os.path.join(target, rel))
+                  if not dest.startswith(os.path.realpath(target) + os.sep):
+                      raise SystemExit("Unsafe extraction destination.")
+                  os.makedirs(os.path.dirname(dest), exist_ok=True)
+                  with z.open(info) as src, open(dest, "wb") as dst:
+                      shutil.copyfileobj(src, dst)
+          PY
+          test -n "$(find /tmp/noor-import -mindepth 1 -maxdepth 1 -print -quit)"
+          cp -a /tmp/noor-import/. .
           rm -f "$ARCHIVE"
 
       - name: Commit imported project files
