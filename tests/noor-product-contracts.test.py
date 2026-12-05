@@ -14,7 +14,7 @@ worship=(ROOT/'app/src/main/assets/js/worship.js').read_text(encoding='utf-8')
 ET.fromstring(manifest)
 checks={
  'Islamic PNG bubble artwork':'assets.open("bubble_icons/$safeName")' in bubble and all((ROOT/'app/src/main/assets/bubble_icons'/x).is_file() for x in ['prayer.png','adhkar.png','quran.png','calendar.png','qibla.png','assistant.png','events.png','settings.png','close.png']),
- 'larger 56dp side bubbles':'val item = (56 * d).toInt()' in bubble and 'ImageView(this)' in bubble,
+ 'scalable 56dp side bubbles':'val item = (56 * d * bubbleScale()).toInt()' in bubble and 'ImageView(this)' in bubble,
  'Islamic quick center searchable and local':'noor-center.js' in html and 'noorCenterSearch' in html and 'noorCenter' in (ROOT/'app/src/main/assets/js/noor-center.js').read_text(encoding='utf-8'),
  'collapsible secondary page panels':'page-layout.js' in html and 'noor_panel_state_v1' in (ROOT/'app/src/main/assets/js/page-layout.js').read_text(encoding='utf-8'),
  'accessibility choices stay local':'noor_accessibility_v1' in (ROOT/'app/src/main/assets/js/accessibility.js').read_text(encoding='utf-8') and 'noorLargeTargets' in html,
@@ -24,6 +24,11 @@ checks={
  'prayer regularity section is collapsed by default':'<details class="panel fold" id="regularityMap"' in html and 'id="regularityMapContent"' in html and "getElementById('regularityMapContent')" in (ROOT/'app/src/main/assets/js/regularity.js').read_text(encoding='utf-8'),
  'collapsed prayer regularity panel is made visible after rendering':"box.parentElement.style.display = ''" in (ROOT/'app/src/main/assets/js/regularity.js').read_text(encoding='utf-8'),
  'side bubble tap opens its matching full window':'else -> showAssistantOverlay(a.command)' in bubble and 'else -> openMiniWindow(a.command)' not in bubble,
+ 'initial side-bubble overlay uses its dedicated page':'val target = overlayTargetFor(command)' in bubble and 'private fun overlayTargetFor(command: String)' in bubble,
+ 'side-bubble window title follows the selected service':'text = overlayTitleFor(command)' in bubble and '(bar.getChildAt(0) as? TextView)?.text = overlayTitleFor(command)' in bubble,
+ 'bubble size opacity and free movement are persisted':'setBubbleAppearance(scalePercent: Int, alphaPercent: Int, freeMove: Boolean)' in main and all(x in main for x in ['bubbleScalePercent','bubbleAlphaPercent','bubbleFreeMove']),
+ 'bubble appearance controls are visible and wired':all(x in html for x in ['id="bubbleScale"','id="bubbleAlpha"','id="bubbleFree"']) and 'AndroidUsage.setBubbleAppearance' in (ROOT/'app/src/main/assets/js/dashboard.js').read_text(encoding='utf-8'),
+ 'prayer regularity uses a compact seven-column grid':'grid-template-columns:repeat(7,minmax(0,1fr))' in (ROOT/'app/src/main/assets/app.css').read_text(encoding='utf-8'),
  'unknown bubble commands do not fall back to assistant':'else -> \"if(typeof tab===\'function\')tab(\'bubbleAction\')' in bubble,
  'WebView file access stays disabled':'webView.settings.allowFileAccess = false' in main and 'webView.settings.allowContentAccess = false' in main and 'settings.allowFileAccess = false' in bubble and 'settings.allowContentAccess = false' in bubble,
  'WebView blocks mixed content and enables Safe Browsing':main.count('safeBrowsingEnabled = true') >= 1 and main.count('MIXED_CONTENT_NEVER_ALLOW') >= 1 and bubble.count('safeBrowsingEnabled = true') >= 1 and bubble.count('MIXED_CONTENT_NEVER_ALLOW') >= 1,
