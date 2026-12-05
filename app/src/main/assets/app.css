@@ -350,3 +350,12 @@ body[data-alislah-context=late] #dashboardTop3{outline:1px solid color-mix(in sr
 @media(max-width:390px){.noor-center-links{grid-template-columns:1fr}.noor-center-sheet{padding-inline:13px}}
 @media(prefers-reduced-motion:reduce){.noor-center-sheet,.view.active{animation:none!important;transition:none!important}}
 @media(forced-colors:active){.panel,.btn,.iconbtn,.noor-center-link,.panel-fold-toggle{border:1px solid CanvasText}}
+
+
+/* NOOR prayer regularity: compact, responsive weekly grid instead of a tall vertical list. */
+#regularityMap .rg-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(3px,1.2vw,7px);direction:rtl;width:100%;max-width:560px;margin:10px auto 4px}
+#regularityMap .rg-head{text-align:center;font-size:clamp(9px,2.4vw,12px);color:var(--muted);padding:4px 0;white-space:nowrap;min-width:0}
+#regularityMap .rg-cell{aspect-ratio:1/1;min-width:0;display:grid;place-items:center;border-radius:clamp(5px,1.8vw,9px);font-size:clamp(10px,2.8vw,14px);font-weight:700;background:var(--soft-2);border:1px solid var(--line);color:var(--ink)}
+#regularityMap .rg-cell.l1{background:#d6eee4;border-color:#b6ddcc}
+#regularityMap .rg-cell.l2{background:#82c9a9;border-color:#66b68f;color:#103c2b}
+#regularityMap .rg-cell.l3{background:#176b5b;border-color:#176b5b;color:#fff}
