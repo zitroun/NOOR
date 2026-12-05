@@ -372,6 +372,7 @@ class FloatingBubbleService : Service() {
         quickMenu?.let { try { windowManager.removeView(it) } catch (_: Exception) {} }
         quickMenu = null
         quickMenuParams = null
+        prayerOrbitBubbleView = null
     }
 
     private fun miniWindowTitle(command: String): String = when (command) {
@@ -1362,41 +1363,47 @@ class FloatingBubbleService : Service() {
         val actions = baseActions.sortedBy { order.indexOf(it.command).let { index -> if (index < 0) Int.MAX_VALUE else index } }
         val buttons = mutableListOf<View>()
         actions.forEach { a ->
-            val b = ImageView(this).apply {
-                scaleType = ImageView.ScaleType.FIT_CENTER
-                val inset = (12*d).toInt()
-                setPadding(inset, inset, inset, inset)
-                setImageBitmap(loadBubbleIcon(a.iconFile))
-                contentDescription = a.label
-                isClickable = true
-                isFocusable = true
-                val circle = android.graphics.drawable.GradientDrawable().apply {
-                    shape = android.graphics.drawable.GradientDrawable.OVAL
-                    setColor(a.color)
-                    setStroke((2*d).toInt().coerceAtLeast(1), Color.WHITE)
+            val b: View = if (a.command == "prayer") {
+                PrayerOrbitBubbleView(this).apply {
+                    prayerOrbitBubbleView = this
+                    val next = Snapshot.nextPrayer(this@FloatingBubbleService)
+                    updateCountdown(next?.first, next?.second, System.currentTimeMillis())
                 }
-                val mask = android.graphics.drawable.GradientDrawable().apply {
-                    shape = android.graphics.drawable.GradientDrawable.OVAL
-                    setColor(Color.WHITE)
+            } else {
+                ImageView(this).apply {
+                    scaleType = ImageView.ScaleType.FIT_CENTER
+                    val inset = (12*d).toInt()
+                    setPadding(inset, inset, inset, inset)
+                    setImageBitmap(loadBubbleIcon(a.iconFile))
                 }
-                background = android.graphics.drawable.RippleDrawable(
-                    ColorStateList.valueOf(Color.argb(72, 255, 255, 255)), circle, mask)
-                elevation = 8*d
-                setOnClickListener {
-                    performHapticFeedback(android.view.HapticFeedbackConstants.VIRTUAL_KEY)
-                    try {
-                        val counts = org.json.JSONObject(prefs().getString("bubbleOrbitUsage", "{}") ?: "{}")
-                        counts.put(a.command, (counts.optInt(a.command, 0) + 1).coerceAtMost(100000))
-                        prefs().edit().putString("bubbleOrbitUsage", counts.toString()).apply()
-                    } catch (_: Exception) { }
-                    hideQuickMenu()
-                    when (a.command) {
-                        "closeWindows" -> { hideQuickMenu(); hideAssistantOverlay(); hideReminderViews(); closeAllMiniWindows() }
-                        "ask" -> showQuickAsk()
-                        // Side bubbles open their own full section immediately; never insert
-                        // an unrelated preview step between the tap and the requested tool.
-                        else -> showAssistantOverlay(a.command)
-                    }
+            }
+            b.contentDescription = a.label
+            b.isClickable = true
+            b.isFocusable = true
+            val circle = android.graphics.drawable.GradientDrawable().apply {
+                shape = android.graphics.drawable.GradientDrawable.OVAL
+                setColor(a.color)
+                setStroke((2*d).toInt().coerceAtLeast(1), Color.WHITE)
+            }
+            val mask = android.graphics.drawable.GradientDrawable().apply {
+                shape = android.graphics.drawable.GradientDrawable.OVAL
+                setColor(Color.WHITE)
+            }
+            b.background = android.graphics.drawable.RippleDrawable(
+                ColorStateList.valueOf(Color.argb(72, 255, 255, 255)), circle, mask)
+            b.elevation = 8*d
+            b.setOnClickListener {
+                b.performHapticFeedback(android.view.HapticFeedbackConstants.VIRTUAL_KEY)
+                try {
+                    val counts = org.json.JSONObject(prefs().getString("bubbleOrbitUsage", "{}") ?: "{}")
+                    counts.put(a.command, (counts.optInt(a.command, 0) + 1).coerceAtMost(100000))
+                    prefs().edit().putString("bubbleOrbitUsage", counts.toString()).apply()
+                } catch (_: Exception) { }
+                hideQuickMenu()
+                when (a.command) {
+                    "closeWindows" -> { hideQuickMenu(); hideAssistantOverlay(); hideReminderViews(); closeAllMiniWindows() }
+                    "ask" -> showQuickAsk()
+                    else -> showAssistantOverlay(a.command)
                 }
             }
             buttons.add(b); menu.addView(b, FrameLayout.LayoutParams(item,item))
@@ -2182,6 +2189,8 @@ class FloatingBubbleService : Service() {
         }
         try {
             windowManager.addView(view, lp); bubble = view; params = lp
+            handler.removeCallbacks(prayerCountdownTicker)
+            handler.post(prayerCountdownTicker)
             if (adhanPlaying) showAdhanMuteBubble()
             if (assistantSpeaking && !reminderSpeechActive) showAssistantStopBubble()
             if (reminderCardVisible) { ensureReminderViews(); syncReminderOverlay(lp) }
@@ -2243,9 +2252,9 @@ class FloatingBubbleService : Service() {
     private fun updatePrayerRing() {
         val next = Snapshot.nextPrayer(this)
         val now = System.currentTimeMillis()
-        val remaining = (next?.second ?: 0L) - now
-        val fraction = if (remaining in 1L..(60L*60L*1000L)) 1f - remaining.toFloat()/(60L*60L*1000L) else 0f
-        (bubble as? MainBubbleView)?.setPrayerRing(fraction, remaining in 1L..(15L*60L*1000L))
+        prayerOrbitBubbleView?.updateCountdown(next?.first, next?.second, now)
+        val fraction = BubbleOrbitRules.ringFraction(now, next?.second)
+        (bubble as? MainBubbleView)?.setPrayerRing(fraction, BubbleOrbitRules.prayerSoon(now, next?.second))
     }
 
     private fun updateLivePrayerCountdown() {
