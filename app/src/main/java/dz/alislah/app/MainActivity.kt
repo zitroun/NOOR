@@ -160,11 +160,11 @@ class MainActivity : Activity() {
         webView.setBackgroundColor(bg)
         webView.settings.javaScriptEnabled = true
         webView.settings.domStorageEnabled = true
+        webView.settings.safeBrowsingEnabled = true
+        webView.settings.mixedContentMode = android.webkit.WebSettings.MIXED_CONTENT_NEVER_ALLOW
         // The page is loaded from file:///android_asset, which stays readable with these disabled.
         webView.settings.allowFileAccess = false
         webView.settings.allowContentAccess = false
-        webView.settings.allowFileAccessFromFileURLs = false
-        webView.settings.allowUniversalAccessFromFileURLs = false
         webView.webChromeClient = object : WebChromeClient() {
             // Without this the <input type="file"> used by "restore backup" never opens in a WebView.
             override fun onShowFileChooser(view: WebView?, callback: ValueCallback<Array<Uri>>?, params: FileChooserParams?): Boolean {
