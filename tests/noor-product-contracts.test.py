@@ -60,3 +60,11 @@ checks={
 for name,ok in checks.items(): print(('PASS' if ok else 'FAIL')+': '+name)
 if not all(checks.values()): raise SystemExit(1)
 print('NOOR product contract checks: PASS')
+
+# Prayer countdown is kept inside the floating bubbles; no persistent notification is created.
+live = (ROOT/'app/src/main/java/dz/alislah/app/LiveCountdown.kt').read_text(encoding='utf-8')
+service = (ROOT/'app/src/main/java/dz/alislah/app/FloatingBubbleService.kt').read_text(encoding='utf-8')
+html = (ROOT/'app/src/main/assets/index.html').read_text(encoding='utf-8')
+assert 'Notification.Builder' not in live and 'notify(' not in live
+assert 'bubbleLiveCountdown' not in html
+assert 'prayerCountdownTicker' in service and 'PrayerOrbitBubbleView' in service

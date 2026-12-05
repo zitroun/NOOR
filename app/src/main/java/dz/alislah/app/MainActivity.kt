@@ -1288,14 +1288,13 @@ class MainActivity : Activity() {
         @JavascriptInterface fun getBubbleExtrasJson(): String = JSONObject()
             .put("mode", prefs.getString("bubbleMode", "custom"))
             .put("hideFullscreen", prefs.getBoolean("bubbleHideFullscreenEnabled", false))
-            .put("liveCountdown", prefs.getBoolean("bubbleLiveCountdownEnabled", false))
             .put("hintsEnabled", prefs.getBoolean("bubbleHintsEnabled", true))
             .put("accessibility", AccessibilityChecks.isEnabled(this@MainActivity))
             .put("status", if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) "فقاعات النظام تتطلب Android 11 أو أحدث؛ الفقاعة المخصصة تعمل." else "يمكنك التبديل بين الفقاعة المخصصة وفقاعات Android الرسمية.")
             .toString()
         @JavascriptInterface fun setLiveCountdown(enabled: Boolean) {
-            prefs.edit().putBoolean("bubbleLiveCountdownEnabled", enabled).apply()
-            LiveCountdown.refresh(this@MainActivity)
+            prefs.edit().putBoolean("bubbleLiveCountdownEnabled", false).apply()
+            LiveCountdown.cancel(this@MainActivity)
             FloatingBubbleService.refreshLiveIndicator()
         }
         @JavascriptInterface fun setBubbleHintsEnabled(enabled: Boolean) {

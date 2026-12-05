@@ -2258,22 +2258,10 @@ class FloatingBubbleService : Service() {
     }
 
     private fun updateLivePrayerCountdown() {
-        val enabled = prefs().getBoolean("bubbleLiveCountdownEnabled", false)
-        if (!enabled) {
-            if (lastLiveCountdownEnabled) LiveCountdown.cancel(this)
-            lastLiveCountdownEnabled = false
-            lastLivePrayerAt = 0L
-            lastLivePrayerName = ""
-            return
-        }
-        val next = Snapshot.nextPrayer(this)
-        if (next == null) { LiveCountdown.cancel(this); lastLiveCountdownEnabled = true; return }
-        if (!lastLiveCountdownEnabled || next.second != lastLivePrayerAt || next.first != lastLivePrayerName) {
-            LiveCountdown.update(this, next.first, next.second)
-            lastLivePrayerAt = next.second
-            lastLivePrayerName = next.first
-        }
-        lastLiveCountdownEnabled = true
+        LiveCountdown.cancel(this)
+        lastLiveCountdownEnabled = false
+        lastLivePrayerAt = 0L
+        lastLivePrayerName = ""
     }
 
     private fun refreshBubbleIndicator() {
