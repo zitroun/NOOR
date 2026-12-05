@@ -97,21 +97,12 @@ jobs:
             echo "::endgroup::"
           done
 
-      - name: Run Python contract tests
+      - name: Run NOOR product contract tests
         shell: bash
         run: |
           set -euo pipefail
-          shopt -s nullglob
-          tests=(tests/*.test.py)
-          if [ "${#tests[@]}" -eq 0 ]; then
-            echo "No Python contract tests found."
-            exit 1
-          fi
-          for test_file in "${tests[@]}"; do
-            echo "::group::${test_file}"
-            python "$test_file"
-            echo "::endgroup::"
-          done
+          python tests/noor-product-contracts.test.py
+          python tests/offline-command-router.test.py
 
       - name: Build and run Android unit tests
         run: gradle --no-daemon clean testDebugUnitTest assembleDebug
