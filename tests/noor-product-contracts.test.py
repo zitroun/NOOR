@@ -4,6 +4,7 @@ ROOT=Path(__file__).resolve().parents[1]
 html=(ROOT/'app/src/main/assets/index.html').read_text(encoding='utf-8')
 js=(ROOT/'app/src/main/assets/js/main.js').read_text(encoding='utf-8')
 bubble=(ROOT/'app/src/main/java/dz/alislah/app/FloatingBubbleService.kt').read_text(encoding='utf-8')
+main=(ROOT/'app/src/main/java/dz/alislah/app/MainActivity.kt').read_text(encoding='utf-8')
 manifest=(ROOT/'app/src/main/AndroidManifest.xml').read_text(encoding='utf-8')
 gradle=(ROOT/'app/build.gradle').read_text(encoding='utf-8')
 router=(ROOT/'app/src/main/java/dz/alislah/app/OfflineCommandRouter.kt').read_text(encoding='utf-8')
@@ -21,6 +22,11 @@ checks={
  'Ramadan and Friday Islamic cards':'ramadanCard' in html and 'fridayCard' in html and 'friday.js' in html,
  'prayer regularity map uses NOOR storage':"localStorage.getItem('noor_v1')" in (ROOT/'app/src/main/assets/js/regularity.js').read_text(encoding='utf-8'),
  'unknown bubble commands do not fall back to assistant':'else -> \"if(typeof tab===\'function\')tab(\'bubbleAction\')' in bubble,
+ 'WebView file access stays disabled':'webView.settings.allowFileAccess = false' in main and 'webView.settings.allowContentAccess = false' in main and 'settings.allowFileAccess = false' in bubble and 'settings.allowContentAccess = false' in bubble,
+ 'WebView blocks mixed content and enables Safe Browsing':main.count('safeBrowsingEnabled = true') >= 1 and main.count('MIXED_CONTENT_NEVER_ALLOW') >= 1 and bubble.count('safeBrowsingEnabled = true') >= 1 and bubble.count('MIXED_CONTENT_NEVER_ALLOW') >= 1,
+ 'deprecated file-origin WebView switches removed':'allowFileAccessFromFileURLs' not in main+bubble and 'allowUniversalAccessFromFileURLs' not in main+bubble,
+ 'assistant endpoint is validated before storage':'AssistantRules.sanitizeEndpoint(url)' in main and 'AssistantRules.isAllowedEndpoint(clean)' in main,
+ 'Android cleartext traffic disabled':'android:usesCleartextTraffic="false"' in manifest,
  'version bumped independently':"versionCode 2" in gradle and "versionName '1.1.0'" in gradle,
  'independent Android package':"applicationId 'dz.noor.islamic'" in gradle,
  'Android 8.1 minimum':'minSdk 26' in gradle,
