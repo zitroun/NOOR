@@ -68,3 +68,10 @@ html = (ROOT/'app/src/main/assets/index.html').read_text(encoding='utf-8')
 assert 'Notification.Builder' not in live and 'notify(' not in live
 assert 'bubbleLiveCountdown' not in html
 assert 'prayerCountdownTicker' in service and 'PrayerOrbitBubbleView' in service
+
+# Prayer timer and user-selected bubble colour are part of NOOR's native UI.
+rules = (ROOT/'app/src/main/java/dz/alislah/app/BubbleOrbitRules.kt').read_text(encoding='utf-8')
+assert 'fun countdownText' in rules and 'fun ringFraction' in rules
+assert 'PrayerOrbitBubbleView' in bubble and 'prayerCountdownTicker' in bubble
+assert 'bubbleMainColor' in html and 'bubbleMainColorReset' in html
+assert 'setMainBubbleColor' in main and 'mainBubbleColor' in main

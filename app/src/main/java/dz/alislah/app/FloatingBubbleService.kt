@@ -1659,6 +1659,7 @@ class FloatingBubbleService : Service() {
         @Volatile private var prayerRingFraction = 0f
         @Volatile private var prayerRingUrgent = false
         fun setPrayerRing(fraction: Float, urgent: Boolean) { prayerRingFraction = fraction.coerceIn(0f,1f); prayerRingUrgent = urgent; postInvalidate() }
+        fun setBrandColor(color: Int) { fill.color = color; postInvalidate() }
         fun setSpeaking(active: Boolean) { setBubbleMode(if (active) "speaking" else if (assistantListening) "listening" else "idle") }
         fun setBubbleMode(value: String) { mode = value; postInvalidate() }
         fun setBadge(value: Int) { badgeCount = value.coerceAtLeast(0); postInvalidate() }
@@ -2265,6 +2266,8 @@ class FloatingBubbleService : Service() {
     }
 
     private fun refreshBubbleIndicator() {
+        val brandColor = try { Color.parseColor(prefs().getString("mainBubbleColor", "#176B5B")) } catch (_: Exception) { Color.rgb(23,107,91) }
+        (bubble as? MainBubbleView)?.setBrandColor(brandColor)
         (bubble as? MainBubbleView)?.setBadge(dueTaskCount())
         bubble?.invalidate()
         updateLivePrayerCountdown()

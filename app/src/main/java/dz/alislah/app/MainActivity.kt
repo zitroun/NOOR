@@ -1287,6 +1287,7 @@ class MainActivity : Activity() {
         }
         @JavascriptInterface fun getBubbleExtrasJson(): String = JSONObject()
             .put("mode", prefs.getString("bubbleMode", "custom"))
+            .put("mainBubbleColor", prefs.getString("mainBubbleColor", "#176B5B"))
             .put("hideFullscreen", prefs.getBoolean("bubbleHideFullscreenEnabled", false))
             .put("hintsEnabled", prefs.getBoolean("bubbleHintsEnabled", true))
             .put("accessibility", AccessibilityChecks.isEnabled(this@MainActivity))
@@ -1296,6 +1297,13 @@ class MainActivity : Activity() {
             prefs.edit().putBoolean("bubbleLiveCountdownEnabled", false).apply()
             LiveCountdown.cancel(this@MainActivity)
             FloatingBubbleService.refreshLiveIndicator()
+        }
+        @JavascriptInterface fun setMainBubbleColor(color: String) {
+            val clean = color.trim()
+            if (clean.matches(Regex("#[0-9a-fA-F]{6}"))) {
+                prefs.edit().putString("mainBubbleColor", clean.uppercase(Locale.ROOT)).apply()
+                FloatingBubbleService.refreshLiveIndicator()
+            }
         }
         @JavascriptInterface fun setBubbleHintsEnabled(enabled: Boolean) {
             prefs.edit().putBoolean("bubbleHintsEnabled", enabled).apply()
