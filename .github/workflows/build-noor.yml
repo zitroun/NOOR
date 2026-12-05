@@ -1,0 +1,127 @@
+name: Build NOOR Android APK
+
+on:
+  push:
+    paths:
+      - "app/**"
+      - "*.gradle"
+      - "settings.gradle"
+      - "gradle.properties"
+      - "tests/**"
+      - ".github/workflows/build-noor.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: noor-android-build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Verify and build NOOR 1.1.0
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK 34
+        shell: bash
+        run: |
+          set -euo pipefail
+          yes | sdkmanager --licenses >/dev/null
+          sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0"
+
+      - name: Set up Gradle 8.14.3
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.14.3"
+
+      - name: Validate JavaScript syntax
+        shell: bash
+        run: |
+          set -euo pipefail
+          mapfile -t js_files < <(find app/src/main/assets tests -type f -name '*.js' -print | sort)
+          for file in "${js_files[@]}"; do
+            node --check "$file"
+          done
+
+      - name: Run JavaScript tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          tests=(tests/*.test.js)
+          if [ "${#tests[@]}" -eq 0 ]; then
+            echo "No JavaScript tests found."
+            exit 1
+          fi
+          for test_file in "${tests[@]}"; do
+            echo "::group::${test_file}"
+            node "$test_file"
+            echo "::endgroup::"
+          done
+
+      - name: Run Python contract tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          tests=(tests/*.test.py)
+          if [ "${#tests[@]}" -eq 0 ]; then
+            echo "No Python contract tests found."
+            exit 1
+          fi
+          for test_file in "${tests[@]}"; do
+            echo "::group::${test_file}"
+            python "$test_file"
+            echo "::endgroup::"
+          done
+
+      - name: Build and run Android unit tests
+        run: gradle --no-daemon clean testDebugUnitTest assembleDebug
+
+      - name: Verify APK output
+        id: apk
+        shell: bash
+        run: |
+          set -euo pipefail
+          APK="app/build/outputs/apk/debug/app-debug.apk"
+          test -s "$APK"
+          SIZE="$(stat -c '%s' "$APK")"
+          echo "path=$APK" >> "$GITHUB_OUTPUT"
+          echo "size=$SIZE" >> "$GITHUB_OUTPUT"
+          echo "NOOR debug APK size: $SIZE bytes"
+          if [ "$SIZE" -gt 5000000 ]; then
+            echo "::warning::APK exceeds the preferred 5 MB target; build remains successful."
+          fi
+
+      - name: Upload NOOR APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: NOOR-1.1.0-debug-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 30
