@@ -20,7 +20,7 @@ concurrency:
 
 jobs:
   build:
-    name: Verify and build NOOR 1.1.0
+    name: Verify and build NOOR 1.1.1
     runs-on: ubuntu-24.04
     timeout-minutes: 45
 
@@ -122,10 +122,26 @@ jobs:
             echo "::warning::APK exceeds the preferred 5 MB target; build remains successful."
           fi
 
+      - name: Verify package and signing certificate
+        shell: bash
+        run: |
+          set -euo pipefail
+          APK="app/build/outputs/apk/debug/app-debug.apk"
+          AAPT="$ANDROID_HOME/build-tools/34.0.0/aapt"
+          APKSIGNER="$ANDROID_HOME/build-tools/34.0.0/apksigner"
+          BADGING="$("$AAPT" dump badging "$APK" | head -n 1)"
+          echo "$BADGING"
+          grep -F "name='dz.noor.islamic'" <<< "$BADGING"
+          grep -F "versionCode='3'" <<< "$BADGING"
+          grep -F "versionName='1.1.1'" <<< "$BADGING"
+          "$APKSIGNER" verify --print-certs "$APK" | tee app/build/outputs/apk/debug/signing-certificate.txt
+
       - name: Upload NOOR APK
         uses: actions/upload-artifact@v6
         with:
-          name: NOOR-1.1.0-debug-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
+          name: NOOR-1.1.1-debug-apk
+          path: |
+            app/build/outputs/apk/debug/app-debug.apk
+            app/build/outputs/apk/debug/signing-certificate.txt
           if-no-files-found: error
           retention-days: 30

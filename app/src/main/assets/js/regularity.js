@@ -57,6 +57,7 @@
       grid.appendChild(cell);
     }
     box.appendChild(title); box.appendChild(note); box.appendChild(grid);
+    if (box.parentElement) box.parentElement.style.display = '';
     box.style.display = '';
   }
   function start() { render(); setInterval(render, 60000); }

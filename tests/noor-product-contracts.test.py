@@ -22,6 +22,7 @@ checks={
  'Ramadan and Friday Islamic cards':'ramadanCard' in html and 'fridayCard' in html and 'friday.js' in html,
  'prayer regularity map uses NOOR storage':"localStorage.getItem('noor_v1')" in (ROOT/'app/src/main/assets/js/regularity.js').read_text(encoding='utf-8'),
  'prayer regularity section is collapsed by default':'<details class="panel fold" id="regularityMap"' in html and 'id="regularityMapContent"' in html and "getElementById('regularityMapContent')" in (ROOT/'app/src/main/assets/js/regularity.js').read_text(encoding='utf-8'),
+ 'collapsed prayer regularity panel is made visible after rendering':"box.parentElement.style.display = ''" in (ROOT/'app/src/main/assets/js/regularity.js').read_text(encoding='utf-8'),
  'side bubble tap opens its matching full window':'else -> showAssistantOverlay(a.command)' in bubble and 'else -> openMiniWindow(a.command)' not in bubble,
  'unknown bubble commands do not fall back to assistant':'else -> \"if(typeof tab===\'function\')tab(\'bubbleAction\')' in bubble,
  'WebView file access stays disabled':'webView.settings.allowFileAccess = false' in main and 'webView.settings.allowContentAccess = false' in main and 'settings.allowFileAccess = false' in bubble and 'settings.allowContentAccess = false' in bubble,
