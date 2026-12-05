@@ -33,7 +33,7 @@
     catch (e) { return []; }
   }
   function render() {
-    var box = document.getElementById('regularityMap');
+    var box = document.getElementById('regularityMapContent');
     if (!box) return;
     var now = new Date(), y = now.getFullYear(), m = now.getMonth();
     var scores = dayScores(readLog(), y, m);

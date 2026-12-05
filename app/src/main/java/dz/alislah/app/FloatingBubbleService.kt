@@ -1344,8 +1344,9 @@ class FloatingBubbleService : Service() {
                     when (a.command) {
                         "closeWindows" -> { hideQuickMenu(); hideAssistantOverlay(); hideReminderViews(); closeAllMiniWindows() }
                         "ask" -> showQuickAsk()
-                        "content" -> openMiniWindow("content")
-                        else -> openMiniWindow(a.command)
+                        // Side bubbles open their own full section immediately; never insert
+                        // an unrelated preview step between the tap and the requested tool.
+                        else -> showAssistantOverlay(a.command)
                     }
                 }
             }
