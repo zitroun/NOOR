@@ -29,7 +29,7 @@ checks={
  'Android cleartext traffic disabled':'android:usesCleartextTraffic="false"' in manifest,
  'version bumped independently':"versionCode 2" in gradle and "versionName '1.1.0'" in gradle,
  'independent Android package':"applicationId 'dz.noor.islamic'" in gradle,
- 'Android 8.1 minimum':'minSdk 26' in gradle,
+ 'Android 8.1 minimum':'minSdk = 26' in gradle,
  'Islamic bubble orbit':'BubbleAction("prayer.png", "الصلاة والأذان", "prayer"' in bubble and 'BubbleAction("adhkar.png", "الأذكار", "adhkar"' in bubble,
  'Quran calendar and Qibla bubbles':all(x in bubble for x in ['"worship"','"calendar"','"qibla"']),
  'no tasbih or rosary action':'مسبحة' not in bubble and 'مسبحة' not in html and 'عداد التسبيح' not in html,
