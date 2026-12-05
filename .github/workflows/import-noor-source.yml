@@ -1,0 +1,50 @@
+name: Import NOOR source archive
+
+on:
+  push:
+    paths:
+      - "NOOR-Android-1.1.0-source.zip"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  import-source:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Validate and extract source
+        shell: bash
+        run: |
+          set -euo pipefail
+          ARCHIVE="NOOR-Android-1.1.0-source.zip"
+          test -f "$ARCHIVE"
+          if unzip -Z1 "$ARCHIVE" | grep -Eq '(^/|(^|/)\.\.(/|$))'; then
+            echo "Unsafe archive path detected."
+            exit 1
+          fi
+          unzip -Z1 "$ARCHIVE" | grep -q '^NOOR-Android/'
+          mkdir -p /tmp/noor-import
+          unzip -q "$ARCHIVE" -d /tmp/noor-import
+          test -d /tmp/noor-import/NOOR-Android
+          cp -a /tmp/noor-import/NOOR-Android/. .
+          rm -f "$ARCHIVE"
+
+      - name: Commit imported project files
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No source changes to commit."
+            exit 0
+          fi
+          git commit -m "Import NOOR Android 1.1.0 source"
+          git push
