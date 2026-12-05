@@ -1849,7 +1849,7 @@ class FloatingBubbleService : Service() {
         when (edge) {
             "top" -> {
                 view.capsuleEdge = "top"
-                lp.width = if (!landscape) ((cutoutWidth + (24*d).toInt()).coerceIn((42*d).toInt(), (78*d).toInt()) + (30*d).toInt()) * scale.toInt() else capsuleLength
+                lp.width = if (!landscape) (((cutoutWidth + (24*d).toInt()).coerceIn((42*d).toInt(), (78*d).toInt()) + (30*d).toInt()) * scale).toInt() else capsuleLength
                 lp.height = thickness
                 val center = if (!landscape) cameraCenterX(screenW) else anchorX
                 lp.x = (center - lp.width/2).coerceIn(0, (screenW-lp.width).coerceAtLeast(0)); lp.y = 0
