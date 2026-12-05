@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   const STORAGE_KEY = 'noor_panel_state_v1';
-  const SKIP_IDS = new Set(['regularityMap', 'ramadanCard', 'fridayCard', 'nativePanel']);
+  const SKIP_IDS = new Set(['ramadanCard', 'fridayCard', 'nativePanel']);
   const readState = () => {
     try {
       const value = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
@@ -76,7 +76,10 @@
   function init() {
     scan(document);
     const observer = new MutationObserver(records => {
-      for (const record of records) for (const node of record.addedNodes) if (node.nodeType === 1) scan(node);
+      for (const record of records) {
+        if (record.target && record.target.nodeType === 1) scan(record.target);
+        for (const node of record.addedNodes) if (node.nodeType === 1) scan(node);
+      }
     });
     observer.observe(document.body, { childList: true, subtree: true });
   }
