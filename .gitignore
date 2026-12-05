@@ -1,0 +1,4 @@
+# Private signing material must never be committed
+debug.keystore
+*.keystore
+*.jks

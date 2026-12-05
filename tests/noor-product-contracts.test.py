@@ -1,0 +1,53 @@
+from pathlib import Path
+import xml.etree.ElementTree as ET
+ROOT=Path(__file__).resolve().parents[1]
+html=(ROOT/'app/src/main/assets/index.html').read_text(encoding='utf-8')
+js=(ROOT/'app/src/main/assets/js/main.js').read_text(encoding='utf-8')
+bubble=(ROOT/'app/src/main/java/dz/alislah/app/FloatingBubbleService.kt').read_text(encoding='utf-8')
+manifest=(ROOT/'app/src/main/AndroidManifest.xml').read_text(encoding='utf-8')
+gradle=(ROOT/'app/build.gradle').read_text(encoding='utf-8')
+router=(ROOT/'app/src/main/java/dz/alislah/app/OfflineCommandRouter.kt').read_text(encoding='utf-8')
+reminders=(ROOT/'app/src/main/java/dz/alislah/app/ReminderStore.kt').read_text(encoding='utf-8')
+adhkar=(ROOT/'app/src/main/assets/js/adhkar.js').read_text(encoding='utf-8')
+worship=(ROOT/'app/src/main/assets/js/worship.js').read_text(encoding='utf-8')
+ET.fromstring(manifest)
+checks={
+ 'Islamic PNG bubble artwork':'assets.open("bubble_icons/$safeName")' in bubble and all((ROOT/'app/src/main/assets/bubble_icons'/x).is_file() for x in ['prayer.png','adhkar.png','quran.png','calendar.png','qibla.png','assistant.png','events.png','settings.png','close.png']),
+ 'larger 56dp side bubbles':'val item = (56 * d).toInt()' in bubble and 'ImageView(this)' in bubble,
+ 'Islamic quick center searchable and local':'noor-center.js' in html and 'noorCenterSearch' in html and 'noorCenter' in (ROOT/'app/src/main/assets/js/noor-center.js').read_text(encoding='utf-8'),
+ 'collapsible secondary page panels':'page-layout.js' in html and 'noor_panel_state_v1' in (ROOT/'app/src/main/assets/js/page-layout.js').read_text(encoding='utf-8'),
+ 'accessibility choices stay local':'noor_accessibility_v1' in (ROOT/'app/src/main/assets/js/accessibility.js').read_text(encoding='utf-8') and 'noorLargeTargets' in html,
+ 'Zakat and fitra estimator':'data-go=\"zakat\"' in html and 'zakat and fitra estimate' in (ROOT/'app/src/main/assets/js/zakat.js').read_text(encoding='utf-8'),
+ 'Ramadan and Friday Islamic cards':'ramadanCard' in html and 'fridayCard' in html and 'friday.js' in html,
+ 'prayer regularity map uses NOOR storage':"localStorage.getItem('noor_v1')" in (ROOT/'app/src/main/assets/js/regularity.js').read_text(encoding='utf-8'),
+ 'unknown bubble commands do not fall back to assistant':'else -> \"if(typeof tab===\'function\')tab(\'bubbleAction\')' in bubble,
+ 'version bumped independently':"versionCode 2" in gradle and "versionName '1.1.0'" in gradle,
+ 'independent Android package':"applicationId 'dz.noor.islamic'" in gradle,
+ 'Android 8.1 minimum':'minSdk 26' in gradle,
+ 'Islamic bubble orbit':'BubbleAction("prayer.png", "الصلاة والأذان", "prayer"' in bubble and 'BubbleAction("adhkar.png", "الأذكار", "adhkar"' in bubble,
+ 'Quran calendar and Qibla bubbles':all(x in bubble for x in ['"worship"','"calendar"','"qibla"']),
+ 'no tasbih or rosary action':'مسبحة' not in bubble and 'مسبحة' not in html and 'عداد التسبيح' not in html,
+ 'no productivity orbit actions':all(x not in bubble[bubble.find('val baseActions'):bubble.find('val usage') ] for x in ['"plan"','"behavior"','"family"','"habits"','"quickComplete"','"testcenter"']),
+ 'floating-bubble-first UI':'.tabs,.top-actions {display:none!important}' in html,
+ 'legacy productivity views hidden':all(x in html for x in ['#tasks','#habits','#family','#behavior','#dashboard']),
+ 'Islamic assistant source rules':'لا تختلق آية أو حديثًا' in js and 'بذكر الكتاب ورقم الحديث' in js,
+ 'assistant does not receive activity context':"'+getAutoContext()+'" not in js,
+ 'ALISLAH cloud worker is not embedded':"ENDPOINT=''" in js and 'getString("assistantEndpoint", "")' in bubble and 'getString("assistantEndpoint", "")' in (ROOT/'app/src/main/java/dz/alislah/app/ChatBubbleActivity.kt').read_text(encoding='utf-8'),
+ 'upgraded NOOR clears legacy worker URL':'sanitizeEndpoint' in (ROOT/'app/src/main/java/dz/alislah/app/AssistantRules.kt').read_text(encoding='utf-8') and "data.settings.worker='';" in js,
+ 'legacy productivity check-in removed':'checkin.js' not in html and 'alislahCheckin' not in html and not (ROOT/'app/src/main/assets/js/checkin.js').exists() and 'alislah_checkins_v1' not in js,
+ 'native assistant has Islamic source guardrails':'لا تختلق آية أو حديثًا' in (ROOT/'app/src/main/java/dz/alislah/app/AssistantClient.kt').read_text(encoding='utf-8'),
+ 'Ramadan notice distinguishes Fajr as fast start':'بداية الصوم' in (ROOT/'app/src/main/assets/js/ramadan.js').read_text(encoding='utf-8'),
+ 'legacy voice routes removed':'return Command(Type.OPEN_TAB, "tasks")' not in router and 'return Command(Type.OPEN_TAB, "family")' not in router,
+ 'prayer reminder receiver retained':'TaskReminderReceiver' in manifest,
+ 'daily reminders survive reboot':'scheduleDaily' in reminders and 'rescheduleAll' in reminders and 'ReminderStore.rescheduleAll(context)' in (ROOT/'app/src/main/java/dz/alislah/app/BackgroundEventsReceiver.kt').read_text(encoding='utf-8'),
+ 'adhkar daily reminders wired':'scheduleDailyReminder' in adhkar and 'noor-adhkar-' in adhkar,
+ 'Quran daily wird reminder wired':'scheduleDailyReminder' in worship and 'noor-quran-wird' in worship,
+ 'child protection service not registered':'ChildProtectionService' not in manifest,
+ 'long press opens Islamic assistant, not task creation':'showAssistantOverlay(\"ask\")' in bubble and 'startVoiceTaskFromBubble()' not in bubble[bubble.find('val longPress = Runnable'):bubble.find('mainLongPressRunnable = longPress')],
+ 'no Mixer-TTS assets loaded':'neural-voice.js' not in html,
+ 'backup format isolated from ALISLAH':"_format:'noor-backup'" in js and "x._format!=='noor-backup'" in js and 'noor-enc-v1' in (ROOT/'app/src/main/java/dz/alislah/app/BackupCrypto.kt').read_text(encoding='utf-8'),
+ 'native and web storage namespaces isolated':'noor_app_data' in (ROOT/'app/src/main/java/dz/alislah/app/MainActivity.kt').read_text(encoding='utf-8') and "KEY='noor_v1'" in js,
+}
+for name,ok in checks.items(): print(('PASS' if ok else 'FAIL')+': '+name)
+if not all(checks.values()): raise SystemExit(1)
+print('NOOR product contract checks: PASS')

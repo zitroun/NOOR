@@ -1,0 +1,9 @@
+<resources>
+    <string name="shortcut_add_task">مهمة جديدة</string>
+    <string name="shortcut_prayer">مواقيت الصلاة</string>
+    <string name="shortcut_assistant">المساعد الذكي</string>
+    <string name="widget_description">الصلاة القادمة ومهام اليوم</string>
+    <string name="widget_label">الصلاة القادمة</string>
+    <string name="child_protection_accessibility_description">حماية الطفل: منع التطبيقات والمواقع التي اختارها ولي الأمر محليًا على هذا الجهاز.</string>
+    <string name="fullscreen_accessibility_description">يتيح نور معرفة ما إذا كان تطبيق آخر يغطي الشاشة كاملة لإخفاء الفقاعة. يقرأ التطبيق حدود النافذة فقط ولا يجمع نصوص الشاشة أو محتواها، لكن Android يمنح خدمة إمكانية الوصول قدرة تقنية أوسع؛ فعّلها فقط إذا رغبت بذلك.</string>
+</resources>

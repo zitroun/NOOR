@@ -1,0 +1,12 @@
+const assert = require('assert');
+const Z = require('../app/src/main/assets/js/zakat.js');
+const gold = Z.zakat({cash: 10000, goldGrams: 0, goldPrice: 0, silverGrams: 0, silverPrice: 0, debts: 0, nisabBasis: 'gold'});
+assert.strictEqual(gold.eligible, false, 'without a known gold price, nisab is not guessed');
+const eligible = Z.zakat({cash: 20000, goldPrice: 100, silverPrice: 1, nisabBasis: 'gold'});
+assert.strictEqual(eligible.nisab, 8500);
+assert.strictEqual(eligible.due, 500);
+const debt = Z.zakat({cash: 9000, goldPrice: 100, debts: 1000, nisabBasis: 'gold'});
+assert.strictEqual(debt.net, 8000);
+assert.strictEqual(debt.eligible, false);
+assert.deepStrictEqual(Z.fitra({people: 4, kgEach: 2.5, pricePerKg: 200}), {people:4,kgTotal:10,amount:2000});
+console.log('zakat: all checks pass');

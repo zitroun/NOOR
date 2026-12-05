@@ -1,0 +1,10 @@
+const assert = require('assert');
+const R = require('../app/src/main/assets/js/ramadan.js');
+assert.deepStrictEqual(R.ramadanWindow(9, '05:10', '17:45'), { imsak: '05:00', fajr: '05:10', iftar: '17:45' });
+assert.strictEqual(R.ramadanWindow(8, '05:10', '17:45'), null, 'outside Ramadan there is no window');
+assert.strictEqual(R.ramadanWindow(9, '25:10', '17:45'), null, 'an invalid time gives no window');
+assert.strictEqual(R.ramadanWindow(9, '00:05', '17:45').imsak, '23:55', 'imsak wraps past midnight');
+assert.strictEqual(R.minutesUntil(12 * 60, '13:00'), 60);
+assert.strictEqual(R.minutesUntil(23 * 60, '01:00'), 120, 'the next time may be after midnight');
+assert.strictEqual(R.minutesUntil(0, 'bad'), null);
+console.log('ramadan: all checks pass');

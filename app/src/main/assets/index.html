@@ -1,0 +1,379 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0f4f43"><meta name="color-scheme" content="light dark"><title>نور | NOOR – رفيقك الإسلامي</title><link rel="stylesheet" href="app.css"><script>try{var __s=JSON.parse(localStorage.getItem("noor_v1")||"{}").settings||{};if(__s.theme==="light"||__s.theme==="dark")document.documentElement.setAttribute("data-theme",__s.theme);var __f={small:"90%",large:"115%",xlarge:"130%"}[__s.fontScale];if(__f)document.documentElement.style.fontSize=__f}catch(e){}</script><script src="js/gender.js"></script><style id="noor-islamic-shell">
+#legacyEyeSettings {display:none!important}
+#noorPrivacySettings #autoShareUsageRow,#noorPrivacySettings #questionCloudRow,#noorReminderSettings #backupReminderRow {display:none!important}
+/* NOOR: floating-bubble-first shell. Legacy productivity views stay out of the product UI. */
+#tasks,#habits,#family,#behavior,#dashboard,#report,#focustimer,#testcenter {display:none!important}
+.hero,.stats,.tabs,.top-actions {display:none!important}
+.app {padding-top:max(10px,env(safe-area-inset-top));padding-bottom:max(12px,env(safe-area-inset-bottom))}
+#more .more-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+.brand .logo {background:linear-gradient(145deg,#0d765f,#19a982);color:#fff;border-radius:50%;display:grid;place-items:center;font-size:1.45rem}
+#alislahFloat {display:none!important}
+</style></head><body data-view="prayer"><div class="app">
+<header class="top">
+  <div class="brand"><div class="logo" aria-hidden="true">☾</div><div><h1>نور | NOOR</h1><div class="sub">رفيقك للصلاة والذكر والقرآن</div></div></div>
+  <button class="noor-center-launch" id="openNoorCenter" type="button" aria-label="مركز الوصول السريع لنور" title="ابحث عن خدمة">⌕</button>
+  <div class="top-actions"><span id="connectivityStatus" class="connection-status" role="status" aria-live="polite" title="حالة الاتصال بالإنترنت">جارٍ التحقق من الاتصال…</span><button class="iconbtn" id="openSettings" type="button" aria-label="الإعدادات" title="الإعدادات">⚙️</button></div>
+  <input id="file" type="file" accept="application/json,.json" class="hidden">
+</header>
+<section class="hero"><div><h2 id="greeting">خطوة صغيرة تصنع فرقًا 🌿</h2><p id="date"></p><p class="hero-sub" id="heroSub"></p></div><div class="ring" id="heroRing" role="img" aria-label="نسبة إنجاز اليوم"><span id="heroPct">0%</span></div></section>
+<section class="stats" aria-label="ملخص اليوم">
+  <div class="stat"><span class="ic" aria-hidden="true">✅</span><div class="num" id="doneN">0</div><span class="muted">منجزة اليوم</span></div>
+  <div class="stat"><span class="ic" aria-hidden="true">⏳</span><div class="num" id="leftN">0</div><span class="muted">متبقية</span></div>
+  <div class="stat"><span class="ic" aria-hidden="true">📈</span><div class="num" id="habitPct">0%</div><span class="muted">إنجاز العادات</span></div>
+  <div class="stat"><span class="ic" aria-hidden="true">🔥</span><div class="num" id="habitN">0</div><span class="muted">عادات اليوم</span></div>
+</section>
+
+<section class="view" id="tasks"><div class="grid">
+  <div class="panel">
+    <div class="row"><h3>✅ مهامي</h3><span class="chip gray" id="count"></span><button class="btn soft" id="exportTasksCalendar" type="button" aria-label="تصدير المهام إلى التقويم">🗓️ تصدير</button><button class="btn soft" id="undoLast" type="button" disabled aria-label="التراجع عن آخر إجراء">↶ تراجع</button></div>
+    <form id="taskForm" autocomplete="off">
+      <div class="field"><input id="taskText" maxlength="180" required placeholder="ماذا تريدين إنجازه؟" enterkeyhint="done"><button class="btn primary" type="submit">إضافة</button></div>
+      <div class="field two"><select id="priority" class="span2" aria-label="الأولوية"><option value="عادية">أولوية عادية</option><option value="مهمة جدًا">مهمة جدًا</option><option value="يمكن تأجيلها">يمكن تأجيلها</option></select><input id="taskDate" type="date" aria-label="تاريخ المهمة"><input id="taskTime" type="time" aria-label="وقت التذكير (اختياري)" title="وقت التذكير (اختياري)"></div>
+      <button class="btn soft voice-task-launch" id="voiceTaskStart" type="button">🎙️ بدء المساعد الإسلامي صوتيًا</button>
+      <details class="opts"><summary>التصنيف والتكرار</summary><div class="field two" style="margin-top:8px"><select id="taskCat" aria-label="التصنيف"><option value="">بدون تصنيف</option><option value="عمل">عمل</option><option value="بيت">بيت</option><option value="أسرة">أسرة</option><option value="صحة">صحة</option><option value="دراسة">دراسة</option><option value="عبادة">عبادة</option><option value="أخرى">أخرى</option></select><select id="taskRepeat" aria-label="التكرار"><option value="">لا تتكرر</option><option value="daily">يوميًا</option><option value="weekly">أسبوعيًا</option><option value="monthly">شهريًا</option></select></div></details>
+      <div class="muted" style="font-size:.85rem;margin-top:6px">أضيفي وقتًا ليصلك إشعار تذكير في موعده.</div>
+    </form>
+    <div class="segmented" id="taskFilter" role="group" aria-label="تصفية المهام"><button type="button" data-f="soon" class="on">القريبة</button><button type="button" data-f="all">الكل</button><button type="button" data-f="done">المنجزة</button></div>
+    <select id="taskCatFilter" aria-label="تصفية حسب التصنيف" style="margin-top:8px"><option value="">كل التصنيفات</option><option value="عمل">عمل</option><option value="بيت">بيت</option><option value="أسرة">أسرة</option><option value="صحة">صحة</option><option value="دراسة">دراسة</option><option value="عبادة">عبادة</option><option value="أخرى">أخرى</option></select>
+    <div class="list" id="tasksList"></div>
+    <button class="btn danger block hidden" id="clearDone" type="button" style="margin-top:12px">حذف المهام المنجزة</button>
+  </div>
+  <div class="panel"><h3>🎯 تقدمك اليوم</h3><div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100"><span id="progress"></span></div><p class="muted" id="progressText">ابدئي بمهمة واحدة صغيرة.</p><div class="notice info">نصيحة: اختاري ثلاث أولويات فقط، واتركي مساحة للراحة.</div></div>
+</div></section>
+
+<section class="view" id="habits"><div class="panel"><h3>🔁 عاداتي اليومية</h3>
+  <form id="habitForm" autocomplete="off"><div class="field"><input id="habitText" maxlength="100" required placeholder="مثال: قراءة 10 دقائق"><button class="btn primary" type="submit">إضافة</button></div></form>
+  <p class="muted">علّمي العادة عند إنجازها اليوم، وتابعي سلسلة أيامك المتتالية 🔥</p>
+  <div id="habitsList" class="habitgrid"></div></div></section>
+
+<section class="view active" id="prayer">
+  <div class="panel">
+    <div class="row"><div><h3 style="margin:0">🕌 مواقيت الصلاة</h3><div class="muted" id="prayerLocationLabel"></div></div></div>
+    <div class="next-prayer" id="prayerNext"><div><div class="muted">الصلاة القادمة</div><div class="np-name" id="prayerNextName">—</div></div><div class="np-in" id="prayerNextIn">—</div></div>
+    <div class="prayer-list" id="prayerTimes"></div>
+    <div class="muted" id="prayerSunrise" style="margin-top:8px;font-size:.88rem"></div>
+  </div>
+  <div class="panel" id="ramadanCard" style="display:none"></div>
+  <div class="panel" id="regularityMap" style="display:none"></div>
+  <details class="panel fold" id="prayerLocPanel"><summary>📍 الموقع وطريقة الحساب</summary>
+    <label class="fld"><span>الولاية</span><select id="prayerWilaya" aria-label="الولاية"></select></label>
+    <div class="field two hidden" id="prayerCustom"><label class="fld" style="margin:0"><span>خط العرض</span><input id="prayerLat" type="number" inputmode="decimal" step="0.01" min="-90" max="90" dir="ltr"></label><label class="fld" style="margin:0"><span>خط الطول</span><input id="prayerLon" type="number" inputmode="decimal" step="0.01" min="-180" max="180" dir="ltr"></label></div>
+    <label class="fld"><span>طريقة الحساب</span><select id="prayerMethod" aria-label="طريقة الحساب"><option value="algeria">وزارة الشؤون الدينية — الجزائر</option><option value="mwl">رابطة العالم الإسلامي</option><option value="makkah">أم القرى</option><option value="egypt">الهيئة المصرية</option><option value="tunisia">تونس</option><option value="morocco">المغرب</option><option value="isna">أمريكا الشمالية</option><option value="france">اتحاد المنظمات الإسلامية بفرنسا</option><option value="karachi">كراتشي</option></select></label>
+    <p class="muted" style="margin:0 0 8px">تُحسب المواقيت داخل التطبيق دون إنترنت. إن اختلفت دقيقة أو دقيقتان عن مسجدك فاضبطي التصحيح لكل صلاة:</p>
+    <div class="adj-grid" id="prayerAdj"></div>
+  </details>
+  <div class="panel"><h3>🔔 الأذان والتنبيهات</h3>
+    <div class="toggle-row"><span><strong>تفعيل الأذان وتنبيهات الصلاة</strong><small>في نسخة أندرويد يُشغَّل تسجيل الأذان وتصل التنبيهات حتى والتطبيق مغلق، ويتجدد الجدول كلما فتحتِ التطبيق. يتبع الصوت مستوى صوت المنبّه.</small></span><input id="prayerAdhanEnabled" class="switch" type="checkbox" aria-label="تفعيل الأذان وتنبيهات الصلاة"></div>
+    <div class="field" style="margin-top:8px"><button class="btn soft" id="prayerAdhanTest" type="button" style="flex:1">🔊 اختبار الأذان</button><button class="btn hidden" id="prayerAdhanStop" type="button" style="flex:1">⏹ إيقاف الأذان</button></div>
+    <small class="muted" id="prayerNativeStatus" style="display:block;margin-bottom:6px"></small>
+    <div class="field two"><label class="fld" style="margin:0"><span>تنبيه قبل الصلاة (دقائق)</span><input id="prayerBefore" type="number" inputmode="numeric" min="0" max="120" value="10"></label><label class="fld" style="margin:0"><span>تذكير بعد الأذان (دقائق)</span><input id="prayerAfter" type="number" inputmode="numeric" min="0" max="180" value="20"></label></div>
+    <div class="toggle-row"><span>اسألني «هل صليتِ؟» بعد الأذان</span><input id="prayerFollowup" class="switch" type="checkbox" checked aria-label="سؤال المتابعة بعد الأذان"></div>
+    <div class="notice" id="prayerNotice">إن تأخرت التنبيهات في هاتفك فاستثني نور من توفير البطارية من «الإعدادات ← الأذونات».</div>
+  </div>
+</section>
+
+<section class="view" id="family">
+  <div class="segmented" id="famTabs" role="group" aria-label="أقسام الأسرة" style="margin-top:0"><button type="button" data-sub="ideas" class="on">أفكار</button><button type="button" data-sub="people">الأفراد</button><button type="button" data-sub="events">المواعيد</button><button type="button" data-sub="protection">حماية الطفل</button></div>
+  <div class="fam-sub hidden" id="fam-protection">
+    <div class="panel">
+      <h3>🛡️ حماية الطفل وإدارة وقت الشاشة</h3>
+      <p class="muted">تعمل هذه الحماية محليًا على الهاتف. تحتاج إلى تفعيل صلاحية «إمكانية الوصول» و«بيانات الاستخدام» يدويًا من إعدادات Android. لا يتم إرسال أسماء التطبيقات أو المواقع إلى الإنترنت.</p>
+      <div class="toggle-row"><span><strong>تفعيل قواعد حماية الطفل</strong><small>أوقفيها من هنا في أي وقت. لا تعمل القواعد قبل منح صلاحية إمكانية الوصول.</small></span><input id="childProtectionEnabled" class="switch" type="checkbox" aria-label="تفعيل حماية الطفل"></div>
+      <label class="fld"><span>الحد اليومي لاستخدام التطبيقات (بالدقائق، 0 = دون حد)</span><input id="childDailyLimit" type="number" min="0" max="1440" step="5" inputmode="numeric" value="0"></label>
+      <p class="muted">احتساب مدة الشاشة تقريبي من إحصاءات Android وقد يتأخر قليلًا. يستطيع من يملك صلاحية إعدادات الهاتف تعطيل خدمة الحماية؛ لذلك ليست قفلًا غير قابل للتجاوز.</p>
+      <div class="field"><button class="btn soft" id="childUsagePermission" type="button">منح إذن بيانات الاستخدام</button><button class="btn soft" id="childAccessibilitySettings" type="button">تفعيل خدمة الحماية</button></div>
+      <div id="childPermissionStatus" class="notice info" role="status" aria-live="polite">لم يتم التحقق من الصلاحيات بعد.</div>
+    </div>
+    <div class="panel">
+      <h3>📵 التطبيقات المحظورة</h3>
+      <p class="muted">اختاري تطبيقًا من القائمة الموجودة على هاتفك. سيُعاد الطفل إلى الشاشة الرئيسية عند محاولة فتحه. لا تختاري تطبيقات الاتصال أو السلامة الضرورية.</p>
+      <div class="field"><select id="childAppPicker" aria-label="اختيار تطبيق للحظر"><option value="">جارٍ تحميل التطبيقات…</option></select><button class="btn primary" id="childAppAdd" type="button">إضافة</button></div>
+      <div id="childBlockedApps" class="list"></div>
+    </div>
+    <div class="panel">
+      <h3>🌐 المواقع المحظورة</h3>
+      <p class="muted">اكتبي اسم النطاق فقط مثل example.com. الفحص محلي ويعمل عند ظهور عنوان الموقع في شريط العنوان المدعوم؛ بعض المتصفحات تخفي العنوان، لذلك لا يُعد بديلًا عن فلتر DNS أو رقابة مزود الإنترنت.</p>
+      <form id="childSiteForm" class="field"><input id="childSiteInput" maxlength="253" placeholder="example.com" aria-label="اسم موقع للحظر"><button class="btn primary" type="submit">إضافة</button></form>
+      <div id="childBlockedSites" class="list"></div>
+    </div>
+  </div>
+  <div class="fam-sub" id="fam-ideas">
+    <div class="grid" style="margin-top:12px">
+      <div class="panel"><h3>💡 فكرة عائلية اليوم</h3><div id="idea" class="item"><div class="grow"></div></div><button id="nextIdea" class="btn soft" style="margin-top:10px" type="button">فكرة أخرى</button></div>
+      <div class="panel"><div class="row"><h3 style="margin:0">🎈 أنشطة للأطفال</h3><select id="kidsAge" aria-label="عمر الطفل" style="width:auto;min-height:40px"><option value="">كل الأعمار</option><option value="a">3–5 سنوات</option><option value="b">6–9 سنوات</option><option value="c">10 سنوات فأكثر</option></select></div><div class="list" id="kidsList"></div><button class="btn soft" id="nextKids" type="button" style="margin-top:10px">أنشطة أخرى</button></div>
+    </div>
+    <div class="panel" id="alislahContentPanel" style="margin-top:12px"><h3>📚 زادك اليوم</h3>
+      <div class="segmented" id="contentTabs" role="group" aria-label="نوع المحتوى" style="margin-top:0"><button type="button" data-k="ayah" class="on">آية</button><button type="button" data-k="hadith">حديث</button><button type="button" data-k="tip">فائدة</button></div>
+      <div id="alislahContentText" class="content-text" lang="ar"></div>
+      <div id="alislahContentSource" class="muted"></div>
+      <div class="field" style="margin-top:12px"><button class="btn soft" id="alislahContentNext" type="button" style="flex:1">التالي</button><button class="btn primary" id="contentRead" type="button" style="flex:1">🔊 اقرأ</button><button class="btn" id="contentCopy" type="button" style="flex:1">نسخ</button><button class="btn" id="contentShare" type="button" style="flex:1">مشاركة</button></div>
+      <p class="muted" style="font-size:.82rem;margin:8px 0 0">النصوص مضمّنة في التطبيق وتعمل دون إنترنت. راجعي المصحف وكتب الحديث عند النقل منها.</p>
+    </div>
+  </div>
+  <div class="fam-sub hidden" id="fam-people"></div>
+  <div class="fam-sub hidden" id="fam-events"></div>
+</section>
+
+<section class="view" id="assistant"><div class="panel chat"><div class="row"><h3>المساعد الذكي</h3><span class="muted" id="aiStatus">سيُختبر الاتصال عند الإرسال</span></div><div id="messages" class="messages" aria-live="polite"><div class="bubble assistant">مرحبًا بك في نور 🌙 اسألني عن العبادات والسيرة والأحكام. سأذكر المصادر ودرجة الحديث عندما أستطيع التحقق منها؛ ولا تُعد الإجابة فتوى نهائية.</div></div><div class="field"><button class="btn soft quick" data-prompt="ما أذكار الصباح الصحيحة مع مصادرها؟">أذكار الصباح</button><button class="btn soft quick" data-prompt="اشرح لي فضل الصلاة على وقتها مع الدليل.">فضل الصلاة</button></div><form id="chatForm"><div class="compose"><textarea id="chatText" maxlength="4000" required rows="2" placeholder="اكتبي سؤالك..."></textarea><button class="btn primary" id="send">إرسال</button></div></form><label id="chatConsentWrap" style="display:none;align-items:flex-start;gap:8px;margin-top:10px;padding:10px;border:1px solid var(--line,#d7e3de);border-radius:12px"><input id="chatAnalysisConsent" type="checkbox" style="width:19px;margin-top:4px;flex:0 0 auto"><span>أوافق على إرسال ملخص إجاباتي الاختيارية إلى المساعد عبر الإنترنت للحصول على نصيحة وخطة شخصية. سأراجع النص وأضغط «إرسال» بنفسي.</span></label><div class="muted">لا تضعي معلومات شخصية حساسة. عند إرسال سؤال أو طلب تحليل، يُرسل النص والملخص الذي تختارينه إلى خدمة المساعد عبر الإنترنت. مفتاح API يجب أن يبقى في Cloudflare Secrets.</div></div></section>
+
+<section class="view" id="behavior">
+  <div class="grid">
+    <div class="panel">
+      <h3>مؤشرات يومك</h3>
+      <p class="muted">سجّلي ما ترغبين بمشاركته فقط. تبقى هذه المؤشرات على جهازك، ولا تُرسل للمساعد إلا عندما تطلبين إنشاء تحليل أو خطة.</p>
+      <form id="behaviorForm">
+        <div class="setting"><label for="mood"><strong>كيف كان مزاجك اليوم؟</strong></label>
+          <select id="mood"><option value="5">ممتاز</option><option value="4">جيد</option><option value="3" selected>عادي</option><option value="2">متعب</option><option value="1">صعب جدًا</option></select></div>
+        <div class="setting"><label for="energy"><strong>مستوى الطاقة</strong></label>
+          <select id="energy"><option value="5">عالٍ جدًا</option><option value="4">جيد</option><option value="3" selected>متوسط</option><option value="2">منخفض</option><option value="1">منخفض جدًا</option></select></div>
+        <div class="setting"><label for="focus"><strong>التركيز اليوم</strong></label>
+          <select id="focus"><option value="5">ممتاز</option><option value="4">جيد</option><option value="3" selected>متوسط</option><option value="2">ضعيف</option><option value="1">ضعيف جدًا</option></select></div>
+        <div class="setting"><label for="sleepHours"><strong>ساعات النوم التقريبية</strong></label>
+          <input id="sleepHours" type="number" min="0" max="24" step="0.5" value="7"></div>
+        <div class="setting"><label for="phoneMinutes"><strong>مدة استعمال الهاتف اليوم بالدقائق (تقديرك)</strong></label>
+          <input id="phoneMinutes" type="number" min="0" max="1440" step="5" placeholder="مثال: 180"></div>
+        <div class="setting"><label for="behaviorNote"><strong>ملاحظة اختيارية عن يومك</strong></label>
+          <textarea id="behaviorNote" maxlength="700" rows="3" placeholder="مثال: تشتتّ كثيرًا بعد الظهر، أو أنجزت مهامي صباحًا."></textarea></div>
+        <button class="btn primary" type="submit">حفظ مؤشرات اليوم</button>
+      </form>
+    </div>
+    <div class="panel">
+      <h3>ملخصك السلوكي</h3>
+      <div id="behaviorSummary" class="list"><div class="empty">سجّلي مؤشرات يومك لبدء التحليل.</div></div>
+      <h3 style="margin-top:14px">نصائح فورية من بياناتك</h3>
+      <div id="liveInsights" class="list"><div class="empty">ستظهر هنا ملاحظات محلية عند توفر مهام أو عادات أو سجلات استخدام.</div></div>
+      <div class="setting" style="margin-top:12px">
+        <div class="row"><strong>إحصاءات التطبيقات اليوم</strong><button id="refreshUsage" class="btn" type="button">تحديث</button></div>
+        <p class="muted">تظهر أسماء التطبيقات ومدة ظهورها في المقدمة فقط بعد منح صلاحية إحصاءات الاستخدام من إعدادات أندرويد. لا يجري قراءة محتوى التطبيقات أو الرسائل.</p>
+        <button id="grantUsage" class="btn soft" type="button">منح صلاحية إحصاءات الاستخدام</button>
+        <div id="usageSummary" class="list"><div class="empty">افتحي نسخة أندرويد لعرض إحصاءات التطبيقات.</div></div>
+      </div>
+      <div class="setting">
+        <label style="display:flex;align-items:flex-start;gap:8px">
+          <input id="analysisConsent" type="checkbox" style="width:19px;margin-top:5px;flex:0 0 auto">
+          <span>أوافق على إرسال مؤشرات اليوم والمهام والعادات وإحصاءات التطبيقات الظاهرة هنا إلى خدمة المساعد عبر الإنترنت لتحليلها. سأضغط «إرسال» بنفسي، ويمكنني إلغاء الموافقة في أي وقت.</span>
+        </label>
+      </div>
+      <button id="analyzeBehavior" class="btn soft" type="button" style="margin-top:12px">إعداد تحليل وخطة شخصية</button>
+      <p class="muted" style="margin-top:10px">تبقى البيانات محليًا ما لم تختاري إرسال ملخص التحليل. الإحصاءات تقريبية وليست تشخيصًا نفسيًا أو طبيًا.</p>
+    </div>
+  </div>
+  <div class="panel" style="margin-top:13px">
+    <div class="row"><h3>آخر 7 أيام</h3><button id="deleteBehavior" class="btn" type="button">حذف سجلات التحليل</button></div>
+    <div id="behaviorHistory" class="list"><div class="empty">لا توجد سجلات بعد.</div></div>
+  </div>
+</section>
+
+<section class="view" id="settings">
+  <details class="panel fold" open><summary>👤 الملف الشخصي والمظهر</summary>
+    <label class="fld"><span>اسم التحية (اختياري)</span><input id="name" maxlength="40" placeholder="صديقتي"></label>
+    <div class="field two"><label class="fld" style="margin:0"><span>المظهر</span><select id="themeMode" aria-label="المظهر"><option value="auto">تلقائي</option><option value="light">فاتح</option><option value="dark">داكن</option></select></label><label class="fld" style="margin:0"><span>حجم الخط</span><select id="fontScale" aria-label="حجم الخط"><option value="small">صغير</option><option value="normal">عادي</option><option value="large">كبير</option><option value="xlarge">كبير جدًا</option></select></label></div>
+    <label class="fld"><span>صيغة مخاطبتك</span><select id="addressGender" aria-label="صيغة المخاطبة"><option value="male">مذكر</option><option value="female">مؤنث</option></select></label>
+    <button class="btn primary block" id="saveSettings" type="button" style="margin-top:12px">حفظ</button>
+  </details>
+  <div class="panel fold hidden" id="nativePanel"><h3>🔔 الأذونات والعمل في الخلفية</h3><p class="muted" style="margin:-6px 0 4px">حالة الصلاحيات على هاتفك. لا يُفعَّل شيء دون موافقتك.</p><div id="nativeRows"></div></div>
+  <details class="panel fold"><summary>♿ سهولة الاستخدام والوضوح</summary>
+    <p class="muted" style="margin-top:0">تُحفظ هذه الخيارات على هاتفك فقط، ويمكن تغييرها في أي وقت.</p>
+    <div class="toggle-row"><span><strong>أزرار ومناطق لمس أكبر</strong><small>تكبير الأزرار لتقليل الضغط الخاطئ.</small></span><input id="noorLargeTargets" class="switch" type="checkbox" aria-label="أزرار ومناطق لمس أكبر"></div>
+    <div class="toggle-row"><span><strong>تباين أوضح</strong><small>زيادة وضوح النصوص والحدود.</small></span><input id="noorHighContrast" class="switch" type="checkbox" aria-label="تباين أوضح"></div>
+    <div class="toggle-row"><span><strong>واجهة بيد واحدة</strong><small>تقريب المحتوى إلى جانب الشاشة لتسهيل الوصول.</small></span><input id="noorOneHanded" class="switch" type="checkbox" aria-label="واجهة بيد واحدة"></div>
+  </details>
+  <details class="panel fold" id="noorPrivacySettings"><summary>🔐 الأمان والخصوصية</summary>
+    <div class="setting"><div class="toggle-row"><span><strong>قفل التطبيق</strong><small>يطلب بصمتك أو رمز فتح الهاتف عند فتح التطبيق، ويخفي محتواه في قائمة التطبيقات الأخيرة وفي الفقاعة. يحتاج قفل شاشة مفعّلًا في الهاتف.</small></span><input id="appLockEnabled" class="switch" type="checkbox" aria-label="قفل التطبيق"></div></div>
+    <div class="setting" id="autoShareUsageRow"><div class="toggle-row"><span><strong>إرسال ملخص الاستخدام تلقائيًا مع سؤال الذكاء الاصطناعي</strong><small>أسماء التطبيقات ومدة استخدامها وملخص محدود للمهام. لا تُرسل الرسائل ولا محتوى الشاشة. معطّل افتراضيًا.</small></span><input id="autoShareUsage" class="switch" type="checkbox" aria-label="إرسال ملخص الاستخدام تلقائيًا"></div></div>
+    <div class="setting" id="questionCloudRow"><div class="toggle-row"><span><strong>تحليل إجابات الأسئلة عبر الإنترنت</strong><small>عند اختيار إجابة يُرسل ذلك الجواب وحده إلى خدمة الذكاء الاصطناعي. معطّل افتراضيًا؛ تبقى الإجابات محفوظة محليًا في كل الأحوال.</small></span><input id="questionCloudEnabled" class="switch" type="checkbox" aria-label="تحليل إجابات الأسئلة عبر الإنترنت"></div></div>
+    <details class="setting"><summary>إعدادات متقدمة: خدمة المساعد</summary>
+      <label class="fld" style="margin-top:10px"><span>عنوان خدمة المساعد (Cloudflare Worker)</span><input id="worker" type="url" inputmode="url" placeholder="https://...workers.dev" dir="ltr"></label>
+      <div class="field"><button class="btn" id="test" type="button">اختبار الاتصال</button><span id="testResult" class="muted" style="align-self:center"></span></div>
+      <p class="muted">لا تضعي مفتاح API هنا ولا في GitHub؛ خزّنيه كـ Secret داخل Cloudflare فقط.</p>
+    </details>
+  </details>
+  <details class="panel fold" id="noorReminderSettings"><summary>🔔 تذكيرات نور</summary>
+    <p class="muted">تُضبط تنبيهات الصلاة من فقاعة الصلاة، وتذكيرات الصباح والمساء والنوم من فقاعة الأذكار، وتذكير الورد من فقاعة القرآن، وتذكير المناسبات من التقويم الهجري. تُحفظ التذكيرات اليومية على الجهاز وتُستعاد بعد إعادة تشغيله.</p>
+  </details>
+  <details class="panel fold"><summary>💾 بياناتك</summary>
+    <p class="muted" style="margin-top:0">كل بياناتك محفوظة على هذا الجهاز. احتفظي بنسخة احتياطية قبل تغيير الهاتف أو مسح بيانات التطبيق.</p>
+    <div class="toggle-row"><span><strong>تشفير النسخة الاحتياطية بكلمة سر</strong><small>تُطلب كلمة السر عند الحفظ وعند الاستعادة (نسخة أندرويد).</small></span><input id="encryptBackup" class="switch" type="checkbox" aria-label="تشفير النسخة الاحتياطية"></div>
+    <div class="field" style="margin-top:10px"><button class="btn soft" id="export2" type="button" style="flex:1">💾 حفظ نسخة</button><button class="btn soft" id="import2" type="button" style="flex:1">📥 استعادة</button></div>
+    <div class="field"><button class="btn" id="clearChat" type="button" style="flex:1">مسح المحادثة</button><button class="btn danger" id="reset" type="button" style="flex:1">مسح كل البيانات</button></div>
+  </details>
+  <details class="panel fold"><summary>ℹ️ حول نور</summary>
+    <div class="about"><div class="logo" aria-hidden="true">🌿</div><div><strong>نور</strong><div class="muted">الإصدار <span id="appVersion">1.1.0</span></div></div></div>
+    <p class="muted">بياناتك محلية على جهازك. لا يُرسل شيء للإنترنت إلا عندما تسألين المساعد أو تفعّلين المشاركة بنفسك، ويمكنك إيقافها في أي وقت. المعلومات الواردة ليست بديلًا عن استشارة مختص.</p>
+  </details>
+</section>
+
+<section class="view" id="more">
+  <div class="panel" id="fridayCard" style="display:none"></div>
+  <div class="more-grid">
+  <button class="more-card" data-go="prayer" type="button"><span class="mi">🕌</span><b>الصلاة والأذان</b><small>المواقيت والتنبيهات</small></button>
+  <button class="more-card" data-go="adhkar" type="button"><span class="mi">🤲</span><b>الأذكار</b><small>الصباح والمساء والنوم</small></button>
+  <button class="more-card" data-go="worship" type="button"><span class="mi">📖</span><b>القرآن والورد</b><small>متابعة القراءة والختمة</small></button>
+  <button class="more-card" data-go="calendar" type="button"><span class="mi">🌙</span><b>التقويم الهجري</b><small>المناسبات والأيام المباركة</small></button>
+  <button class="more-card" data-go="qibla" type="button"><span class="mi">🧭</span><b>اتجاه القبلة</b><small>بوصلة الهاتف</small></button>
+  <button class="more-card" data-go="zakat" type="button"><span class="mi">⚖️</span><b>الزكاة والفطرة</b><small>حساب تقديري محلي مع اختيار النصاب</small></button>
+  <button class="more-card" data-go="assistant" type="button"><span class="mi">✨</span><b>المساعد الإسلامي</b><small>إجابات مع المصادر</small></button>
+  <button class="more-card" data-go="settings" type="button"><span class="mi">⚙️</span><b>الإعدادات</b><small>التنبيهات والخصوصية</small></button>
+</div></section>
+<section class="view" id="zakat"></section>
+<section class="view" id="bubbleAction"><div class="panel"><h3 id="bubbleActionTitle">اختصار نور</h3><p id="bubbleActionText" class="muted">هذه نافذة احتياطية للاختصارات غير المعروفة. استخدمي مركز نور للوصول إلى الخدمات الإسلامية.</p><button class="btn primary" type="button" onclick="window.ALI&&window.ALI.tab&&window.ALI.tab('prayer')">العودة إلى الصلاة</button></div></section>
+<section class="view" id="dashboard">
+  <div class="panel">
+    <div class="row"><div><h3 style="margin:0">🗓️ يومي</h3><div class="muted" id="dashboardGreeting">رفيقك للصلاة والذكر والقرآن</div><div id="dashboardContextText" class="dashboard-context" role="status" aria-live="polite">نرتب يومك حسب الوقت والمهام القادمة.</div></div><button class="btn soft" id="dashboardFocusToggle" type="button">🎯 تركيز</button></div>
+    <div id="dashboardTop3" class="dashboard-top3"></div>
+    <div class="field" style="margin-top:12px"><input id="dashboardQuickText" maxlength="180" placeholder="إضافة مهمة أو عادة بسرعة"><select id="dashboardQuickType" aria-label="نوع الإضافة" style="max-width:110px"><option value="task">مهمة</option><option value="habit">عادة</option></select><button class="btn primary" id="dashboardQuickAdd" type="button">إضافة</button></div>
+    <div class="field"><input id="dashboardSearch" type="search" maxlength="120" placeholder="بحث شامل في المهام والعادات والمواعيد" aria-label="بحث شامل"></div>
+    <div id="dashboardSearchResults" class="list"></div>
+  </div>
+  <div class="panel dashboard-secondary" id="dashboardExperiencePanel">
+    <h3>🫧 تخصيص الفقاعة ووضع القيادة</h3>
+    <div class="toggle-row"><span><strong>وضع القيادة المبسّط</strong><small>واجهة أقل ازدحامًا وأزرار أوضح؛ لا يكتشف القيادة تلقائيًا ولا يمنع استخدام الهاتف.</small></span><input id="dashboardDrivingToggle" class="switch" type="checkbox" aria-label="وضع القيادة المبسّط"></div>
+    <div id="dashboardDrivingNotice" class="dashboard-driving-notice hidden" role="status"><strong>وضع القيادة مفعّل</strong><p>الأفضل استخدام الأوامر الصوتية فقط والتوقف في مكان آمن قبل لمس الهاتف.</p><button class="btn primary" id="dashboardDrivingVoice" type="button">🎙️ أمر صوتي</button></div>
+    <div class="field two" style="margin-top:10px"><label class="fld" style="margin:0"><span>ضغطة واحدة</span><select id="bubbleSingleTap"><option value="menu">فتح المدار</option><option value="app">فتح التطبيق</option><option value="none">بدون إجراء</option></select></label><label class="fld" style="margin:0"><span>ضغطتان</span><select id="bubbleDoubleTap"><option value="app">فتح التطبيق</option><option value="menu">فتح المدار</option><option value="ask">المساعد السريع</option><option value="none">بدون إجراء</option></select></label></div>
+    <div class="field two" style="margin-top:8px"><label class="fld" style="margin:0"><span>ضغط مطوّل</span><select id="bubbleLongPress"><option value="voice">بدء المساعد الإسلامي صوتيًا</option><option value="menu">فتح المدار</option><option value="none">بدون إجراء</option></select></label><label class="fld" style="margin:0"><span>حجم المدار</span><input id="bubbleOrbitRadius" type="range" min="100" max="150" step="2" value="116"></label></div>
+    <div class="field" style="margin-top:8px"><label class="fld" style="margin:0"><span>السحب من الحافة نحو الداخل</span><select id="bubbleSwipeAction"><option value="menu">فتح المدار</option><option value="dashboard">فتح لوحة يومي المصغرة</option><option value="none">بدون إجراء</option></select></label></div>
+    <div class="toggle-row"><span>السماح بتدوير الفقاعات الجانبية</span><input id="bubbleSideRotation" type="checkbox" checked aria-label="السماح بتدوير الفقاعات الجانبية"></div>
+    <div class="toggle-row"><span><strong>إخفاء الفقاعة في الألعاب والفيديو</strong><small>يتطلب إذن «إحصاءات الاستخدام»؛ ولا يكتشف بالضرورة الفيديو داخل المتصفح.</small></span><input id="bubbleHideGames" type="checkbox" aria-label="إخفاء الفقاعة في الألعاب والفيديو"></div>
+    <div class="toggle-row"><span><strong>إخفاء الفقاعة في أي تطبيق بملء الشاشة</strong><small>اختياري ويتطلب إذن إمكانية الوصول. يستخدم التطبيق حدود النوافذ فقط ولا يجمع نصوص الشاشة؛ لكن إذن Android أوسع تقنياً.</small></span><input id="bubbleHideFullscreen" type="checkbox" aria-label="إخفاء الفقاعة في أي ملء شاشة"></div>
+    <button class="btn soft block" id="bubbleFullscreenPermission" type="button">إعداد إذن إخفاء ملء الشاشة</button>
+    <div class="toggle-row"><span><strong>العد التنازلي للصلاة في الإشعارات</strong><small>إشعار دائم اختياري يعرض الوقت المتبقي حتى الأذان.</small></span><input id="bubbleLiveCountdown" type="checkbox" aria-label="العد التنازلي للصلاة في الإشعارات"></div>
+    <div class="toggle-row"><span><strong>تلميحات ذكية بجانب الفقاعة</strong><small>تلميح قصير عند اقتراب الصلاة أو وجود مهام مستحقة، ويختفي تلقائياً.</small></span><input id="bubbleHintsEnabled" type="checkbox" checked aria-label="تلميحات ذكية بجانب الفقاعة"></div>
+    <label class="fld"><span>نوع الفقاعة</span><select id="bubbleMode" aria-label="نوع الفقاعة"><option value="custom">الفقاعة المخصصة (الافتراضية)</option><option value="system">فقاعات Android الرسمية (Android 11 فما بعد)</option></select></label>
+    <button class="btn soft block" id="bubbleSystemSettings" type="button">فتح إعدادات فقاعات Android</button>
+    <p id="bubbleAdvancedStatus" class="muted" role="status" aria-live="polite"></p>
+    <button class="btn soft block" id="bubbleUsagePermission" type="button">منح إذن إحصاءات الاستخدام</button>
+    <button class="btn soft block" id="bubbleConfigSave" type="button" style="margin-top:8px">حفظ تخصيص الفقاعة</button>
+    <p id="bubbleConfigStatus" class="muted" role="status" style="margin:8px 0 0">الإعدادات الافتراضية: ضغطة للمدار، ضغطتان للتطبيق، والضغط المطوّل لبدء المساعد الإسلامي صوتيًا.</p>
+  </div>
+  <div class="panel dashboard-secondary" id="dashboardCustomShortcutsPanel"><h3>⚡ اختصاراتي</h3><div class="field"><input id="dashboardShortcutLabel" maxlength="24" placeholder="اسم الاختصار"><select id="dashboardShortcutTab"><option value="tasks">المهام</option><option value="habits">العادات</option><option value="prayer">الصلاة</option><option value="family">الأسرة</option><option value="assistant">المساعد</option><option value="dashboard">لوحة يومي</option><option value="behavior">التحليل</option><option value="settings">الإعدادات</option><option value="more">المزيد</option><option value="adhkar">الأذكار</option><option value="qibla">القبلة</option><option value="worship">العبادات</option><option value="calendar">التقويم</option><option value="report">التقرير</option><option value="focustimer">مؤقت التركيز</option></select><button class="btn primary" id="dashboardShortcutAdd" type="button">إضافة</button></div><div id="dashboardShortcuts" class="list"></div><p class="muted">يمكنك إنشاء حتى 8 اختصارات محلية وتغييرها أو حذفها.</p></div>
+  <div class="panel dashboard-secondary" id="dashboardPrayerPanel"><h3>🕌 الصلاة القادمة</h3><div id="dashboardPrayer" class="item"><div class="grow"><div class="title">جارٍ حساب الصلاة القادمة…</div></div></div><button class="btn soft" id="dashboardOpenPrayer" type="button">فتح مواقيت الصلاة</button></div>
+  <div class="panel dashboard-secondary" id="dashboardTimelinePanel"><h3>⏱️ الخط الزمني لليوم والمواعيد الأسرية</h3><div id="dashboardTimeline" class="list"></div></div>
+  <div class="panel dashboard-secondary" id="dashboardNotificationsPanel"><h3>🔔 مركز التنبيهات</h3><div id="dashboardNotifications" class="list"></div></div>
+  <div class="panel dashboard-secondary" id="dashboardHabitsPanel"><h3>🔁 عادات اليوم</h3><div id="dashboardHabits" class="list"></div></div>
+  <div class="panel dashboard-secondary" id="dashboardAchievementsPanel"><h3>🏆 إنجازاتك</h3><div id="dashboardAchievements" class="dashboard-achievements"></div></div>
+  <div class="panel dashboard-secondary"><h3>⚙️ تخصيص لوحة يومي</h3><div id="dashboardCardSettings" class="dashboard-card-settings"></div><div class="field" style="margin-top:10px"><button class="btn soft" id="dashboardOneHanded" type="button">🤚 استخدام بيد واحدة</button><button class="btn soft" id="dashboardAccess" type="button">Aa وضوح أكبر</button></div></div>
+  <div class="panel dashboard-secondary"><h3>🌙 ملخص قبل النوم</h3><div id="dashboardEveningSummary" class="muted">يمكنك إنشاء ملخص محلي عن إنجاز اليوم.</div><button class="btn soft" id="dashboardMakeSummary" type="button" style="margin-top:8px">إنشاء ملخص اليوم</button></div>
+  <div class="panel dashboard-secondary" id="dashboardActivityPanel"><h3>🧾 سجل النشاط</h3><div id="dashboardActivity" class="list"></div></div>
+</section>
+<section class="view" id="adhkar"></section>
+<section class="view" id="qibla"></section>
+<section class="view" id="worship"></section>
+<section class="view" id="calendar"></section>
+<section class="view" id="report"></section>
+<section class="view" id="focustimer"></section>
+<section class="view" id="testcenter">
+  <div class="panel">
+    <div class="row" style="align-items:center;justify-content:space-between"><div><h3 style="margin:0">🧪 مركز اختبار الميزات</h3><p class="muted" style="margin:5px 0 0">اضغطي «فتح وتجربة» لتشغيل الميزة نفسها. لاحظي النتيجة ثم سجّلي قرارك.</p></div><span class="chip">14 تصنيفًا</span></div>
+    <div class="stats" id="tcStats" style="margin-top:12px"></div>
+    <div class="field" style="margin-top:12px"><button class="btn soft" id="tcCopy" type="button">نسخ التقرير الكامل</button></div>
+    <button class="btn soft block" id="tcCopyErrors" type="button" style="margin-top:8px">نسخ الأخطاء والمتعذر فقط</button>
+    <p class="muted" id="tcVersion" style="margin:8px 0 0">الإصدار: جارٍ التحقق…</p>
+  </div>
+  <div class="panel"><h3>🆕 الميزات الجديدة – 2.1.4.26</h3><p class="muted">كل زر يشغّل الوظيفة الفعلية مباشرة، ثم تعودين لتسجيل ملاحظتك.</p><div id="tcNewFeatures" class="list"></div></div>
+  <div class="panel"><div class="row"><h3 style="margin:0">التصنيفات والاختبارات</h3><select id="tcFilter" aria-label="تصفية الاختبارات" style="width:auto"><option value="all">الكل</option><option value="new">الجديدة</option><option value="failed">الفاشلة</option><option value="untested">غير المختبرة</option><option value="approved">نجحت حسب ملاحظتك</option></select></div><div id="tcCategories" class="list" style="margin-top:10px"></div></div>
+  <div class="panel"><h3>حالة Android الفعلية</h3><pre id="tcRuntimeStatus" class="muted" style="white-space:pre-wrap">لم يُطلب التشخيص بعد.</pre></div>
+  <div class="panel"><div class="row" style="align-items:center;justify-content:space-between"><h3 style="margin:0">🧹 بيانات التجربة</h3><button class="btn soft" id="tcCleanup" type="button">تنظيف عناصر الاختبار</button></div><p class="muted">يحذف هذا الزر عناصر الاختبار التي أنشأها المركز فقط، ولا يلمس مهامك أو عاداتك الحقيقية.</p></div>
+  <div class="panel"><h3>📜 سجل الاختبارات</h3><div id="tcHistory" class="list"><div class="empty">لم تُسجل اختبارات بعد.</div></div></div>
+</section>
+
+
+<div class="footer">نور NOOR · الإصدار <span id="appVersion2">1.1.0</span> · بياناتك المحلية تبقى على جهازك</div>
+</div>
+
+<nav class="tabs" aria-label="التنقل الإسلامي الرئيسي">
+  <button class="tab active" data-tab="prayer" type="button"><span class="ti">🕌</span><span class="tl">الصلاة</span></button>
+  <button class="tab" data-tab="adhkar" type="button"><span class="ti">🤲</span><span class="tl">الأذكار</span></button>
+  <button class="tab" data-tab="worship" type="button"><span class="ti">📖</span><span class="tl">القرآن والورد</span></button>
+  <button class="tab" data-tab="calendar" type="button"><span class="ti">🌙</span><span class="tl">التقويم</span></button>
+  <button class="tab" data-tab="qibla" type="button"><span class="ti">🧭</span><span class="tl">القبلة</span></button>
+  <button class="tab" data-tab="assistant" type="button"><span class="ti">✨</span><span class="tl">المساعد</span></button>
+</nav>
+
+<div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+<div id="eyeBreakOverlay" role="dialog" aria-modal="true" aria-labelledby="eyeBreakTitle"><div class="eye-card"><div style="font-size:2.5rem">🌿 👁️</div><h2 id="eyeBreakTitle">وقت راحة العين</h2><p>انظري إلى شيء بعيد عنك، نحو 6 أمتار إن أمكن، وأرخي عينيك.</p><div id="eyeBreakCount" class="eye-count">20</div><p id="eyeBreakFact" aria-hidden="true" style="display:none"></p><div id="eyeBreakAudioStatus" role="status" style="font-size:.95rem;opacity:.85;margin:12px 0">استمعي للمعلومة أو الطرفة الصوتية</div><button id="eyeBreakSkip" type="button">إنهاء الاستراحة الآن</button></div></div>
+
+<div class="sheet-backdrop" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgTitle"><div class="sheet"><h2 id="dlgTitle"></h2><p class="muted" id="dlgMsg"></p><input id="dlgInput" class="hidden" maxlength="180" aria-label="النص"><div class="actions"><button class="btn" id="dlgCancel" type="button">إلغاء</button><button class="btn primary" id="dlgOk" type="button">موافق</button></div></div></div>
+
+
+<div class="sheet-backdrop" id="taskSheet" role="dialog" aria-modal="true" aria-labelledby="etTitle"><div class="sheet">
+  <h2 id="etTitle">تعديل المهمة</h2>
+  <label class="fld"><span>المهمة</span><input id="etText" maxlength="180"></label>
+  <div class="field two"><label class="fld" style="margin:0"><span>التاريخ</span><input id="etDate" type="date"></label><label class="fld" style="margin:0"><span>وقت التذكير</span><input id="etTime" type="time"></label></div>
+  <div class="field two" style="margin-top:10px"><label class="fld" style="margin:0"><span>الأولوية</span><select id="etPriority"><option value="عادية">عادية</option><option value="مهمة جدًا">مهمة جدًا</option><option value="يمكن تأجيلها">يمكن تأجيلها</option></select></label><label class="fld" style="margin:0"><span>التصنيف</span><select id="etCat"><option value="">بدون</option><option value="عمل">عمل</option><option value="بيت">بيت</option><option value="أسرة">أسرة</option><option value="صحة">صحة</option><option value="دراسة">دراسة</option><option value="عبادة">عبادة</option><option value="أخرى">أخرى</option></select></label></div>
+  <label class="fld" style="margin-top:10px"><span>التكرار</span><select id="etRepeat"><option value="">لا تتكرر</option><option value="daily">يوميًا</option><option value="weekly">أسبوعيًا</option><option value="monthly">شهريًا</option></select></label>
+  <div class="actions"><button class="btn" id="etCancel" type="button">إلغاء</button><button class="btn primary" id="etSave" type="button">حفظ</button></div>
+</div></div>
+<div class="sheet-backdrop" id="voiceTaskSheet" role="dialog" aria-modal="true" aria-labelledby="voiceTaskTitle"><div class="sheet">
+  <h2 id="voiceTaskTitle">🕒 حددي وقت المهمة</h2>
+  <p class="muted">لم يُذكر وقت في كلامك. اختاري موعد تنفيذ المهمة حتى نضيفها إلى قائمتك ونضبط التذكير.</p>
+  <label class="fld"><span>نص المهمة (يمكنك تعديله)</span><input id="voiceTaskText" maxlength="180"></label>
+  <div class="field two"><label class="fld" style="margin:0"><span>التاريخ</span><input id="voiceTaskDate" type="date"></label><label class="fld" style="margin:0"><span>الوقت</span><input id="voiceTaskTime" type="time"></label></div>
+  <div class="actions"><button class="btn" id="voiceTaskCancel" type="button">إلغاء</button><button class="btn primary" id="voiceTaskSave" type="button">إضافة المهمة</button></div>
+</div></div>
+<div id="noorCenter" class="noor-center-backdrop" role="dialog" aria-modal="true" aria-labelledby="noorCenterTitle">
+  <div class="noor-center-sheet">
+    <div class="noor-center-header"><h2 id="noorCenterTitle">مركز نور السريع</h2><button class="mini" id="noorCenterClose" type="button" aria-label="إغلاق مركز نور">×</button></div>
+    <label class="fld" for="noorCenterSearch"><span>ابحث عن خدمة إسلامية</span></label>
+    <input id="noorCenterSearch" class="noor-center-search" type="search" inputmode="search" autocomplete="off" placeholder="الصلاة، الأذكار، القرآن، الزكاة، القبلة…">
+    <div class="noor-center-links" id="noorCenterLinks">
+      <button class="noor-center-link" data-noor-tab="prayer" data-noor-key="الصلاة المواقيت الأذان التذكيرات"><span class="nc-icon">🕌</span>الصلاة والأذان</button>
+      <button class="noor-center-link" data-noor-tab="adhkar" data-noor-key="الأذكار الصباح المساء النوم"><span class="nc-icon">🤲</span>الأذكار اليومية</button>
+      <button class="noor-center-link" data-noor-tab="worship" data-noor-key="القرآن الورد الختمة الصيام القضاء"><span class="nc-icon">📖</span>القرآن والورد والصيام</button>
+      <button class="noor-center-link" data-noor-tab="calendar" data-noor-key="التقويم الهجري المناسبات الأيام"><span class="nc-icon">🌙</span>التقويم الهجري</button>
+      <button class="noor-center-link" data-noor-tab="qibla" data-noor-key="القبلة البوصلة اتجاه الكعبة"><span class="nc-icon">🧭</span>اتجاه القبلة</button>
+      <button class="noor-center-link" data-noor-tab="zakat" data-noor-key="الزكاة المال النصاب الفطرة"><span class="nc-icon">⚖️</span>الزكاة والفطرة</button>
+      <button class="noor-center-link" data-noor-tab="more" data-noor-key="الإسلاميات المناسبات الجمعة المحتوى"><span class="nc-icon">📚</span>الإسلاميات والمناسبات</button>
+      <button class="noor-center-link" data-noor-tab="assistant" data-noor-key="المساعد الذكي سؤال فتوى مصادر"><span class="nc-icon">✨</span>المساعد الإسلامي</button>
+      <button class="noor-center-link" data-noor-tab="settings" data-noor-key="الإعدادات الخصوصية التذكير الفقاعة"><span class="nc-icon">⚙️</span>الإعدادات</button>
+    </div>
+    <p class="noor-center-empty" id="noorCenterEmpty" hidden>لا توجد نتيجة مطابقة. جرّب كلمة أخرى.</p>
+    <div class="noor-center-actions"><button class="btn soft" id="noorCenterDone" type="button">إغلاق</button></div>
+  </div>
+</div>
+<div id="lockCover" class="hidden" aria-hidden="true"></div>
+
+<div class="sheet-backdrop" id="welcome" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle"><div class="sheet">
+  <div class="sheet-logo" aria-hidden="true">🌿</div>
+  <h2 id="welcomeTitle">مرحبًا بك في نور</h2>
+  <p class="muted">رفيقك للصلاة والذكر والقرآن. بياناتك تبقى على هاتفك، ولا يُرسل شيء للإنترنت إلا بموافقتك.</p>
+  <label class="fld"><span>بماذا تحبين أن نناديك؟ (اختياري)</span><input id="welcomeName" maxlength="40" placeholder="اسمك"></label>
+  <label class="fld"><span>كيف نخاطبك؟</span><select id="welcomeGender" aria-label="صيغة المخاطبة"><option value="male">مذكر</option><option value="female">مؤنث</option></select></label>
+  <div id="welcomeNative" class="hidden">
+    <div class="perm"><span class="pi" aria-hidden="true">🔔</span><div class="grow"><strong>الإشعارات</strong><small>لتذكير المهام وتنبيهات الصلاة</small></div><button class="btn soft" id="welcomeNotif" type="button">السماح</button></div>
+    <div class="toggle-row" style="padding:12px 0"><span><strong>أسئلة متابعة قصيرة</strong><small>سؤال خفيف كل بضع ساعات، لا يصلك ليلًا. اختياري ويمكن إيقافه من الإعدادات.</small></span><input id="welcomeQuestions" class="switch" type="checkbox" aria-label="أسئلة متابعة قصيرة"></div>
+  </div>
+  <button class="btn primary block" id="welcomeStart" type="button">ابدأ</button>
+</div></div>
+
+<script src="js/hijri.js"></script>
+<script src="js/ics.js"></script>
+<script src="js/voice-task-parser.js"></script>
+<script src="js/task-planner.js"></script>
+<script src="js/main.js"></script>
+<script src="js/test-center.js"></script>
+<script src="js/prayer-data.js"></script>
+<script src="js/prayer.js"></script>
+<script src="js/eye.js"></script>
+<script src="js/content-data.js"></script>
+<script src="js/content.js"></script>
+<script src="js/family-data.js"></script>
+<script src="js/family.js"></script>
+<script src="js/adhkar-data.js"></script>
+<script src="js/adhkar.js"></script>
+<script src="js/qibla.js"></script>
+<script src="js/worship.js"></script>
+<script src="js/report.js"></script>
+<script src="js/focus.js"></script>
+<script src="js/tools.js"></script>
+<script src="js/more.js"></script>
+<script src="js/dashboard.js"></script>
+<script src="js/zakat.js"></script>
+<script src="js/ramadan.js"></script>
+<script src="js/regularity.js"></script>
+<script src="js/friday.js"></script>
+<script src="js/page-layout.js"></script>
+<script src="js/noor-center.js"></script>
+<script src="js/accessibility.js"></script>
+
+</body></html>
+
