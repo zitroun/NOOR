@@ -13,6 +13,7 @@ import android.media.AudioAttributes
 import android.graphics.Color
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
+import android.graphics.drawable.BitmapDrawable
 import android.graphics.PixelFormat
 import android.graphics.RectF
 import android.graphics.Rect
@@ -163,6 +164,14 @@ class FloatingBubbleService : Service() {
     private var reminderActionBar: LinearLayout? = null
     @Volatile private var bubbleState: String = "idle"
     private val handler = Handler(Looper.getMainLooper())
+    private var prayerOrbitBubbleView: PrayerOrbitBubbleView? = null
+    private val prayerCountdownTicker = object : Runnable {
+        override fun run() {
+            if (bubble == null) { handler.removeCallbacks(this); return }
+            updatePrayerRing()
+            handler.postDelayed(this, 1000L)
+        }
+    }
     private val fadeBubbleWhenIdle = Runnable {
         val view = bubble
         val lp = params
@@ -1253,6 +1262,46 @@ class FloatingBubbleService : Service() {
             val bitmap = decoded ?: Bitmap.createBitmap(96, 96, Bitmap.Config.ARGB_8888)
             bubbleIconCache[safeName] = bitmap
             bitmap
+        }
+    }
+
+    /** Live prayer timer and shrinking ring inside the prayer orbit bubble. */
+    private inner class PrayerOrbitBubbleView(context: android.content.Context) : TextView(context) {
+        private val density = resources.displayMetrics.density
+        private val ringPaint = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply {
+            style = android.graphics.Paint.Style.STROKE
+            strokeCap = android.graphics.Paint.Cap.ROUND
+        }
+        private var ringFraction = 0f
+        init {
+            gravity = Gravity.CENTER
+            setTextColor(Color.WHITE)
+            textSize = 8.2f
+            typeface = Typeface.DEFAULT_BOLD
+            setPadding((2*density).toInt(), (2*density).toInt(), (2*density).toInt(), (2*density).toInt())
+            setLineSpacing(0f, 0.92f)
+            val icon = Bitmap.createScaledBitmap(loadBubbleIcon("prayer.png"), (22*density).toInt(), (22*density).toInt(), true)
+            setCompoundDrawablesWithIntrinsicBounds(null, BitmapDrawable(resources, icon), null, null)
+            compoundDrawablePadding = (1*density).toInt()
+        }
+        fun updateCountdown(prayerName: String?, atMs: Long?, nowMs: Long) {
+            val time = BubbleOrbitRules.countdownText(nowMs, atMs)
+            text = time
+            contentDescription = if (prayerName.isNullOrBlank() || atMs == null) "الصلاة القادمة، لا توجد مواقيت متاحة"
+                else "الصلاة القادمة: " + prayerName + "، متبقي " + time.replace(':', '،')
+            ringFraction = BubbleOrbitRules.ringFraction(nowMs, atMs)
+            ringPaint.color = if (BubbleOrbitRules.prayerSoon(nowMs, atMs)) Color.rgb(241, 196, 15) else Color.rgb(190, 245, 220)
+            invalidate()
+        }
+        override fun onDraw(canvas: android.graphics.Canvas) {
+            super.onDraw(canvas)
+            val stroke = 3f*density
+            ringPaint.strokeWidth = stroke
+            val inset = stroke/2f + density
+            val rect = android.graphics.RectF(inset, inset, width-inset, height-inset)
+            if (rect.width() > stroke && rect.height() > stroke && ringFraction > 0f) {
+                canvas.drawArc(rect, -90f, 360f*ringFraction, false, ringPaint)
+            }
         }
     }
 
@@ -3148,6 +3197,7 @@ class FloatingBubbleService : Service() {
     }
 
     override fun onDestroy() {
+        handler.removeCallbacks(prayerCountdownTicker)
         handler.removeCallbacks(reshowBubble)
         handler.removeCallbacks(fullscreenCheck)
         handler.removeCallbacks(pollReply)
