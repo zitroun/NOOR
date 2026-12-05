@@ -1849,7 +1849,7 @@ class FloatingBubbleService : Service() {
         when (edge) {
             "top" -> {
                 view.capsuleEdge = "top"
-                lp.width = if (!landscape) (cutoutWidth + (24*d).toInt()).coerceIn((42*d).toInt(), (78*d).toInt()) + (30*d).toInt() else capsuleLength
+                lp.width = if (!landscape) ((cutoutWidth + (24*d).toInt()).coerceIn((42*d).toInt(), (78*d).toInt()) + (30*d).toInt()) * scale.toInt() else capsuleLength
                 lp.height = thickness
                 val center = if (!landscape) cameraCenterX(screenW) else anchorX
                 lp.x = (center - lp.width/2).coerceIn(0, (screenW-lp.width).coerceAtLeast(0)); lp.y = 0
@@ -2011,8 +2011,9 @@ class FloatingBubbleService : Service() {
         } else 0
         val opening = (cutoutWidth + (24 * d).toInt()).coerceIn((42*d).toInt(), (78*d).toInt())
         val initialScale = bubbleScale()
-        val dockWidth = ((opening + (30 * d).toInt()) * initialScale).toInt()
-        val dockHeight = (52 * d * initialScale).toInt()
+        // dockMainBubble applies the scale once when anchoring the view.
+        val dockWidth = opening + (30 * d).toInt()
+        val dockHeight = (52 * d).toInt()
         val view = MainBubbleView(this).apply {
             capsuleEdge = "top"
             contentDescription = "فقاعة نور؛ أثناء تحدث المساعد اضغط لإيقاف الصوت، والضغط المطوّل للاستماع"
