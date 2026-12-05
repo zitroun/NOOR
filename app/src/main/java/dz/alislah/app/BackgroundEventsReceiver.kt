@@ -182,9 +182,8 @@ class BackgroundEventsReceiver : BroadcastReceiver() {
                         .apply()
                     if (bubbleEnabled && overlayAllowed) {
                         try {
-                            val service = Intent(context, FloatingBubbleService::class.java).apply {
-                                action = FloatingBubbleService.ACTION_RESTORE_AFTER_BOOT
-                            }
+                            val service = Intent(context, FloatingBubbleService::class.java)
+                                .setAction(FloatingBubbleService.ACTION_RESTORE_AFTER_BOOT)
                             if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
                                 context.startForegroundService(service)
                             } else {
