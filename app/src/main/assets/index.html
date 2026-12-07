@@ -11,7 +11,7 @@
 </style></head><body data-view="prayer"><div class="app">
 <header class="top">
   <div class="brand"><div class="logo" aria-hidden="true">☾</div><div><h1>نور | NOOR</h1><div class="sub">رفيقك للصلاة والذكر والقرآن</div></div></div>
-  <button class="noor-center-launch" id="openNoorCenter" type="button" aria-label="مركز الوصول السريع لنور" title="ابحث عن خدمة">⌕</button>
+  <button class="noor-center-launch" id="openNoorCenter" type="button" aria-label="مركز الوصول السريع لنور" title="ابحث عن خدمة">⌕</button><button class="noor-center-launch" id="openMore" type="button" aria-label="المزيد" title="المزيد">☰</button>
   <div class="top-actions"><span id="connectivityStatus" class="connection-status" role="status" aria-live="polite" title="حالة الاتصال بالإنترنت">جارٍ التحقق من الاتصال…</span><button class="iconbtn" id="openSettings" type="button" aria-label="الإعدادات" title="الإعدادات">⚙️</button></div>
   <input id="file" type="file" accept="application/json,.json" class="hidden">
 </header>
@@ -205,27 +205,7 @@
 
 <section class="view" id="more">
   <div class="panel" id="fridayCard" style="display:none"></div>
-  <div class="more-grid">
-  <button class="more-card" data-go="prayer" type="button"><span class="mi">🕌</span><b>الصلاة والأذان</b><small>المواقيت والتنبيهات</small></button>
-  <button class="more-card" data-go="adhkar" type="button"><span class="mi">🤲</span><b>الأذكار</b><small>الصباح والمساء والنوم</small></button>
-  <button class="more-card" data-go="worship" type="button"><span class="mi">📖</span><b>القرآن والورد</b><small>متابعة القراءة والختمة</small></button>
-  <button class="more-card" data-go="calendar" type="button"><span class="mi">🌙</span><b>التقويم الهجري</b><small>المناسبات والأيام المباركة</small></button>
-  <button class="more-card" data-go="qibla" type="button"><span class="mi">🧭</span><b>اتجاه القبلة</b><small>بوصلة الهاتف</small></button>
-  <button class="more-card" data-go="zakat" type="button"><span class="mi">⚖️</span><b>الزكاة والفطرة</b><small>حساب تقديري محلي مع اختيار النصاب</small></button>
-  <button class="more-card" data-go="assistant" type="button"><span class="mi">✨</span><b>المساعد الإسلامي</b><small>إجابات مع المصادر</small></button>
-  <button class="more-card" data-go="settings" type="button"><span class="mi">⚙️</span><b>الإعدادات</b><small>التنبيهات والخصوصية</small></button>
-</div></section>
-<section class="view" id="zakat"></section>
-<section class="view" id="bubbleAction"><div class="panel"><h3 id="bubbleActionTitle">اختصار نور</h3><p id="bubbleActionText" class="muted">هذه نافذة احتياطية للاختصارات غير المعروفة. استخدمي مركز نور للوصول إلى الخدمات الإسلامية.</p><button class="btn primary" type="button" onclick="window.ALI&&window.ALI.tab&&window.ALI.tab('prayer')">العودة إلى الصلاة</button></div></section>
-<section class="view" id="dashboard">
-  <div class="panel">
-    <div class="row"><div><h3 style="margin:0">🗓️ يومي</h3><div class="muted" id="dashboardGreeting">رفيقك للصلاة والذكر والقرآن</div><div id="dashboardContextText" class="dashboard-context" role="status" aria-live="polite">نرتب يومك حسب الوقت والمهام القادمة.</div></div><button class="btn soft" id="dashboardFocusToggle" type="button">🎯 تركيز</button></div>
-    <div id="dashboardTop3" class="dashboard-top3"></div>
-    <div class="field" style="margin-top:12px"><input id="dashboardQuickText" maxlength="180" placeholder="إضافة مهمة أو عادة بسرعة"><select id="dashboardQuickType" aria-label="نوع الإضافة" style="max-width:110px"><option value="task">مهمة</option><option value="habit">عادة</option></select><button class="btn primary" id="dashboardQuickAdd" type="button">إضافة</button></div>
-    <div class="field"><input id="dashboardSearch" type="search" maxlength="120" placeholder="بحث شامل في المهام والعادات والمواعيد" aria-label="بحث شامل"></div>
-    <div id="dashboardSearchResults" class="list"></div>
-  </div>
-  <div class="panel dashboard-secondary" id="dashboardExperiencePanel">
+  <div class="panel" id="bubbleCustomizationPanel">
     <h3>🫧 تخصيص الفقاعة ووضع القيادة</h3>
     <div class="field two" style="margin-top:8px"><label class="fld" style="margin:0"><span>لون الفقاعة الرئيسية</span><input id="bubbleMainColor" type="color" value="#176b5b" aria-label="لون الفقاعة الرئيسية"></label><button class="btn soft" id="bubbleMainColorReset" type="button">إعادة اللون الافتراضي</button></div>
 <label class="fld"><span>حجم الفقاعة: <output id="bubbleScaleValue">100%</output></span><input id="bubbleScale" type="range" min="80" max="140" step="5" value="100" aria-label="حجم الفقاعة"></label>
@@ -247,6 +227,27 @@
     <button class="btn soft block" id="bubbleUsagePermission" type="button">منح إذن إحصاءات الاستخدام</button>
     <button class="btn soft block" id="bubbleConfigSave" type="button" style="margin-top:8px">حفظ تخصيص الفقاعة</button>
     <p id="bubbleConfigStatus" class="muted" role="status" style="margin:8px 0 0">الإعدادات الافتراضية: ضغطة للمدار، ضغطتان للتطبيق، والضغط المطوّل لبدء المساعد الإسلامي صوتيًا.</p>
+  </div>
+
+  <div class="more-grid">
+  <button class="more-card" data-go="prayer" type="button"><span class="mi">🕌</span><b>الصلاة والأذان</b><small>المواقيت والتنبيهات</small></button>
+  <button class="more-card" data-go="adhkar" type="button"><span class="mi">🤲</span><b>الأذكار</b><small>الصباح والمساء والنوم</small></button>
+  <button class="more-card" data-go="worship" type="button"><span class="mi">📖</span><b>القرآن والورد</b><small>متابعة القراءة والختمة</small></button>
+  <button class="more-card" data-go="calendar" type="button"><span class="mi">🌙</span><b>التقويم الهجري</b><small>المناسبات والأيام المباركة</small></button>
+  <button class="more-card" data-go="qibla" type="button"><span class="mi">🧭</span><b>اتجاه القبلة</b><small>بوصلة الهاتف</small></button>
+  <button class="more-card" data-go="zakat" type="button"><span class="mi">⚖️</span><b>الزكاة والفطرة</b><small>حساب تقديري محلي مع اختيار النصاب</small></button>
+  <button class="more-card" data-go="assistant" type="button"><span class="mi">✨</span><b>المساعد الإسلامي</b><small>إجابات مع المصادر</small></button>
+  <button class="more-card" data-go="settings" type="button"><span class="mi">⚙️</span><b>الإعدادات</b><small>التنبيهات والخصوصية</small></button>
+</div></section>
+<section class="view" id="zakat"></section>
+<section class="view" id="bubbleAction"><div class="panel"><h3 id="bubbleActionTitle">اختصار نور</h3><p id="bubbleActionText" class="muted">هذه نافذة احتياطية للاختصارات غير المعروفة. استخدمي مركز نور للوصول إلى الخدمات الإسلامية.</p><button class="btn primary" type="button" onclick="window.ALI&&window.ALI.tab&&window.ALI.tab('prayer')">العودة إلى الصلاة</button></div></section>
+<section class="view" id="dashboard">
+  <div class="panel">
+    <div class="row"><div><h3 style="margin:0">🗓️ يومي</h3><div class="muted" id="dashboardGreeting">رفيقك للصلاة والذكر والقرآن</div><div id="dashboardContextText" class="dashboard-context" role="status" aria-live="polite">نرتب يومك حسب الوقت والمهام القادمة.</div></div><button class="btn soft" id="dashboardFocusToggle" type="button">🎯 تركيز</button></div>
+    <div id="dashboardTop3" class="dashboard-top3"></div>
+    <div class="field" style="margin-top:12px"><input id="dashboardQuickText" maxlength="180" placeholder="إضافة مهمة أو عادة بسرعة"><select id="dashboardQuickType" aria-label="نوع الإضافة" style="max-width:110px"><option value="task">مهمة</option><option value="habit">عادة</option></select><button class="btn primary" id="dashboardQuickAdd" type="button">إضافة</button></div>
+    <div class="field"><input id="dashboardSearch" type="search" maxlength="120" placeholder="بحث شامل في المهام والعادات والمواعيد" aria-label="بحث شامل"></div>
+    <div id="dashboardSearchResults" class="list"></div>
   </div>
   <div class="panel dashboard-secondary" id="dashboardCustomShortcutsPanel"><h3>⚡ اختصاراتي</h3><div class="field"><input id="dashboardShortcutLabel" maxlength="24" placeholder="اسم الاختصار"><select id="dashboardShortcutTab"><option value="tasks">المهام</option><option value="habits">العادات</option><option value="prayer">الصلاة</option><option value="family">الأسرة</option><option value="assistant">المساعد</option><option value="dashboard">لوحة يومي</option><option value="behavior">التحليل</option><option value="settings">الإعدادات</option><option value="more">المزيد</option><option value="adhkar">الأذكار</option><option value="qibla">القبلة</option><option value="worship">العبادات</option><option value="calendar">التقويم</option><option value="report">التقرير</option><option value="focustimer">مؤقت التركيز</option></select><button class="btn primary" id="dashboardShortcutAdd" type="button">إضافة</button></div><div id="dashboardShortcuts" class="list"></div><p class="muted">يمكنك إنشاء حتى 8 اختصارات محلية وتغييرها أو حذفها.</p></div>
   <div class="panel dashboard-secondary" id="dashboardPrayerPanel"><h3>🕌 الصلاة القادمة</h3><div id="dashboardPrayer" class="item"><div class="grow"><div class="title">جارٍ حساب الصلاة القادمة…</div></div></div><button class="btn soft" id="dashboardOpenPrayer" type="button">فتح مواقيت الصلاة</button></div>
