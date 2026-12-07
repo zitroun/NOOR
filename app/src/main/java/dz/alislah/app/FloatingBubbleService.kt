@@ -1275,6 +1275,7 @@ class FloatingBubbleService : Service() {
             strokeCap = android.graphics.Paint.Cap.ROUND
         }
         private var ringFraction = 0f
+        private var ringUrgent = false
         init {
             gravity = Gravity.CENTER
             setTextColor(Color.WHITE)
@@ -1292,7 +1293,8 @@ class FloatingBubbleService : Service() {
             contentDescription = if (prayerName.isNullOrBlank() || atMs == null) "الصلاة القادمة، لا توجد مواقيت متاحة"
                 else "الصلاة القادمة: " + prayerName + "، متبقي " + time.replace(':', '،')
             ringFraction = BubbleOrbitRules.ringFraction(nowMs, atMs)
-            ringPaint.color = if (BubbleOrbitRules.prayerSoon(nowMs, atMs)) Color.rgb(241, 196, 15) else Color.rgb(190, 245, 220)
+            ringUrgent = BubbleOrbitRules.prayerSoon(nowMs, atMs)
+            ringPaint.color = if (ringUrgent) Color.rgb(241, 196, 15) else Color.rgb(190, 245, 220)
             invalidate()
         }
         override fun onDraw(canvas: android.graphics.Canvas) {
@@ -1304,7 +1306,7 @@ class FloatingBubbleService : Service() {
             if (rect.width() > stroke && rect.height() > stroke && ringFraction > 0f) {
                 ringPaint.color = Color.argb(75, 170, 205, 190)
                 canvas.drawArc(rect, -90f, 360f, false, ringPaint)
-                ringPaint.color = if (BubbleOrbitRules.prayerSoon(System.currentTimeMillis(), null)) Color.rgb(241, 196, 15) else Color.rgb(190, 245, 220)
+                ringPaint.color = if (ringUrgent) Color.rgb(241, 196, 15) else Color.rgb(190, 245, 220)
                 canvas.drawArc(rect, -90f, 360f*ringFraction, false, ringPaint)
             }
         }
