@@ -3077,6 +3077,7 @@ class FloatingBubbleService : Service() {
         val js = when(command) {
             "testcenter" -> "window.ALI?.tab?.('testcenter');"
             "settings" -> "if(typeof tab==='function')tab('settings');else document.querySelector('[data-tab=\"settings\"]')?.click();"
+            "bubbleCustomize" -> "if(typeof tab==='function')tab('more');setTimeout(function(){document.getElementById('bubbleCustomizationPanel')?.scrollIntoView({block:'start'});},120);"
             "behavior" -> "if(typeof tab==='function')tab('behavior');else document.querySelector('[data-tab=\"behavior\"]')?.click();"
             "plan", "miniDashboard" -> "if(typeof tab==='function')tab('tasks');else document.querySelector('[data-tab=\"tasks\"]')?.click();"
             "family" -> "if(typeof tab==='function')tab('family');else document.querySelector('[data-tab=\"family\"]')?.click();"
