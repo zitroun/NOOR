@@ -3068,7 +3068,7 @@ class FloatingBubbleService : Service() {
         "qibla" -> "qibla"
         "habits" -> "prayer"
         "voice", "question", "followup", "ask" -> "assistant"
-        "content" -> "more"
+        "content" -> "content"
         "closeWindows" -> "bubbleAction"
         else -> "bubbleAction"
     }
@@ -3089,7 +3089,7 @@ class FloatingBubbleService : Service() {
             "eye" -> "if(typeof tab==='function')tab('settings');else document.querySelector('[data-tab=\"settings\"]')?.click();setTimeout(()=>document.getElementById('eyeBreakEnabled')?.scrollIntoView({block:'center'}),180);"
             "voice" -> "if(typeof tab==='function')tab('assistant');else document.querySelector('[data-tab=\"assistant\"]')?.click();setTimeout(()=>document.getElementById('alislahVoiceGender')?.scrollIntoView({block:'center'}),180);"
             "question", "followup" -> "if(typeof tab==='function')tab('assistant');if(window.__alislahShowFollowupQuestion)window.__alislahShowFollowupQuestion('ما أكثر شيء يشغل وقتك الآن؟');var q=document.getElementById('chatText');if(q)q.focus();"
-            "content" -> "if(typeof tab==='function')tab('more');setTimeout(function(){document.querySelector('#more .more-grid')?.scrollIntoView({block:'center'});},180);"
+            "content" -> "if(typeof tab==='function')tab('content');"
             else -> "if(typeof tab==='function')tab('bubbleAction');var t=document.getElementById('bubbleActionTitle');var p=document.getElementById('bubbleActionText');if(t)t.textContent='خدمة نور غير معروفة';if(p)p.textContent='لا يوجد مسار مخصص لهذا الاختصار؛ لم يتم فتح صفحة عامة أو إرسال بيانات.';"
         }
         runOverlayJs(js)
