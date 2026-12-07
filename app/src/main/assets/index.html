@@ -102,13 +102,7 @@
       <div class="panel"><h3>💡 فكرة عائلية اليوم</h3><div id="idea" class="item"><div class="grow"></div></div><button id="nextIdea" class="btn soft" style="margin-top:10px" type="button">فكرة أخرى</button></div>
       <div class="panel"><div class="row"><h3 style="margin:0">🎈 أنشطة للأطفال</h3><select id="kidsAge" aria-label="عمر الطفل" style="width:auto;min-height:40px"><option value="">كل الأعمار</option><option value="a">3–5 سنوات</option><option value="b">6–9 سنوات</option><option value="c">10 سنوات فأكثر</option></select></div><div class="list" id="kidsList"></div><button class="btn soft" id="nextKids" type="button" style="margin-top:10px">أنشطة أخرى</button></div>
     </div>
-    <div class="panel" id="alislahContentPanel" style="margin-top:12px"><h3>📚 زادك اليوم</h3>
-      <div class="segmented" id="contentTabs" role="group" aria-label="نوع المحتوى" style="margin-top:0"><button type="button" data-k="ayah" class="on">آية</button><button type="button" data-k="hadith">حديث</button><button type="button" data-k="tip">فائدة</button></div>
-      <div id="alislahContentText" class="content-text" lang="ar"></div>
-      <div id="alislahContentSource" class="muted"></div>
-      <div class="field" style="margin-top:12px"><button class="btn soft" id="alislahContentNext" type="button" style="flex:1">التالي</button><button class="btn primary" id="contentRead" type="button" style="flex:1">🔊 اقرأ</button><button class="btn" id="contentCopy" type="button" style="flex:1">نسخ</button><button class="btn" id="contentShare" type="button" style="flex:1">مشاركة</button></div>
-      <p class="muted" style="font-size:.82rem;margin:8px 0 0">النصوص مضمّنة في التطبيق وتعمل دون إنترنت. راجعي المصحف وكتب الحديث عند النقل منها.</p>
-    </div>
+
   </div>
   <div class="fam-sub hidden" id="fam-people"></div>
   <div class="fam-sub hidden" id="fam-events"></div>
@@ -238,8 +232,19 @@
   <button class="more-card" data-go="zakat" type="button"><span class="mi">⚖️</span><b>الزكاة والفطرة</b><small>حساب تقديري محلي مع اختيار النصاب</small></button>
   <button class="more-card" data-go="assistant" type="button"><span class="mi">✨</span><b>المساعد الإسلامي</b><small>إجابات مع المصادر</small></button>
   <button class="more-card" id="openBubbleCustomization" type="button"><span class="mi">🫧</span><b>تخصيص الفقاعات</b><small>اللون والحجم والشفافية والمدار والحركة</small></button>
+  <button class="more-card" data-go="content" type="button"><span class="mi">📚</span><b>زادك اليوم</b><small>آية وحديث وفائدة إسلامية</small></button>
   <button class="more-card" data-go="settings" type="button"><span class="mi">⚙️</span><b>الإعدادات</b><small>التنبيهات والخصوصية</small></button>
 </div></section>
+<section class="view" id="content"><div class="panel"><h3>📚 إسلاميات ومناسبات</h3><p class="muted">زادك اليوم من الآيات والأحاديث والفوائد المختارة.</p></div>
+    <div class="panel" id="alislahContentPanel" style="margin-top:12px"><h3>📚 زادك اليوم</h3>
+      <div class="segmented" id="contentTabs" role="group" aria-label="نوع المحتوى" style="margin-top:0"><button type="button" data-k="ayah" class="on">آية</button><button type="button" data-k="hadith">حديث</button><button type="button" data-k="tip">فائدة</button></div>
+      <div id="alislahContentText" class="content-text" lang="ar"></div>
+      <div id="alislahContentSource" class="muted"></div>
+      <div class="field" style="margin-top:12px"><button class="btn soft" id="alislahContentNext" type="button" style="flex:1">التالي</button><button class="btn primary" id="contentRead" type="button" style="flex:1">🔊 اقرأ</button><button class="btn" id="contentCopy" type="button" style="flex:1">نسخ</button><button class="btn" id="contentShare" type="button" style="flex:1">مشاركة</button></div>
+      <p class="muted" style="font-size:.82rem;margin:8px 0 0">النصوص مضمّنة في التطبيق وتعمل دون إنترنت. راجعي المصحف وكتب الحديث عند النقل منها.</p>
+    </div>
+</section>
+
 <section class="view" id="zakat"></section>
 <section class="view" id="bubbleAction"><div class="panel"><h3 id="bubbleActionTitle">اختصار نور</h3><p id="bubbleActionText" class="muted">هذه نافذة احتياطية للاختصارات غير المعروفة. استخدمي مركز نور للوصول إلى الخدمات الإسلامية.</p><button class="btn primary" type="button" onclick="window.ALI&&window.ALI.tab&&window.ALI.tab('prayer')">العودة إلى الصلاة</button></div></section>
 <section class="view" id="dashboard">
