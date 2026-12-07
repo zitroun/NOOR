@@ -624,7 +624,7 @@ class FloatingBubbleService : Service() {
             "worship" -> "القرآن الكريم والورد اليومي ومتابعة الختمة."
             "calendar" -> "التاريخ الهجري والمناسبات والأيام المستحبة."
             "qibla" -> "اتجاه القبلة باستخدام حساسات الهاتف عند توفرها."
-            "bubbleCustomize" -> "if(typeof tab==='function')tab('more');setTimeout(function(){document.getElementById('bubbleCustomizationPanel')?.scrollIntoView({block:'start'});},120);"
+            "bubbleCustomize" -> "إعدادات الفقاعات: الحجم والشفافية واللون وإعادة اللون الافتراضي وموقع الفقاعة الرئيسية."
             "behavior" -> "المساعد الإسلامي يجيب عن الأسئلة الشرعية مع التنبيه إلى المصادر وحدود المعرفة."
             "settings" -> "إدارة الخصوصية والصوت والأذونات والنسخ الاحتياطي وإعدادات الفقاعة."
             "voice" -> "يمكنك بدء الاستماع من زر الميكروفون في النافذة الكاملة، وإيقاف الصوت بزر الإيقاف المستقل."
