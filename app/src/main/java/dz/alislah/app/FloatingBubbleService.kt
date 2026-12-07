@@ -1302,6 +1302,9 @@ class FloatingBubbleService : Service() {
             val inset = stroke/2f + density
             val rect = android.graphics.RectF(inset, inset, width-inset, height-inset)
             if (rect.width() > stroke && rect.height() > stroke && ringFraction > 0f) {
+                ringPaint.color = Color.argb(75, 170, 205, 190)
+                canvas.drawArc(rect, -90f, 360f, false, ringPaint)
+                ringPaint.color = if (BubbleOrbitRules.prayerSoon(System.currentTimeMillis(), null)) Color.rgb(241, 196, 15) else Color.rgb(190, 245, 220)
                 canvas.drawArc(rect, -90f, 360f*ringFraction, false, ringPaint)
             }
         }
@@ -1732,9 +1735,11 @@ class FloatingBubbleService : Service() {
             val centerX = w / 2f
             val centerY = h / 2f
             if (prayerRingFraction > 0f) {
-                prayerRingPaint.color = if (prayerRingUrgent) Color.rgb(231, 177, 55) else Color.rgb(110, 220, 177)
                 val ringRadius = minOf(w, h) * 0.46f
                 val ringRect = android.graphics.RectF(centerX-ringRadius, centerY-ringRadius, centerX+ringRadius, centerY+ringRadius)
+                prayerRingPaint.color = Color.argb(75, 170, 205, 190)
+                canvas.drawArc(ringRect, -90f, 360f, false, prayerRingPaint)
+                prayerRingPaint.color = if (prayerRingUrgent) Color.rgb(231, 177, 55) else Color.rgb(110, 220, 177)
                 canvas.drawArc(ringRect, -90f, 360f*prayerRingFraction, false, prayerRingPaint)
             }
             when (mode) {
