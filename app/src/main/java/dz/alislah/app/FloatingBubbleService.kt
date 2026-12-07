@@ -2716,7 +2716,7 @@ class FloatingBubbleService : Service() {
                 // The ribbon belongs to the previous panel; hide it rather than show stale actions.
                 root?.getChildAt(1)?.visibility = View.GONE
                 val target = overlayTargetFor(command)
-                runOverlayJs("window.__alislahOverlayTarget='$target';if(typeof tab==='function')tab('$target');else document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id==='$target'))")
+                runOverlayJs("window.__alislahOverlayTarget='$target';if(typeof tab==='function')tab('$target');else document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id==='$target'));if('$command'==='bubbleCustomize')setTimeout(function(){document.getElementById('bubbleCustomizationPanel')?.scrollIntoView({block:'start'});},160)")
                 handler.removeCallbacks(pollReply)
                 if (target == "assistant" && command != "question") handler.postDelayed(pollReply, 700L)
             }
