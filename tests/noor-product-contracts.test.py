@@ -25,6 +25,11 @@ checks={
  'collapsed prayer regularity panel is made visible after rendering':"box.parentElement.style.display = ''" in (ROOT/'app/src/main/assets/js/regularity.js').read_text(encoding='utf-8'),
  'side bubble tap opens its matching full window':'else -> showAssistantOverlay(a.command)' in bubble and 'else -> openMiniWindow(a.command)' not in bubble,
  'initial side-bubble overlay uses its dedicated page':'val target = overlayTargetFor(command)' in bubble and 'private fun overlayTargetFor(command: String)' in bubble,
+ 'More page is reachable from the app header':'id="openMore"' in html and "var om=$('#openMore');if(om)om.onclick=function(){A.tab('more')}" in (ROOT/'app/src/main/assets/js/more.js').read_text(encoding='utf-8'),
+ 'bubble customization is available as a dedicated orbit action':'bubbleCustomize' in bubble and 'bubbleCustomizationPanel' in html and 'id="openBubbleCustomization"' in html,
+ 'Islamic content side bubble opens its own page':'"content" -> "content"' in bubble and '<section class="view" id="content">' in html,
+ 'prayer progress track is visible on both bubbles':'Color.argb(75, 170, 205, 190)' in bubble and 'drawArc(ringRect, -90f, 360f' in bubble,
+
  'side-bubble window title follows the selected service':'text = overlayTitleFor(command)' in bubble and '(bar.getChildAt(0) as? TextView)?.text = overlayTitleFor(command)' in bubble,
  'bubble size opacity and free movement are persisted':'setBubbleAppearance(scalePercent: Int, alphaPercent: Int, freeMove: Boolean)' in main and all(x in main for x in ['bubbleScalePercent','bubbleAlphaPercent','bubbleFreeMove']),
  'bubble appearance controls are visible and wired':all(x in html for x in ['id="bubbleScale"','id="bubbleAlpha"','id="bubbleFree"']) and 'AndroidUsage.setBubbleAppearance' in (ROOT/'app/src/main/assets/js/dashboard.js').read_text(encoding='utf-8'),
