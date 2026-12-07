@@ -40,7 +40,7 @@ checks={
  'deprecated file-origin WebView switches removed':'allowFileAccessFromFileURLs' not in main+bubble and 'allowUniversalAccessFromFileURLs' not in main+bubble,
  'assistant endpoint is validated before storage':'AssistantRules.sanitizeEndpoint(url)' in main and 'AssistantRules.isAllowedEndpoint(clean)' in main,
  'Android cleartext traffic disabled':'android:usesCleartextTraffic="false"' in manifest,
- 'version bumped independently':"versionCode 3" in gradle and "versionName '1.1.1'" in gradle,
+ 'version bumped independently':"versionCode 4" in gradle and "versionName '1.1.2'" in gradle,
  'independent Android package':"applicationId 'dz.noor.islamic'" in gradle,
  'Android 8.1 minimum':'minSdk = 26' in gradle,
  'Islamic bubble orbit':'BubbleAction("prayer.png", "الصلاة والأذان", "prayer"' in bubble and 'BubbleAction("adhkar.png", "الأذكار", "adhkar"' in bubble,
