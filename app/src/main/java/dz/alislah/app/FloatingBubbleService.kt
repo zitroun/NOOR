@@ -624,6 +624,7 @@ class FloatingBubbleService : Service() {
             "worship" -> "القرآن الكريم والورد اليومي ومتابعة الختمة."
             "calendar" -> "التاريخ الهجري والمناسبات والأيام المستحبة."
             "qibla" -> "اتجاه القبلة باستخدام حساسات الهاتف عند توفرها."
+            "bubbleCustomize" -> "if(typeof tab==='function')tab('more');setTimeout(function(){document.getElementById('bubbleCustomizationPanel')?.scrollIntoView({block:'start'});},120);"
             "behavior" -> "المساعد الإسلامي يجيب عن الأسئلة الشرعية مع التنبيه إلى المصادر وحدود المعرفة."
             "settings" -> "إدارة الخصوصية والصوت والأذونات والنسخ الاحتياطي وإعدادات الفقاعة."
             "voice" -> "يمكنك بدء الاستماع من زر الميكروفون في النافذة الكاملة، وإيقاف الصوت بزر الإيقاف المستقل."
@@ -1349,6 +1350,7 @@ class FloatingBubbleService : Service() {
             BubbleAction("assistant.png", "المساعد الإسلامي", "ask", Color.rgb(23,107,91)),
             BubbleAction("events.png", "إسلاميات ومناسبات", "content", Color.rgb(128,91,46)),
             BubbleAction("settings.png", "إعدادات نور", "settings", Color.rgb(82,98,105)),
+            BubbleAction("settings.png", "تخصيص الفقاعات", "bubbleCustomize", Color.rgb(54,132,116)),
             BubbleAction("close.png", "إغلاق النوافذ", "closeWindows", Color.rgb(190,55,55))
         )
         val usage = try {
@@ -3031,6 +3033,7 @@ class FloatingBubbleService : Service() {
 
     private fun overlayTitleFor(command: String): String = when (command) {
         "settings" -> "نور · الإعدادات"
+        "bubbleCustomize" -> "نور · تخصيص الفقاعات"
         "prayer" -> "نور · الصلاة والأذان"
         "adhkar" -> "نور · الأذكار"
         "worship" -> "نور · القرآن والورد"
@@ -3045,6 +3048,7 @@ class FloatingBubbleService : Service() {
 
     private fun overlayTargetFor(command: String): String = when (command) {
         "settings", "eye" -> "settings"
+        "bubbleCustomize" -> "more"
         "behavior" -> "behavior"
         "plan" -> "tasks"
         "miniDashboard" -> "tasks"
