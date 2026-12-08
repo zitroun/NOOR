@@ -2496,9 +2496,6 @@ class FloatingBubbleService : Service() {
         @JavascriptInterface fun openSystemBubbleSettings() {
             handler.post { try { SystemBubble.openSettings(this@FloatingBubbleService) } catch (_: Exception) { launchMainApp() } }
         }
-        @JavascriptInterface fun setBubbleSwipeAction(action: String) {
-            prefs().edit().putString("bubbleSwipeAction", if (action in listOf("menu", "dashboard", "none")) action else "menu").apply()
-        }
         @JavascriptInterface fun setBubbleBehavior(singleTap: String, doubleTap: String, longPress: String, radius: Int, rotate: Boolean) { handler.post { saveBubbleBehavior(singleTap,doubleTap,longPress,radius,rotate) } }
         @JavascriptInterface fun setAssistantEndpoint(url: String) {
             val clean = AssistantRules.sanitizeEndpoint(url)
@@ -3136,9 +3133,9 @@ class FloatingBubbleService : Service() {
             "testcenter" -> "window.ALI?.tab?.('testcenter');"
             "settings" -> "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('settings');else document.querySelector('[data-tab=\"settings\"]')?.click();"
             "bubbleCustomize" -> "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('bubbleCustomize');"
-            "behavior" -> "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('behavior');else document.querySelector('[data-tab=\"behavior\"]')?.click();"
-            "plan", "miniDashboard" -> "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('tasks');else document.querySelector('[data-tab=\"tasks\"]')?.click();"
-            "family" -> "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('family');else document.querySelector('[data-tab=\"family\"]')?.click();"
+            "behavior" -> "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('assistant');"
+            "plan", "miniDashboard" -> "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('prayer');"
+            "family" -> "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('bubbleAction');var t=document.getElementById('bubbleActionTitle');var p=document.getElementById('bubbleActionText');if(t)t.textContent='خدمات الأسرة';if(p)p.textContent='هذه الخدمة غير مفعّلة في نسخة نور الإسلامية الحالية.';"
             "prayer" -> "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('prayer');"
             "adhkar" -> "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('adhkar');"
             "worship" -> "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('worship');"
