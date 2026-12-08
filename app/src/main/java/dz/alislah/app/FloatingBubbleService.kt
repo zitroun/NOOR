@@ -2441,6 +2441,64 @@ class FloatingBubbleService : Service() {
                 .put("dndModeApplied", prefs().getBoolean("dndModeApplied", false)).put("drivingMode", prefs().getBoolean("drivingMode", false)).toString()
         }
         @JavascriptInterface fun getBubbleBehaviorJson(): String = bubbleBehaviorJson()
+        @JavascriptInterface fun getBubbleExtrasJson(): String = org.json.JSONObject()
+            .put("mode", prefs().getString("bubbleMode", "custom"))
+            .put("mainBubbleColor", prefs().getString("mainBubbleColor", "#176B5B"))
+            .put("scalePercent", prefs().getInt("bubbleScalePercent", 100).coerceIn(80, 140))
+            .put("alphaPercent", prefs().getInt("bubbleAlphaPercent", 100).coerceIn(50, 100))
+            .put("freeMove", prefs().getBoolean("bubbleFreeMove", false))
+            .put("hideFullscreen", prefs().getBoolean("bubbleHideFullscreenEnabled", false))
+            .put("hintsEnabled", prefs().getBoolean("bubbleHintsEnabled", true))
+            .put("accessibility", AccessibilityChecks.isEnabled(this@FloatingBubbleService))
+            .put("status", if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) "فقاعات النظام تتطلب Android 11 أو أحدث؛ الفقاعة المخصصة تعمل." else "يمكنك التبديل بين الفقاعة المخصصة وفقاعات Android الرسمية.")
+            .toString()
+        @JavascriptInterface fun setMainBubbleColor(color: String) {
+            val clean = color.trim()
+            if (clean.matches(Regex("#[0-9a-fA-F]{6}"))) {
+                prefs().edit().putString("mainBubbleColor", clean.uppercase(java.util.Locale.ROOT)).apply()
+                handler.post { refreshBubbleIndicator() }
+            }
+        }
+        @JavascriptInterface fun setBubbleAppearance(scalePercent: Int, alphaPercent: Int, freeMove: Boolean) {
+            prefs().edit().putInt("bubbleScalePercent", scalePercent.coerceIn(80, 140))
+                .putInt("bubbleAlphaPercent", alphaPercent.coerceIn(50, 100))
+                .putBoolean("bubbleFreeMove", freeMove).apply()
+            handler.post { refreshBubbleAppearance() }
+        }
+        @JavascriptInterface fun setBubbleHintsEnabled(enabled: Boolean) {
+            prefs().edit().putBoolean("bubbleHintsEnabled", enabled).apply()
+        }
+        @JavascriptInterface fun setHideFullscreen(enabled: Boolean): String {
+            prefs().edit().putBoolean("bubbleHideFullscreenEnabled", enabled).apply()
+            handler.post { if (!enabled) setBubbleHiddenByFullscreen(false) }
+            return if (enabled && !AccessibilityChecks.isEnabled(this@FloatingBubbleService)) "needs-access" else "ok"
+        }
+        @JavascriptInterface fun openFullscreenAccessibilitySettings() {
+            handler.post { try { startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } catch (_: Exception) { launchMainApp() } }
+        }
+        @JavascriptInterface fun setBubbleMode(mode: String): String {
+            val selected = if (mode == "system") "system" else "custom"
+            if (selected == "system") {
+                if (!SystemBubble.supported()) return "unsupported"
+                if (!SystemBubble.post(this@FloatingBubbleService)) {
+                    handler.post { SystemBubble.openSettings(this@FloatingBubbleService) }
+                    return "needs-settings"
+                }
+                prefs().edit().putString("bubbleMode", "system").putBoolean("overlayEnabled", true).apply()
+                handler.post { hideAssistantOverlay(); stopSelf() }
+            } else {
+                prefs().edit().putString("bubbleMode", "custom").apply()
+                SystemBubble.cancel(this@FloatingBubbleService)
+                handler.post { if (prefs().getBoolean("overlayEnabled", false) && bubble == null) showBubble() }
+            }
+            return "ok"
+        }
+        @JavascriptInterface fun openSystemBubbleSettings() {
+            handler.post { try { SystemBubble.openSettings(this@FloatingBubbleService) } catch (_: Exception) { launchMainApp() } }
+        }
+        @JavascriptInterface fun setBubbleSwipeAction(action: String) {
+            prefs().edit().putString("bubbleSwipeAction", if (action in listOf("menu", "dashboard", "none")) action else "menu").apply()
+        }
         @JavascriptInterface fun setBubbleBehavior(singleTap: String, doubleTap: String, longPress: String, radius: Int, rotate: Boolean) { handler.post { saveBubbleBehavior(singleTap,doubleTap,longPress,radius,rotate) } }
         @JavascriptInterface fun setAssistantEndpoint(url: String) {
             val clean = AssistantRules.sanitizeEndpoint(url)
@@ -2872,8 +2930,8 @@ class FloatingBubbleService : Service() {
             else -> {
                 title.text = "نور · المساعد الإسلامي"
                 addTool("سؤال جديد", "document.getElementById('chatText')?.focus()")
-                addTool("الخطة", "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('tasks')")
-                addTool("تحليل", "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('behavior')")
+                addTool("الصلاة", "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('prayer')")
+                addTool("زادك اليوم", "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('content')")
             }
         }
         root.addView(tools)
@@ -3055,12 +3113,12 @@ class FloatingBubbleService : Service() {
 
     private fun overlayTargetFor(command: String): String = when (command) {
         "settings", "eye" -> "settings"
-        "bubbleCustomize" -> "more"
-        "behavior" -> "behavior"
-        "plan" -> "tasks"
-        "miniDashboard" -> "tasks"
+        "bubbleCustomize" -> "bubbleCustomize"
+        "behavior" -> "assistant"
+        "plan" -> "prayer"
+        "miniDashboard" -> "prayer"
         "testcenter" -> "testcenter"
-        "family" -> "family"
+        "family" -> "bubbleAction"
         "prayer" -> "prayer"
         "adhkar" -> "adhkar"
         "worship" -> "worship"
@@ -3077,7 +3135,7 @@ class FloatingBubbleService : Service() {
         val js = when(command) {
             "testcenter" -> "window.ALI?.tab?.('testcenter');"
             "settings" -> "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('settings');else document.querySelector('[data-tab=\"settings\"]')?.click();"
-            "bubbleCustomize" -> "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('more');setTimeout(function(){document.getElementById('bubbleCustomizationPanel')?.scrollIntoView({block:'start'});},120);"
+            "bubbleCustomize" -> "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('bubbleCustomize');"
             "behavior" -> "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('behavior');else document.querySelector('[data-tab=\"behavior\"]')?.click();"
             "plan", "miniDashboard" -> "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('tasks');else document.querySelector('[data-tab=\"tasks\"]')?.click();"
             "family" -> "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('family');else document.querySelector('[data-tab=\"family\"]')?.click();"
