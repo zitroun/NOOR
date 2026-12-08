@@ -34,7 +34,7 @@ checks={
  'bubble size opacity and free movement are persisted':'setBubbleAppearance(scalePercent: Int, alphaPercent: Int, freeMove: Boolean)' in main and all(x in main for x in ['bubbleScalePercent','bubbleAlphaPercent','bubbleFreeMove']),
  'bubble appearance controls are visible and wired':all(x in html for x in ['id="bubbleScale"','id="bubbleAlpha"','id="bubbleFree"']) and 'AndroidUsage.setBubbleAppearance' in (ROOT/'app/src/main/assets/js/dashboard.js').read_text(encoding='utf-8'),
  'prayer regularity uses a compact seven-column grid':'grid-template-columns:repeat(7,minmax(0,1fr))' in (ROOT/'app/src/main/assets/app.css').read_text(encoding='utf-8'),
- 'unknown bubble commands do not fall back to assistant':'else -> "if(typeof tab===\'function\')tab(\'bubbleAction\')' in bubble,
+ 'unknown bubble commands do not fall back to assistant':'لا يوجد مسار مخصص لهذا الاختصار' in bubble and 'window.ALI.tab(\'bubbleAction\')' in bubble,
  'WebView file access stays disabled':'webView.settings.allowFileAccess = false' in main and 'webView.settings.allowContentAccess = false' in main and 'settings.allowFileAccess = false' in bubble and 'settings.allowContentAccess = false' in bubble,
  'WebView blocks mixed content and enables Safe Browsing':main.count('safeBrowsingEnabled = true') >= 1 and main.count('MIXED_CONTENT_NEVER_ALLOW') >= 1 and bubble.count('safeBrowsingEnabled = true') >= 1 and bubble.count('MIXED_CONTENT_NEVER_ALLOW') >= 1,
  'deprecated file-origin WebView switches removed':'allowFileAccessFromFileURLs' not in main+bubble and 'allowUniversalAccessFromFileURLs' not in main+bubble,
