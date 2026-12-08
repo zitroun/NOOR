@@ -2,7 +2,7 @@
 #legacyEyeSettings {display:none!important}
 #noorPrivacySettings #autoShareUsageRow,#noorPrivacySettings #questionCloudRow,#noorReminderSettings #backupReminderRow {display:none!important}
 /* NOOR: floating-bubble-first shell. Legacy productivity views stay out of the product UI. */
-#tasks,#habits,#family,#behavior,#dashboard,#report,#focustimer,#testcenter {display:none!important}
+#tasks,#habits,#family,#dashboard,#report,#focustimer {display:none!important}
 .hero,.stats,.tabs,.top-actions {display:none!important}
 .app {padding-top:max(10px,env(safe-area-inset-top));padding-bottom:max(12px,env(safe-area-inset-bottom))}
 #more .more-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -197,8 +197,7 @@
   </details>
 </section>
 
-<section class="view" id="more">
-  <div class="panel" id="fridayCard" style="display:none"></div>
+<section class="view" id="bubbleCustomize">
   <div class="panel" id="bubbleCustomizationPanel">
     <h3>🫧 تخصيص الفقاعة ووضع القيادة</h3>
     <div class="field two" style="margin-top:8px"><label class="fld" style="margin:0"><span>لون الفقاعة الرئيسية</span><input id="bubbleMainColor" type="color" value="#176b5b" aria-label="لون الفقاعة الرئيسية"></label><button class="btn soft" id="bubbleMainColorReset" type="button">إعادة اللون الافتراضي</button></div>
@@ -222,6 +221,11 @@
     <button class="btn soft block" id="bubbleConfigSave" type="button" style="margin-top:8px">حفظ تخصيص الفقاعة</button>
     <p id="bubbleConfigStatus" class="muted" role="status" style="margin:8px 0 0">الإعدادات الافتراضية: ضغطة للمدار، ضغطتان للتطبيق، والضغط المطوّل لبدء المساعد الإسلامي صوتيًا.</p>
   </div>
+</section>
+
+<section class="view" id="more">
+  <div class="panel" id="fridayCard" style="display:none"></div>
+
 
   <div class="more-grid">
   <button class="more-card" data-go="prayer" type="button"><span class="mi">🕌</span><b>الصلاة والأذان</b><small>المواقيت والتنبيهات</small></button>
@@ -376,6 +380,7 @@
 <script src="js/focus.js"></script>
 <script src="js/tools.js"></script>
 <script src="js/more.js"></script>
+<script src="js/bubble-customize.js"></script>
 <script src="js/dashboard.js"></script>
 <script src="js/zakat.js"></script>
 <script src="js/ramadan.js"></script>
