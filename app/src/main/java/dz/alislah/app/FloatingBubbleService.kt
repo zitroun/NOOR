@@ -2723,7 +2723,7 @@ class FloatingBubbleService : Service() {
                 // The ribbon belongs to the previous panel; hide it rather than show stale actions.
                 root?.getChildAt(1)?.visibility = View.GONE
                 val target = overlayTargetFor(command)
-                runOverlayJs("window.__alislahOverlayTarget='$target';if(typeof tab==='function')tab('$target');else document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id==='$target'));if('$command'==='bubbleCustomize')setTimeout(function(){document.getElementById('bubbleCustomizationPanel')?.scrollIntoView({block:'start'});},160)")
+                runOverlayJs("window.__alislahOverlayTarget='$target';if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('$target');else document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id==='$target'));if('$command'==='bubbleCustomize')setTimeout(function(){document.getElementById('bubbleCustomizationPanel')?.scrollIntoView({block:'start'});},160)")
                 handler.removeCallbacks(pollReply)
                 if (target == "assistant" && command != "question") handler.postDelayed(pollReply, 700L)
             }
@@ -2839,41 +2839,41 @@ class FloatingBubbleService : Service() {
         when (command) {
             "prayer" -> {
                 title.text = "نور · الصلاة والأذان"
-                addTool("مواقيت الصلاة", "if(typeof tab==='function')tab('prayer')")
+                addTool("مواقيت الصلاة", "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('prayer')")
                 addTool("اختبار الأذان", "document.getElementById('prayerAdhanTest')?.click()")
                 addTool("إعدادات الصلاة", "document.getElementById('prayerLocPanel')?.scrollIntoView({block:'center'})")
             }
             "adhkar" -> {
                 title.text = "نور · الأذكار"
-                addTool("أذكار الصباح", "if(typeof tab==='function')tab('adhkar');document.querySelector('[data-adhkar=morning]')?.click()")
-                addTool("أذكار المساء", "if(typeof tab==='function')tab('adhkar');document.querySelector('[data-adhkar=evening]')?.click()")
-                addTool("أذكار النوم", "if(typeof tab==='function')tab('adhkar');document.querySelector('[data-adhkar=sleep]')?.click()")
+                addTool("أذكار الصباح", "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('adhkar');document.querySelector('[data-adhkar=morning]')?.click()")
+                addTool("أذكار المساء", "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('adhkar');document.querySelector('[data-adhkar=evening]')?.click()")
+                addTool("أذكار النوم", "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('adhkar');document.querySelector('[data-adhkar=sleep]')?.click()")
             }
             "worship" -> {
                 title.text = "نور · القرآن والورد"
-                addTool("فتح القرآن والورد", "if(typeof tab==='function')tab('worship')")
+                addTool("فتح القرآن والورد", "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('worship')")
                 addTool("متابعة الورد", "document.getElementById('worship')?.scrollIntoView({block:'start'})")
             }
             "calendar" -> {
                 title.text = "نور · التقويم الهجري"
-                addTool("فتح التقويم", "if(typeof tab==='function')tab('calendar')")
+                addTool("فتح التقويم", "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('calendar')")
                 addTool("المناسبات", "document.getElementById('calendar')?.scrollIntoView({block:'start'})")
             }
             "qibla" -> {
                 title.text = "نور · اتجاه القبلة"
-                addTool("فتح البوصلة", "if(typeof tab==='function')tab('qibla')")
+                addTool("فتح البوصلة", "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('qibla')")
                 addTool("معايرة الاتجاه", "document.getElementById('qibla')?.scrollIntoView({block:'start'})")
             }
             "settings" -> {
                 title.text = "نور · الإعدادات"
                 addTool("حفظ الإعدادات", "document.getElementById('saveSettings')?.click()")
-                addTool("الصلاة", "if(typeof tab==='function')tab('prayer')")
+                addTool("الصلاة", "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('prayer')")
             }
             else -> {
                 title.text = "نور · المساعد الإسلامي"
                 addTool("سؤال جديد", "document.getElementById('chatText')?.focus()")
-                addTool("الخطة", "if(typeof tab==='function')tab('tasks')")
-                addTool("تحليل", "if(typeof tab==='function')tab('behavior')")
+                addTool("الخطة", "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('tasks')")
+                addTool("تحليل", "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('behavior')")
             }
         }
         root.addView(tools)
@@ -3019,7 +3019,7 @@ class FloatingBubbleService : Service() {
             web.loadUrl("file:///android_asset/index.html?noorOverlay=1")
             web.postVisualStateCallback(0L, object : WebView.VisualStateCallback() {
                 override fun onComplete(requestId: Long) {
-                    runOverlayJs("window.__alislahOverlayTarget='$target';if(typeof tab==='function'){tab('$target')}else{document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id==='$target'))}")
+                    runOverlayJs("window.__alislahOverlayTarget='$target';if(window.ALI&&typeof window.ALI.tab==='function'){window.ALI.tab('$target')}else{document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id==='$target'))}")
                     if (target == "assistant" && command != "question") { handler.removeCallbacks(pollReply); handler.postDelayed(pollReply, 700L) }
                     if (command == "question" || command == "followup") { autoListenAfterSpeech = true; speak("ما أكثر شيء يشغل وقتك الآن؟") }
                     selectOverlaySection(command)
@@ -3076,22 +3076,22 @@ class FloatingBubbleService : Service() {
     private fun selectOverlaySection(command: String) {
         val js = when(command) {
             "testcenter" -> "window.ALI?.tab?.('testcenter');"
-            "settings" -> "if(typeof tab==='function')tab('settings');else document.querySelector('[data-tab=\"settings\"]')?.click();"
-            "bubbleCustomize" -> "if(typeof tab==='function')tab('more');setTimeout(function(){document.getElementById('bubbleCustomizationPanel')?.scrollIntoView({block:'start'});},120);"
-            "behavior" -> "if(typeof tab==='function')tab('behavior');else document.querySelector('[data-tab=\"behavior\"]')?.click();"
-            "plan", "miniDashboard" -> "if(typeof tab==='function')tab('tasks');else document.querySelector('[data-tab=\"tasks\"]')?.click();"
-            "family" -> "if(typeof tab==='function')tab('family');else document.querySelector('[data-tab=\"family\"]')?.click();"
-            "prayer" -> "if(typeof tab==='function')tab('prayer');"
-            "adhkar" -> "if(typeof tab==='function')tab('adhkar');"
-            "worship" -> "if(typeof tab==='function')tab('worship');"
-            "calendar" -> "if(typeof tab==='function')tab('calendar');"
-            "qibla" -> "if(typeof tab==='function')tab('qibla');"
-            "habits" -> "if(typeof tab==='function')tab('prayer');"
-            "eye" -> "if(typeof tab==='function')tab('settings');else document.querySelector('[data-tab=\"settings\"]')?.click();setTimeout(()=>document.getElementById('eyeBreakEnabled')?.scrollIntoView({block:'center'}),180);"
-            "voice" -> "if(typeof tab==='function')tab('assistant');else document.querySelector('[data-tab=\"assistant\"]')?.click();setTimeout(()=>document.getElementById('alislahVoiceGender')?.scrollIntoView({block:'center'}),180);"
-            "question", "followup" -> "if(typeof tab==='function')tab('assistant');if(window.__alislahShowFollowupQuestion)window.__alislahShowFollowupQuestion('ما أكثر شيء يشغل وقتك الآن؟');var q=document.getElementById('chatText');if(q)q.focus();"
-            "content" -> "if(typeof tab==='function')tab('content');"
-            else -> "if(typeof tab==='function')tab('bubbleAction');var t=document.getElementById('bubbleActionTitle');var p=document.getElementById('bubbleActionText');if(t)t.textContent='خدمة نور غير معروفة';if(p)p.textContent='لا يوجد مسار مخصص لهذا الاختصار؛ لم يتم فتح صفحة عامة أو إرسال بيانات.';"
+            "settings" -> "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('settings');else document.querySelector('[data-tab=\"settings\"]')?.click();"
+            "bubbleCustomize" -> "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('more');setTimeout(function(){document.getElementById('bubbleCustomizationPanel')?.scrollIntoView({block:'start'});},120);"
+            "behavior" -> "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('behavior');else document.querySelector('[data-tab=\"behavior\"]')?.click();"
+            "plan", "miniDashboard" -> "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('tasks');else document.querySelector('[data-tab=\"tasks\"]')?.click();"
+            "family" -> "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('family');else document.querySelector('[data-tab=\"family\"]')?.click();"
+            "prayer" -> "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('prayer');"
+            "adhkar" -> "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('adhkar');"
+            "worship" -> "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('worship');"
+            "calendar" -> "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('calendar');"
+            "qibla" -> "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('qibla');"
+            "habits" -> "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('prayer');"
+            "eye" -> "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('settings');else document.querySelector('[data-tab=\"settings\"]')?.click();setTimeout(()=>document.getElementById('eyeBreakEnabled')?.scrollIntoView({block:'center'}),180);"
+            "voice" -> "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('assistant');else document.querySelector('[data-tab=\"assistant\"]')?.click();setTimeout(()=>document.getElementById('alislahVoiceGender')?.scrollIntoView({block:'center'}),180);"
+            "question", "followup" -> "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('assistant');if(window.__alislahShowFollowupQuestion)window.__alislahShowFollowupQuestion('ما أكثر شيء يشغل وقتك الآن؟');var q=document.getElementById('chatText');if(q)q.focus();"
+            "content" -> "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('content');"
+            else -> "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('bubbleAction');var t=document.getElementById('bubbleActionTitle');var p=document.getElementById('bubbleActionText');if(t)t.textContent='خدمة نور غير معروفة';if(p)p.textContent='لا يوجد مسار مخصص لهذا الاختصار؛ لم يتم فتح صفحة عامة أو إرسال بيانات.';"
         }
         runOverlayJs(js)
     }
