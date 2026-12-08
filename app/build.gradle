@@ -2,6 +2,13 @@ plugins {
     id 'com.android.application'
     id 'org.jetbrains.kotlin.android'
 }
+
+def noorSigningStore = System.getenv('NOOR_KEYSTORE_PATH')
+def noorSigningPassword = System.getenv('NOOR_KEYSTORE_PASSWORD')
+def noorSigningAlias = System.getenv('NOOR_KEY_ALIAS')
+def noorSigningKeyPassword = System.getenv('NOOR_KEY_PASSWORD')
+def noorSigningReady = [noorSigningStore, noorSigningPassword, noorSigningAlias, noorSigningKeyPassword].every { it != null && !it.trim().isEmpty() }
+
 android {
     namespace = 'dz.alislah.app'
     compileSdk = 34
@@ -12,12 +19,30 @@ android {
         applicationId 'dz.noor.islamic'
         minSdk = 26
         targetSdk = 34
-        versionCode 4
-        versionName '1.1.2'
+        versionCode 5
+        versionName '1.1.3'
+    }
+
+    signingConfigs {
+        if (noorSigningReady) {
+            noorRelease {
+                storeFile file(noorSigningStore)
+                storePassword noorSigningPassword
+                keyAlias noorSigningAlias
+                keyPassword noorSigningKeyPassword
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            if (noorSigningReady) {
+                signingConfig signingConfigs.noorRelease
+            }
+            minifyEnabled false
+        }
     }
 }
-
-
 
 dependencies {
     testImplementation 'junit:junit:4.13.2'
