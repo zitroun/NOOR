@@ -6,8 +6,8 @@
   document.querySelectorAll('.more-card[data-go]').forEach(function(b){b.onclick=function(){A.tab(b.dataset.go)}});
   var os=$('#openSettings');if(os)os.onclick=function(){A.tab('settings')};
   var om=$('#openMore');if(om)om.onclick=function(){A.tab('more')};
-  var bc=$('#openBubbleCustomization');if(bc)bc.onclick=function(){A.tab('more');setTimeout(function(){var p=$('#bubbleCustomizationPanel');if(p)p.scrollIntoView({behavior:'smooth',block:'start'});},80)};
-  ['adhkar','qibla','worship','calendar','content','report','focustimer','assistant','behavior','settings'].forEach(function(id){
+  var bc=$('#openBubbleCustomization');if(bc)bc.onclick=function(){A.tab('bubbleCustomize')};
+  ['adhkar','qibla','worship','calendar','content','report','focustimer','assistant','behavior','settings','bubbleCustomize'].forEach(function(id){
     var v=document.getElementById(id);if(!v)return;
     var b=document.createElement('button');b.type='button';b.className='back-link';b.textContent='‹ المزيد';b.onclick=function(){A.tab('more')};
     v.insertBefore(b,v.firstChild);
