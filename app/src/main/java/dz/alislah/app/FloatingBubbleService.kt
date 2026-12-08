@@ -3016,7 +3016,7 @@ class FloatingBubbleService : Service() {
             savePanelGeometry()
             activeOverlayCommand = command
             val target = overlayTargetFor(command)
-            web.loadUrl("file:///android_asset/index.html")
+            web.loadUrl("file:///android_asset/index.html?noorOverlay=1")
             web.postVisualStateCallback(0L, object : WebView.VisualStateCallback() {
                 override fun onComplete(requestId: Long) {
                     runOverlayJs("window.__alislahOverlayTarget='$target';if(typeof tab==='function'){tab('$target')}else{document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id==='$target'))}")
