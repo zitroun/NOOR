@@ -1289,7 +1289,7 @@ class FloatingBubbleService : Service() {
         private var ringUrgent = false
         init {
             gravity = Gravity.CENTER
-            setTextColor(Color.WHITE)
+            setTextColor(if (iconStyle == 2) Color.rgb(16,130,100) else Color.WHITE)
             textSize = 8.2f
             typeface = Typeface.DEFAULT_BOLD
             setPadding((2*density).toInt(), (2*density).toInt(), (2*density).toInt(), (2*density).toInt())
