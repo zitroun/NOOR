@@ -83,6 +83,7 @@ class FloatingBubbleService : Service() {
     private var quickMenu: View? = null
     private var quickMenuParams: WindowManager.LayoutParams? = null
     private val bubbleIconCache = HashMap<String, Bitmap>()
+    private var activeSideIconStyle = 0
     private var bubbleHint: BubbleHint? = null
     private data class MiniOverlayWindow(
         val id: String,
@@ -1257,18 +1258,28 @@ class FloatingBubbleService : Service() {
     }
 
     /** Load transparent PNG icons for NOOR side bubbles; cache them for low-overhead redraws. */
-    private fun loadBubbleIcon(fileName: String): Bitmap {
+    private fun loadBubbleIcon(fileName: String, tintColor: Int? = null): Bitmap {
         val safeName = fileName.substringAfterLast('/').takeIf { it.matches(Regex("[a-z_]+\\.png")) } ?: "assistant.png"
-        return bubbleIconCache[safeName] ?: run {
+        val cacheKey = safeName + ":" + (tintColor?.toString() ?: "original")
+        return bubbleIconCache[cacheKey] ?: run {
             val decoded = try { assets.open("bubble_icons/$safeName").use { BitmapFactory.decodeStream(it) } } catch (_: Exception) { null }
-            val bitmap = decoded ?: Bitmap.createBitmap(96, 96, Bitmap.Config.ARGB_8888)
-            bubbleIconCache[safeName] = bitmap
+            val source = decoded ?: Bitmap.createBitmap(96, 96, Bitmap.Config.ARGB_8888)
+            val bitmap = if (tintColor == null) source else {
+                val output = Bitmap.createBitmap(source.width, source.height, Bitmap.Config.ARGB_8888)
+                val canvas = android.graphics.Canvas(output)
+                val paint = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply {
+                    colorFilter = android.graphics.PorterDuffColorFilter(tintColor, android.graphics.PorterDuff.Mode.SRC_IN)
+                }
+                canvas.drawBitmap(source, 0f, 0f, paint)
+                output
+            }
+            bubbleIconCache[cacheKey] = bitmap
             bitmap
         }
     }
 
     /** Live prayer timer and shrinking ring inside the prayer orbit bubble. */
-    private inner class PrayerOrbitBubbleView(context: android.content.Context) : TextView(context) {
+    private inner class PrayerOrbitBubbleView(context: android.content.Context, iconStyle: Int = 0) : TextView(context) {
         private val density = resources.displayMetrics.density
         private val ringPaint = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply {
             style = android.graphics.Paint.Style.STROKE
@@ -1283,7 +1294,8 @@ class FloatingBubbleService : Service() {
             typeface = Typeface.DEFAULT_BOLD
             setPadding((2*density).toInt(), (2*density).toInt(), (2*density).toInt(), (2*density).toInt())
             setLineSpacing(0f, 0.92f)
-            val icon = Bitmap.createScaledBitmap(loadBubbleIcon("prayer.png"), (22*density).toInt(), (22*density).toInt(), true)
+            val prayerTint = when (iconStyle) { 1 -> Color.WHITE; 2 -> Color.rgb(16,130,100); else -> null }
+            val icon = Bitmap.createScaledBitmap(loadBubbleIcon("prayer.png", prayerTint), (22*density).toInt(), (22*density).toInt(), true)
             setCompoundDrawablesWithIntrinsicBounds(null, BitmapDrawable(resources, icon), null, null)
             compoundDrawablePadding = (1*density).toInt()
         }
@@ -1369,9 +1381,10 @@ class FloatingBubbleService : Service() {
         val order = BubbleOrbitRules.order(baseActions.map { it.command }, usage, prayerSoon)
         val actions = baseActions.sortedBy { order.indexOf(it.command).let { index -> if (index < 0) Int.MAX_VALUE else index } }
         val buttons = mutableListOf<View>()
+        activeSideIconStyle = prefs().getInt("bubbleSideIconStyle", 0).coerceIn(0, 2)
         actions.forEach { a ->
             val b: View = if (a.command == "prayer") {
-                PrayerOrbitBubbleView(this).apply {
+                PrayerOrbitBubbleView(this, activeSideIconStyle).apply {
                     prayerOrbitBubbleView = this
                     val next = Snapshot.nextPrayer(this@FloatingBubbleService)
                     updateCountdown(next?.first, next?.second, System.currentTimeMillis())
@@ -1381,7 +1394,7 @@ class FloatingBubbleService : Service() {
                     scaleType = ImageView.ScaleType.FIT_CENTER
                     val inset = (12*d).toInt()
                     setPadding(inset, inset, inset, inset)
-                    setImageBitmap(loadBubbleIcon(a.iconFile))
+                    setImageBitmap(loadBubbleIcon(a.iconFile, when (activeSideIconStyle) { 1 -> Color.WHITE; 2 -> a.color; else -> null }))
                 }
             }
             b.contentDescription = a.label
@@ -1389,8 +1402,8 @@ class FloatingBubbleService : Service() {
             b.isFocusable = true
             val circle = android.graphics.drawable.GradientDrawable().apply {
                 shape = android.graphics.drawable.GradientDrawable.OVAL
-                setColor(a.color)
-                setStroke((2*d).toInt().coerceAtLeast(1), Color.WHITE)
+                setColor(if (activeSideIconStyle == 2) Color.WHITE else a.color)
+                setStroke((if (activeSideIconStyle == 2) 2.5f else 2f).times(d).toInt().coerceAtLeast(1), if (activeSideIconStyle == 2) a.color else Color.WHITE)
             }
             val mask = android.graphics.drawable.GradientDrawable().apply {
                 shape = android.graphics.drawable.GradientDrawable.OVAL
