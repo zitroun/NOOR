@@ -2842,7 +2842,7 @@ class FloatingBubbleService : Service() {
                 (root?.getChildAt(0) as? LinearLayout)?.let { bar ->
                     (bar.getChildAt(0) as? TextView)?.text = overlayTitleFor(command)
                 }
-                // The ribbon belongs to the previous panel; hide it rather than show stale actions.
+                // Rebuild the action ribbon so its buttons always match the selected bubble.
                 root?.let { panel ->
                     if (panel.childCount > 1) panel.removeViewAt(1)
                     panel.addView(createOverlayTools(command, resources.displayMetrics.density,
