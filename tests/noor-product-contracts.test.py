@@ -10,9 +10,12 @@ gradle=(ROOT/'app/build.gradle').read_text(encoding='utf-8')
 router=(ROOT/'app/src/main/java/dz/alislah/app/OfflineCommandRouter.kt').read_text(encoding='utf-8')
 reminders=(ROOT/'app/src/main/java/dz/alislah/app/ReminderStore.kt').read_text(encoding='utf-8')
 adhkar=(ROOT/'app/src/main/assets/js/adhkar.js').read_text(encoding='utf-8')
+quran=(ROOT/'app/src/main/assets/js/quran-reader.js').read_text(encoding='utf-8')
 worship=(ROOT/'app/src/main/assets/js/worship.js').read_text(encoding='utf-8')
 ET.fromstring(manifest)
 checks={
+ 'offline Hafs and Warsh Quran downloads and reading':'quran-reader.js' in html and 'id="quranReader"' in html and 'hafsData_v18.json' in quran and 'warshData_v10.json' in quran and 'hafs.18.woff2' in quran and 'warsh.10.woff2' in quran and 'indexedDB' in quran and 'noor_quran_bookmarks_v1' in quran and 'speakDisplayedAyah' in quran and 'KFGQPC' in quran,
+
  'Islamic PNG bubble artwork':'assets.open("bubble_icons/$safeName")' in bubble and all((ROOT/'app/src/main/assets/bubble_icons'/x).is_file() for x in ['prayer.png','adhkar.png','quran.png','calendar.png','qibla.png','assistant.png','events.png','settings.png','close.png']),
  'scalable 56dp side bubbles':'val item = (56 * d * bubbleScale()).toInt()' in bubble and 'ImageView(this)' in bubble,
  'Islamic quick center searchable and local':'noor-center.js' in html and 'noorCenterSearch' in html and 'noorCenter' in (ROOT/'app/src/main/assets/js/noor-center.js').read_text(encoding='utf-8'),
@@ -43,7 +46,7 @@ checks={
  'deprecated file-origin WebView switches removed':'allowFileAccessFromFileURLs' not in main+bubble and 'allowUniversalAccessFromFileURLs' not in main+bubble,
  'assistant endpoint is validated before storage':'AssistantRules.sanitizeEndpoint(url)' in main and 'AssistantRules.isAllowedEndpoint(clean)' in main,
  'Android cleartext traffic disabled':'android:usesCleartextTraffic="false"' in manifest,
- 'version bumped independently':"versionCode 10" in gradle and "versionName '1.1.8'" in gradle,
+ 'version bumped independently':"versionCode 11" in gradle and "versionName '1.1.9'" in gradle,
  'nine side icon themes with three new vector icon packs':'bubbleSideIconStyle' in main and 'setBubbleSideIconStyle' in main and 'coerceIn(0, 8)' in main and all(x in html for x in ['الطابع الإسلامي','الطبيعة الهادئة','الوضع الليلي','الخطوط الملكية','الأيقونات العصرية','الزجاج الملوّن']) and 'NoorSideIconDrawable' in bubble and all(x in bubble for x in ['"prayer"','"adhkar"','"quran"','"calendar"','"qibla"','"assistant"','"events"','"settings"']) and 'activeSideIconStyle' in bubble,
  'stable NOOR release signing reads only environment secrets':all(x in gradle for x in ["NOOR_KEYSTORE_PATH","NOOR_KEYSTORE_PASSWORD","NOOR_KEY_ALIAS","NOOR_KEY_PASSWORD","signingConfigs.noorRelease"]),
  'independent Android package':"applicationId 'dz.noor.islamic'" in gradle,
