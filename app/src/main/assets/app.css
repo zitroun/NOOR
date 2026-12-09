@@ -359,3 +359,22 @@ body[data-alislah-context=late] #dashboardTop3{outline:1px solid color-mix(in sr
 #regularityMap .rg-cell.l1{background:#d6eee4;border-color:#b6ddcc}
 #regularityMap .rg-cell.l2{background:#82c9a9;border-color:#66b68f;color:#103c2b}
 #regularityMap .rg-cell.l3{background:#176b5b;border-color:#176b5b;color:#fff}
+
+
+/* NOOR offline Quran reader */
+#quranReader .quran-editions{display:grid;gap:10px}
+#quranReader .quran-edition{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:15px;background:var(--soft-2)}
+#quranReader .quran-edition small{display:block;color:var(--muted);margin:4px 0}
+#quranReader .quran-progress{grid-column:1/-1;font-size:.82rem;color:var(--muted);padding:6px 8px;border-radius:8px;background:linear-gradient(90deg,var(--soft) var(--quran-progress,0%),transparent 0)}
+#quranReader .qdl-done{background:var(--soft);color:var(--brand)}
+#quranReader .quran-page{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:12px;margin-top:12px;box-shadow:var(--shadow-sm)}
+#quranReader .quran-page-head,#quranReader .quran-page-foot{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:.8rem;padding:6px 2px}
+#quranReader .quran-page-text{line-height:2.25;text-align:justify;text-align-last:center;direction:rtl;white-space:normal;padding:16px 5px;overflow-wrap:anywhere}
+#quranReader .quran-verse{cursor:pointer;border-radius:5px}
+#quranReader .quran-verse.selected{background:var(--gold-soft);color:var(--ink)}
+#quranReader .quran-search-results{display:grid;gap:5px;max-height:260px;overflow:auto}
+#quranReader .quran-search-result{display:grid;gap:4px;text-align:right;border:1px solid var(--line);border-radius:10px;padding:9px;background:var(--soft-2);color:var(--ink)}
+#quranReader.quran-dark .quran-page{background:#101b18;color:#f3f4e9;border-color:#38574d}
+#quranReader.quran-dark .quran-verse.selected{background:#354b3f;color:#fff}
+#quranReader .fld{min-width:0}
+@media(max-width:380px){#quranReader .quran-edition{grid-template-columns:1fr}#quranReader .quran-edition .btn{width:100%}}
