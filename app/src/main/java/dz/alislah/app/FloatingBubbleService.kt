@@ -1381,8 +1381,32 @@ class FloatingBubbleService : Service() {
         val order = BubbleOrbitRules.order(baseActions.map { it.command }, usage, prayerSoon)
         val actions = baseActions.sortedBy { order.indexOf(it.command).let { index -> if (index < 0) Int.MAX_VALUE else index } }
         val buttons = mutableListOf<View>()
-        activeSideIconStyle = prefs().getInt("bubbleSideIconStyle", 0).coerceIn(0, 2)
+        activeSideIconStyle = prefs().getInt("bubbleSideIconStyle", 0).coerceIn(0, 5)
         actions.forEach { a ->
+            val themeIconTint = when (activeSideIconStyle) {
+                1 -> Color.rgb(245, 211, 117)       // Islamic emerald + gold
+                2 -> Color.rgb(35, 132, 82)         // calm nature
+                3 -> Color.rgb(116, 226, 255)       // night neon
+                4 -> Color.WHITE                    // vivid gradient
+                5 -> Color.rgb(246, 199, 91)        // luxury gold
+                else -> null
+            }
+            val themeFill = when (activeSideIconStyle) {
+                1 -> Color.rgb(7, 83, 61)
+                2 -> Color.rgb(232, 248, 237)
+                3 -> Color.rgb(13, 24, 54)
+                4 -> Color.rgb(112, 57, 211)
+                5 -> Color.rgb(24, 20, 12)
+                else -> a.color
+            }
+            val themeStroke = when (activeSideIconStyle) {
+                1 -> Color.rgb(239, 197, 92)
+                2 -> Color.rgb(117, 190, 137)
+                3 -> Color.rgb(64, 205, 255)
+                4 -> Color.rgb(255, 255, 255)
+                5 -> Color.rgb(225, 177, 67)
+                else -> Color.WHITE
+            }
             val b: View = if (a.command == "prayer") {
                 PrayerOrbitBubbleView(this, activeSideIconStyle).apply {
                     prayerOrbitBubbleView = this
@@ -1392,18 +1416,22 @@ class FloatingBubbleService : Service() {
             } else {
                 ImageView(this).apply {
                     scaleType = ImageView.ScaleType.FIT_CENTER
-                    val inset = (12*d).toInt()
-                    setPadding(inset, inset, inset, inset)
-                    setImageBitmap(loadBubbleIcon(a.iconFile, when (activeSideIconStyle) { 1 -> Color.WHITE; 2 -> a.color; else -> null }))
+                    val inset = (if (activeSideIconStyle == 2) 13 else 11)*d
+                    setPadding(inset.toInt(), inset.toInt(), inset.toInt(), inset.toInt())
+                    setImageBitmap(loadBubbleIcon(a.iconFile, themeIconTint))
                 }
             }
             b.contentDescription = a.label
             b.isClickable = true
             b.isFocusable = true
             val circle = android.graphics.drawable.GradientDrawable().apply {
-                shape = android.graphics.drawable.GradientDrawable.OVAL
-                setColor(if (activeSideIconStyle == 2) Color.WHITE else a.color)
-                setStroke((if (activeSideIconStyle == 2) 2.5f else 2f).times(d).toInt().coerceAtLeast(1), if (activeSideIconStyle == 2) a.color else Color.WHITE)
+                shape = if (activeSideIconStyle == 4) android.graphics.drawable.GradientDrawable.RECTANGLE else android.graphics.drawable.GradientDrawable.OVAL
+                cornerRadius = if (activeSideIconStyle == 4) 24*d else 0f
+                if (activeSideIconStyle == 4) {
+                    orientation = android.graphics.drawable.GradientDrawable.Orientation.TL_BR
+                    colors = intArrayOf(Color.rgb(255, 92, 151), Color.rgb(105, 76, 235), Color.rgb(24, 190, 190))
+                } else setColor(themeFill)
+                setStroke((if (activeSideIconStyle == 1 || activeSideIconStyle == 5) 3f else 2f).times(d).toInt().coerceAtLeast(1), themeStroke)
             }
             val mask = android.graphics.drawable.GradientDrawable().apply {
                 shape = android.graphics.drawable.GradientDrawable.OVAL
