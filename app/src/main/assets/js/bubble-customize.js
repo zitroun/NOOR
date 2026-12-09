@@ -28,6 +28,7 @@
     var extra = readJson('getBubbleExtrasJson');
     var behavior = readJson('getBubbleBehaviorJson');
     if ($('bubbleMainColor')) $('bubbleMainColor').value = /^#[0-9a-f]{6}$/i.test(extra.mainBubbleColor || '') ? extra.mainBubbleColor : DEFAULT_COLOR;
+    if ($('bubbleSideIconStyle')) $('bubbleSideIconStyle').value = String(Number(extra.sideIconStyle) || 0);
     if ($('bubbleScale')) $('bubbleScale').value = Number(extra.scalePercent) || 100;
     if ($('bubbleAlpha')) $('bubbleAlpha').value = Number(extra.alphaPercent) || 100;
     if ($('bubbleFree')) $('bubbleFree').checked = !!extra.freeMove;
@@ -50,6 +51,7 @@
   function save() {
     if (!bridge) { status('تعذر الاتصال بإعدادات Android. افتحي الصفحة من تطبيق نور.', false); return; }
     call('setMainBubbleColor', $('bubbleMainColor') ? $('bubbleMainColor').value : DEFAULT_COLOR);
+    call('setBubbleSideIconStyle', Number($('bubbleSideIconStyle') ? $('bubbleSideIconStyle').value : 0));
     call('setBubbleAppearance',
       Number($('bubbleScale') && $('bubbleScale').value) || 100,
       Number($('bubbleAlpha') && $('bubbleAlpha').value) || 100,
