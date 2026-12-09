@@ -231,7 +231,7 @@
   <div class="more-grid">
   <button class="more-card" data-go="prayer" type="button"><span class="mi">🕌</span><b>الصلاة والأذان</b><small>المواقيت والتنبيهات</small></button>
   <button class="more-card" data-go="adhkar" type="button"><span class="mi">🤲</span><b>الأذكار</b><small>الصباح والمساء والنوم</small></button>
-  <button class="more-card" data-go="worship" type="button"><span class="mi">📖</span><b>القرآن والورد</b><small>متابعة القراءة والختمة</small></button>
+  <button class="more-card" data-go="quran" type="button"><span class="mi">📖</span><b>المصحف الشريف</b><small>حفص وورش · قراءة دون إنترنت</small></button><button class="more-card" data-go="worship" type="button"><span class="mi">🌙</span><b>الورد والختمة</b><small>متابعة الصفحات وقضاء الصيام</small></button>
   <button class="more-card" data-go="calendar" type="button"><span class="mi">🌙</span><b>التقويم الهجري</b><small>المناسبات والأيام المباركة</small></button>
   <button class="more-card" data-go="qibla" type="button"><span class="mi">🧭</span><b>اتجاه القبلة</b><small>بوصلة الهاتف</small></button>
   <button class="more-card" data-go="zakat" type="button"><span class="mi">⚖️</span><b>الزكاة والفطرة</b><small>حساب تقديري محلي مع اختيار النصاب</small></button>
@@ -270,6 +270,7 @@
   <div class="panel dashboard-secondary"><h3>🌙 ملخص قبل النوم</h3><div id="dashboardEveningSummary" class="muted">يمكنك إنشاء ملخص محلي عن إنجاز اليوم.</div><button class="btn soft" id="dashboardMakeSummary" type="button" style="margin-top:8px">إنشاء ملخص اليوم</button></div>
   <div class="panel dashboard-secondary" id="dashboardActivityPanel"><h3>🧾 سجل النشاط</h3><div id="dashboardActivity" class="list"></div></div>
 </section>
+<section class="view" id="quran"><div id="quranReader"></div></section>
 <section class="view" id="adhkar"></section>
 <section class="view" id="qibla"></section>
 <section class="view" id="worship"></section>
@@ -377,6 +378,7 @@
 <script src="js/adhkar.js"></script>
 <script src="js/qibla.js"></script>
 <script src="js/worship.js"></script>
+<script src="js/quran-reader.js"></script>
 <script src="js/report.js"></script>
 <script src="js/focus.js"></script>
 <script src="js/tools.js"></script>
