@@ -1289,12 +1289,19 @@ class FloatingBubbleService : Service() {
         private var ringUrgent = false
         init {
             gravity = Gravity.CENTER
-            setTextColor(if (iconStyle == 2) Color.rgb(16,130,100) else Color.WHITE)
+            val prayerTint = when (iconStyle) {
+                1 -> Color.rgb(245, 211, 117)
+                2 -> Color.rgb(35, 132, 82)
+                3 -> Color.rgb(116, 226, 255)
+                4 -> Color.WHITE
+                5 -> Color.rgb(246, 199, 91)
+                else -> null
+            }
+            setTextColor(if (iconStyle == 2) Color.rgb(16, 100, 58) else if (iconStyle == 3 || iconStyle == 5) prayerTint ?: Color.WHITE else Color.WHITE)
             textSize = 8.2f
             typeface = Typeface.DEFAULT_BOLD
             setPadding((2*density).toInt(), (2*density).toInt(), (2*density).toInt(), (2*density).toInt())
             setLineSpacing(0f, 0.92f)
-            val prayerTint = when (iconStyle) { 1 -> Color.WHITE; 2 -> Color.rgb(16,130,100); else -> null }
             val icon = Bitmap.createScaledBitmap(loadBubbleIcon("prayer.png", prayerTint), (22*density).toInt(), (22*density).toInt(), true)
             setCompoundDrawablesWithIntrinsicBounds(null, BitmapDrawable(resources, icon), null, null)
             compoundDrawablePadding = (1*density).toInt()
