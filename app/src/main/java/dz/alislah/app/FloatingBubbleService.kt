@@ -1257,6 +1257,39 @@ class FloatingBubbleService : Service() {
         quickAskRecognizer = null
     }
 
+private class NoorSideIconDrawable(private val command: String, private val pack: Int) : android.graphics.drawable.Drawable() {
+    private val p = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply { style = android.graphics.Paint.Style.STROKE; strokeCap = android.graphics.Paint.Cap.ROUND; strokeJoin = android.graphics.Paint.Join.ROUND }
+    private val a = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply { style = android.graphics.Paint.Style.FILL }
+    override fun getIntrinsicWidth() = 72
+    override fun getIntrinsicHeight() = 72
+    override fun setAlpha(alpha: Int) { p.alpha = alpha; a.alpha = alpha }
+    override fun setColorFilter(filter: android.graphics.ColorFilter?) { p.colorFilter = filter; a.colorFilter = filter }
+    @Deprecated("Deprecated in Android") override fun getOpacity() = android.graphics.PixelFormat.TRANSLUCENT
+    override fun draw(c: android.graphics.Canvas) {
+        val b = bounds; val save = c.save(); c.translate(b.left.toFloat(), b.top.toFloat()); c.scale(b.width()/100f, b.height()/100f)
+        p.color = if (pack == 6) android.graphics.Color.WHITE else android.graphics.Color.rgb(28,47,69)
+        p.strokeWidth = if (pack == 7) 11f else 6f
+        a.color = if (pack == 6) android.graphics.Color.rgb(255,211,112) else android.graphics.Color.rgb(255,178,74)
+        if (pack == 8) { c.drawCircle(50f,50f,44f,a); p.color = android.graphics.Color.rgb(28,47,69) }
+        fun line(x:Float,y:Float,x2:Float,y2:Float) { c.drawLine(x,y,x2,y2,p) }
+        fun circle(x:Float,y:Float,r:Float,paint:android.graphics.Paint=p) { c.drawCircle(x,y,r,paint) }
+        fun poly(vararg v:Float) { val q=android.graphics.Path(); q.moveTo(v[0],v[1]); var i=2; while(i+1<v.size){q.lineTo(v[i],v[i+1]);i+=2}; c.drawPath(q,p) }
+        when(command) {
+            "prayer" -> { poly(17f,80f,17f,48f,50f,20f,83f,48f,83f,80f); line(10f,84f,90f,84f); circle(50f,13f,5f,a) }
+            "adhkar" -> { listOf(50f to 16f,68f to 24f,79f to 43f,74f to 63f,57f to 78f,37f to 76f,21f to 60f,22f to 40f,34f to 24f).forEach { circle(it.first,it.second,5f) }; line(50f,10f,50f,5f) }
+            "quran","worship" -> { poly(12f,27f,42f,20f,50f,29f,58f,20f,88f,27f,88f,79f,58f,71f,50f,80f,42f,71f,12f,79f,12f,27f); line(50f,29f,50f,80f); line(22f,41f,40f,37f); line(60f,37f,78f,41f) }
+            "calendar" -> { poly(17f,25f,83f,25f,83f,82f,17f,82f,17f,25f); line(17f,42f,83f,42f); line(34f,14f,34f,31f); line(66f,14f,66f,31f); circle(35f,57f,4f,a); circle(51f,57f,4f,a); circle(67f,57f,4f,a) }
+            "qibla" -> { circle(50f,50f,37f); poly(50f,10f,62f,52f,50f,43f,38f,52f,50f,10f); circle(50f,55f,5f,a) }
+            "assistant","ask" -> { poly(50f,8f,59f,39f,90f,50f,59f,61f,50f,92f,41f,61f,10f,50f,41f,39f,50f,8f); circle(79f,19f,4f,a); circle(21f,79f,3f,a) }
+            "events" -> { poly(20f,69f,28f,59f,28f,43f,36f,28f,50f,22f,64f,28f,72f,43f,72f,59f,80f,69f,20f,69f); circle(50f,80f,6f,a); line(42f,14f,58f,14f) }
+            "settings" -> { circle(50f,50f,29f); circle(50f,50f,10f,a); for(i in 0..7){val r=Math.PI*i/4;line((50+35*kotlin.math.cos(r)).toFloat(),(50+35*kotlin.math.sin(r)).toFloat(),(50+43*kotlin.math.cos(r)).toFloat(),(50+43*kotlin.math.sin(r)).toFloat())} }
+            else -> { circle(50f,50f,30f); poly(32f,50f,45f,64f,70f,36f) }
+        }
+        if(pack==8){a.color=android.graphics.Color.rgb(255,178,74);circle(82f,18f,6f,a)}
+        c.restoreToCount(save)
+    }
+}
+
     /** Load transparent PNG icons for NOOR side bubbles; cache them for low-overhead redraws. */
     private fun loadBubbleIcon(fileName: String, tintColor: Int? = null): Bitmap {
         val safeName = fileName.substringAfterLast('/').takeIf { it.matches(Regex("[a-z_]+\\.png")) } ?: "assistant.png"
