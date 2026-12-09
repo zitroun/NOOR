@@ -1335,8 +1335,10 @@ private class NoorSideIconDrawable(private val command: String, private val pack
             typeface = Typeface.DEFAULT_BOLD
             setPadding((2*density).toInt(), (2*density).toInt(), (2*density).toInt(), (2*density).toInt())
             setLineSpacing(0f, 0.92f)
-            val icon = Bitmap.createScaledBitmap(loadBubbleIcon("prayer.png", prayerTint), (22*density).toInt(), (22*density).toInt(), true)
-            setCompoundDrawablesWithIntrinsicBounds(null, BitmapDrawable(resources, icon), null, null)
+            val prayerDrawable: android.graphics.drawable.Drawable = if (iconStyle >= 6) NoorSideIconDrawable("prayer", iconStyle)
+                else BitmapDrawable(resources, Bitmap.createScaledBitmap(loadBubbleIcon("prayer.png", prayerTint), (22*density).toInt(), (22*density).toInt(), true))
+            prayerDrawable.setBounds(0, 0, (22*density).toInt(), (22*density).toInt())
+            setCompoundDrawables(null, prayerDrawable, null, null)
             compoundDrawablePadding = (1*density).toInt()
         }
         fun updateCountdown(prayerName: String?, atMs: Long?, nowMs: Long) {
@@ -1421,7 +1423,7 @@ private class NoorSideIconDrawable(private val command: String, private val pack
         val order = BubbleOrbitRules.order(baseActions.map { it.command }, usage, prayerSoon)
         val actions = baseActions.sortedBy { order.indexOf(it.command).let { index -> if (index < 0) Int.MAX_VALUE else index } }
         val buttons = mutableListOf<View>()
-        activeSideIconStyle = prefs().getInt("bubbleSideIconStyle", 0).coerceIn(0, 5)
+        activeSideIconStyle = prefs().getInt("bubbleSideIconStyle", 0).coerceIn(0, 8)
         actions.forEach { a ->
             val themeIconTint = when (activeSideIconStyle) {
                 1 -> Color.rgb(245, 211, 117)       // Islamic emerald + gold
@@ -1429,6 +1431,9 @@ private class NoorSideIconDrawable(private val command: String, private val pack
                 3 -> Color.rgb(116, 226, 255)       // night neon
                 4 -> Color.WHITE                    // vivid gradient
                 5 -> Color.rgb(246, 199, 91)        // luxury gold
+                6 -> Color.WHITE
+                7 -> Color.rgb(16, 76, 88)
+                8 -> Color.rgb(28, 47, 69)
                 else -> null
             }
             val themeFill = when (activeSideIconStyle) {
@@ -1437,6 +1442,9 @@ private class NoorSideIconDrawable(private val command: String, private val pack
                 3 -> Color.rgb(13, 24, 54)
                 4 -> Color.rgb(112, 57, 211)
                 5 -> Color.rgb(24, 20, 12)
+                6 -> Color.rgb(28, 35, 61)
+                7 -> Color.rgb(235, 248, 245)
+                8 -> Color.rgb(255, 245, 224)
                 else -> a.color
             }
             val themeStroke = when (activeSideIconStyle) {
@@ -1445,6 +1453,9 @@ private class NoorSideIconDrawable(private val command: String, private val pack
                 3 -> Color.rgb(64, 205, 255)
                 4 -> Color.rgb(255, 255, 255)
                 5 -> Color.rgb(225, 177, 67)
+                6 -> Color.rgb(255, 211, 112)
+                7 -> Color.rgb(19, 153, 126)
+                8 -> Color.rgb(255, 178, 74)
                 else -> Color.WHITE
             }
             val b: View = if (a.command == "prayer") {
@@ -1458,7 +1469,10 @@ private class NoorSideIconDrawable(private val command: String, private val pack
                     scaleType = ImageView.ScaleType.FIT_CENTER
                     val inset = (if (activeSideIconStyle == 2) 13 else 11)*d
                     setPadding(inset.toInt(), inset.toInt(), inset.toInt(), inset.toInt())
-                    setImageBitmap(loadBubbleIcon(a.iconFile, themeIconTint))
+                    if (activeSideIconStyle >= 6) {
+                        val key = a.iconFile.substringAfterLast('/').substringBeforeLast('.')
+                        setImageDrawable(NoorSideIconDrawable(key, activeSideIconStyle))
+                    } else setImageBitmap(loadBubbleIcon(a.iconFile, themeIconTint))
                 }
             }
             b.contentDescription = a.label
