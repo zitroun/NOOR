@@ -2760,6 +2760,73 @@ class FloatingBubbleService : Service() {
         handler.postDelayed({ present(0) }, 450L)
     }
 
+    private fun createOverlayTools(command: String, density: Float, title: TextView): LinearLayout {
+            val tools = LinearLayout(this).apply {
+                orientation = LinearLayout.HORIZONTAL
+                gravity = Gravity.CENTER_VERTICAL
+                setPadding((7*density).toInt(), (6*density).toInt(), (7*density).toInt(), (6*density).toInt())
+                setBackgroundColor(Color.rgb(231, 242, 237))
+            }
+            fun addTool(label: String, js: String) {
+                val button = TextView(this).apply {
+                    text = label
+                    textSize = 12f
+                    gravity = Gravity.CENTER
+                    setTextColor(Color.rgb(20, 91, 76))
+                    setPadding((8*density).toInt(), (8*density).toInt(), (8*density).toInt(), (8*density).toInt())
+                    background = android.graphics.drawable.GradientDrawable().apply {
+                        setColor(Color.WHITE); cornerRadius = 11*density
+                        setStroke((1*density).toInt(), Color.rgb(195, 219, 208))
+                    }
+                    setOnClickListener { runOverlayJs(js) }
+                }
+                tools.addView(button, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f).apply {
+                    marginStart = (3*density).toInt(); marginEnd = (3*density).toInt()
+                })
+            }
+            when (command) {
+                "prayer" -> {
+                    title.text = "نور · الصلاة والأذان"
+                    addTool("مواقيت الصلاة", "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('prayer')")
+                    addTool("اختبار الأذان", "document.getElementById('prayerAdhanTest')?.click()")
+                    addTool("إعدادات الصلاة", "var d=document.getElementById('prayerLocPanel');if(d){d.open=true;d.scrollIntoView({block:'center',behavior:'smooth'})}")
+                }
+                "adhkar" -> {
+                    title.text = "نور · الأذكار"
+                    addTool("أذكار الصباح", "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('adhkar');document.querySelector('#adhTabs button[data-k=morning]')?.click()")
+                    addTool("أذكار المساء", "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('adhkar');document.querySelector('#adhTabs button[data-k=evening]')?.click()")
+                    addTool("أذكار النوم", "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('adhkar');document.querySelector('#adhTabs button[data-k=sleep]')?.click()")
+                }
+                "worship" -> {
+                    title.text = "نور · القرآن والورد"
+                    addTool("فتح القرآن والورد", "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('worship')")
+                    addTool("متابعة الورد", "document.getElementById('worship')?.scrollIntoView({block:'start'})")
+                }
+                "calendar" -> {
+                    title.text = "نور · التقويم الهجري"
+                    addTool("فتح التقويم", "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('calendar')")
+                    addTool("المناسبات", "document.getElementById('calendar')?.scrollIntoView({block:'start'})")
+                }
+                "qibla" -> {
+                    title.text = "نور · اتجاه القبلة"
+                    addTool("فتح البوصلة", "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('qibla')")
+                    addTool("معايرة الاتجاه", "document.getElementById('qstate')?.scrollIntoView({block:'center',behavior:'smooth'})")
+                }
+                "settings" -> {
+                    title.text = "نور · الإعدادات"
+                    addTool("حفظ الإعدادات", "document.getElementById('saveSettings')?.click()")
+                    addTool("الصلاة", "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('prayer')")
+                }
+                else -> {
+                    title.text = "نور · المساعد الإسلامي"
+                    addTool("سؤال جديد", "document.getElementById('chatText')?.focus()")
+                    addTool("الصلاة", "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('prayer')")
+                    addTool("زادك اليوم", "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('content')")
+                }
+            }
+            return tools
+    }
+
     private fun showAssistantOverlay(command: String = "ask") {
         hideQuickMenu()
         if (command == "ask" || command == "plan") setBubbleState("waiting")
@@ -2776,7 +2843,11 @@ class FloatingBubbleService : Service() {
                     (bar.getChildAt(0) as? TextView)?.text = overlayTitleFor(command)
                 }
                 // The ribbon belongs to the previous panel; hide it rather than show stale actions.
-                root?.getChildAt(1)?.visibility = View.GONE
+                root?.let { panel ->
+                    if (panel.childCount > 1) panel.removeViewAt(1)
+                    panel.addView(createOverlayTools(command, resources.displayMetrics.density,
+                        (panel.getChildAt(0) as? LinearLayout)?.getChildAt(0) as? TextView ?: TextView(this)), 1)
+                }
                 val target = overlayTargetFor(command)
                 runOverlayJs("window.__alislahOverlayTarget='$target';if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('$target');else document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id==='$target'));if('$command'==='bubbleCustomize')setTimeout(function(){document.getElementById('bubbleCustomizationPanel')?.scrollIntoView({block:'start'});},160)")
                 handler.removeCallbacks(pollReply)
@@ -2868,70 +2939,7 @@ class FloatingBubbleService : Service() {
         }
         bar.addView(title); bar.addView(microphone); bar.addView(pin); bar.addView(close); root.addView(bar)
         // A distinct tool ribbon belongs to the selected side bubble; the circular bubble layout remains unchanged.
-        val tools = LinearLayout(this).apply {
-            orientation = LinearLayout.HORIZONTAL
-            gravity = Gravity.CENTER_VERTICAL
-            setPadding((7*density).toInt(), (6*density).toInt(), (7*density).toInt(), (6*density).toInt())
-            setBackgroundColor(Color.rgb(231, 242, 237))
-        }
-        fun addTool(label: String, js: String) {
-            val button = TextView(this).apply {
-                text = label
-                textSize = 12f
-                gravity = Gravity.CENTER
-                setTextColor(Color.rgb(20, 91, 76))
-                setPadding((8*density).toInt(), (8*density).toInt(), (8*density).toInt(), (8*density).toInt())
-                background = android.graphics.drawable.GradientDrawable().apply {
-                    setColor(Color.WHITE); cornerRadius = 11*density
-                    setStroke((1*density).toInt(), Color.rgb(195, 219, 208))
-                }
-                setOnClickListener { runOverlayJs(js) }
-            }
-            tools.addView(button, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f).apply {
-                marginStart = (3*density).toInt(); marginEnd = (3*density).toInt()
-            })
-        }
-        when (command) {
-            "prayer" -> {
-                title.text = "نور · الصلاة والأذان"
-                addTool("مواقيت الصلاة", "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('prayer')")
-                addTool("اختبار الأذان", "document.getElementById('prayerAdhanTest')?.click()")
-                addTool("إعدادات الصلاة", "document.getElementById('prayerLocPanel')?.scrollIntoView({block:'center'})")
-            }
-            "adhkar" -> {
-                title.text = "نور · الأذكار"
-                addTool("أذكار الصباح", "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('adhkar');document.querySelector('[data-adhkar=morning]')?.click()")
-                addTool("أذكار المساء", "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('adhkar');document.querySelector('[data-adhkar=evening]')?.click()")
-                addTool("أذكار النوم", "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('adhkar');document.querySelector('[data-adhkar=sleep]')?.click()")
-            }
-            "worship" -> {
-                title.text = "نور · القرآن والورد"
-                addTool("فتح القرآن والورد", "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('worship')")
-                addTool("متابعة الورد", "document.getElementById('worship')?.scrollIntoView({block:'start'})")
-            }
-            "calendar" -> {
-                title.text = "نور · التقويم الهجري"
-                addTool("فتح التقويم", "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('calendar')")
-                addTool("المناسبات", "document.getElementById('calendar')?.scrollIntoView({block:'start'})")
-            }
-            "qibla" -> {
-                title.text = "نور · اتجاه القبلة"
-                addTool("فتح البوصلة", "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('qibla')")
-                addTool("معايرة الاتجاه", "document.getElementById('qibla')?.scrollIntoView({block:'start'})")
-            }
-            "settings" -> {
-                title.text = "نور · الإعدادات"
-                addTool("حفظ الإعدادات", "document.getElementById('saveSettings')?.click()")
-                addTool("الصلاة", "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('prayer')")
-            }
-            else -> {
-                title.text = "نور · المساعد الإسلامي"
-                addTool("سؤال جديد", "document.getElementById('chatText')?.focus()")
-                addTool("الصلاة", "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('prayer')")
-                addTool("زادك اليوم", "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('content')")
-            }
-        }
-        root.addView(tools)
+        root.addView(createOverlayTools(command, density, title))
         overlayPageReady = false
         pendingOverlayScripts.clear()
         val web = WebView(this).apply {
