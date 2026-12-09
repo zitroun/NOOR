@@ -1288,6 +1288,7 @@ class MainActivity : Activity() {
         @JavascriptInterface fun getBubbleExtrasJson(): String = JSONObject()
             .put("mode", prefs.getString("bubbleMode", "custom"))
             .put("mainBubbleColor", prefs.getString("mainBubbleColor", "#176B5B"))
+            .put("sideIconStyle", prefs.getInt("bubbleSideIconStyle", 0).coerceIn(0, 2))
             .put("scalePercent", prefs.getInt("bubbleScalePercent", 100).coerceIn(80, 140))
             .put("alphaPercent", prefs.getInt("bubbleAlphaPercent", 100).coerceIn(50, 100))
             .put("freeMove", prefs.getBoolean("bubbleFreeMove", false))
@@ -1307,6 +1308,10 @@ class MainActivity : Activity() {
                 prefs.edit().putString("mainBubbleColor", clean.uppercase(java.util.Locale.ROOT)).apply()
                 FloatingBubbleService.refreshLiveIndicator()
             }
+        }
+        @JavascriptInterface fun setBubbleSideIconStyle(style: Int) {
+            prefs.edit().putInt("bubbleSideIconStyle", style.coerceIn(0, 2)).apply()
+            try { val i = Intent(this@MainActivity, FloatingBubbleService::class.java).apply { action = FloatingBubbleService.ACTION_REFRESH_BUBBLE_CONFIG }; if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) startForegroundService(i) else startService(i) } catch (_: Exception) { }
         }
         @JavascriptInterface fun setBubbleAppearance(scalePercent: Int, alphaPercent: Int, freeMove: Boolean) {
             prefs.edit().putInt("bubbleScalePercent", scalePercent.coerceIn(80, 140))
