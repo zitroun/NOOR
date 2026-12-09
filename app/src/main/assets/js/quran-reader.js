@@ -43,7 +43,7 @@
   var rows=pageRows();if(!rows.length)return;
   var first=rows[0],last=rows[rows.length-1],container=host.querySelector('#quranPage');
   var text=rows.map(function(x){return '<span class="quran-verse" data-ayah="'+x.ayah+'" data-surah="'+x.surah+'" tabindex="0">'+esc(x.text)+'</span>'}).join(' ');
-  container.innerHTML='<div class="quran-page-head"><span>'+esc(first.surahName||'المصحف')+'</span><span>الجزء '+first.juz+' · الصفحة '+state.page+'</span></div><div class="quran-page-text" style="font-size:'+state.fontSize+'px;font-family:'+(state.fontReady?editions[state.edition].fontName:'serif')+'">'+text+'</div><div class="quran-page-foot">نور · رواية '+editions[state.edition].label+'</div>';
+  container.innerHTML='<div class="quran-page-head"><span style="font-family:'+(state.fontReady?editions[state.edition].fontName:'inherit')+'">'+esc(first.surahName||'المصحف')+'</span><span>الجزء '+first.juz+' · الصفحة '+state.page+'</span></div><div class="quran-page-text" style="font-size:'+state.fontSize+'px;font-family:'+(state.fontReady?editions[state.edition].fontName:'serif')+'">'+text+'</div><div class="quran-page-foot">نور · رواية '+editions[state.edition].label+'</div>';
   host.querySelector('#quranPageInfo').textContent='الآيات '+first.ayah+' – '+last.ayah+' · '+rows.length+' آية';
   host.querySelector('#quranPrev').disabled=state.page<=1;host.querySelector('#quranNext').disabled=state.page>=604;
   host.querySelector('#quranPageSelect').value=String(state.page);
@@ -51,12 +51,12 @@
   var bm=saved()[state.edition];host.querySelector('#quranBookmarkInfo').textContent=bm?'آخر موضع محفوظ: '+bm.surah+':'+bm.ayah:'لا يوجد موضع محفوظ لهذه الرواية';
  }
  async function openEdition(e){
-  state.edition=e;var savedEdition=await get(e);
-  if(!savedEdition){host.querySelector('#quranPage').innerHTML='<div class="empty">حمّلي رواية '+editions[e].label+' أولًا لقراءتها دون إنترنت.</div>';return}
+  state.edition=e;host.querySelector('#quranReadTools').hidden=true;var savedEdition=await get(e);
+  if(!savedEdition){progress(e,'حمّلي هذه الرواية أولًا لتفعيل القراءة دون إنترنت',0);return}
   state.rows=savedEdition.rows;state.fontReady=await loadFont(e,savedEdition.font);
   var bm=saved()[e];state.page=bm&&bm.page?bm.page:1;
   var max=Math.max.apply(null,state.rows.map(function(x){return x.page}));var sel=host.querySelector('#quranPageSelect');sel.innerHTML=Array.from({length:max},function(_,i){return '<option value="'+(i+1)+'">'+(i+1)+'</option>'}).join('');
-  host.querySelector('#quranSurahSelect').innerHTML=surahOptions();host.querySelector('#quranJuzSelect').innerHTML=Array.from({length:30},function(_,i){return '<option value=\"'+(i+1)+'\">الجزء '+(i+1)+'</option>'}).join('');host.querySelector('#quranReadTools').hidden=false;renderReader();
+  host.querySelector('#quranSurahSelect').innerHTML=surahOptions();host.querySelector('#quranReadTools').hidden=false;host.querySelector('#quranJuzSelect').innerHTML=Array.from({length:30},function(_,i){return '<option value=\"'+(i+1)+'\">الجزء '+(i+1)+'</option>'}).join('');renderReader();
  }
  function normalizeSearch(s){return String(s||'').normalize('NFD').replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/\s+/g,' ').trim()}
  function search(q){
