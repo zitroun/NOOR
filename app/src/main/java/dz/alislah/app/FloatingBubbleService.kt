@@ -383,7 +383,8 @@ class FloatingBubbleService : Service() {
         "family" -> "الأسرة"
         "prayer" -> "الصلاة والأذان"
         "adhkar" -> "الأذكار"
-        "worship" -> "القرآن والورد"
+        "quran" -> "المصحف الشريف"
+        "worship" -> "الورد والختمة"
         "calendar" -> "التقويم الهجري"
         "qibla" -> "اتجاه القبلة"
         "habits" -> "خدمات نور"
@@ -622,7 +623,8 @@ class FloatingBubbleService : Service() {
             "family" -> "خدمات نور الإسلامية متاحة من المدار."
             "prayer" -> "مواقيت الصلوات الخمس والأذان والتنبيهات الخاصة بها."
             "adhkar" -> "أذكار الصباح والمساء والنوم والاستيقاظ مع نصوصها ومصادرها."
-            "worship" -> "القرآن الكريم والورد اليومي ومتابعة الختمة."
+            "quran" -> "المصحف الشريف: اختيار رواية حفص أو ورش وتنزيلها وقراءتها دون إنترنت."
+            "worship" -> "الورد اليومي ومتابعة الختمة وقضاء الصيام."
             "calendar" -> "التاريخ الهجري والمناسبات والأيام المستحبة."
             "qibla" -> "اتجاه القبلة باستخدام حساسات الهاتف عند توفرها."
             "bubbleCustomize" -> "إعدادات الفقاعات: الحجم والشفافية واللون وإعادة اللون الافتراضي وموقع الفقاعة الرئيسية."
@@ -1403,7 +1405,8 @@ private class NoorSideIconDrawable(private val command: String, private val pack
         val baseActions = listOf(
             BubbleAction("prayer.png", "الصلاة والأذان", "prayer", Color.rgb(16,130,100)),
             BubbleAction("adhkar.png", "الأذكار", "adhkar", Color.rgb(42,145,119)),
-            BubbleAction("quran.png", "القرآن والورد", "worship", Color.rgb(32,117,91)),
+            BubbleAction("quran.png", "المصحف الشريف", "quran", Color.rgb(32,117,91)),
+            BubbleAction("quran.png", "الورد والختمة", "worship", Color.rgb(43,132,101)),
             BubbleAction("calendar.png", "التقويم الهجري", "calendar", Color.rgb(150,112,43)),
             BubbleAction("qibla.png", "اتجاه القبلة", "qibla", Color.rgb(48,119,151)),
             BubbleAction("assistant.png", "المساعد الإسلامي", "ask", Color.rgb(23,107,91)),
@@ -2892,9 +2895,14 @@ private class NoorSideIconDrawable(private val command: String, private val pack
                     addTool("أذكار المساء", "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('adhkar');document.querySelector('#adhTabs button[data-k=evening]')?.click()")
                     addTool("أذكار النوم", "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('adhkar');document.querySelector('#adhTabs button[data-k=sleep]')?.click()")
                 }
+                "quran" -> {
+                    title.text = "نور · المصحف الشريف"
+                    addTool("فتح المصحف", "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('quran')")
+                    addTool("اختيار حفص وورش", "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('quran');document.getElementById('quranEdition')?.focus()")
+                }
                 "worship" -> {
-                    title.text = "نور · القرآن والورد"
-                    addTool("فتح القرآن والورد", "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('worship')")
+                    title.text = "نور · الورد والختمة"
+                    addTool("فتح الورد والختمة", "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('worship')")
                     addTool("متابعة الورد", "document.getElementById('worship')?.scrollIntoView({block:'start'})")
                 }
                 "calendar" -> {
@@ -3201,7 +3209,8 @@ private class NoorSideIconDrawable(private val command: String, private val pack
         "bubbleCustomize" -> "نور · تخصيص الفقاعات"
         "prayer" -> "نور · الصلاة والأذان"
         "adhkar" -> "نور · الأذكار"
-        "worship" -> "نور · القرآن والورد"
+        "quran" -> "نور · المصحف الشريف"
+        "worship" -> "نور · الورد والختمة"
         "calendar" -> "نور · التقويم الهجري"
         "qibla" -> "نور · اتجاه القبلة"
         "content" -> "نور · إسلاميات ومناسبات"
@@ -3221,6 +3230,7 @@ private class NoorSideIconDrawable(private val command: String, private val pack
         "family" -> "bubbleAction"
         "prayer" -> "prayer"
         "adhkar" -> "adhkar"
+        "quran" -> "quran"
         "worship" -> "worship"
         "calendar" -> "calendar"
         "qibla" -> "qibla"
@@ -3241,6 +3251,7 @@ private class NoorSideIconDrawable(private val command: String, private val pack
             "family" -> "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('bubbleAction');var t=document.getElementById('bubbleActionTitle');var p=document.getElementById('bubbleActionText');if(t)t.textContent='خدمات الأسرة';if(p)p.textContent='هذه الخدمة غير مفعّلة في نسخة نور الإسلامية الحالية.';"
             "prayer" -> "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('prayer');"
             "adhkar" -> "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('adhkar');"
+            "quran" -> "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('quran');"
             "worship" -> "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('worship');"
             "calendar" -> "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('calendar');"
             "qibla" -> "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('qibla');"
