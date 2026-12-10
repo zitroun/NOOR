@@ -30,7 +30,7 @@
    var fontResponse=await fetch(def.font,{cache:'no-store'});if(!fontResponse.ok)throw new Error('تعذر تنزيل خط الرواية');var font=await fontResponse.arrayBuffer();if(font.byteLength<10000)throw new Error('ملف الخط غير مكتمل');
    var normalized=rows.map(function(x){return normalize(x,e)});if(normalized.some(function(x){return !x.text||!x.page||!x.surah||!x.ayah}))throw new Error('بيانات المصحف غير مكتملة');
    await put(e,{rows:normalized,font:font,source:'KFGQPC',version:e==='hafs'?'18':'10',savedAt:Date.now()});
-   await loadFont(e,font);progress(e,'اكتمل التنزيل — '+(loaded/1024/1024).toFixed(1)+' MB بيانات',100);status(e);renderReader();
+   await loadFont(e,font);progress(e,'اكتمل التنزيل — '+(loaded/1024/1024).toFixed(1)+' MB بيانات',100);status(e);await openEdition(e);host.querySelector('#quranSettings').open=false;
   }catch(err){progress(e,'تعذّر التنزيل: '+(err&&err.message?err.message:'تحققي من الاتصال')+' — أعيدي المحاولة',0)}
   finally{button.disabled=false}
  }
@@ -51,7 +51,7 @@
   var bm=saved()[state.edition];host.querySelector('#quranBookmarkInfo').textContent=bm?'آخر موضع محفوظ: '+bm.surah+':'+bm.ayah:'لا يوجد موضع محفوظ لهذه الرواية';
  }
  async function openEdition(e){
-  state.edition=e;host.querySelector('#quranReadTools').hidden=true;var savedEdition=await get(e);
+  state.edition=e;host.querySelector('#quranEdition').value=e;host.querySelector('#quranReadTools').hidden=true;var savedEdition=await get(e);
   if(!savedEdition){progress(e,'حمّلي هذه الرواية أولًا لتفعيل القراءة دون إنترنت',0);return}
   state.rows=savedEdition.rows;state.fontReady=await loadFont(e,savedEdition.font);
   var bm=saved()[e];state.page=bm&&bm.page?bm.page:1;
