@@ -3142,8 +3142,7 @@ private class NoorSideIconDrawable(private val command: String, private val pack
                 .putFloat("overlayPanelYRatio", lp.y.toFloat()/h)
                 .apply()
         }
-        if (quranFullscreen) title.setOnTouchListener(null)
-        title.setOnTouchListener { _, event ->
+        if (!quranFullscreen) title.setOnTouchListener { _, event ->
             when (event.actionMasked) {
                 MotionEvent.ACTION_DOWN -> { startX = lp.x; startY = lp.y; touchX = event.rawX; touchY = event.rawY; true }
                 MotionEvent.ACTION_MOVE -> {
