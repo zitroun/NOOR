@@ -2973,16 +2973,17 @@ private class NoorSideIconDrawable(private val command: String, private val pack
         val density = resources.displayMetrics.density
         val screenWidth = resources.displayMetrics.widthPixels
         val screenHeight = resources.displayMetrics.heightPixels
-        val panelWidth = (screenWidth - 82 * density).toInt().coerceAtLeast((245 * density).toInt())
-        val panelHeight = (screenHeight * 0.72f).toInt().coerceAtMost((screenHeight - 28 * density).toInt()).coerceAtLeast((360 * density).toInt())
+        val quranFullscreen = command == "quran"
+        val panelWidth = if (quranFullscreen) screenWidth else (screenWidth - 82 * density).toInt().coerceAtLeast((245 * density).toInt())
+        val panelHeight = if (quranFullscreen) screenHeight else (screenHeight * 0.72f).toInt().coerceAtMost((screenHeight - 28 * density).toInt()).coerceAtLeast((360 * density).toInt())
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setBackgroundColor(Color.WHITE)
-            elevation = 18 * density
+            elevation = if (quranFullscreen) 0f else 18 * density
             background = android.graphics.drawable.GradientDrawable().apply {
                 setColor(Color.WHITE)
-                cornerRadius = 18 * density
-                setStroke((1 * density).toInt(), Color.rgb(220, 231, 226))
+                cornerRadius = if (quranFullscreen) 0f else 18 * density
+                setStroke(if (quranFullscreen) 0 else (1 * density).toInt(), Color.rgb(220, 231, 226))
             }
             clipToOutline = true
             // Android delivers ACTION_OUTSIDE because the window watches outside touches.
@@ -3040,9 +3041,10 @@ private class NoorSideIconDrawable(private val command: String, private val pack
             layoutParams = LinearLayout.LayoutParams((44*density).toInt(), (44*density).toInt())
             setOnClickListener { hideAssistantOverlay() }
         }
+        if (quranFullscreen) { microphone.visibility = View.GONE; pin.visibility = View.GONE }
         bar.addView(title); bar.addView(microphone); bar.addView(pin); bar.addView(close); root.addView(bar)
         // A distinct tool ribbon belongs to the selected side bubble; the circular bubble layout remains unchanged.
-        root.addView(createOverlayTools(command, density, title))
+        if (quranFullscreen) root.addView(View(this), LinearLayout.LayoutParams(1, 0)) else root.addView(createOverlayTools(command, density, title))
         overlayPageReady = false
         pendingOverlayScripts.clear()
         val web = WebView(this).apply {
@@ -3113,21 +3115,21 @@ private class NoorSideIconDrawable(private val command: String, private val pack
             contentDescription = "اسحب لتغيير حجم النافذة"
             setPadding(0, (3*density).toInt(), 0, (3*density).toInt())
         }
-        root.addView(resizeHandle, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, (28*density).toInt()))
+        if (!quranFullscreen) root.addView(resizeHandle, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, (28*density).toInt()))
         val type = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY else @Suppress("DEPRECATION") WindowManager.LayoutParams.TYPE_PHONE
         val anchor = params
         val minPanelWidth = (250*density).toInt()
         val minPanelHeight = (300*density).toInt()
         val maxPanelWidth = (screenWidth - 16*density).toInt().coerceAtLeast(minPanelWidth)
         val maxPanelHeight = (screenHeight - 24*density).toInt().coerceAtLeast(minPanelHeight)
-        val savedWidth = prefs().getInt("overlayPanelWidth", panelWidth).coerceIn(minPanelWidth, maxPanelWidth)
-        val savedHeight = prefs().getInt("overlayPanelHeight", panelHeight).coerceIn(minPanelHeight, maxPanelHeight)
+        val savedWidth = if (quranFullscreen) screenWidth else prefs().getInt("overlayPanelWidth", panelWidth).coerceIn(minPanelWidth, maxPanelWidth)
+        val savedHeight = if (quranFullscreen) screenHeight else prefs().getInt("overlayPanelHeight", panelHeight).coerceIn(minPanelHeight, maxPanelHeight)
         val savedXRatio = prefs().getFloat("overlayPanelXRatio", -1f)
         val savedYRatio = prefs().getFloat("overlayPanelYRatio", -1f)
         val lp = WindowManager.LayoutParams(savedWidth, savedHeight, type, WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL or WindowManager.LayoutParams.FLAG_WATCH_OUTSIDE_TOUCH or WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN, PixelFormat.TRANSLUCENT).apply {
             gravity = Gravity.TOP or Gravity.START
-            x = if (savedXRatio in 0f..1f) (savedXRatio*screenWidth).toInt().coerceIn(0, (screenWidth-savedWidth).coerceAtLeast(0)) else (anchor?.x ?: 10).coerceIn(0, (screenWidth-savedWidth).coerceAtLeast(0))
-            y = if (savedYRatio in 0f..1f) (savedYRatio*screenHeight).toInt().coerceIn(0, (screenHeight-savedHeight).coerceAtLeast(0)) else ((anchor?.y ?: (screenHeight/3)) + (70*density).toInt()).coerceIn(0, (screenHeight-savedHeight).coerceAtLeast(0))
+            x = if (quranFullscreen) 0 else if (savedXRatio in 0f..1f) (savedXRatio*screenWidth).toInt().coerceIn(0, (screenWidth-savedWidth).coerceAtLeast(0)) else (anchor?.x ?: 10).coerceIn(0, (screenWidth-savedWidth).coerceAtLeast(0))
+            y = if (quranFullscreen) 0 else if (savedYRatio in 0f..1f) (savedYRatio*screenHeight).toInt().coerceIn(0, (screenHeight-savedHeight).coerceAtLeast(0)) else ((anchor?.y ?: (screenHeight/3)) + (70*density).toInt()).coerceIn(0, (screenHeight-savedHeight).coerceAtLeast(0))
             softInputMode = WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE
         }
         fun savePanelGeometry() {
@@ -3140,6 +3142,7 @@ private class NoorSideIconDrawable(private val command: String, private val pack
                 .putFloat("overlayPanelYRatio", lp.y.toFloat()/h)
                 .apply()
         }
+        if (quranFullscreen) title.setOnTouchListener(null)
         title.setOnTouchListener { _, event ->
             when (event.actionMasked) {
                 MotionEvent.ACTION_DOWN -> { startX = lp.x; startY = lp.y; touchX = event.rawX; touchY = event.rawY; true }
