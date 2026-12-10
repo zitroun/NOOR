@@ -14,7 +14,8 @@ quran=(ROOT/'app/src/main/assets/js/quran-reader.js').read_text(encoding='utf-8'
 worship=(ROOT/'app/src/main/assets/js/worship.js').read_text(encoding='utf-8')
 ET.fromstring(manifest)
 checks={
- 'Quran download immediately opens selected edition':'await openEdition(e)' in quran and 'quranSettings').open=false' in quran,\n 'offline Hafs and Warsh Quran downloads and reading':'quran-reader.js' in html and 'id="quranReader"' in html and 'hafsData_v18.json' in quran and 'warshData_v10.json' in quran and 'hafs.18.woff2' in quran and 'warsh.10.woff2' in quran and 'indexedDB' in quran and 'noor_quran_bookmarks_v1' in quran and 'speakDisplayedAyah' in quran and 'KFGQPC' in quran,
+ 'Quran download immediately opens selected edition':'await openEdition(e)' in quran and "quranSettings').open=false" in quran,
+ 'offline Hafs and Warsh Quran downloads and reading':'quran-reader.js' in html and 'id="quranReader"' in html and 'hafsData_v18.json' in quran and 'warshData_v10.json' in quran and 'hafs.18.woff2' in quran and 'warsh.10.woff2' in quran and 'indexedDB' in quran and 'noor_quran_bookmarks_v1' in quran and 'speakDisplayedAyah' in quran and 'KFGQPC' in quran,
 
  'Islamic PNG bubble artwork':'assets.open("bubble_icons/$safeName")' in bubble and all((ROOT/'app/src/main/assets/bubble_icons'/x).is_file() for x in ['prayer.png','adhkar.png','quran.png','calendar.png','qibla.png','assistant.png','events.png','settings.png','close.png']),
  'scalable 56dp side bubbles':'val item = (56 * d * bubbleScale()).toInt()' in bubble and 'ImageView(this)' in bubble,
@@ -52,7 +53,8 @@ checks={
  'independent Android package':"applicationId 'dz.noor.islamic'" in gradle,
  'Android 8.1 minimum':'minSdk = 26' in gradle,
  'Islamic bubble orbit':'BubbleAction("prayer.png", "الصلاة والأذان", "prayer"' in bubble and 'BubbleAction("adhkar.png", "الأذكار", "adhkar"' in bubble,
- 'Quran opens as fullscreen immersive reader with collapsible settings':'val quranFullscreen = command == "quran"' in bubble and 'if (quranFullscreen) screenHeight else' in bubble and 'quran-settings' in (ROOT/'app/src/main/assets/js/quran-reader.js').read_text(encoding='utf-8') and 'quran-settings>summary' in (ROOT/'app/src/main/assets/app.css').read_text(encoding='utf-8'),\n 'Quran has its own dedicated side bubble and reader route':'BubbleAction("quran.png", "المصحف الشريف", "quran"' in bubble and '"quran" -> "quran"' in bubble and '"quran" -> "نور · المصحف الشريف"' in bubble and 'id="quran"' in html and 'data-go="quran"' in html,
+ 'Quran opens as fullscreen immersive reader with collapsible settings':'val quranFullscreen = command == "quran"' in bubble and 'if (quranFullscreen) screenHeight else' in bubble and 'quran-settings' in (ROOT/'app/src/main/assets/js/quran-reader.js').read_text(encoding='utf-8') and 'quran-settings>summary' in (ROOT/'app/src/main/assets/app.css').read_text(encoding='utf-8'),
+ 'Quran has its own dedicated side bubble and reader route':'BubbleAction("quran.png", "المصحف الشريف", "quran"' in bubble and '"quran" -> "quran"' in bubble and '"quran" -> "نور · المصحف الشريف"' in bubble and 'id="quran"' in html and 'data-go="quran"' in html,
  'Wird and khatma remain separate':'BubbleAction("quran.png", "الورد والختمة", "worship"' in bubble and '"worship" -> "worship"' in bubble,
  'Quran calendar and Qibla bubbles':all(x in bubble for x in ['"worship"','"calendar"','"qibla"']),
  'no tasbih or rosary action':'مسبحة' not in bubble and 'مسبحة' not in html and 'عداد التسبيح' not in html,
