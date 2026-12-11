@@ -9,6 +9,18 @@
  };
  var state={edition:'hafs',page:1,fontSize:25,dark:false,rows:[],fontReady:false,selectedAyah:null};
  var DB='noor-quran-offline-v1',STORE='editions';
+ var syncChannel=null,downloadOwner='noor-'+Date.now()+'-'+Math.random().toString(36).slice(2);
+ try{if('BroadcastChannel' in window){syncChannel=new BroadcastChannel('noor-quran-sync-v1');syncChannel.onmessage=function(ev){receiveSync(ev.data)}}}catch(_){}
+ function publishSync(data){data=Object.assign({at:Date.now(),owner:downloadOwner},data||{});try{if(syncChannel)syncChannel.postMessage(data)}catch(_){}try{localStorage.setItem('noor_quran_sync_event',JSON.stringify(data))}catch(_){}}
+ function receiveSync(data){if(!data||data.owner===downloadOwner)return;var e=data.edition;if(!editions[e])return;
+  if(data.type==='start'){var b=host.querySelector('[data-download="'+e+'"]');if(b)b.disabled=true;progress(e,'جارٍ التحميل في نافذة أخرى…',0)}
+  else if(data.type==='progress'){progress(e,data.message||'جارٍ التحميل…',data.percent||0)}
+  else if(data.type==='done'){var b=host.querySelector('[data-download="'+e+'"]');if(b)b.disabled=false;progress(e,data.message||'اكتمل التنزيل — متاح في التطبيق والفقاعة',100);status(e);if(document.visibilityState!=='hidden'&&host.querySelector('#quranEdition')&&host.querySelector('#quranEdition').value===e){openEdition(e)}}
+  else if(data.type==='error'){var b=host.querySelector('[data-download="'+e+'"]');if(b)b.disabled=false;progress(e,data.message||'تعذّر التنزيل في النافذة الأخرى',0);status(e)}
+ }
+ window.addEventListener('storage',function(ev){if(ev.key==='noor_quran_sync_event'&&ev.newValue){try{receiveSync(JSON.parse(ev.newValue))}catch(_){}}});
+ document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'){Object.keys(editions).forEach(status)}});
+
  function db(){return new Promise(function(resolve,reject){var q=indexedDB.open(DB,1);q.onupgradeneeded=function(){q.result.createObjectStore(STORE)};q.onsuccess=function(){resolve(q.result)};q.onerror=function(){reject(q.error)}})}
  function get(key){return db().then(function(d){return new Promise(function(resolve,reject){var q=d.transaction(STORE).objectStore(STORE).get(key);q.onsuccess=function(){resolve(q.result||null)};q.onerror=function(){reject(q.error)}})})}
  function put(key,value){return db().then(function(d){return new Promise(function(resolve,reject){var tx=d.transaction(STORE,'readwrite');tx.objectStore(STORE).put(value,key);tx.oncomplete=resolve;tx.onerror=function(){reject(tx.error)}})})}
@@ -20,17 +32,17 @@
  function progress(e,msg,pct){var p=host.querySelector('[data-progress="'+e+'"]');if(p){p.textContent=msg;p.style.setProperty('--quran-progress',Math.max(0,Math.min(100,pct||0))+'%')}}
  async function download(e){
   var def=editions[e],button=host.querySelector('[data-download="'+e+'"]');if(!def||!button)return;
-  button.disabled=true;progress(e,'جارٍ الاتصال بمصدر البيانات…',0);
+  button.disabled=true;progress(e,'جارٍ الاتصال بمصدر البيانات…',0);publishSync({type:'start',edition:e});
   try{
    var response=await fetch(def.data,{cache:'no-store'});if(!response.ok)throw new Error('HTTP '+response.status);
    var total=Number(response.headers.get('content-length'))||0,reader=response.body&&response.body.getReader(),chunks=[],loaded=0,buffer;
-   if(reader){while(true){var part=await reader.read();if(part.done)break;chunks.push(part.value);loaded+=part.value.length;progress(e,'تنزيل المصحف… '+(total?Math.round(loaded/total*100):Math.round(loaded/1024)+' KB'),total?loaded/total*100:10)}var all=new Uint8Array(loaded),offset=0;chunks.forEach(function(c){all.set(c,offset);offset+=c.length});buffer=all.buffer}
+   if(reader){while(true){var part=await reader.read();if(part.done)break;chunks.push(part.value);loaded+=part.value.length;progress(e,'تنزيل المصحف… '+(total?Math.round(loaded/total*100):Math.round(loaded/1024)+' KB'),total?loaded/total*100:10);publishSync({type:'progress',edition:e,message:'تنزيل المصحف… '+(total?Math.round(loaded/total*100):Math.round(loaded/1024)+' KB'),percent:total?loaded/total*100:10})}var all=new Uint8Array(loaded),offset=0;chunks.forEach(function(c){all.set(c,offset);offset+=c.length});buffer=all.buffer}
    else buffer=await response.arrayBuffer();
    var rows=JSON.parse(new TextDecoder('utf-8').decode(buffer));if(!Array.isArray(rows)||rows.length<def.expected)throw new Error('عدد الآيات لا يطابق الإصدار المتوقع');
    var fontResponse=await fetch(def.font,{cache:'no-store'});if(!fontResponse.ok)throw new Error('تعذر تنزيل خط الرواية');var font=await fontResponse.arrayBuffer();if(font.byteLength<10000)throw new Error('ملف الخط غير مكتمل');
    var normalized=rows.map(function(x){return normalize(x,e)});if(normalized.some(function(x){return !x.text||!x.page||!x.surah||!x.ayah}))throw new Error('بيانات المصحف غير مكتملة');
    await put(e,{rows:normalized,font:font,source:'KFGQPC',version:e==='hafs'?'18':'10',savedAt:Date.now()});
-   await loadFont(e,font);progress(e,'اكتمل التنزيل — '+(loaded/1024/1024).toFixed(1)+' MB بيانات',100);status(e);await openEdition(e);host.querySelector('#quranSettings').open=false;
+   await loadFont(e,font);var doneMessage='اكتمل التنزيل — '+(loaded/1024/1024).toFixed(1)+' MB بيانات · متاح في التطبيق والفقاعة';progress(e,doneMessage,100);publishSync({type:'done',edition:e,message:doneMessage,percent:100});status(e);await openEdition(e);host.querySelector('#quranSettings').open=false;
   }catch(err){progress(e,'تعذّر التنزيل: '+(err&&err.message?err.message:'تحققي من الاتصال')+' — أعيدي المحاولة',0)}
   finally{button.disabled=false}
  }
