@@ -2485,6 +2485,7 @@ private class NoorSideIconDrawable(private val command: String, private val pack
         @JavascriptInterface fun saveEyeBreakContentCache(json: String) { if (json.length <= 1_000_000) prefs().edit().putString("eyeBreakContentCache", json).apply() }
         @JavascriptInterface fun getUsageStatsJson(): String = readOverlayUsageJson()
         @JavascriptInterface fun isBubbleOverlay(): Boolean = true
+        @JavascriptInterface fun closeQuranReader() { handler.post { hideAssistantOverlay() } }
         @JavascriptInterface fun getAudioControlMode(): String = prefs().getString("audioControlMode", "current") ?: "current"
         @JavascriptInterface fun setAudioControlMode(mode: String) { prefs().edit().putString("audioControlMode", if (mode == "unified") "unified" else "current").apply(); handler.post { applyAssistantAudioAttributes() } }
         @JavascriptInterface fun setAssistantVoice(gender: String) { prefs().edit().putString("assistantVoiceGender", if (gender == "male") "male" else "female").apply(); handler.post { configureAssistantVoice() } }
@@ -3043,6 +3044,7 @@ private class NoorSideIconDrawable(private val command: String, private val pack
         }
         if (quranFullscreen) { microphone.visibility = View.GONE; pin.visibility = View.GONE }
         bar.addView(title); bar.addView(microphone); bar.addView(pin); bar.addView(close); root.addView(bar)
+        if (quranFullscreen) bar.visibility = View.GONE
         // A distinct tool ribbon belongs to the selected side bubble; the circular bubble layout remains unchanged.
         if (quranFullscreen) root.addView(View(this), LinearLayout.LayoutParams(1, 0)) else root.addView(createOverlayTools(command, density, title))
         overlayPageReady = false
@@ -3081,6 +3083,13 @@ private class NoorSideIconDrawable(private val command: String, private val pack
                       const target = window.__alislahOverlayTarget || 'assistant';
                       document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===target));
                       document.querySelectorAll('#alislahFloat,#alislahCheckin,.footer,#nativeOverlayControls').forEach(x=>x.style.display='none');
+                      if(target==='quran'){
+                        document.documentElement.style.cssText='height:100%;width:100%;overflow:hidden;';
+                        document.body.style.cssText='height:100%;width:100%;margin:0;padding:0;overflow:hidden;background:#f3f7f5;';
+                        const q=document.getElementById('quran');if(q)q.style.cssText='display:block!important;height:100dvh;min-height:100dvh;width:100%;margin:0;padding:0;overflow:hidden;';
+                        const qr=document.getElementById('quranReader');if(qr)qr.style.cssText='height:100dvh;min-height:100dvh;width:100%;overflow:hidden;';
+                        const a=document.querySelector('.app');if(a)a.style.cssText='height:100dvh;min-height:100dvh;width:100%;padding:0;margin:0;max-width:none;overflow:hidden;';
+                      }
                       const app=document.querySelector('.app'); if(app){app.style.cssText='padding:0;margin:0;max-width:none;width:100%;';}
                       const chat=document.querySelector('#assistant .chat'); if(chat){chat.style.cssText='min-height:0;height:auto;padding:5px;margin:0;';}
                       const msgs=document.getElementById('messages'); if(msgs){msgs.style.cssText='min-height:45px;max-height:105px;overflow-y:auto;padding:5px;margin:0;';}
