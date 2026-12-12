@@ -1,0 +1,26 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const root = 'app/src/main/';
+const engineSource = fs.readFileSync(root + 'assets/js/quran-tajweed-engine.js', 'utf8');
+assert(!/^\\s*export\\s/m.test(engineSource), 'Tajweed engine must be a browser script, not an ES module');
+global.window = {};
+require('../app/src/main/assets/js/quran-tajweed-engine.js');
+assert(global.window.NOOR_TAJWEED_ENGINE, 'Tajweed engine global is missing');
+const sample = 'بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ';
+const spans = global.window.NOOR_TAJWEED_ENGINE.tajweedSpans(sample, { surahId: 1, ayahId: 1 });
+assert(spans.length > 0, 'The engine should color real tajweed spans in Al-Fatihah');
+for (const span of spans) {
+  assert(span.start >= 0 && span.end > span.start && span.end <= sample.length, 'Tajweed span is out of bounds');
+  assert.equal(sample.slice(span.start, span.end), span.text, 'Tajweed offsets must preserve exact Arabic source text');
+}
+const reader = fs.readFileSync(root + 'assets/js/quran-reader.js', 'utf8');
+const html = fs.readFileSync(root + 'assets/index.html', 'utf8');
+const css = fs.readFileSync(root + 'assets/app.css', 'utf8');
+assert(reader.includes('renderTajweedText(pureText,x.surah,x.ayah)'), 'Both riwayat must use the shared tajweed renderer');
+assert(reader.includes('localLetterIndex'), 'Multiple Warsh annotations in one word must retain independent letter indexes');
+assert(reader.includes('window.NOOR_QURAN_BACK') && reader.includes('AndroidUsage.setQuranImmersive'), 'Quran reader must enter and exit native immersive mode');
+assert(html.indexOf('quran-tajweed-engine.js') < html.indexOf('quran-reader.js'), 'Tajweed engine must load before the Quran reader');
+for (const rule of ['lamShamsiyah','idghamGhunnah','ikhfaaLight','ikhfaaHeavy','iqlaab','qalqalah','tafkhim','maddNatural','maddSeparated','maddConnected','maddNecessary']) {
+  assert(css.includes('quran-tajweed-' + rule), 'Missing Tajweed color style for ' + rule);
+}
+console.log('Quran Tajweed and immersive reader contracts passed');
