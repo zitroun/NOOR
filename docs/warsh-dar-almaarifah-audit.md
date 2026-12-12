@@ -30,38 +30,50 @@ The publisher's Al-Muneer site exposes the Dar Al-Ma'arifah colour-wheel diagram
 
 The Warsh page-3 and page-531 footer key is more specific than a simple three-family summary. It distinguishes four duration groups: (1) madd lazim, 6 counts; (2) permissive madd, 2/4/6 counts; (3) wajib madd, 4 or 5 counts; (4) madd, 2 counts. It then identifies green for ikhfa and ghunnah locations (2 counts), grey for idgham and material not pronounced, dark blue for tafkhim of ra, and light blue for qalqalah. The printed dots are directly visible in the two page images cited below. Screen swatch hex values are approximations only; they are not sampled print specifications.
 
-## Rule inventory from the reproduced 28-rule wheel
+## Rule taxonomy from the 28-rule wheel
 
-The following 26 labels are legible in the available wheel transcription. This is a provisional taxonomy transcription, not yet the full end-of-mushaf explanatory text.
+The wheel itself is explicitly titled as a 28-rule scheme. A text transcription of the accompanying Dar Al-Ma'arifah-style chart groups the labels as follows:
 
-1. اللام الشمسية
-2. ترقيق الراء
-3. الألف الخنجرية
-4. قلب النون
-5. القلقلة الكبرى
-6. مد الصلة الكبرى
+**Madd rules (11 printed labels):**
+1. مد الصلة الصغرى
+2. الألف الخنجرية
+3. مد البدل
+4. مد العارض للسكون
+5. مد الصلة الكبرى
+6. المد الواجب المنفصل (اختيار الشاطبي)
 7. المد الواجب المتصل
-8. المد الواجب المنفصل
-9. مد الفرق
-10. المد اللازم الكلمي
-11. المد اللازم الحرفي المثقل
-12. مد العوض
-13. الإظهار
-14. الإدغام بغنة
-15. الإدغام بغير غنة
-16. الإقلاب
-17. الإخفاء الحقيقي
-18. النون المشددة
-19. الميم المشددة
-20. الإظهار الشفوي
-21. الإدغام الشفوي
-22. الإخفاء الشفوي
-23. إدغام المتماثلين
-24. إدغام المتجانسين
-25. إدغام المتقاربين
-26. المد الطبيعي
+8. مد الفرق
+9. المد اللازم الحرفي
+10. المد اللازم الكلمي المثقل
+11. مد العوض
 
-27–28. **غير محسومين:** قطاعان إضافيان داخل دائرة الـ28 لم يمكن قراءة عنوانيهما قراءة موثوقة من صورة الدراسة المتاحة. لا نضع أسماء بديلة بالتخمين. يجب الرجوع إلى صورة أوضح من صفحات الشرح الأخيرة للطبعة الأصلية.
+**Tafkhim / tarqiq group (3 printed labels):**
+12. الإظهار
+13. ترقيق الراء
+14. تفخيم الراء
+
+**Nūn, mīm, and idgham group (14 printed labels):**
+15. اللام الشمسية
+16. اللام القمرية
+17. همزة الوصل
+18. الروم والإشمام
+19. السكت بلازم اللفظ
+20. الإدغام الكامل (بلا غنة)
+21. الإدغام المتجانس
+22. الإدغام المتقارب
+23. غنة الإخفاء والإخفاء الشفوي
+24. النون المشددة
+25. الميم المشددة
+26. الإقلاب
+27. الإدغام بغنة
+28. الإدغام المتماثلين
+
+**Qalqalah group:**
+29. القلقلة
+
+The source therefore exposes 29 textual labels under a wheel explicitly stating 28 rules. Some labels may be grouped into one sector or one of the headings may be descriptive; the exact count reconciliation must be checked against the publisher's explanatory pages at the end of the original edition. Do not silently drop a label or invent a 30th/28th item to force a count.
+
+This wheel transcription comes from a reproduced Dar Al-Ma'arifah chart in a 1420 H edition and is a taxonomy reference only. It is not a verified list of all actual occurrences in the Warsh al-Azraq text, and the Hafs example pages are not used to assert Warsh positions.
 
 ## Warsh-specific reading features — tracked separately
 
