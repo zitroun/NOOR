@@ -87,7 +87,7 @@
   return html;
  }
  function darAlMaarifahKeyHtml(){
-  var items=[['dar-madd-lazim','مد لازم: 6 حركات'],['dar-madd-jaiz','مد جواز: 2 أو 4 أو 6'],['dar-madd-wajib','مد واجب: 4 أو 5 حركات'],['dar-madd-two','مد حركتان'],['dar-ghunnah','إخفاء ومواقع الغنة: حركتان'],['dar-idgham','إدغام وما لا يلفظ'],['dar-tafkhim','تفخيم الراء'],['dar-qalqalah','قلقلة']];
+  var items=[['dar-madd-lazim','مد لازم: 6 حركات'],['dar-madd-jaiz','مد جواز: 2 أو 4 أو 6'],['dar-madd-wajib','مد واجب: 4 أو 5 حركات'],['dar-madd-two','مد حركتان'],['dar-ghunnah','إخفاء ومواقع الغنة: حركتان'],['dar-idgham','إدغام وما لا يلفظ'],['dar-tafkhim','تفخيم'],['dar-qalqalah','قلقلة']];
   return '<div class="quran-dar-key"><b>مفتاح دار المعرفة — من صفحات ورش المطبوعة (مرجع فقط)</b><div class="quran-dar-key-items">'+items.map(function(x){return '<span><i class="quran-dar-swatch '+x[0]+'"></i>'+x[1]+'</span>'}).join('')+'</div><small>درجات الألوان المعروضة تقريبية من صور الصفحات. هذا المفتاح لا يعني أن مواضع الأحكام الـ28 رُبطت بالنص بعد؛ لن نلوّن موضعاً قبل التحقق منه.</small></div>';
  }
  function renderTajweedText(text,surah,ayah){
