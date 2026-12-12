@@ -349,7 +349,7 @@ class MainActivity : Activity() {
     @Deprecated("Deprecated in Java")
     override fun onBackPressed() {
         if (!::webView.isInitialized) { super.onBackPressed(); return }
-        if (quranImmersive) { setQuranImmersive(false); webView.evaluateJavascript("window.NOOR_QURAN_BACK && window.NOOR_QURAN_BACK();", null); return }
+        if (quranImmersive) { webView.evaluateJavascript("window.NOOR_QURAN_BACK && window.NOOR_QURAN_BACK();", null); return }
         webView.evaluateJavascript("(window.__alislahBack && window.__alislahBack()) ? '1' : '0'") { result ->
             if (result == "\"1\"" || result == "1") return@evaluateJavascript
             super.onBackPressed()
