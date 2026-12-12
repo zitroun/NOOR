@@ -28,9 +28,9 @@ for (const [surah, verses] of Object.entries(qteSurahs)) {
 }
 function words(text) {
   return String(text)
-    .replace(/[\\s\\u00a0]+[٠-٩۰-۹0-9]+$/u, "")
+    .replace(/[\s\u00a0]+[٠-٩۰-۹0-9]+$/u, "")
     .trim()
-    .split(/\\s+/u)
+    .split(/\s+/u)
     .filter(Boolean);
 }
 function letterCodepoints(word) {
