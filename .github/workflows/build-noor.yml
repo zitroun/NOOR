@@ -190,7 +190,7 @@ jobs:
         if: steps.signing.outputs.configured == 'true'
         uses: actions/upload-artifact@v6
         with:
-          name: NOOR-1.2.7-stable-signed-release
+          name: NOOR-1.2.8-stable-signed-release
           path: |
             app/build/outputs/apk/release/app-release.apk
             app/build/outputs/apk/release/signing-certificate.txt
