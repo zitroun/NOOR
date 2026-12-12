@@ -609,3 +609,13 @@ body.quran-immersive #quranReader .quran-shell{height:100%!important;min-height:
 
 /* Quran memorization and study panels */
 .quran-study-panel,.quran-audio-panel{border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:12px;background:var(--soft-2)}.quran-study-panel>button{margin:8px 0}.quran-study-result{padding:10px 0;border-top:1px solid var(--line)}.quran-study-result p{line-height:1.9;margin:6px 0 0}.quran-audio-panel audio{width:100%;margin-top:8px}.quran-page.quran-memorize-hidden .quran-verse{color:transparent!important;text-shadow:none!important;background:rgba(21,105,85,.12);border-radius:5px;user-select:none}.quran-page.quran-memorize-hidden .quran-verse.memorize-revealed{color:inherit!important;background:transparent;user-select:text}
+
+/* Dar Al-Ma'arifah Warsh printed key — reference swatches only; not applied to unverified Quran spans. */
+#quranReader{--dar-madd-lazim:#d94b91;--dar-madd-jaiz:#ed9a27;--dar-madd-muttasil:#e75d9a;--dar-madd-munfasil:#e6c34c;--dar-ghunnah:#269b5a;--dar-idgham:#9b9b9b;--dar-tafkhim:#087ba9;--dar-qalqalah:#57b8e4}
+#quranReader .quran-dar-key{margin:.65rem 0;padding:.7rem;border:1px solid var(--line,#ddd);border-radius:12px;background:var(--panel,#f8f8f8)}
+#quranReader .quran-dar-key>b{display:block;margin-bottom:.5rem}
+#quranReader .quran-dar-key-items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem}
+#quranReader .quran-dar-key-items>span{display:flex;align-items:center;gap:.4rem;font-size:.82rem}
+#quranReader .quran-dar-swatch{display:inline-block;flex:0 0 12px;width:12px;height:12px;border-radius:50%}
+#quranReader .dar-madd-lazim{background:var(--dar-madd-lazim)}#quranReader .dar-madd-jaiz{background:var(--dar-madd-jaiz)}#quranReader .dar-madd-muttasil{background:var(--dar-madd-muttasil)}#quranReader .dar-madd-munfasil{background:var(--dar-madd-munfasil)}#quranReader .dar-ghunnah{background:var(--dar-ghunnah)}#quranReader .dar-idgham{background:var(--dar-idgham)}#quranReader .dar-tafkhim{background:var(--dar-tafkhim)}#quranReader .dar-qalqalah{background:var(--dar-qalqalah)}
+#quranReader .quran-dar-key small{display:block;margin-top:.5rem;line-height:1.6;color:var(--muted,#666)}
