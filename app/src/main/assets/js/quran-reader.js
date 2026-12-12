@@ -69,9 +69,9 @@
  function renderWarshText(text,surah,ayah){
   if(!warshTajweed||!warshTajweed.rules)return esc(text);
   var rules=warshTajweed.rules[String(surah)]&&warshTajweed.rules[String(surah)][String(ayah)]||{};
-  var parts=String(text).split(/(\\s+)/u),wordIndex=0;
+  var parts=String(text).split(/(\s+)/u),wordIndex=0;
   return parts.map(function(part){
-   if(!part||/^\\s+$/u.test(part))return esc(part);
+   if(!part||/^\s+$/u.test(part))return esc(part);
    if(/^[٠-٩۰-۹0-9]+$/u.test(part))return esc(part);
    var html=renderWarshWord(part,rules[String(wordIndex)]||[]);wordIndex++;return html;
   }).join('');
