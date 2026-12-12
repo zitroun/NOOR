@@ -573,3 +573,21 @@ body[data-alislah-context=late] #dashboardTop3{outline:1px solid color-mix(in sr
  #quranReader .quran-bottom-bar small{font-size:.57rem}
  #quranReader .quran-settings{left:4px;right:4px}
 }
+
+/* Native immersive Quran reader fills the entire available display. */
+body.quran-immersive{overflow:hidden!important}
+body.quran-immersive #quran{display:block!important;position:fixed!important;inset:0!important;z-index:9999!important;width:100vw!important;height:100vh!important;height:100dvh!important;min-height:100dvh!important;margin:0!important;padding:0!important;overflow:hidden!important;background:var(--bg)!important}
+body.quran-immersive #quranReader{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-height:0!important;max-height:none!important}
+body.quran-immersive #quranReader .quran-shell{height:100%!important;min-height:0!important;max-height:none!important}
+/* Complete 17-category Tajweed palette from Quran Tajweed Engine. */
+#quranReader .quran-tajweed-lamShamsiyah,#quranReader .quran-tajweed-droppedLetter,#quranReader .quran-tajweed-hamzatWaslSilent,#quranReader .quran-tajweed-idghamBilaGhunnah{color:#B4B4B4!important;-webkit-text-fill-color:#B4B4B4!important}
+#quranReader .quran-tajweed-idghamGhunnah,#quranReader .quran-tajweed-generalGhunnah,#quranReader .quran-tajweed-ikhfaaLight{color:#45BC73!important;-webkit-text-fill-color:#45BC73!important}
+#quranReader .quran-tajweed-ikhfaaHeavy{color:#1FAA94!important;-webkit-text-fill-color:#1FAA94!important}
+#quranReader .quran-tajweed-iqlaab{color:#75B233!important;-webkit-text-fill-color:#75B233!important}
+#quranReader .quran-tajweed-qalqalah{color:#2698D2!important;-webkit-text-fill-color:#2698D2!important}
+#quranReader .quran-tajweed-tafkhim{color:#3B85C2!important;-webkit-text-fill-color:#3B85C2!important}
+#quranReader .quran-tajweed-maddNatural,#quranReader .quran-tajweed-maddNaturalMiniature{color:#B98C2F!important;-webkit-text-fill-color:#B98C2F!important}
+#quranReader .quran-tajweed-maddSukoon{color:#E37935!important;-webkit-text-fill-color:#E37935!important}
+#quranReader .quran-tajweed-maddSeparated{color:#EB51AA!important;-webkit-text-fill-color:#EB51AA!important}
+#quranReader .quran-tajweed-maddConnected{color:#D9453E!important;-webkit-text-fill-color:#D9453E!important}
+#quranReader .quran-tajweed-maddNecessary{color:#AE2517!important;-webkit-text-fill-color:#AE2517!important}
