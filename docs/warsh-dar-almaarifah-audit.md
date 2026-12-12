@@ -20,6 +20,16 @@ Status: in progress. This document deliberately separates verified printed-musha
 
 Dar Al-Ma'arifah's general description says the system uses red shades for madd locations, green for ghunnah locations, blue for articulation/phonetic qualities, and grey for material not pronounced; it states that 28 rules are applied during recitation and explained at the end of the mushaf. The Warsh page keys above show more granular colours/categories. This apparent difference must be resolved against the exact Warsh edition's final explanatory pages before defining a universal palette.
 
+## Publisher's rule taxonomy and time-colour key
+
+The publisher's official Al-Muneer site exposes the original Dar Al-Ma'arifah colour-wheel diagram and a separate time-colour key. The wheel is the authoritative taxonomy reference to transcribe the 28 named rules; the time key confirms that shades distinguish durations rather than representing unrelated QTE categories. The example sheets immediately following the key are explicitly headed as Hafs examples, so they are useful for understanding the notation but must not be used as proof of Warsh-specific word/letter positions.
+
+- Official colour wheel: https://almuneerquran.com/wp-content/uploads/2024/12/TheColorCircule.jpg
+- Official time-colour key: https://almuneerquran.com/wp-content/uploads/2024/12/%D9%85%D8%B1%D8%A8%D8%B9-%D8%A7%D9%84%D8%AA%D8%B1%D9%85%D9%8A%D8%B2-%D8%A7%D9%84%D8%B2%D9%85%D9%86%D9%8A-.jpg
+- Official examples (Hafs, not Warsh): https://almuneerquran.com/wp-content/uploads/2024/12/امثلة-حفص1-scaled.jpg and https://almuneerquran.com/wp-content/uploads/2024/12/امثلة-حفص2--scaled.jpg
+
+The publisher's own text states: red shades for madd durations; green for ikhfa/ghunnah locations; dark blue for tafkhim; light blue for qalqalah; grey for idgham and letters not pronounced. This publisher-level key takes precedence over the arbitrary display palette currently attached to QTE.
+
 ## Current NOOR data — not publisher-verified
 
 The bundled QTE pack contains these eight classes:
@@ -50,7 +60,7 @@ They are sourced from Qiraat Tajweed Engine and aligned against the KFGQPC Warsh
 - Warsh printed page 263: https://ar.assabile.com/media/pdf-mushaf/tajwid-warsh/sourates/015-al-hijr-tajwid-warsh.pdf#page=2
 - Warsh printed page 267: https://ar.assabile.com/media/pdf-mushaf/tajwid-warsh/sourates/015-al-hijr-tajwid-warsh.pdf#page=6
 - Warsh printed page 591: https://ar.assabile.com/media/pdf-mushaf/tajwid-warsh/sourates/087-al-ala-tajwid-warsh.pdf#page=1
-- Publisher's Warsh description of the three principal colour families and 28 rules: https://www.youtube.com/watch?v=NM86fhhFoOI
+- Publisher's official colour-wheel and time-code diagrams: https://almuneerquran.com/ (images linked above).\n- Publisher's Warsh description of the three principal colour families and 28 rules: https://www.youtube.com/watch?v=NM86fhhFoOI
 - QTE source pack: https://github.com/TheAbubakrAbu/Quran-Tajweed-Engine
 
 Last updated: 2026-12-12.
