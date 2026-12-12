@@ -28,7 +28,7 @@ function splitGraphemeClusters(text){
 }
 
 /** Priority tiers (higher wins per code unit). Mirrors PaintPriority in QuranData.swift. */
-export const PRIORITY = {
+const PRIORITY = {
   tafkhim: 1,
   droppedLetter: 2,
   lamShamsiyah: 3,
