@@ -473,3 +473,38 @@ body[data-alislah-context=late] #dashboardTop3{outline:1px solid color-mix(in sr
  #quranReader .quran-settings-body{max-height:62dvh}
  #quranReader .quran-tool-actions{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+/* Warsh-specific tajweed colors: source positions are letter-aligned to KFGQPC Warsh. */
+#quranReader{
+ --warsh-khilaf:#4169b4;--warsh-idgham:#16865d;--warsh-taqlil:#8751b7;--warsh-badal:#d4473e;
+ --warsh-raa:#087f91;--warsh-lam:#bd7418;--warsh-leen:#9a6421;--warsh-meem:#bd4382;
+}
+#quranReader .quran-tajweed{font-weight:750;text-decoration:underline;text-decoration-thickness:.055em;text-underline-offset:.12em;text-decoration-color:currentColor;border-radius:2px}
+#quranReader .quran-tajweed-khilaf_harf{color:var(--warsh-khilaf)}
+#quranReader .quran-tajweed-idgham{color:var(--warsh-idgham)}
+#quranReader .quran-tajweed-taqlil{color:var(--warsh-taqlil)}
+#quranReader .quran-tajweed-madd_badal{color:var(--warsh-badal)}
+#quranReader .quran-tajweed-raa_muraqqaqah{color:var(--warsh-raa)}
+#quranReader .quran-tajweed-lam_mughallazah{color:var(--warsh-lam)}
+#quranReader .quran-tajweed-madd_leen{color:var(--warsh-leen)}
+#quranReader .quran-tajweed-silah_meem{color:var(--warsh-meem)}
+#quranReader .quran-tajweed-panel{margin:8px 0;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--soft-2);display:grid;gap:8px}
+#quranReader .quran-tajweed-panel[hidden]{display:none}
+#quranReader .quran-tajweed-toggle{display:flex;align-items:center;gap:9px;font-weight:750;color:var(--ink)}
+#quranReader .quran-tajweed-toggle input{width:19px;height:19px;accent-color:var(--brand)}
+#quranReader .quran-tajweed-legend{border-top:1px solid var(--line);padding-top:7px}
+#quranReader .quran-tajweed-legend>summary{cursor:pointer;font-weight:700;color:var(--brand);padding:3px 0}
+#quranReader .quran-tajweed-legend-items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:8px 0}
+#quranReader .quran-tajweed-legend-item{display:flex;align-items:center;gap:7px;font-size:.78rem;color:var(--ink);min-width:0}
+#quranReader .quran-tajweed-swatch{display:inline-block;flex:0 0 11px;width:11px;height:11px;border-radius:50%}
+#quranReader .quran-tajweed-swatch.quran-tajweed-khilaf_harf{background:var(--warsh-khilaf)}
+#quranReader .quran-tajweed-swatch.quran-tajweed-idgham{background:var(--warsh-idgham)}
+#quranReader .quran-tajweed-swatch.quran-tajweed-taqlil{background:var(--warsh-taqlil)}
+#quranReader .quran-tajweed-swatch.quran-tajweed-madd_badal{background:var(--warsh-badal)}
+#quranReader .quran-tajweed-swatch.quran-tajweed-raa_muraqqaqah{background:var(--warsh-raa)}
+#quranReader .quran-tajweed-swatch.quran-tajweed-lam_mughallazah{background:var(--warsh-lam)}
+#quranReader .quran-tajweed-swatch.quran-tajweed-madd_leen{background:var(--warsh-leen)}
+#quranReader .quran-tajweed-swatch.quran-tajweed-silah_meem{background:var(--warsh-meem)}
+#quranReader .quran-tajweed-legend small,#quranReader .quran-tajweed-source{display:block;color:var(--muted);font-size:.7rem;line-height:1.6;margin-top:5px}
+#quranReader.quran-dark{--warsh-khilaf:#91adff;--warsh-idgham:#64d5a0;--warsh-taqlil:#d0a0ff;--warsh-badal:#ff928b;--warsh-raa:#74d9e5;--warsh-lam:#f0b968;--warsh-leen:#e7b77a;--warsh-meem:#f19ac9}
+@media(max-width:380px){#quranReader .quran-tajweed-legend-items{grid-template-columns:1fr}}
