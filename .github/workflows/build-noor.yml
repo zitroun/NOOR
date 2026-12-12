@@ -21,7 +21,7 @@ concurrency:
 
 jobs:
   build:
-    name: Verify and build NOOR 1.2.7
+    name: Verify and build NOOR 1.2.8
     runs-on: ubuntu-24.04
     timeout-minutes: 45
 
@@ -159,8 +159,8 @@ jobs:
           BADGING="$("$AAPT" dump badging "$APK" | head -n 1)"
           echo "$BADGING"
           grep -F "name='dz.noor.islamic'" <<< "$BADGING"
-          grep -F "versionCode='19'" <<< "$BADGING"
-          grep -F "versionName='1.2.7'" <<< "$BADGING"
+          grep -F "versionCode='20'" <<< "$BADGING"
+          grep -F "versionName='1.2.8'" <<< "$BADGING"
 
       - name: Build stable signed release APK
         if: steps.signing.outputs.configured == 'true'
@@ -181,7 +181,7 @@ jobs:
       - name: Upload NOOR debug validation APK
         uses: actions/upload-artifact@v6
         with:
-          name: NOOR-1.2.7-debug-validation
+          name: NOOR-1.2.8-debug-validation
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 30
