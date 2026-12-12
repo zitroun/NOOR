@@ -476,8 +476,8 @@ body[data-alislah-context=late] #dashboardTop3{outline:1px solid color-mix(in sr
 
 /* Warsh-specific tajweed colors: source positions are letter-aligned to KFGQPC Warsh. */
 #quranReader{
- --warsh-khilaf:#4169b4;--warsh-idgham:#16865d;--warsh-taqlil:#8751b7;--warsh-badal:#d4473e;
- --warsh-raa:#087f91;--warsh-lam:#bd7418;--warsh-leen:#9a6421;--warsh-meem:#bd4382;
+ --warsh-khilaf:#d94c9b;--warsh-idgham:#264b8f;--warsh-taqlil:#d83c3c;--warsh-badal:#22a9c7;
+ --warsh-raa:#27945b;--warsh-lam:#2878bd;--warsh-leen:#9caf32;--warsh-meem:#e58a24;
 }
 #quranReader .quran-tajweed{font-weight:750;text-decoration:underline;text-decoration-thickness:.055em;text-underline-offset:.12em;text-decoration-color:currentColor;border-radius:2px}
 #quranReader .quran-tajweed{-webkit-text-fill-color:currentColor!important;forced-color-adjust:none}
