@@ -606,3 +606,6 @@ body.quran-immersive #quranReader .quran-shell{height:100%!important;min-height:
 
 /* Quran reader: bookmarks, notes and share controls */
 .quran-extra-tools{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.quran-extra-tools .btn{flex:1 1 130px}.quran-controls textarea{width:100%;box-sizing:border-box;resize:vertical;min-height:64px;border:1px solid var(--line-strong);border-radius:12px;padding:10px;background:var(--field);color:var(--ink);font:inherit}.quran-search-results[hidden]{display:none!important}#quranBookmarksList{max-height:220px;overflow:auto;margin:8px 0}
+
+/* Quran memorization and study panels */
+.quran-study-panel,.quran-audio-panel{border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:12px;background:var(--soft-2)}.quran-study-panel>button{margin:8px 0}.quran-study-result{padding:10px 0;border-top:1px solid var(--line)}.quran-study-result p{line-height:1.9;margin:6px 0 0}.quran-audio-panel audio{width:100%;margin-top:8px}.quran-page.quran-memorize-hidden .quran-verse{color:transparent!important;text-shadow:none!important;background:rgba(21,105,85,.12);border-radius:5px;user-select:none}.quran-page.quran-memorize-hidden .quran-verse.memorize-revealed{color:inherit!important;background:transparent;user-select:text}
