@@ -21,7 +21,7 @@ concurrency:
 
 jobs:
   build:
-    name: Verify and build NOOR 1.2.9
+    name: Verify and build NOOR 1.3.0
     runs-on: ubuntu-24.04
     timeout-minutes: 45
 
@@ -160,7 +160,7 @@ jobs:
           echo "$BADGING"
           grep -F "name='dz.noor.islamic'" <<< "$BADGING"
           grep -F "versionCode='21'" <<< "$BADGING"
-          grep -F "versionName='1.2.9'" <<< "$BADGING"
+          grep -F "versionName='1.3.0'" <<< "$BADGING"
 
       - name: Build stable signed release APK
         if: steps.signing.outputs.configured == 'true'
@@ -181,7 +181,7 @@ jobs:
       - name: Upload NOOR debug validation APK
         uses: actions/upload-artifact@v6
         with:
-          name: NOOR-1.2.9-debug-validation
+          name: NOOR-1.3.0-debug-validation
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 30
@@ -190,7 +190,7 @@ jobs:
         if: steps.signing.outputs.configured == 'true'
         uses: actions/upload-artifact@v6
         with:
-          name: NOOR-1.2.9-stable-signed-release
+          name: NOOR-1.3.0-stable-signed-release
           path: |
             app/build/outputs/apk/release/app-release.apk
             app/build/outputs/apk/release/signing-certificate.txt
