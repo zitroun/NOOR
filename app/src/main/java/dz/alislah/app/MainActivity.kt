@@ -59,6 +59,10 @@ import java.util.Calendar
 
 class MainActivity : Activity() {
     private lateinit var webView: WebView
+    private var quranImmersive = false
+    private var quranPreviousSystemUiVisibility = 0
+    private var quranPreviousStatusBarColor = Color.BLACK
+    private var quranPreviousNavigationBarColor = Color.BLACK
     private val prefs by lazy { getSharedPreferences("noor_native", Context.MODE_PRIVATE) }
     private var pendingWebPermission: PermissionRequest? = null
     private val AUDIO_PERMISSION_REQUEST = 7801
@@ -309,10 +313,43 @@ class MainActivity : Activity() {
         webView.postDelayed({ openAssistantIfRequested() }, 350)
     }
 
+    private fun setQuranImmersive(enabled: Boolean) {
+        if (quranImmersive == enabled) return
+        quranImmersive = enabled
+        if (enabled) {
+            quranPreviousSystemUiVisibility = window.decorView.systemUiVisibility
+            quranPreviousStatusBarColor = window.statusBarColor
+            quranPreviousNavigationBarColor = window.navigationBarColor
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                window.setDecorFitsSystemWindows(false)
+                window.insetsController?.let { controller ->
+                    controller.systemBarsBehavior = android.view.WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+                    controller.hide(android.view.WindowInsets.Type.systemBars())
+                }
+            } else {
+                @Suppress("DEPRECATION")
+                window.decorView.systemUiVisibility = (
+                    View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY or View.SYSTEM_UI_FLAG_FULLSCREEN or
+                    View.SYSTEM_UI_FLAG_HIDE_NAVIGATION or View.SYSTEM_UI_FLAG_LAYOUT_STABLE or
+                    View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN or View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
+                )
+            }
+        } else {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                window.insetsController?.show(android.view.WindowInsets.Type.systemBars())
+                window.setDecorFitsSystemWindows(true)
+            }
+            @Suppress("DEPRECATION")
+            window.decorView.systemUiVisibility = quranPreviousSystemUiVisibility
+            window.statusBarColor = quranPreviousStatusBarColor
+            window.navigationBarColor = quranPreviousNavigationBarColor
+        }
+    }
     @Suppress("DEPRECATION")
     @Deprecated("Deprecated in Java")
     override fun onBackPressed() {
         if (!::webView.isInitialized) { super.onBackPressed(); return }
+        if (quranImmersive) { setQuranImmersive(false); webView.evaluateJavascript("window.NOOR_QURAN_BACK && window.NOOR_QURAN_BACK();", null); return }
         webView.evaluateJavascript("(window.__alislahBack && window.__alislahBack()) ? '1' : '0'") { result ->
             if (result == "\"1\"" || result == "1") return@evaluateJavascript
             super.onBackPressed()
@@ -1053,6 +1090,7 @@ class MainActivity : Activity() {
     }
 
     inner class NativeBridge {
+        @JavascriptInterface fun setQuranImmersive(enabled: Boolean) { runOnUiThread { this@MainActivity.setQuranImmersive(enabled) } }
         @JavascriptInterface fun launchBubbleForTest(): String {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M && !Settings.canDrawOverlays(this@MainActivity)) {
                 return "OVERLAY_PERMISSION_REQUIRED"
