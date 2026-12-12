@@ -480,14 +480,15 @@ body[data-alislah-context=late] #dashboardTop3{outline:1px solid color-mix(in sr
  --warsh-raa:#087f91;--warsh-lam:#bd7418;--warsh-leen:#9a6421;--warsh-meem:#bd4382;
 }
 #quranReader .quran-tajweed{font-weight:750;text-decoration:underline;text-decoration-thickness:.055em;text-underline-offset:.12em;text-decoration-color:currentColor;border-radius:2px}
-#quranReader .quran-tajweed-khilaf_harf{color:var(--warsh-khilaf)}
-#quranReader .quran-tajweed-idgham{color:var(--warsh-idgham)}
-#quranReader .quran-tajweed-taqlil{color:var(--warsh-taqlil)}
-#quranReader .quran-tajweed-madd_badal{color:var(--warsh-badal)}
-#quranReader .quran-tajweed-raa_muraqqaqah{color:var(--warsh-raa)}
-#quranReader .quran-tajweed-lam_mughallazah{color:var(--warsh-lam)}
-#quranReader .quran-tajweed-madd_leen{color:var(--warsh-leen)}
-#quranReader .quran-tajweed-silah_meem{color:var(--warsh-meem)}
+#quranReader .quran-tajweed{-webkit-text-fill-color:currentColor!important;forced-color-adjust:none}
+#quranReader .quran-tajweed-khilaf_harf{color:var(--warsh-khilaf)!important;-webkit-text-fill-color:var(--warsh-khilaf)!important}
+#quranReader .quran-tajweed-idgham{color:var(--warsh-idgham)!important;-webkit-text-fill-color:var(--warsh-idgham)!important}
+#quranReader .quran-tajweed-taqlil{color:var(--warsh-taqlil)!important;-webkit-text-fill-color:var(--warsh-taqlil)!important}
+#quranReader .quran-tajweed-madd_badal{color:var(--warsh-badal)!important;-webkit-text-fill-color:var(--warsh-badal)!important}
+#quranReader .quran-tajweed-raa_muraqqaqah{color:var(--warsh-raa)!important;-webkit-text-fill-color:var(--warsh-raa)!important}
+#quranReader .quran-tajweed-lam_mughallazah{color:var(--warsh-lam)!important;-webkit-text-fill-color:var(--warsh-lam)!important}
+#quranReader .quran-tajweed-madd_leen{color:var(--warsh-leen)!important;-webkit-text-fill-color:var(--warsh-leen)!important}
+#quranReader .quran-tajweed-silah_meem{color:var(--warsh-meem)!important;-webkit-text-fill-color:var(--warsh-meem)!important}
 #quranReader .quran-tajweed-panel{margin:8px 0;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--soft-2);display:grid;gap:8px}
 #quranReader .quran-tajweed-panel[hidden]{display:none}
 #quranReader .quran-tajweed-toggle{display:flex;align-items:center;gap:9px;font-weight:750;color:var(--ink)}
