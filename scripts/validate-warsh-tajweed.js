@@ -1,11 +1,11 @@
-import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
-import { fileURLToPath } from "node:url";
-import path from "node:path";
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+async function main() {
+const root = path.resolve(__dirname, "..");
 const dataPath = path.join(root, "app/src/main/assets/js/warsh-tajweed-data.js");
-const source = await readFile(dataPath, "utf8");
+const source = fs.readFileSync(dataPath, "utf8");
 const assignment = "window.NOOR_WARSH_TAJWEED=";
 const start = source.indexOf(assignment);
 const end = source.lastIndexOf(";");
@@ -98,3 +98,9 @@ assert.equal(annotatedVerses, 4777, "Unexpected number of Warsh verses with anno
 assert.equal(annotatedWords, 13366, "Unexpected number of Warsh words with annotations");
 assert.equal(annotationSpans, 14139, "Unexpected number of Warsh annotation spans");
 console.log(`Warsh Tajweed alignment PASS: ${appRows.length} verses, ${annotatedVerses} annotated verses, ${annotatedWords} words, ${annotationSpans} spans.`);
+}
+
+main().catch(error => {
+  console.error(error);
+  process.exitCode = 1;
+});
