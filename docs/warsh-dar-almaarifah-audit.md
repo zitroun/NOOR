@@ -24,11 +24,11 @@ Dar Al-Ma'arifah's general description says the system uses red shades for madd 
 
 The publisher's Al-Muneer site exposes the Dar Al-Ma'arifah colour-wheel diagram and a separate time-colour key. The wheel is reproduced in a university study and states that the system applies 28 rules. The readable transcription identifies 26 labels; two small sectors cannot be read confidently from the available scan and remain untranscribed rather than guessed. The publisher's online sample sheets headed as Hafs examples are not used as proof of Warsh-specific word/letter positions.
 
-- Official colour wheel: https://almuneerquran.com/wp-content/uploads/2024/12/TheColorCircule.jpg
+- Official colour wheel: https://almuneerquran.com/wp-content/uploads/2024/12/TheColorCircule.jpg\n- Official time-colour key: https://almuneerquran.com/wp-content/uploads/2024/12/%D9%85%D8%B1%D8%A8%D8%B9-%D8%A7%D9%84%D8%AA%D8%B1%D9%85%D9%8A%D8%B2-%D8%A7%D9%84%D8%B2%D9%85%D9%86%D9%8A-.jpg
 - Official time-colour key: https://almuneerquran.com/wp-content/uploads/2024/12/%D9%85%D8%B1%D8%A8%D8%B9-%D8%A7%D9%84%D8%AA%D8%B1%D9%85%D9%8A%D8%B2-%D8%A7%D9%84%D8%B2%D9%85%D9%86%D9%8A-.jpg
 - Official examples (Hafs, not Warsh): https://almuneerquran.com/wp-content/uploads/2024/12/امثلة-حفص1-scaled.jpg and https://almuneerquran.com/wp-content/uploads/2024/12/امثلة-حفص2--scaled.jpg
 
-The Warsh page-3 and page-531 footer key is more specific than a simple three-family summary. It distinguishes four madd-duration groups: (1) madd lazim, 6 counts; (2) permissive madd, 2/4/6 counts; (3) connected madd, 5 counts; (4) separated madd, 4 counts. It then identifies green for ikhfa and ghunnah locations (2 counts), grey for idgham and material not pronounced, dark blue for tafkhim of ra, and light blue for qalqalah. The printed dots are directly visible in the two page images cited below. Screen swatch hex values are approximations only; they are not sampled print specifications.
+The Warsh page-3 and page-531 footer key is more specific than a simple three-family summary. It distinguishes four duration groups: (1) madd lazim, 6 counts; (2) permissive madd, 2/4/6 counts; (3) wajib madd, 4 or 5 counts; (4) madd, 2 counts. It then identifies green for ikhfa and ghunnah locations (2 counts), grey for idgham and material not pronounced, dark blue for tafkhim of ra, and light blue for qalqalah. The printed dots are directly visible in the two page images cited below. Screen swatch hex values are approximations only; they are not sampled print specifications.
 
 ## Rule inventory from the reproduced 28-rule wheel
 
