@@ -50,7 +50,7 @@ checks={
  'deprecated file-origin WebView switches removed':'allowFileAccessFromFileURLs' not in main+bubble and 'allowUniversalAccessFromFileURLs' not in main+bubble,
  'assistant endpoint is validated before storage':'AssistantRules.sanitizeEndpoint(url)' in main and 'AssistantRules.isAllowedEndpoint(clean)' in main,
  'Android cleartext traffic disabled':'android:usesCleartextTraffic="false"' in manifest,
- 'version bumped independently':"versionCode 22" in gradle and "versionName '1.3.0'" in gradle,
+ 'version bumped independently':"versionCode 23" in gradle and "versionName '1.3.1'" in gradle,
  'nine side icon themes with three new vector icon packs':'bubbleSideIconStyle' in main and 'setBubbleSideIconStyle' in main and 'coerceIn(0, 8)' in main and all(x in html for x in ['الطابع الإسلامي','الطبيعة الهادئة','الوضع الليلي','الخطوط الملكية','الأيقونات العصرية','الزجاج الملوّن']) and 'NoorSideIconDrawable' in bubble and all(x in bubble for x in ['"prayer"','"adhkar"','"quran"','"calendar"','"qibla"','"assistant"','"events"','"settings"']) and 'activeSideIconStyle' in bubble,
  'stable NOOR release signing reads only environment secrets':all(x in gradle for x in ["NOOR_KEYSTORE_PATH","NOOR_KEYSTORE_PASSWORD","NOOR_KEY_ALIAS","NOOR_KEY_PASSWORD","signingConfigs.noorRelease"]),
  'independent Android package':"applicationId 'dz.noor.islamic'" in gradle,
