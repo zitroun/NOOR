@@ -22,7 +22,7 @@ Dar Al-Ma'arifah's general description says the system uses red shades for madd 
 
 ## Publisher's rule taxonomy and time-colour key
 
-The publisher's Al-Muneer site exposes the Dar Al-Ma'arifah colour-wheel diagram and a separate time-colour key. The wheel is reproduced in a university study and states that the system applies 28 rules. The readable transcription identifies 26 labels; two small sectors cannot be read confidently from the available scan and remain untranscribed rather than guessed. The publisher's online sample sheets headed as Hafs examples are not used as proof of Warsh-specific word/letter positions.
+The publisher's Al-Muneer site exposes the Dar Al-Ma'arifah colour-wheel diagram and its time-colour key. A companion chart transcription lists 29 textual labels while the wheel itself states 28 rules. This count discrepancy remains unresolved against the publisher's explanatory pages at the end of the original edition. The online example sheets headed as Hafs examples are not used as proof of Warsh-specific word/letter positions.
 
 - Official colour wheel: https://almuneerquran.com/wp-content/uploads/2024/12/TheColorCircule.jpg\n- Official time-colour key: https://almuneerquran.com/wp-content/uploads/2024/12/%D9%85%D8%B1%D8%A8%D8%B9-%D8%A7%D9%84%D8%AA%D8%B1%D9%85%D9%8A%D8%B2-%D8%A7%D9%84%D8%B2%D9%85%D9%86%D9%8A-.jpg
 - Official time-colour key: https://almuneerquran.com/wp-content/uploads/2024/12/%D9%85%D8%B1%D8%A8%D8%B9-%D8%A7%D9%84%D8%AA%D8%B1%D9%85%D9%8A%D8%B2-%D8%A7%D9%84%D8%B2%D9%85%D9%86%D9%8A-.jpg
@@ -84,7 +84,7 @@ The publisher's official Warsh-khatmah description explicitly mentions:
 - إبدال الهمزة إلى واو أو ياء مع بقاء الحركة.
 - مد البدل بين القصر والتوسط والإشباع.
 
-These are tracked as Warsh riwayah features, not silently substituted for the two unreadable items in the general 28-rule wheel.
+These are tracked as Warsh riwayah features separately from the general Dar Al-Ma'arifah tajweed wheel. They are not silently substituted for any of the wheel labels.
 
 ## Verified Warsh page-footer key
 
@@ -96,7 +96,7 @@ These are tracked as Warsh riwayah features, not silently substituted for the tw
 | Yellow | مد منفصل 4 حركات | Duration label visible on page 3 and page 531 |
 | Green | إخفاء ومواقع الغنة (حركتان) | Category and duration visible |
 | Grey | إدغام، وما لا يلفظ | Category visible |
-| Dark blue | تفخيم الراء | Category visible |
+| Dark blue | تفخيم | Category visible |
 | Light blue | قلقلة | Category visible |
 
 The labels above describe the page-footer legend, not a claim that every one of the 28 wheel labels has a separate colour. The same family colour can cover multiple named rules.
