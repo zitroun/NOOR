@@ -82,7 +82,7 @@
  }
  var tajweedRuleNames={lamShamsiyah:'لام شمسية',droppedLetter:'حرف غير منطوق',hamzatWaslSilent:'همزة وصل',idghamBilaGhunnah:'إدغام بلا غنة',idghamGhunnah:'إدغام بغنة',generalGhunnah:'غنة',ikhfaaLight:'إخفاء مرقق',ikhfaaHeavy:'إخفاء مفخم',iqlaab:'إقلاب',qalqalah:'قلقلة',tafkhim:'تفخيم',maddNatural:'مد طبيعي',maddNaturalMiniature:'مد طبيعي صغير',maddSukoon:'مد عارض للسكون',maddSeparated:'مد منفصل',maddConnected:'مد متصل',maddNecessary:'مد لازم'};
  function tajweedLegendHtml(){
-  var html=Object.keys(tajweedRuleNames).map(function(rule){return '<span class="quran-tajweed-legend-item"><i class="quran-tajweed-swatch quran-tajweed-'+rule+'"></i>'+tajweedRuleNames[rule]+'</span>'}).join('');
+  var html=state.edition==='hafs'?Object.keys(tajweedRuleNames).map(function(rule){return '<span class="quran-tajweed-legend-item"><i class="quran-tajweed-swatch quran-tajweed-'+rule+'"></i>'+tajweedRuleNames[rule]+'</span>'}).join(''):'';
   if(state.edition==='warsh'&&warshTajweed&&Array.isArray(warshTajweed.legend))html+=warshTajweed.legend.map(function(entry){return '<span class="quran-tajweed-legend-item"><i class="quran-tajweed-swatch quran-tajweed-'+esc(entry.rule)+'"></i>'+esc(entry.arabic||entry.english||entry.rule)+'</span>'}).join('');
   return html;
  }
