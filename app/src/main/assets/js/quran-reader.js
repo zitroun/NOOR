@@ -8,7 +8,8 @@
   warsh:{label:'ورش عن نافع',data:'https://cdn.jsdelivr.net/gh/thetruetruth/quran-data-kfgqpc@main/warsh/data/warshData_v10.json',font:'https://cdn.jsdelivr.net/gh/thetruetruth/quran-data-kfgqpc@main/warsh/font/warsh.10.woff2',fontName:'NoorWarsh',expected:6214}
  };
  var initialTajweed=true;try{initialTajweed=localStorage.getItem('noor_quran_tajweed_v1')!=='0'}catch(_){}
- var state={edition:'hafs',page:1,fontSize:25,dark:false,rows:[],fontReady:false,selectedAyah:null,tajweedEnabled:initialTajweed};
+ var initialEdition='hafs';try{var savedEdition=localStorage.getItem('noor_quran_edition_v1');if(savedEdition==='warsh'||savedEdition==='hafs')initialEdition=savedEdition}catch(_){}
+ var state={edition:initialEdition,page:1,fontSize:25,dark:false,rows:[],fontReady:false,selectedAyah:null,tajweedEnabled:initialTajweed};
  var warshTajweed=window.NOOR_WARSH_TAJWEED||null,warshLegendByCode={};
  if(warshTajweed&&Array.isArray(warshTajweed.legend)){warshTajweed.legend.forEach(function(entry){warshLegendByCode[entry.code]=entry})}
  var DB='noor-quran-offline-v1',STORE='editions';
@@ -119,7 +120,7 @@
   var tajweedToggle=host.querySelector('#quranTajweedToggle');if(tajweedToggle)tajweedToggle.checked=state.tajweedEnabled;
  }
  async function openEdition(e){
-  state.edition=e;host.querySelector('#quranEdition').value=e;host.querySelector('#quranReadTools').hidden=true;var savedEdition=await get(e);
+  if(!editions[e])return;state.edition=e;try{localStorage.setItem('noor_quran_edition_v1',e)}catch(_){}host.querySelector('#quranEdition').value=e;host.querySelector('#quranReadTools').hidden=true;var savedEdition=await get(e);
   if(!savedEdition){progress(e,'حمّلي هذه الرواية أولًا لتفعيل القراءة دون إنترنت',0);return}
   state.rows=savedEdition.rows;state.fontReady=await loadFont(e,savedEdition.font);
   var bm=saved()[e];state.page=bm&&bm.page?bm.page:1;
