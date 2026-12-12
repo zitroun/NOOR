@@ -14,14 +14,14 @@ const pack = JSON.parse(source.slice(start + assignment.length, end));
 
 const sources = {
   kfgqpc: "https://raw.githubusercontent.com/thetruetruth/quran-data-kfgqpc/281dbbe8eed1370daa5a023b6cd81655cbfd6473/warsh/data/warshData_v10.json",
-  qte: "https://raw.githubusercontent.com/TheAbubakrAbu/Quran-Tajweed-Engine/edd7afc0551d4bbbb14416a661534f595c97bb67/data/qiraat/qiraah-warsh.json",
+  qte: "https://raw.githubusercontent.com/TheAbubakrAbu/Quran-Tajweed-Engine/edd7afc0551d4bbbb14416a661534f595c97bb67/data/qiraat/qiraah-warsh.json",\n  qteAnnotations: "https://raw.githubusercontent.com/TheAbubakrAbu/Quran-Tajweed-Engine/edd7afc0551d4bbbb14416a661534f595c97bb67/data/tajweed-qiraat/warsh.json",
 };
 async function json(url) {
   const response = await fetch(url);
   assert(response.ok, `Unable to fetch validation source: ${response.status} ${url}`);
   return response.json();
 }
-const [appRows, qteSurahs] = await Promise.all([json(sources.kfgqpc), json(sources.qte)]);
+const [appRows, qteSurahs, qteAnnotations] = await Promise.all([json(sources.kfgqpc), json(sources.qte), json(sources.qteAnnotations)]);\nassert.deepEqual(pack, qteAnnotations, "The shipped Warsh annotations must exactly match the pinned upstream Warsh pack; no missing or invented ranges are allowed.");
 const qteVerses = new Map();
 for (const [surah, verses] of Object.entries(qteSurahs)) {
   for (const verse of verses) qteVerses.set(`${surah}:${verse.id}`, verse.text);
