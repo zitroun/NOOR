@@ -17,6 +17,8 @@ const reader = fs.readFileSync(root + 'assets/js/quran-reader.js', 'utf8');
 const html = fs.readFileSync(root + 'assets/index.html', 'utf8');
 const css = fs.readFileSync(root + 'assets/app.css', 'utf8');
 assert(reader.includes('renderTajweedText(pureText,x.surah,x.ayah)'), 'Both riwayat must use the shared tajweed renderer');
+assert(reader.includes("state.edition==='hafs'&&window.NOOR_TAJWEED_ENGINE"), 'Unverified generic heuristic rules must not be painted over Warsh text');
+assert(reader.includes('14,139 علامة في 4,777 آية') && reader.includes('لا تُعد مكتملة بعد'), 'Warsh legend must disclose verified scope without claiming all 28 rules');
 assert(reader.includes('localLetterIndex'), 'Multiple Warsh annotations in one word must retain independent letter indexes');
 assert(reader.includes('window.NOOR_QURAN_BACK') && reader.includes('AndroidUsage.setQuranImmersive'), 'Quran reader must enter and exit native immersive mode');
 assert(html.indexOf('quran-tajweed-engine.js') < html.indexOf('quran-reader.js'), 'Tajweed engine must load before the Quran reader');
