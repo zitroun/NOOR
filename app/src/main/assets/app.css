@@ -603,3 +603,6 @@ body.quran-immersive #quranReader .quran-shell{height:100%!important;min-height:
 #quranReader .quran-tajweed-swatch.quran-tajweed-maddSeparated{background:#EB51AA}
 #quranReader .quran-tajweed-swatch.quran-tajweed-maddConnected{background:#D9453E}
 #quranReader .quran-tajweed-swatch.quran-tajweed-maddNecessary{background:#AE2517}
+
+/* Quran reader: bookmarks, notes and share controls */
+.quran-extra-tools{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.quran-extra-tools .btn{flex:1 1 130px}.quran-controls textarea{width:100%;box-sizing:border-box;resize:vertical;min-height:64px;border:1px solid var(--line-strong);border-radius:12px;padding:10px;background:var(--field);color:var(--ink);font:inherit}.quran-search-results[hidden]{display:none!important}#quranBookmarksList{max-height:220px;overflow:auto;margin:8px 0}
