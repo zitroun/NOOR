@@ -22,7 +22,7 @@ Dar Al-Ma'arifah's general description says the system uses red shades for madd 
 
 ## Publisher's rule taxonomy and time-colour key
 
-The publisher's Al-Muneer site exposes the Dar Al-Ma'arifah colour-wheel diagram and its time-colour key. A companion chart transcription lists 29 textual labels while the wheel itself states 28 rules. This count discrepancy remains unresolved against the publisher's explanatory pages at the end of the original edition. The online example sheets headed as Hafs examples are not used as proof of Warsh-specific word/letter positions.
+The publisher's Al-Muneer site exposes the Dar Al-Ma'arifah colour-wheel diagram and its time-colour key. Direct inspection of the wheel image reproduced in the University of Ouargla study shows 28 sectors, consistent with the publisher's stated count. The earlier 29-label text list is a secondary transcription that cannot be reconciled one-to-one with the sectors and must not be treated as the canonical inventory. The exact Arabic labels must be transcribed from the original high-resolution wheel and checked against the publisher's explanatory pages at the end of the Warsh edition. The online example sheets headed as Hafs examples are not used as proof of Warsh-specific word/letter positions.
 
 - Official colour wheel: https://almuneerquran.com/wp-content/uploads/2024/12/TheColorCircule.jpg
 - Official time-colour key: https://almuneerquran.com/wp-content/uploads/2024/12/%D9%85%D8%B1%D8%A8%D8%B9-%D8%A7%D9%84%D8%AA%D8%B1%D9%85%D9%8A%D8%B2-%D8%A7%D9%84%D8%B2%D9%85%D9%86%D9%8A-.jpg
@@ -32,7 +32,7 @@ The Warsh page-3 and page-531 footer key is more specific than a simple three-fa
 
 ## Rule taxonomy from the 28-rule wheel
 
-The wheel itself is explicitly titled as a 28-rule scheme. A text transcription of the accompanying Dar Al-Ma'arifah-style chart groups the labels as follows:
+The wheel itself is explicitly titled as a 28-rule scheme. The directly inspected reproduced wheel image confirms 28 visible sectors. A secondary text transcription previously used by this audit yields 29 labels; that list is retained below only as a provisional transcription aid, not as a verified 28-item inventory. The image, not the OCR/text transcription, is the count authority:
 
 **Madd rules (11 printed labels):**
 1. مد الصلة الصغرى
@@ -71,9 +71,9 @@ The wheel itself is explicitly titled as a 28-rule scheme. A text transcription 
 **Qalqalah group:**
 29. القلقلة
 
-The source therefore exposes 29 textual labels under a wheel explicitly stating 28 rules. Some labels may be grouped into one sector or one of the headings may be descriptive; the exact count reconciliation must be checked against the publisher's explanatory pages at the end of the original edition. Do not silently drop a label or invent a 30th/28th item to force a count.
+The secondary transcription below contains 29 labels, but the wheel image has 28 sectors. This proves that the secondary transcription has at least one segmentation/reading error; it does not prove which specific label is missing, merged, or descriptive. Do not silently drop a label or invent a 28th item to force a count. The canonical 28 labels remain pending a legible original source.
 
-This wheel transcription comes from a reproduced Dar Al-Ma'arifah chart in a 1420 H edition and is a taxonomy reference only. It is not a verified list of all actual occurrences in the Warsh al-Azraq text, and the Hafs example pages are not used to assert Warsh positions.
+This wheel image is reproduced in a 2013/2014 University of Ouargla study (PDF page 55 / printed page 46) and is a taxonomy reference only. It is not a verified list of all actual occurrences in the Warsh al-Azraq text, and the Hafs example page is not used to assert Warsh positions. The visible 28-sector wheel is the reliable count evidence; its small Arabic sector labels still require original-resolution verification.
 
 ## Warsh-specific reading features — tracked separately
 
@@ -135,6 +135,7 @@ They are sourced from Qiraat Tajweed Engine and aligned against the KFGQPC Warsh
 - Warsh printed page 604 preview: https://ar.assabile.com/media/pdf-mushaf/tajwid-warsh/apercu/605-680.webp
 - Warsh page-3 preview: https://ar.assabile.com/media/pdf-mushaf/tajwid-warsh/apercu/003-680.webp
 - Publisher's official colour-wheel and time-code diagrams: https://almuneerquran.com/ (images linked above).
+- Reproduced 28-sector wheel, University of Ouargla study, PDF page 55 / printed page 46: https://dspace.univ-ouargla.dz/jspui/bitstream/123456789/4987/3/%D8%B3%D9%85%D8%A7%D8%AD%D9%8A%20%D9%8A%D8%A7%D8%B3%D9%8A%D9%86.pdf#page=55 (wheel image directly inspected; confirms 28 visible sectors).
 - Publisher's Warsh description of the three principal colour families and 28 rules: https://www.youtube.com/watch?v=NM86fhhFoOI
 - QTE source pack: https://github.com/TheAbubakrAbu/Quran-Tajweed-Engine
 
