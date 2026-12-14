@@ -139,4 +139,37 @@ They are sourced from Qiraat Tajweed Engine and aligned against the KFGQPC Warsh
 - Publisher's Warsh description of the three principal colour families and 28 rules: https://www.youtube.com/watch?v=NM86fhhFoOI
 - QTE source pack: https://github.com/TheAbubakrAbu/Quran-Tajweed-Engine
 
+
+## User-supplied publisher chart — direct source transcription (2026-12-14)
+
+A user-provided image of a Dar Al-Ma'arifah Instagram post (account shown as `daralmaarifah...`) contains a two-page chart headed **أحكام التجويد مع أمثلة من مصحف التجويد**. The chart states that the scheme uses three principal colour families — red shades for madd locations, green for ghunnah locations, and blue for tafkhim/qalqalah — with grey for written material that is not pronounced, and says 28 rules are applied during recitation. This is direct evidence from the supplied image; it is not yet a high-resolution scan of the actual end-of-mushaf appendix and does not establish all Warsh-specific positions.
+
+### Legible category headings and labels in the supplied chart
+
+- **General written/non-pronounced material:** اللام الشمسية وما لا تلفظ.
+- **أحكام النون الساكنة والتنوين:** الإدغام الكامل (بلا غنة)، الإخفاء، الإدغام بغنة، الإقلاب، الإظهار.
+- **أحكام الميم الساكنة:** الإدغام الشفوي، الإخفاء الشفوي، الإظهار الشفوي.
+- **أحكام النون والميم المشددتين:** النون المشددة، الميم المشددة.
+- **أحكام المدود:** the visible rows distinguish لازم كلمي مثقل، لازم كلمي مخفف، لازم حرفي مثقل/مخفف، واجب متصل، جائز منفصل، عارض للسكون، لين، صلة كبرى/صغرى، طبيعي، ألف خنجرية، بدل، عوض. Some small row labels and exact durations are not fully legible in this compressed screenshot and must be checked against a higher-resolution source before encoding.
+- **التفخيم والترقيق:** تفخيم الراء، ترقيق الراء، تفخيم لام لفظ الجلالة، تفخيم حروف الاستعلاء.
+- **القلقلة:** قلقلة.
+
+### Evidence limits and implementation consequences
+
+1. The chart is suitable to establish the publisher's broad rule families, visible rule names, example-based teaching format, and colour-family intent.
+2. The chart image is compressed. It does not reliably resolve every small example, every duration printed beside each madd row, or every letter-level mark. No uncertain label is silently normalized.
+3. The supplied post chart is not by itself the final appendix pages of the Warsh al-Azraq edition. Do not claim it is the missing original appendix.
+4. It does not give a complete surah/ayah/word/letter index for the Warsh text. Therefore it cannot populate `NOOR_WARSH_TAJWEED.rules` by itself.
+5. The existing NOOR behaviour remains correct: the Dar Al-Ma'arifah legend is reference-only and Warsh text remains uncoloured unless an independently verified letter-span dataset is present. The QTE layer remains separately labelled and opt-in.
+6. Next evidence required for implementation: high-resolution original end pages of the exact Warsh edition, plus a verified Warsh text/page alignment. Each applied span must retain source page and review status.
+
+### Colour groups confirmed by the supplied chart
+
+- Red/magenta and its shades: madd rules (individual durations/shades must be transcribed from a sharper source).
+- Green: ghunnah-related rules and locations.
+- Blue: articulation qualities, with distinct dark/light blue in the publisher's other supplied post slides for tafkhim and qalqalah.
+- Grey: written letters/marks not pronounced, and selected complete idgham examples as shown in the chart.
+
+This transcription is deliberately descriptive, not a machine-ready mapping. Do not map all idgham or all non-pronounced marks to one blanket span: use the exact printed examples and page evidence when available.
+
 Last updated: 2026-12-12.
