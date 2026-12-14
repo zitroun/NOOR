@@ -161,7 +161,7 @@ A user-provided image of a Dar Al-Ma'arifah Instagram post (account shown as `da
 ### Evidence limits and implementation consequences
 
 1. The chart is suitable to establish the publisher's broad rule families, visible rule names, example-based teaching format, and colour-family intent.
-2. The chart image is compressed. It does not reliably resolve every small example, every duration printed beside each madd row, or every letter-level mark. No uncertain label is silently normalized.
+2. The two-page chart image is available in the Library at 1418×2048 pixels (files chart-1(8).png and images.jpeg; the latter is a near-identical copy). The main rule names and most duration labels are legible. Some tiny example words and the exact colour distinction for individual examples still need zoomed visual confirmation; no uncertain label is silently normalized.
 3. The supplied post chart is not by itself the final appendix pages of the Warsh al-Azraq edition. Do not claim it is the missing original appendix.
 4. It does not give a complete surah/ayah/word/letter index for the Warsh text. Therefore it cannot populate `NOOR_WARSH_TAJWEED.rules` by itself.
 5. The existing NOOR behaviour remains correct: the Dar Al-Ma'arifah legend is reference-only and Warsh text remains uncoloured unless an independently verified letter-span dataset is present. The QTE layer remains separately labelled and opt-in.
@@ -217,5 +217,62 @@ The archive item also exposes a **PDF WITH TEXT** download link, but the web ret
 
 Archive metadata and download options: https://archive.org/details/20231115_20231115_2341
 OCR text stream: https://archive.org/stream/20231115_20231115_2341/مصحف-التجويد-الملون-برواية-ورش-عن-نافع_djvu.txt
+
+Last updated: 2026-12-14.
+
+
+## Two-page publisher rule table recovered from the Library (2026-12-14)
+
+The user clarified that the two final table pages are already present in the Library. Located and visually inspected:
+- `chart-1(8).png` (Library file ID `file_0000000083bc8210bb795093c66aebd3`, 1418×2048).
+- `images.jpeg` (Library file ID `file_00000000abf881f48584b04c4ae15485`, 1418×2048), a near-identical copy.
+The image is a two-page spread headed **أحكام التجويد مع أمثلة من مصحف التجويد**. It explicitly says the 28 rules are applied during recitation. This is the chart the audit was missing; it is now available locally and does not require the user to download or re-upload the mushaf.
+
+### Transcription of the two-page table
+
+**Page on the right — written/non-pronounced material, nūn/mīm rules, and madd:**
+- اللام الشمسية وما لا تلفظ.
+- أحكام النون الساكنة والتنوين: الإدغام الكامل (بلا غنة)، الإخفاء، الإدغام بغنة، الإقلاب، الإظهار.
+- أحكام الميم الساكنة: الإدغام الشفوي، الإخفاء الشفوي، الإظهار الشفوي.
+- أحكام النون والميم المشددتين: النون المشددة، الميم المشددة.
+- أحكام المدود (visible rows): المد اللازم الكلمي المثقل — 6 حركات؛ المد اللازم الكلمي المخفف — 6 حركات؛ المد اللازم الحرفي المثقل — 6 حركات. The table examples are printed beside each label.
+
+**Page on the left — remaining madd rules, letter idgham, tafkhim/tarqiq, and qalqalah:**
+- مد لازم حرفي مخفف — 6 حركات.
+- مد واجب متصل — 4 أو 5 حركات.
+- مد جائز منفصل (اختيار الشاطبي) — 4 أو 5 حركات.
+- مد صلة كبرى — 4 أو 5 حركات.
+- مد عارض للسكون — 2 أو 4 أو 6 حركات.
+- مد لين — 2 أو 4 أو 6 حركات.
+- مد صلة صغرى والألف الخنجرية — 2 حركة.
+- مد بدل — 2 حركة.
+- الإدغام المتجانسين، الإدغام المتقاربين، الإدغام المتماثلين.
+- التفخيم والترقيق: تفخيم الراء، ترقيق الراء، تفخيم لام لفظ الجلالة، تفخيم حروف الاستعلاء.
+- القلقلة.
+
+### Colour evidence from the chart
+
+- Shades of magenta/red: madd rows, with separate shades for the displayed duration classes.
+- Orange: madd al-lin and madd al-‘arid rows in the chart.
+- Yellow: silah sughra / alif khanjariyyah row.
+- Black: madd al-badal and examples of izhar / ra tarqiq / idgham mutamathilayn.
+- Green: ikhfa, ghunnah, iqlab and shafawi/mushaddad rules as indicated in their rows.
+- Grey: complete idgham without ghunnah, and the non-pronounced written material / selected letter idgham examples.
+- Blue shades: tafkhim and qalqalah, with separate shades shown for the displayed categories.
+
+This table provides the publisher's named rule groups, practical examples, and printed colour swatches. It does not by itself provide a machine-readable index of every affected letter across all 604 Warsh pages. The next implementation phase must turn the table into a rule schema, then locate and review every occurrence in the exact Warsh al-Azraq text against printed page images. Do not treat the chart's examples as exhaustive occurrence lists.
+
+### Count reconciliation
+
+The recovered two-page table is the publisher's direct practical taxonomy and should now supersede the earlier uncertain secondary transcription of 29 wheel labels as the primary category source. The wheel is still useful for the 28-sector overview; this two-page table is the more useful operational source for rule names, examples and colours. Count each distinct row/rule according to the table's grouping, not the OCR's earlier segmentation. If the wheel and table differ in granularity, preserve both source labels and record the relationship rather than silently deleting a category.
+
+### Implementation status after recovery
+
+- Publisher table evidence: recovered and visually inspected.
+- Rule names and broad colour mapping: transcribed into this audit.
+- Exact letter-span locations over the whole Warsh mushaf: not yet completed.
+- Full page-by-page visual comparison: not yet completed.
+- Dar Al-Ma'arifah matching colouring in the app: not yet enabled; QTE remains a separate annotation layer.
+- No APK build was triggered by this documentation-only update.
 
 Last updated: 2026-12-14.
