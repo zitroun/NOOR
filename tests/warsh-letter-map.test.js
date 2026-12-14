@@ -18,14 +18,14 @@ assert.equal(map.locationCount,14139);
 assert.equal(map.locations.length,14139);
 assert.equal(map.darAlMaarifah28RuleMapStatus,"not-yet-verified");
 const pages=new Set(),codes=new Set();
-const stripQuranMarks=value=>String(value).normalize("NFC").replace(/[\u0610-\u061a\u064b-\u065f\u0670\u06d6-\u06ed\u08d3-\u08ff]/gu,"");
+function extractLetters(word){const chars=Array.from(String(word)),out=[];for(let i=0;i<chars.length;i++){const n=chars[i].codePointAt(0);if((n>=0x0621&&n<=0x063a)||(n>=0x0641&&n<=0x064a)||n===0x0671||n===0x06d2||n===0x06cc){out.push(chars[i]);continue}if(n===0x0640&&(chars[i+1]==="ٔ"||chars[i+1]==="ٕ"))out.push(chars[i]+chars[++i])}return out}
 for(const row of map.locations){
  assert.equal(row.length,11);
  const [page,lineStart,lineEnd,surah,ayah,wordIndex,first,last,code,word,letters]=row;
  assert(page>=1&&page<=604,"Page outside 604-page edition");
  assert(surah>=1&&surah<=114&&ayah>=1,"Invalid surah/ayah");
  assert(wordIndex>=0&&first>=0&&last>=first,"Invalid word/letter offsets");
- assert(word&&letters&&stripQuranMarks(word).includes(stripQuranMarks(letters)),"Mapped letter span is not present in its word after removing Quranic marks");
+ const extracted=extractLetters(word);assert(word&&letters&&last<extracted.length,"Mapped letter offsets exceed the extracted word");assert.equal(letters,extracted.slice(first,last+1).join(""),"Mapped letter text does not match the indexed letter offsets");
  assert(map.legend[code],"Missing rule legend entry");
  pages.add(page);codes.add(code);
 }
