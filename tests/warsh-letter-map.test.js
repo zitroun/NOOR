@@ -18,7 +18,7 @@ assert.equal(map.locationCount,14139);
 assert.equal(map.locations.length,14139);
 assert.equal(map.darAlMaarifah28RuleMapStatus,"not-yet-verified");
 const pages=new Set(),codes=new Set();
-const stripQuranMarks=value=>String(value).normalize("NFC").replace(/[\\u0610-\\u061a\\u064b-\\u065f\\u0670\\u06d6-\\u06ed\\u08d3-\\u08ff]/gu,"");
+const stripQuranMarks=value=>String(value).normalize("NFC").replace(/[\u0610-\u061a\u064b-\u065f\u0670\u06d6-\u06ed\u08d3-\u08ff]/gu,"");
 for(const row of map.locations){
  assert.equal(row.length,11);
  const [page,lineStart,lineEnd,surah,ayah,wordIndex,first,last,code,word,letters]=row;
