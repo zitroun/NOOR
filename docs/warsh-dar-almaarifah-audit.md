@@ -147,12 +147,16 @@ A user-provided image of a Dar Al-Ma'arifah Instagram post (account shown as `da
 ### Legible category headings and labels in the supplied chart
 
 - **General written/non-pronounced material:** اللام الشمسية وما لا تلفظ.
+- **نون ساكنة وتنوين:** الإدغام الكامل (بلا غنة)، الإخفاء، الإدغام بغنة، الإقلاب، الإظهار.
+- **ميم ساكنة:** الإدغام الشفوي، الإخفاء الشفوي، الإظهار الشفوي.
+- **نون وميم مشددتان:** النون المشددة، الميم المشددة.
+- **Other letter idgham:** الإدغام المتجانسين، الإدغام المتقاربين، الإدغام المتماثلين.
 - **أحكام النون الساكنة والتنوين:** الإدغام الكامل (بلا غنة)، الإخفاء، الإدغام بغنة، الإقلاب، الإظهار.
 - **أحكام الميم الساكنة:** الإدغام الشفوي، الإخفاء الشفوي، الإظهار الشفوي.
 - **أحكام النون والميم المشددتين:** النون المشددة، الميم المشددة.
-- **أحكام المدود:** the visible rows distinguish لازم كلمي مثقل، لازم كلمي مخفف، لازم حرفي مثقل/مخفف، واجب متصل، جائز منفصل، عارض للسكون، لين، صلة كبرى/صغرى، طبيعي، ألف خنجرية، بدل، عوض. Some small row labels and exact durations are not fully legible in this compressed screenshot and must be checked against a higher-resolution source before encoding.
-- **التفخيم والترقيق:** تفخيم الراء، ترقيق الراء، تفخيم لام لفظ الجلالة، تفخيم حروف الاستعلاء.
-- **القلقلة:** قلقلة.
+- **أحكام المدود:** the right panel visibly shows لازم كلمي مثقل and لازم كلمي مخفف (each marked 6 counts). The left panel visibly includes لازم حرفي مثقل/مخفف, واجب متصل, جائز منفصل (اختيار الشاطبي), صلة كبرى, عارض للسكون, لين, صلة صغرى مع الألف الخنجرية, and بدل. The exact durations next to some left-panel rows are too small in this compressed screenshot for safe transcription; notably, do not add مد طبيعي or مد عوض based on this image unless another source confirms them.
+- **التفخيم والترقيق:** تفخيم الراء، ترقيق الراء، تفخيم لام لفظ الجلالة، تفخيم حروف الاستعلاء (the examples line shows خص ضغط قظ).
+- **القلقلة:** قلقلة (the chart line shows the five letters قطب جد).
 
 ### Evidence limits and implementation consequences
 
@@ -168,8 +172,9 @@ A user-provided image of a Dar Al-Ma'arifah Instagram post (account shown as `da
 - Red/magenta and its shades: madd rules (individual durations/shades must be transcribed from a sharper source).
 - Green: ghunnah-related rules and locations.
 - Blue: articulation qualities, with distinct dark/light blue in the publisher's other supplied post slides for tafkhim and qalqalah.
-- Grey: written letters/marks not pronounced, and selected complete idgham examples as shown in the chart.
+- Grey: written letters/marks not pronounced, and the chart's examples of complete idgham without ghunnah and letter-idgham.
+- Black: visible swatches accompany the izhar rows and ترقيق الراء example; preserve this as an observed example marking until the publisher's exact black-vs-grey legend is obtained.
 
 This transcription is deliberately descriptive, not a machine-ready mapping. Do not map all idgham or all non-pronounced marks to one blanket span: use the exact printed examples and page evidence when available.
 
-Last updated: 2026-12-12.
+Last updated: 2026-12-14.
