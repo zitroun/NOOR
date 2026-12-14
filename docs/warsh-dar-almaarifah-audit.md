@@ -276,3 +276,30 @@ The recovered two-page table is the publisher's direct practical taxonomy and sh
 - No APK build was triggered by this documentation-only update.
 
 Last updated: 2026-12-14.
+
+
+## High-resolution user-library chart inspected and wired into reader (2026-12-14)
+
+The two-page chart was located in the user's Library as `chart-1(8).png` and visually inspected at full image resolution. It is the exact spread headed **أحكام التجويد مع أمثلة من مصحف التجويد**. The companion wheel image `chart-1(7).png` was also inspected. This resolves the earlier mistaken assumption that the appendix images were unavailable.
+
+The chart's visible groups have now been transcribed into the Warsh reader's Dar Al-Ma'arifah reference panel:
+- Nūn sākinah/tanwīn: الإدغام الكامل بلا غنة، الإخفاء، الإدغام بغنة، الإقلاب، الإظهار.
+- Mīm sākinah: الإدغام الشفوي، الإخفاء الشفوي، الإظهار الشفوي.
+- Nūn/mīm shaddah: النون المشددة، الميم المشددة.
+- Madd: اللازم الحرفي المثقل/المخفف، اللازم الكلمي المثقل/المخفف، الواجب المتصل، الجائز المنفصل (اختيار الشاطبي)، الصلة الكبرى والصغرى، العارض للسكون، اللين، الألف الخنجرية، البدل.
+- Other idgham: المتجانسان، المتقاربان، المتماثلان.
+- Tafkhim/tarqiq: تفخيم الراء، ترقيق الراء، تفخيم لام لفظ الجلالة، تفخيم حروف الاستعلاء.
+- Qalqalah and non-pronounced writing: القلقلة، اللام الشمسية وما لا يلفظ.
+
+The chart visually supports the principal colour families: red/pink/orange/yellow shades for madd; green for ghunnah-related locations; dark blue for tafkhim; light blue for qalqalah; grey for non-pronounced material and selected idgham examples. Black swatches are visible beside izhar and some tarqiq examples. Exact RGB/hex values are not claimed from the compressed print reproduction.
+
+**Code change:** the Warsh reader's reference panel now shows the full chart group transcription and a more detailed colour-family key. CSS styles and a contract test were added. This panel remains explanatory/reference-only: it does not paint unverified locations on Quran text.
+
+**Important unresolved work:** the chart defines rule families and examples, not a complete per-ayah/per-word/per-letter location file. The existing QTE data remains an independent annotation source, not Dar Al-Ma'arifah. Full publisher matching still requires producing and validating the exact span map against the 604-page Warsh print edition, then checking every printed page and rule occurrence. No claim of completed full colouring is made.
+
+Implementation commits:
+- Reader reference panel: `c680640a6bf3b53096b3150baba73782fb6977f2`
+- Reference styles: `ab015b8d2a79b55ef33704cdc984adfdc9b60d0a`
+- Reader contract tests: `931220afae0599edab4b5420c83a38da6e74deca`
+
+Last updated: 2026-12-14.
