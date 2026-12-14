@@ -1,0 +1,34 @@
+const assert=require("node:assert/strict");
+const fs=require("node:fs");
+const html=fs.readFileSync("app/src/main/assets/index.html","utf8");
+const reader=fs.readFileSync("app/src/main/assets/js/quran-reader.js","utf8");
+const generator=fs.readFileSync("scripts/build-warsh-letter-map.js","utf8");
+const mapPath="app/src/main/assets/js/warsh-letter-map.js";
+assert(html.includes('src="js/warsh-letter-map.js"'),"Generated Warsh map must be loaded by the reader");
+assert(generator.includes("not Dar Al-Ma'arifah"),"Generator must preserve source provenance");
+assert(generator.includes("locations.push(["),"Generator must emit word/letter locations");
+if(!fs.existsSync(mapPath))throw Error("Generated Warsh letter map is missing; run scripts/build-warsh-letter-map.js first");
+const source=fs.readFileSync(mapPath,"utf8"),marker="window.NOOR_WARSH_LETTER_MAP=",start=source.indexOf(marker),end=source.lastIndexOf(";");
+assert(start>=0&&end>start,"Generated map wrapper is invalid");
+const map=JSON.parse(source.slice(start+marker.length,end));
+assert.equal(map.schema,"noor.warsh-letter-map.v1");
+assert.equal(map.verseCount,6214);
+assert.equal(map.printedPageCount,604);
+assert.equal(map.locationCount,14139);
+assert.equal(map.locations.length,14139);
+assert.equal(map.darAlMaarifah28RuleMapStatus,"not-yet-verified");
+const pages=new Set(),codes=new Set();
+for(const row of map.locations){
+ assert.equal(row.length,11);
+ const [page,lineStart,lineEnd,surah,ayah,wordIndex,first,last,code,word,letters]=row;
+ assert(page>=1&&page<=604,"Page outside 604-page edition");
+ assert(surah>=1&&surah<=114&&ayah>=1,"Invalid surah/ayah");
+ assert(wordIndex>=0&&first>=0&&last>=first,"Invalid word/letter offsets");
+ assert(word&&letters&&word.includes(letters),"Mapped letter span is not present in its word");
+ assert(map.legend[code],"Missing rule legend entry");
+ pages.add(page);codes.add(code);
+}
+assert.equal(codes.size,8,"Expected eight independent QTE annotation families");
+assert(pages.size>100,"Page coverage unexpectedly small");
+assert(reader.includes("window.NOOR_WARSH_TAJWEED"),"Reader's current independent annotation source is missing");
+console.log("Warsh letter-map contract PASS: "+map.locationCount+" spans across "+pages.size+" printed pages; 8 QTE families; Dar Al-Ma'arifah remains explicitly unverified.");
