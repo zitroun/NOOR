@@ -14,6 +14,7 @@
  var state={edition:initialEdition,page:1,fontSize:25,dark:false,pageTheme:initialPageTheme,rows:[],fontReady:false,selectedAyah:null,tajweedEnabled:initialEdition==='warsh'?initialWarshQte:initialTajweed};
  var quranAudio=null,audioRepeatRemaining=1,studyEditionsLoaded=false;
  var warshTajweed=window.NOOR_WARSH_TAJWEED||null,warshLegendByCode={};
+ var warshLetterMap=window.NOOR_WARSH_LETTER_MAP||null,warshMapCountsByPage=Object.create(null);if(warshLetterMap&&Array.isArray(warshLetterMap.locations)){warshLetterMap.locations.forEach(function(loc){var p=Number(loc[0])||0;if(p)warshMapCountsByPage[p]=(warshMapCountsByPage[p]||0)+1})}
  if(warshTajweed&&Array.isArray(warshTajweed.legend)){warshTajweed.legend.forEach(function(entry){warshLegendByCode[entry.code]=entry})}
  var DB='noor-quran-offline-v1',STORE='editions';
  var syncChannel=null,downloadOwner='noor-'+Date.now()+'-'+Math.random().toString(36).slice(2);
@@ -107,7 +108,7 @@
    ['التفخيم والترقيق','تفخيم الراء، ترقيق الراء، تفخيم لام لفظ الجلالة، تفخيم حروف الاستعلاء'],
    ['القلقلة والكتابة','القلقلة، اللام الشمسية وما لا يلفظ']
   ];
-  return '<div class="quran-dar-key"><b>دليل دار المعرفة — تفريغ جدول ورش الموجود في مكتبة المستخدم</b><div class="quran-dar-key-items">'+items.map(function(x){return '<span><i class="quran-dar-swatch '+x[0]+'"></i>'+x[1]+'</span>'}).join('')+'</div><div class="quran-dar-rule-groups">'+groups.map(function(g){return '<section><strong>'+g[0]+'</strong><small>'+g[1]+'</small></section>'}).join('')+'</div><small>هذا تفريغ مرجعي لعناوين الجدول ومجموعاته، وليس فهرس مواضع آلياً. لا تُطبّق الألوان على نص الآيات حتى يثبت موضع كل حرف ورقم الصفحة في نسخة ورش المطبوعة.</small></div>';
+  return '<div class="quran-dar-key"><b>دليل دار المعرفة — تفريغ جدول ورش الموجود في مكتبة المستخدم</b><div class="quran-dar-key-items">'+items.map(function(x){return '<span><i class="quran-dar-swatch '+x[0]+'"></i>'+x[1]+'</span>'}).join('')+'</div><div class="quran-dar-rule-groups">'+groups.map(function(g){return '<section><strong>'+g[0]+'</strong><small>'+g[1]+'</small></section>'}).join('')+'</div><small>فهرس QTE المستقل: '+(warshLetterMap?warshLetterMap.locationCount.toLocaleString('ar')+' موضع حرفي عبر 604 صفحات. في الصفحة الحالية: '+(warshMapCountsByPage[state.page]||0)+' موضعاً. هذه المواضع ليست مطابقة لدار المعرفة ولا تُعرض على أنها أحكامها الـ28.':'غير محمّل بعد.')+' أما مطابقة دار المعرفة فتظل قيد التحقق موضعاً موضعاً.</small></div>';
  }
  function renderTajweedText(text,surah,ayah){
   var marks=Object.create(null),spans=[];
