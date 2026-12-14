@@ -177,4 +177,13 @@ A user-provided image of a Dar Al-Ma'arifah Instagram post (account shown as `da
 
 This transcription is deliberately descriptive, not a machine-ready mapping. Do not map all idgham or all non-pronounced marks to one blanket span: use the exact printed examples and page evidence when available.
 
+
+## Exact Assabile source located for full Warsh PDF (2026-12-14)
+
+Primary source page: https://ar.assabile.com/telecharger-le-coran-pdf/tajwid-warsh
+
+The page identifies the edition as Dar Al-Ma'arifah, Warsh from Nafi' via al-Azraq, 1436H; 604 numbered Qur'an pages, 15 lines per page; downloadable PDF is listed as 606 PDF pages / 162 MB. The page also exposes per-surah PDF links and previews of selected numbered Qur'an pages. This distinction matters: 604 is the printed Qur'an page count; 606 is the PDF file page count. The two additional PDF pages must be opened and inspected before deciding whether they contain the publisher's rule appendix.
+
+The page's direct PDF endpoint is https://ar.assabile.com/telecharger-le-coran-pdf/tajwid-warsh/download. The web retrieval interface returned this endpoint as inaccessible during this audit, and the runtime could not resolve the host for a direct download. Thus the PDF bytes and its final two pages have NOT yet been inspected. Do not claim that the appendix was found in those pages. The exact source is now identified; the next retrieval path is the publisher's PDF endpoint or the individually linked final surah PDFs / a verified mirror, with visual inspection of the PDF's final pages.
+
 Last updated: 2026-12-14.
