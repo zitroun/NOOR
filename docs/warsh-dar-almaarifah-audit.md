@@ -186,4 +186,16 @@ The page identifies the edition as Dar Al-Ma'arifah, Warsh from Nafi' via al-Azr
 
 The page's direct PDF endpoint is https://ar.assabile.com/telecharger-le-coran-pdf/tajwid-warsh/download. The web retrieval interface returned this endpoint as inaccessible during this audit, and the runtime could not resolve the host for a direct download. Thus the PDF bytes and its final two pages have NOT yet been inspected. Do not claim that the appendix was found in those pages. The exact source is now identified; the next retrieval path is the publisher's PDF endpoint or the individually linked final surah PDFs / a verified mirror, with visual inspection of the PDF's final pages.
 
+
+## Final-page visual check and alternate last-volume mirror (2026-12-14)
+
+- Reopened the exact Assabile Warsh page and its linked final-page preview (printed mushaf page 604). The preview visibly shows Surah al-Nas as the final Qur'an page and a footer legend with the following practical groups: مد 6 حركات لازماً، مد 6 حركات متقطعاً، مد 2 أو 4 أو 6 جوازاً، مد حركتان، إخفاء ومواقع الغنة (حركتان)، إدغام وما لا يلفظ، تفخيم، قلقلة. This is an image observation of page 604, not an inspection of PDF pages 605–606.
+- Assabile identifies the complete PDF as 606 pages / 162 MB while the numbered Qur'an portion is 604 pages. Its individual-surah list ends at Surah al-Nas/page 604. The linked page-604 preview does not contain the full rule-explanation appendix.
+- An independently indexed mirror lists the final volume as **Q026**, 104 PDF pages, 16.97 MB, described as pages 501–604 of the same Dar Al-Ma'arifah Warsh colour mushaf. Listing: https://arabicpdfs.com/مصحف-التجويد-الملون-برواية-ورش-عن-نافع-19/ . The online retrieval tool could expose its metadata but not the PDF bytes/download target. An older forum mirror points to http://www.ahlalhdeeth.net/twealib/Q026.pdf and reports the same split-volume set; its links were not retrievable from this runtime.
+- Therefore the final printed page and its footer key are now visually checked, but the last two PDF pages and any rule-explanation appendix are still not verified. The chart supplied by the user remains the primary evidence for the 28-rule overview; do not treat page 604's footer as the complete 28-rule index.
+
+### Implementation guardrail
+
+Keep Warsh letter colouring disabled unless a span is backed by a reviewed source mapping. The 604 footer provides only a compact display key, not the location index needed to paint every verse. Do not apply global heuristics or assume that all occurrences of a rule name receive the same printed colour.
+
 Last updated: 2026-12-14.
