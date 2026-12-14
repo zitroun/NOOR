@@ -119,7 +119,7 @@ They are sourced from Qiraat Tajweed Engine and aligned against the KFGQPC Warsh
 ## Safe implementation policy
 
 - Keep the generic heuristic engine disabled for Warsh.
-- Keep the QTE layer explicitly labelled as QTE and not Dar Al-Ma'arifah; it is now disabled by default for Warsh and has its own opt-in preference.
+- Keep the QTE layer explicitly labelled as QTE and not Dar Al-Ma'arifah; in the current app it is enabled by default with a saved user opt-out preference. It must never be presented as the publisher's complete 28-rule colouring.
 - Show the printed Dar Al-Ma'arifah key as a reference only; do not apply its colours to verse spans until exact word/letter mappings have been checked.
 - Do not remap QTE classes to publisher colours by similarity of names.
 - For each publisher rule, record: rule definition, Warsh al-Azraq condition, exact surah/ayah/word/letter/page, printed colour/shade, evidence image/PDF page, reviewer status.
@@ -197,5 +197,25 @@ The page's direct PDF endpoint is https://ar.assabile.com/telecharger-le-coran-p
 ### Implementation guardrail
 
 Keep Warsh letter colouring disabled unless a span is backed by a reviewed source mapping. The 604 footer provides only a compact display key, not the location index needed to paint every verse. Do not apply global heuristics or assume that all occurrences of a rule name receive the same printed colour.
+
+Last updated: 2026-12-14.
+
+
+## Internet Archive mirror inspection (2026-12-14)
+
+The user supplied this alternate copy of the exact title:
+https://archive.org/details/20231115_20231115_2341
+
+The Internet Archive item page identifies the title as **مصحف التجويد الملون برواية ورش عن نافع**, credits **دار المعرفة**, labels the language Arabic, and lists an item size of 701.6 MB. It exposes both a regular PDF and a PDF-with-text, plus FULL TEXT/OCR download options. The full-text OCR stream was opened successfully:
+https://archive.org/stream/20231115_20231115_2341/مصحف-التجويد-الملون-برواية-ورش-عن-نافع_djvu.txt
+
+The OCR stream has 25,472 lines and contains the body of the Warsh mushaf; its text includes recurring footer labels such as madd duration groups, ikhfa/ghunnah locations, idgham/non-pronounced material, tafkhim and qalqalah. It also shows the printed Qur'an page number 604 near the end of the main text. This is useful for text search and navigation, but the OCR is noisy and does not preserve printed colour, letter spans, or the visual layout reliably.
+
+The archive item also exposes a **PDF WITH TEXT** download link, but the web retrieval interface could not open the binary PDF directly. The full-text OCR page is therefore currently the accessible representation; it is not a substitute for high-resolution visual inspection of the appendix.
+
+**Current result:** this mirror provides a second route to the source and a searchable OCR transcript, but I have not yet verified that its final PDF pages contain the publisher's 28-rule explanatory appendix. Do not infer that the last OCR lines are the appendix: page sequence and OCR order must be confirmed against the original page images. The exact end-page images remain the next required evidence before a canonical 28-rule table or full letter-level colour data can be safely authored.
+
+Archive metadata and download options: https://archive.org/details/20231115_20231115_2341
+OCR text stream: https://archive.org/stream/20231115_20231115_2341/مصحف-التجويد-الملون-برواية-ورش-عن-نافع_djvu.txt
 
 Last updated: 2026-12-14.
