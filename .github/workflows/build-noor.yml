@@ -73,6 +73,9 @@ jobs:
         with:
           gradle-version: "8.14.3"
 
+      - name: Generate page and letter aligned Warsh index
+        run: node scripts/build-warsh-letter-map.js
+
       - name: Validate JavaScript syntax
         shell: bash
         run: |
