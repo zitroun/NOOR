@@ -76,7 +76,10 @@ jobs:
         with:
           gradle-version: "8.14.3"
 
-      - name: Generate page and letter aligned Warsh index
+      - name: Validate Dar Al-Ma'arifah 28-rule source-table catalog
+        run: node scripts/validate-dar-almaarifah-catalog.js
+
+      - name: Generate independent KFGQPC Warsh letter index (not publisher color locations)
         run: node scripts/build-warsh-letter-map.js
 
       - name: Validate JavaScript syntax
