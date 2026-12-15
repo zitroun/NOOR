@@ -11,7 +11,8 @@
     "KFGQPC lineStart/lineEnd are verse line ranges; they do not locate the matched word on a single exact line when a verse spans multiple lines.",
     "Word indices are zero-based in whitespace-tokenized verse text. Letter spans are intentionally null because the publisher's exact colored glyph boundary has not yet been verified from the scanned page.",
     "Some examples are OCR-uncertain or are candidate words rather than confirmed table examples; inspect transcriptionConfidence before use.",
-    "triggerLetters, where present, are rule-trigger character candidates counted from zero in base-letter order; they are not yet publisher-colored letter spans and require scan-level glyph validation."
+    "triggerLetters, where present, are rule-trigger character candidates counted from zero in base-letter order; they are not yet publisher-colored letter spans and require scan-level glyph validation.",
+    "Four upstream verse records contained line_start greater than line_end; their line coordinates were nulled rather than silently reversing or guessing them."
   ],
   "locationFields": [
     "printedPage",
@@ -7938,8 +7939,8 @@
           "surah": 24,
           "surahName": "النور",
           "ayah": 42,
-          "lineStart": 12,
-          "lineEnd": 1,
+          "lineStart": null,
+          "lineEnd": null,
           "wordStart0": 28,
           "wordEnd0": 28,
           "matchedWords": [
@@ -7947,7 +7948,8 @@
           ],
           "verseText": "۞ أَلَمْ تَرَ أَنَّ اَ۬للَّهَ يُزْجِے سَحَاباٗ ثُمَّ يُوَ۬لِّفُ بَيْنَهُۥ ثُمَّ يَجْعَلُهُۥ رُكَاماٗ فَتَرَى اَ۬لْوَدْقَ يَخْرُجُ مِنْ خِلَٰلِهِۖۦ وَيُنَزِّلُ مِنَ اَ۬لسَّمَآءِ مِن جِبَالٖ فِيهَا مِنۢ بَرَدٖ فَيُصِيبُ بِهِۦ مَنْ يَّشَآءُ وَيَصْرِفُهُۥ عَن مَّنْ يَّشَآءُۖ يَكَادُ سَنَا بَرْقِهِۦ يَذْهَبُ بِالَابْصٰ۪رِۖ  يُقَلِّبُ اُ۬للَّهُ اُ۬ليْلَ وَالنَّهَارَۖ إِنَّ فِے ذَٰلِكَ لَعِبْرَةٗ لِّأُوْلِے اِ۬لَابْصٰ۪رِۖ ٤٢",
           "letterSpanVerified": false,
-          "publisherColorVerified": false
+          "publisherColorVerified": false,
+          "lineRangeStatus": "upstream_range_invalid_omitted"
         },
         {
           "printedPage": 355,
@@ -7956,8 +7958,8 @@
           "surah": 24,
           "surahName": "النور",
           "ayah": 42,
-          "lineStart": 12,
-          "lineEnd": 1,
+          "lineStart": null,
+          "lineEnd": null,
           "wordStart0": 32,
           "wordEnd0": 32,
           "matchedWords": [
@@ -7965,7 +7967,8 @@
           ],
           "verseText": "۞ أَلَمْ تَرَ أَنَّ اَ۬للَّهَ يُزْجِے سَحَاباٗ ثُمَّ يُوَ۬لِّفُ بَيْنَهُۥ ثُمَّ يَجْعَلُهُۥ رُكَاماٗ فَتَرَى اَ۬لْوَدْقَ يَخْرُجُ مِنْ خِلَٰلِهِۖۦ وَيُنَزِّلُ مِنَ اَ۬لسَّمَآءِ مِن جِبَالٖ فِيهَا مِنۢ بَرَدٖ فَيُصِيبُ بِهِۦ مَنْ يَّشَآءُ وَيَصْرِفُهُۥ عَن مَّنْ يَّشَآءُۖ يَكَادُ سَنَا بَرْقِهِۦ يَذْهَبُ بِالَابْصٰ۪رِۖ  يُقَلِّبُ اُ۬للَّهُ اُ۬ليْلَ وَالنَّهَارَۖ إِنَّ فِے ذَٰلِكَ لَعِبْرَةٗ لِّأُوْلِے اِ۬لَابْصٰ۪رِۖ ٤٢",
           "letterSpanVerified": false,
-          "publisherColorVerified": false
+          "publisherColorVerified": false,
+          "lineRangeStatus": "upstream_range_invalid_omitted"
         },
         {
           "printedPage": 356,
@@ -11760,8 +11763,8 @@
           "surah": 4,
           "surahName": "النِّسَاء",
           "ayah": 44,
-          "lineStart": 14,
-          "lineEnd": 1,
+          "lineStart": null,
+          "lineEnd": null,
           "wordStart0": 4,
           "wordEnd0": 4,
           "matchedWords": [
@@ -11769,7 +11772,8 @@
           ],
           "verseText": "اَلَمْ تَرَ إِلَى اَ۬لذِينَ أُوتُواْ نَصِيباٗ مِّنَ اَ۬لْكِتَٰبِ يَشْتَرُونَ اَ۬لضَّلَٰلَةَ وَيُرِيدُونَ أَن تَضِلُّواْ اُ۬لسَّبِيلَۖ  وَاللَّهُ أَعْلَمُ بِأَعْدَآئِكُمْۖ وَكَف۪ىٰ بِاللَّهِ وَلِيّاٗ وَكَف۪ىٰ بِاللَّهِ نَصِيراٗۖ ٤٤",
           "letterSpanVerified": false,
-          "publisherColorVerified": false
+          "publisherColorVerified": false,
+          "lineRangeStatus": "upstream_range_invalid_omitted"
         },
         {
           "printedPage": 86,
@@ -18825,8 +18829,8 @@
           "surah": 24,
           "surahName": "النور",
           "ayah": 42,
-          "lineStart": 12,
-          "lineEnd": 1,
+          "lineStart": null,
+          "lineEnd": null,
           "wordStart0": 2,
           "wordEnd0": 3,
           "matchedWords": [
@@ -18835,7 +18839,8 @@
           ],
           "verseText": "۞ أَلَمْ تَرَ أَنَّ اَ۬للَّهَ يُزْجِے سَحَاباٗ ثُمَّ يُوَ۬لِّفُ بَيْنَهُۥ ثُمَّ يَجْعَلُهُۥ رُكَاماٗ فَتَرَى اَ۬لْوَدْقَ يَخْرُجُ مِنْ خِلَٰلِهِۖۦ وَيُنَزِّلُ مِنَ اَ۬لسَّمَآءِ مِن جِبَالٖ فِيهَا مِنۢ بَرَدٖ فَيُصِيبُ بِهِۦ مَنْ يَّشَآءُ وَيَصْرِفُهُۥ عَن مَّنْ يَّشَآءُۖ يَكَادُ سَنَا بَرْقِهِۦ يَذْهَبُ بِالَابْصٰ۪رِۖ  يُقَلِّبُ اُ۬للَّهُ اُ۬ليْلَ وَالنَّهَارَۖ إِنَّ فِے ذَٰلِكَ لَعِبْرَةٗ لِّأُوْلِے اِ۬لَابْصٰ۪رِۖ ٤٢",
           "letterSpanVerified": false,
-          "publisherColorVerified": false
+          "publisherColorVerified": false,
+          "lineRangeStatus": "upstream_range_invalid_omitted"
         },
         {
           "printedPage": 356,
