@@ -550,3 +550,33 @@ A publisher-matched release requires all of the following:
 Source: MyCoran Sources page, https://mycoran.com/en/about/ (text/font provenance); Warsh reader, https://mycoran.com/en/tajweed/ (11 UI groups and explicit exclusion of ra rules).
 
 Last updated: 2026-12-15.
+
+
+## 2026-12-15 — direct inspection of the uploaded complete PDF's final pages
+
+The user's Library file `tajwid-warsh.pdf` was materialized and inspected as a PDF, rather than relying on the earlier web preview. PDF metadata confirms:
+- Title: مصحف التجويد — برواية ورش عن نافع من طريق الأزرق.
+- Author: دار المعرفة، دمشق.
+- Total PDF pages: 606.
+- File size: 170,337,614 bytes.
+- Printed Qur'an body: pages 1–604, with PDF pages 605–606 corresponding to printed pages 603–604.
+
+Both final PDF pages were rendered directly from the uploaded file at 120 dpi and visually inspected:
+- PDF page 605 is printed Mushaf page 603 and contains the closing surahs before al-Ikhlas, al-Falaq and al-Nas.
+- PDF page 606 is printed Mushaf page 604 and contains Surah al-Nas, the final Qur'an page.
+- Both pages repeat the compact footer key: four madd-duration colour groups, green for ikhfa/ghunnah, grey for idgham/non-pronounced material, dark blue for tafkhim, and light blue for qalqalah.
+- No additional publisher explanation appendix follows the 604 numbered Qur'an pages in this 606-page PDF. The final two PDF pages are the last two numbered Qur'an pages, not a separate rule appendix.
+
+This resolves the previous retrieval uncertainty: the uploaded PDF itself is now verified as the complete 606-page file, and its final two pages have been inspected. It does NOT provide the missing long-form 28-rule appendix at its end. The user's two-page rule tables and colour wheel therefore remain the rule-taxonomy source, while the PDF provides the actual 604-page printed occurrence evidence.
+
+### Evidence boundary after final-page inspection
+
+- Complete uploaded PDF and 606-page count: verified from file metadata.
+- PDF-to-printed-page offset for the final pages: verified (605→603; 606→604).
+- Final printed page and repeated footer legend: directly visually inspected.
+- Rule appendix after page 604: not present in this PDF.
+- Exact sampled RGB/CMYK values: not yet measured under a calibrated workflow.
+- The 1,107 word-level/example candidates in `docs/dar-almaarifah-example-location-candidates.json` remain candidates only; all retain `letterSpanVerified=false` and `publisherColorVerified=false`.
+- No candidate is promoted to verified publisher colouring by this inspection alone.
+
+Next valid operation: use the full PDF's page images to visually review candidate locations in bounded page batches, first confirming the exact printed words and coloured grapheme spans; store the source page/crop and reviewer state for every accepted occurrence. The 604-page release gate remains closed until the full page ledger and mismatch report are complete.
