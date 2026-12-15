@@ -590,3 +590,13 @@ Created `docs/dar-almaarifah-page-review-ledger.json` and visually reviewed the 
 
 The ledger explicitly records 2 pages visually inspected, 0 pages with a complete publisher letter map, and 0 verified publisher spans. This is intentional: colour visibility on a page is not sufficient to claim exact character-level alignment.
 
+
+
+## 2026-12-15 — second printed-page review batch (pages 601–602)
+
+Extended `docs/dar-almaarifah-page-review-ledger.json` with direct 120-dpi visual reviews of PDF pages 603–604:
+- Printed page 601 / PDF page 603: Surah al-Fil 105:4 contains the phrase `ترميهم بحجارة`, which is a candidate for the chart's ikhfa shafawi rule (r08). The exact meem/bāʾ grapheme span and printed colour boundary remain unverified.
+- Printed page 602 / PDF page 604: the word `خوف` in Surah Quraysh is a candidate for madd al-līn (r18). A numbering discrepancy was detected: the candidate index records ayah 5, while the printed verse marker appears to be ayah 4. The ledger preserves both values and blocks acceptance until this is reconciled.
+
+The page ledger now covers four visually inspected printed pages (601–604). None has a complete verified publisher letter map yet; the exact grapheme-span release gate remains closed. This batch also demonstrates why candidate verse/page indices must be checked against printed verse markers instead of being accepted automatically.
+
