@@ -440,3 +440,33 @@ Exact colour sampling: pending.
 Publisher-matched occurrence mapping: not started.
 604-page visual QA: not started.
 No app colouring change or APK build is authorized by this audit state.
+
+
+## 2026-12-15 — direct visual verification of the printed page-3 legend
+
+Opened the actual colour-coded Warsh page-3 preview from the Assabile edition catalogue (image URL: https://www.assabile.com/media/pdf-mushaf/tajwid-warsh/apercu/004-680.webp). The image is a complete printed page with the footer legend visible at full preview resolution. It confirms the operational footer legend, including the exact Arabic wording below:
+
+- مد 6 حركات لازماً
+- مد 2 أو 4 أو 6 جوازاً
+- مد واجب 4 أو 5 حركات
+- مد حركتان
+- إخفاء ومواقع الغنة (حركتان)
+- إدغام، وما لا يلفظ
+- تفخيم
+- قلقلة
+
+The footer visually associates the four madd-duration groups with four distinct warm-colour swatches; the ghunnah/ikhfa group with green; idgham/non-pronounced material with grey; tafkhim with dark blue; and qalqalah with light blue. This is direct page-image evidence for the legend, not a sampled print colour specification and not a per-letter occurrence index.
+
+The final numbered page 604 preview was also opened (https://www.assabile.com/media/pdf-mushaf/tajwid-warsh/apercu/605-680.webp). It visibly confirms that the same compact legend is repeated at the bottom of the printed page. It does not expose the 28-rule explanatory appendix.
+
+### Concrete next data operation
+
+Use the footer as the stable colour-group vocabulary, while keeping the detailed publisher rule taxonomy from the two-page user-library chart as a separate layer. Do not force a one-to-one mapping between 28 named rules and the eight footer swatches. Each rule-to-swatch relation must be backed by the chart row/example and each occurrence must still be located on the Warsh page image.
+
+### Evidence status update
+
+- Printed page-3 footer legend: directly inspected in source image.
+- Printed page-604 footer legend: directly inspected in source image.
+- Exact RGB/CMYK sampling: not done.
+- Rule-to-footer-swatch crosswalk for every named rule: partial only; must be completed from chart examples.
+- Per-letter occurrence mapping and 604-page review: not done.
