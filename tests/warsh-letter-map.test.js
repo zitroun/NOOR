@@ -22,7 +22,7 @@ function extractLetters(word){const chars=Array.from(String(word)),out=[];for(le
 for(const row of map.locations){
  assert.equal(row.length,11);
  const [page,lineStart,lineEnd,surah,ayah,wordIndex,first,last,code,word,letters]=row;
- assert(page>=1&&page<=604,"Page outside 604-page edition");
+ assert(Number.isInteger(page)&&page>=1&&page<=604,"Page outside 604-page edition: "+JSON.stringify({page,lineStart,lineEnd,surah,ayah,wordIndex,code}));
  assert(surah>=1&&surah<=114&&ayah>=1,"Invalid surah/ayah");
  assert(wordIndex>=0&&first>=0&&last>=first,"Invalid word/letter offsets");
  const extracted=extractLetters(word);assert(word&&letters&&last<extracted.length,"Mapped letter offsets exceed the extracted word");assert.equal(letters,extracted.slice(first,last+1).join(""),"Mapped letter text does not match the indexed letter offsets");
