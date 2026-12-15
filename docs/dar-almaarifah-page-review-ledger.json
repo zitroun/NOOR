@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "edition": "دار المعرفة - مصحف التجويد برواية ورش عن نافع من طريق الأزرق، 1436هـ",
+  "pdf": "tajwid-warsh.pdf",
+  "pdfPageCount": 606,
+  "printedPageCount": 604,
+  "status": "partial_visual_review_only",
+  "policy": "Page inspection does not verify individual grapheme spans unless a span record explicitly says letterSpanVerified=true and publisherColorVerified=true.",
+  "pages": [
+    {
+      "printedPage": 603,
+      "pdfPage": 605,
+      "status": "visual_inspected_partial",
+      "evidence": {
+        "source": "user_uploaded_pdf",
+        "renderDpi": 120
+      },
+      "visibleFeatures": [
+        "The footer repeats the publisher's eight practical colour groups.",
+        "Surah al-Kafirun appears on the page.",
+        "A pink/red marking is visible in the phrase يا أيها at printed line 3; this is consistent with a madd example but the exact grapheme start/end has not been verified."
+      ],
+      "candidateRefs": [
+        {
+          "ruleId": "r15",
+          "example": "يا أيها",
+          "surah": 109,
+          "ayah": 1,
+          "lineStart": 3,
+          "lineEnd": 3,
+          "wordStart0": 1,
+          "wordEnd0": 1,
+          "letterSpanVerified": false,
+          "publisherColorVerified": false
+        }
+      ],
+      "unresolved": [
+        "Exact word segmentation and coloured grapheme span for يا أيها.",
+        "Whether the displayed mark covers the madd letter alone or a wider span."
+      ]
+    },
+    {
+      "printedPage": 604,
+      "pdfPage": 606,
+      "status": "visual_inspected_partial",
+      "evidence": {
+        "source": "user_uploaded_pdf",
+        "renderDpi": 120
+      },
+      "visibleFeatures": [
+        "The final printed Qur'an page is Surah al-Nas and repeats the footer colour key.",
+        "Green marking is visibly used within repeated occurrences of الناس and within مِن شر / مِن الجنة examples; these are visual candidates for ghunnah-related rules, not yet individually assigned rule IDs.",
+        "Light-blue marking is visibly present on qalqalah-bearing word endings such as الفلق and العقد; exact grapheme spans have not yet been transcribed."
+      ],
+      "candidateRefs": [],
+      "unresolved": [
+        "Transcribe each visible green and light-blue span to exact word and grapheme offsets.",
+        "Check the other visible colour groups against the chart examples."
+      ]
+    }
+  ],
+  "totals": {
+    "pagesVisuallyInspected": 2,
+    "pagesWithCompleteLetterMap": 0,
+    "verifiedPublisherSpans": 0
+  }
+}
