@@ -7,7 +7,7 @@ if(d.schemaVersion!==1||!Array.isArray(d.anchors))throw Error("Invalid candidate
 let n=0;
 for(const a of d.anchors){
  if(!/^r(?:0[1-9]|1[0-9]|2[0-8])$/.test(a.ruleId))throw Error("Unknown rule "+a.ruleId);
- if(!a.tableExample||!Array.isArray(a.matches))throw Error("Malformed anchor "+a.ruleId);
+ if((!a.tableExample&&(!a.reason||a.matches.length!==0))||!Array.isArray(a.matches))throw Error("Malformed anchor "+a.ruleId);
  if(a.matchCount!==a.matches.length)throw Error("Match count mismatch "+a.ruleId+"/"+a.tableExample);
  for(const m of a.matches){
   if(m.printedPage<1||m.printedPage>604||m.pdfPage!==m.printedPage+2)throw Error("Page offset mismatch");
