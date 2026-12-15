@@ -353,3 +353,49 @@ Rules:
 - Created branch `audit/warsh-dar-almaarifah-28` from `main`.
 - Added this evidence/retrieval log to the audit document.
 - No app code or colour behaviour was changed; no build was triggered because the verified publisher occurrence dataset is still absent.
+
+
+### Additional taxonomy evidence recovered (University of Ouargla thesis reproduction)
+
+A University of Ouargla master's thesis reproduces the Dar Al-Ma'arifah 28-rule wheel and its legend in its PDF pages 55–56 (PDF file pages around 46–47). The thesis explicitly labels the wheel as 28 rules and describes its sectors. This is useful corroborating evidence for the taxonomy, but it is a reproduction in an academic thesis, not the original publisher's final appendix and not a substitute for the original Warsh appendix.
+
+Source: https://dspace.univ-ouargla.dz/jspui/bitstream/123456789/4987/3/%D8%B3%D9%85%D8%A7%D8%AD%D9%8A%20%D9%8A%D8%A7%D8%B3%D9%8A%D9%86.pdf#page=55
+
+Transcribed visible labels from the reproduced wheel (28 sectors are stated; the thesis OCR groups the upper-left labels and does not fully resolve every sector label):
+- اللام الشمسية
+- ترقيق الراء
+- الألف الخنجرية
+- قلب النون
+- القلقلة الكبرى
+- مد الصلة الكبرى
+- المد الواجب المتصل
+- المد الواجب المنفصل
+- مد الفرق
+- المد اللازم الكلمي
+- المد اللازم الحرفي المثقل
+- مد العوض
+- الإظهار
+- الإدغام بغنة
+- الإدغام بغير غنة
+- الإقلاب
+- الإخفاء الحقيقي
+- النون المشددة
+- الميم المشددة
+- الإظهار الشفوي
+- الإدغام الشفوي
+- الإخفاء الشفوي
+- إدغام المتماثلين
+- إدغام المتجانسين
+- إدغام المتقاربين
+- المد الطبيعي
+- two or more upper-left wheel labels remain unreadable/unresolved in the thesis OCR and must be checked against the original wheel/appendix before freezing the 28-item inventory.
+
+The reproduced legend describes:
+- red family: madd categories, with a dark red marker for six-count madd lazim and red for wajib/two-count madd;
+- green: nūn/mīm ghunnah rules;
+- grey: nūn/mīm rules without ghunnah;
+- dark blue: tafkhim of rāʾ;
+- light blue: qalqalah.
+This is a useful coarse colour-family key. It does not establish exact sampled colour values, nor does it fully resolve how each of the 28 sectors maps to each printed letter in the Warsh edition.
+
+The same thesis reproduces a sample Qur'an page (its page 56) with side legends connected to the coloured positions by horizontal guide lines. This reinforces that the publisher's visual method includes explicit per-page guide markers, not merely generic text colour. The implementation should preserve/represent those markers if the original scan confirms them.
