@@ -14,7 +14,7 @@
  var state={edition:initialEdition,page:1,fontSize:25,dark:false,pageTheme:initialPageTheme,rows:[],fontReady:false,selectedAyah:null,tajweedEnabled:initialEdition==='warsh'?initialWarshQte:initialTajweed};
  var quranAudio=null,audioRepeatRemaining=1,studyEditionsLoaded=false;
  var warshTajweed=window.NOOR_WARSH_TAJWEED||null,warshLegendByCode={};
- var warshLetterMap=window.NOOR_WARSH_LETTER_MAP||null,warshMapCountsByPage=Object.create(null);if(warshLetterMap&&Array.isArray(warshLetterMap.locations)){warshLetterMap.locations.forEach(function(loc){var p=Number(loc[0])||0;if(p)warshMapCountsByPage[p]=(warshMapCountsByPage[p]||0)+1})}
+ var warshLetterMap=window.NOOR_WARSH_LETTER_MAP||null,warshMapCountsByPage=Object.create(null);if(warshLetterMap&&Array.isArray(warshLetterMap.locations)){warshLetterMap.locations.forEach(function(loc){var first=Number(loc[0])||0,last=Number(loc[1])||first;if(first)for(var p=first;p<=last;p++)warshMapCountsByPage[p]=(warshMapCountsByPage[p]||0)+1})}
  if(warshTajweed&&Array.isArray(warshTajweed.legend)){warshTajweed.legend.forEach(function(entry){warshLegendByCode[entry.code]=entry})}
  var DB='noor-quran-offline-v1',STORE='editions';
  var syncChannel=null,downloadOwner='noor-'+Date.now()+'-'+Math.random().toString(36).slice(2);
