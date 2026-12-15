@@ -512,3 +512,41 @@ A candidate is eligible for publisher review only after matching the same Warsh 
 - Exact MyCoran colour values and full occurrence export: not retrieved.
 - Publisher-specific crosswalk: not yet verified.
 - No production colouring changes and no APK build from this comparison.
+
+
+## 2026-12-15 — MyCoran source provenance and differential-test contract
+
+Opened the MyCoran Warsh al-Azraq reader and its public Sources page. The reader's own source statement identifies its Quran text/font as the **King Fahd Complex electronic Warsh mushaf, version 10**, and says the text is not altered. This is materially useful because NOOR's independent QTE letter-map generator also aligns to the KFGQPC Warsh v10 text. It establishes a plausible common text base for a later comparison, but does not establish that the two annotation engines use the same tokenization, offsets, rule definitions, or print layout.
+
+The MyCoran reader exposes 11 independently switchable groups: obligatory madd (6 counts); badal/leen madd; doubled-nun/mim ghunnah; ikhfa; idgham with ghunnah; iqlab to mim; qalqalah; heavy lam (Warsh); taqlil/imala; hamza easing (tas-hil); and unpronounced material. It explicitly excludes rules of ra from its colouring. These controls are evidence of the site's own UI grouping, not a verified list of Dar Al-Ma'arifah's 28 named rules.
+
+### Required differential-test record
+
+For any future candidate span from MyCoran or QTE, retain these fields independently:
+- exact KFGQPC v10 text identity and text digest;
+- surah and ayah identifiers;
+- word index and grapheme/character start/end offsets;
+- candidate engine and candidate rule identifier;
+- candidate UI colour/group (if actually observable);
+- corresponding Dar Al-Ma'arifah chart rule, if a defensible relationship exists;
+- exact printed edition page and line;
+- image/PDF evidence reference and pixel crop;
+- review state: candidate, visually-confirmed, disputed, or rejected.
+
+No candidate may become a publisher annotation merely because the rule names are similar. It must match the exact printed Warsh page and the publisher's chart/example. If the printed page uses a different span, shade, or grouping, preserve the publisher evidence and record the candidate mismatch.
+
+### Release gate
+
+A publisher-matched release requires all of the following:
+1. Canonical rule catalogue reconciled to the publisher's two-page chart and the 28-sector wheel without silently merging or dropping labels.
+2. Verified page/line/text alignment for the exact 604-page Dar Al-Ma'arifah edition.
+3. Every production span has a reviewed source and exact grapheme offsets.
+4. Automated checks reject invalid surah/ayah/word/letter ranges, overlaps that have no documented precedence, missing page/line coordinates, and unreviewed candidate records.
+5. Page-by-page comparison report covers pages 1–604 and records zero unresolved mismatches (or explicitly lists exceptions that remain uncoloured).
+6. UI labels the active scheme as Dar Al-Ma'arifah only after the above gate passes; QTE/MyCoran-derived candidates remain separate otherwise.
+
+**Current state remains unchanged:** this provenance check improves candidate traceability only. It does not create any new publisher-matched locations, does not turn on the publisher colouring, and does not constitute a 604-page audit or APK build.
+
+Source: MyCoran Sources page, https://mycoran.com/en/about/ (text/font provenance); Warsh reader, https://mycoran.com/en/tajweed/ (11 UI groups and explicit exclusion of ra rules).
+
+Last updated: 2026-12-15.
