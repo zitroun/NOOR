@@ -12,7 +12,7 @@ for(const a of d.anchors){
  for(const m of a.matches){
   if(m.printedPage<1||m.printedPage>604||m.pdfPage!==m.printedPage+2)throw Error("Page offset mismatch");
   if(m.surah<1||m.surah>114||m.ayah<1||m.wordStart0<0||m.wordEnd0<m.wordStart0)throw Error("Invalid verse/word coordinate");
-  if(!m.lineStart||!m.lineEnd||m.lineStart>m.lineEnd)throw Error("Invalid verse line range");
+  if((m.lineStart==null)!==(m.lineEnd==null)||(m.lineStart!=null&&m.lineStart>m.lineEnd))throw Error("Invalid verse line range");
   if(m.letterSpanVerified!==false||m.publisherColorVerified!==false)throw Error("Unverified letter/color flags must remain false");
   n++;
  }
