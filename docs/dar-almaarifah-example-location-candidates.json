@@ -29,6 +29,418 @@
   ],
   "anchors": [
     {
+      "ruleId": "r01",
+      "tableExample": "الشمس",
+      "transcriptionConfidence": "clear_table_example",
+      "matchCount": 20,
+      "matches": [
+        {
+          "printedPage": 137,
+          "printedPageEnd": 137,
+          "pdfPage": 139,
+          "surah": 6,
+          "surahName": "الأنعَام",
+          "ayah": 79,
+          "lineStart": 7,
+          "lineEnd": 8,
+          "wordStart0": 2,
+          "wordEnd0": 2,
+          "matchedWords": [
+            "الشمس"
+          ],
+          "verseText": "فَلَمَّا رَءَا اَ۬لشَّمْسَ بَازِغَةٗ قَالَ هَٰذَا رَبِّے هَٰذَآ أَكْبَرُۖ فَلَمَّآ أَفَلَتْ قَالَ يَٰقَوْمِ إِنِّے بَرِےٓءٞ مِّمَّا تُشْرِكُونَۖ ٧٩",
+          "letterSpanVerified": false,
+          "publisherColorVerified": false
+        },
+        {
+          "printedPage": 208,
+          "printedPageEnd": 208,
+          "pdfPage": 210,
+          "surah": 10,
+          "surahName": "يُونس",
+          "ayah": 5,
+          "lineStart": 12,
+          "lineEnd": 14,
+          "wordStart0": 3,
+          "wordEnd0": 3,
+          "matchedWords": [
+            "الشمس"
+          ],
+          "verseText": "هُوَ اَ۬لذِے جَعَلَ اَ۬لشَّمْسَ ضِيَآءٗ وَالْقَمَرَ نُوراٗ وَقَدَّرَهُۥ مَنَازِلَ لِتَعْلَمُواْ عَدَدَ اَ۬لسِّنِينَ وَالْحِسَابَۖ مَا خَلَقَ اَ۬للَّهُ ذَٰلِكَ إِلَّا بِالْحَقِّۖ نُفَصِّلُ اُ۬لَايَٰتِ لِقَوْمٖ يَعْلَمُونَۖ ٥",
+          "letterSpanVerified": false,
+          "publisherColorVerified": false
+        },
+        {
+          "printedPage": 249,
+          "printedPageEnd": 249,
+          "pdfPage": 251,
+          "surah": 13,
+          "surahName": "الرَّعد",
+          "ayah": 2,
+          "lineStart": 4,
+          "lineEnd": 7,
+          "wordStart0": 12,
+          "wordEnd0": 12,
+          "matchedWords": [
+            "الشمس"
+          ],
+          "verseText": "اَ۬للَّهُ اُ۬لذِے رَفَعَ اَ۬لسَّمَٰوَٰتِ بِغَيْرِ عَمَدٖۖ تَرَوْنَهَاۖ ثُمَّ اَ۪سْتَو۪ىٰ عَلَى اَ۬لْعَرْشِۖ وَسَخَّرَ اَ۬لشَّمْسَ وَالْقَمَرَۖ كُلّٞ يَجْرِے لِأَجَلٖ مُّسَمّىٗۖ يُدَبِّرُ اُ۬لَامْرَۖ يُفَصِّلُ اُ۬لَايَٰتِ لَعَلَّكُم بِلِقَآءِ رَبِّكُمْ تُوقِنُونَۖ ٢",
+          "letterSpanVerified": false,
+          "publisherColorVerified": false
+        },
+        {
+          "printedPage": 259,
+          "printedPageEnd": 259,
+          "pdfPage": 261,
+          "surah": 14,
+          "surahName": "إبراهِيم",
+          "ayah": 35,
+          "lineStart": 14,
+          "lineEnd": 15,
+          "wordStart0": 2,
+          "wordEnd0": 2,
+          "matchedWords": [
+            "الشمس"
+          ],
+          "verseText": "وَسَخَّرَ لَكُمُ اُ۬لشَّمْسَ وَالْقَمَرَ دَآئِبَيْنِۖ وَسَخَّرَ لَكُمُ اُ۬ليْلَ وَالنَّهَارَۖ ٣٥",
+          "letterSpanVerified": false,
+          "publisherColorVerified": false
+        },
+        {
+          "printedPage": 290,
+          "printedPageEnd": 290,
+          "pdfPage": 292,
+          "surah": 17,
+          "surahName": "الإسرَاء",
+          "ayah": 78,
+          "lineStart": 3,
+          "lineEnd": 5,
+          "wordStart0": 3,
+          "wordEnd0": 3,
+          "matchedWords": [
+            "الشمس"
+          ],
+          "verseText": "اَقِمِ اِ۬لصَّلَوٰةَ لِدُلُوكِ اِ۬لشَّمْسِ إِلَىٰ غَسَقِ اِ۬ليْلِ وَقُرْءَانَ اَ۬لْفَجْرِۖ إِنَّ قُرْءَانَ اَ۬لْفَجْرِ كَانَ مَشْهُوداٗۖ ٧٨",
+          "letterSpanVerified": false,
+          "publisherColorVerified": false
+        },
+        {
+          "printedPage": 295,
+          "printedPageEnd": 295,
+          "pdfPage": 297,
+          "surah": 18,
+          "surahName": "الكَهف",
+          "ayah": 17,
+          "lineStart": 3,
+          "lineEnd": 6,
+          "wordStart0": 1,
+          "wordEnd0": 1,
+          "matchedWords": [
+            "الشمس"
+          ],
+          "verseText": "۞ وَتَرَى اَ۬لشَّمْسَ إِذَا طَلَعَت تَّزَّٰوَرُ عَن كَهْفِهِمْ ذَاتَ اَ۬لْيَمِينِ وَإِذَا غَرَبَت تَّقْرِضُهُمْ ذَاتَ اَ۬لشِّمَالِ وَهُمْ فِے فَجْوَةٖ مِّنْهُۖ ذَٰلِكَ مِنَ اٰيَٰتِ اِ۬للَّهِۖ مَنْ يَّهْدِ اِ۬للَّهُ فَهُوَ اَ۬لْمُهْتَدِۦۖ وَمَنْ يُّضْلِلْ فَلَن تَجِدَ لَهُۥ وَلِيّاٗ مُّرْشِداٗۖ ١٧",
+          "letterSpanVerified": false,
+          "publisherColorVerified": false
+        },
+        {
+          "printedPage": 303,
+          "printedPageEnd": 303,
+          "pdfPage": 305,
+          "surah": 18,
+          "surahName": "الكَهف",
+          "ayah": 84,
+          "lineStart": 2,
+          "lineEnd": 4,
+          "wordStart0": 6,
+          "wordEnd0": 6,
+          "matchedWords": [
+            "الشمس"
+          ],
+          "verseText": " فَاتَّبَعَ سَبَباً حَتَّىٰٓ إِذَا بَلَغَ مَغْرِبَ اَ۬لشَّمْسِ وَجَدَهَا تَغْرُبُ فِے عَيْنٍ حَمِئَةٖ وَوَجَدَ عِندَهَا قَوْماٗۖ قُلْنَا يَٰذَا اَ۬لْقَرْنَيْنِ إِمَّآ أَن تُعَذِّبَ وَإِمَّآ أَن تَتَّخِذَ فِيهِمْ حُسْناٗۖ ٨٤",
+          "letterSpanVerified": false,
+          "publisherColorVerified": false
+        },
+        {
+          "printedPage": 303,
+          "printedPageEnd": 303,
+          "pdfPage": 305,
+          "surah": 18,
+          "surahName": "الكَهف",
+          "ayah": 87,
+          "lineStart": 6,
+          "lineEnd": 8,
+          "wordStart0": 7,
+          "wordEnd0": 7,
+          "matchedWords": [
+            "الشمس"
+          ],
+          "verseText": "ثُمَّ اَ۪تَّبَعَ سَبَباً حَتَّىٰٓ إِذَا بَلَغَ مَطْلِعَ اَ۬لشَّمْسِ وَجَدَهَا تَطْلُعُ عَلَىٰ قَوْمٖ لَّمْ نَجْعَل لَّهُم مِّن دُونِهَا سِتْراٗ ٨٧",
+          "letterSpanVerified": false,
+          "publisherColorVerified": false
+        },
+        {
+          "printedPage": 321,
+          "printedPageEnd": 321,
+          "pdfPage": 323,
+          "surah": 20,
+          "surahName": "طه",
+          "ayah": 128,
+          "lineStart": 6,
+          "lineEnd": 8,
+          "wordStart0": 9,
+          "wordEnd0": 9,
+          "matchedWords": [
+            "الشمس"
+          ],
+          "verseText": " فَاصْبِرْ عَلَىٰ مَا يَقُولُونَۖ وَسَبِّحْ بِحَمْدِ رَبِّكَ قَبْلَ طُلُوعِ اِ۬لشَّمْسِ وَقَبْلَ غُرُوبِهَاۖ وَمِنَ اٰنَآءِےْ اِ۬ليْلِ فَسَبِّحْ وَأَطْرَافَ اَ۬لنَّه۪ارِ لَعَلَّكَ تَرْض۪ىٰۖ ١٢٨",
+          "letterSpanVerified": false,
+          "publisherColorVerified": false
+        },
+        {
+          "printedPage": 364,
+          "printedPageEnd": 364,
+          "pdfPage": 366,
+          "surah": 25,
+          "surahName": "الفُرقَان",
+          "ayah": 45,
+          "lineStart": 2,
+          "lineEnd": 4,
+          "wordStart0": 13,
+          "wordEnd0": 13,
+          "matchedWords": [
+            "الشمس"
+          ],
+          "verseText": "۞ اَلَمْ تَرَ إِلَىٰ رَبِّكَ كَيْفَ مَدَّ اَ۬لظِّلَّۖ وَلَوْ شَآءَ لَجَعَلَهُۥ سَاكِناٗۖ ثُمَّ جَعَلْنَا اَ۬لشَّمْسَ عَلَيْهِ دَلِيلاٗ ٤٥",
+          "letterSpanVerified": false,
+          "publisherColorVerified": false
+        },
+        {
+          "printedPage": 403,
+          "printedPageEnd": 403,
+          "pdfPage": 405,
+          "surah": 29,
+          "surahName": "العَنكبُوت",
+          "ayah": 61,
+          "lineStart": 10,
+          "lineEnd": 12,
+          "wordStart0": 7,
+          "wordEnd0": 7,
+          "matchedWords": [
+            "الشمس"
+          ],
+          "verseText": "وَلَئِن سَأَلْتَهُم مَّنْ خَلَقَ اَ۬لسَّمَٰوَٰتِ وَالَارْضَ وَسَخَّرَ اَ۬لشَّمْسَ وَالْقَمَرَ لَيَقُولُنَّ اَ۬للَّهُۖ فَأَنّ۪ىٰ يُوفَكُونَۖ ٦١",
+          "letterSpanVerified": false,
+          "publisherColorVerified": false
+        },
+        {
+          "printedPage": 414,
+          "printedPageEnd": 414,
+          "pdfPage": 416,
+          "surah": 31,
+          "surahName": "لُقمَان",
+          "ayah": 28,
+          "lineStart": 1,
+          "lineEnd": 3,
+          "wordStart0": 13,
+          "wordEnd0": 13,
+          "matchedWords": [
+            "الشمس"
+          ],
+          "verseText": " اَلَمْ تَرَ أَنَّ اَ۬للَّهَ يُولِجُ اُ۬ليْلَ فِے اِ۬لنَّه۪ارِ وَيُولِجُ اُ۬لنَّهَارَ فِے اِ۬ليْلِ وَسَخَّرَ اَ۬لشَّمْسَ وَالْقَمَرَ كُلّٞ يَجْرِےٓ إِلَىٰٓ أَجَلٖ مُّسَمّىٗ وَأَنَّ اَ۬للَّهَ بِمَا تَعْمَلُونَ خَبِيرٞۖ ٢٨",
+          "letterSpanVerified": false,
+          "publisherColorVerified": false
+        },
+        {
+          "printedPage": 436,
+          "printedPageEnd": 436,
+          "pdfPage": 438,
+          "surah": 35,
+          "surahName": "فَاطِر",
+          "ayah": 13,
+          "lineStart": 4,
+          "lineEnd": 7,
+          "wordStart0": 9,
+          "wordEnd0": 9,
+          "matchedWords": [
+            "الشمس"
+          ],
+          "verseText": "يُولِجُ اُ۬ليْلَ فِے اِ۬لنَّه۪ارِ وَيُولِجُ اُ۬لنَّهَارَ فِے اِ۬ليْلِۖ وَسَخَّرَ اَ۬لشَّمْسَ وَالْقَمَرَۖ كُلّٞ يَجْرِے لِأَجَلٖ مُّسَمّىٗۖ ذَٰلِكُمُ اُ۬للَّهُ رَبُّكُمْ لَهُ اُ۬لْمُلْكُۖ وَالذِينَ تَدْعُونَ مِن دُونِهِۦ مَا يَمْلِكُونَ مِن قِطْمِيرٍۖ ١٣",
+          "letterSpanVerified": false,
+          "publisherColorVerified": false
+        },
+        {
+          "printedPage": 442,
+          "printedPageEnd": 442,
+          "pdfPage": 444,
+          "surah": 36,
+          "surahName": "يسٓ",
+          "ayah": 39,
+          "lineStart": 14,
+          "lineEnd": 15,
+          "wordStart0": 1,
+          "wordEnd0": 1,
+          "matchedWords": [
+            "الشمس"
+          ],
+          "verseText": "لَا اَ۬لشَّمْسُ يَنۢبَغِے لَهَآ أَن تُدْرِكَ اَ۬لْقَمَرَ وَلَا اَ۬ليْلُ سَابِقُ اُ۬لنَّه۪ارِۖ وَكُلّٞ فِے فَلَكٖ يَسْبَحُونَۖ ٣٩",
+          "letterSpanVerified": false,
+          "publisherColorVerified": false
+        },
+        {
+          "printedPage": 458,
+          "printedPageEnd": 458,
+          "pdfPage": 460,
+          "surah": 39,
+          "surahName": "الزُّمَر",
+          "ayah": 6,
+          "lineStart": 13,
+          "lineEnd": 15,
+          "wordStart0": 13,
+          "wordEnd0": 13,
+          "matchedWords": [
+            "الشمس"
+          ],
+          "verseText": " خَلَقَ اَ۬لسَّمَٰوَٰتِ وَالَارْضَ بِالْحَقِّۖ يُكَوِّرُ اُ۬ليْلَ عَلَى اَ۬لنَّه۪ارِ وَيُكَوِّرُ اُ۬لنَّهَارَ عَلَى اَ۬ليْلِۖ وَسَخَّرَ اَ۬لشَّمْسَ وَالْقَمَرَۖ كُلّٞ يَجْرِے لِأَجَلٖ مُّسَمّىًۖ اَلَا هُوَ اَ۬لْعَزِيزُ اُ۬لْغَفَّٰرُۖ ٦",
+          "letterSpanVerified": false,
+          "publisherColorVerified": false
+        },
+        {
+          "printedPage": 520,
+          "printedPageEnd": 520,
+          "pdfPage": 522,
+          "surah": 50,
+          "surahName": "قٓ",
+          "ayah": 39,
+          "lineStart": 5,
+          "lineEnd": 6,
+          "wordStart0": 9,
+          "wordEnd0": 9,
+          "matchedWords": [
+            "الشمس"
+          ],
+          "verseText": "فَاصْبِرْ عَلَىٰ مَا يَقُولُونَۖ وَسَبِّحْ بِحَمْدِ رَبِّكَ قَبْلَ طُلُوعِ اِ۬لشَّمْسِ وَقَبْلَ اَ۬لْغُرُوبِۖ ٣٩",
+          "letterSpanVerified": false,
+          "publisherColorVerified": false
+        },
+        {
+          "printedPage": 531,
+          "printedPageEnd": 531,
+          "pdfPage": 533,
+          "surah": 55,
+          "surahName": "الرَّحمٰن",
+          "ayah": 3,
+          "lineStart": 8,
+          "lineEnd": 8,
+          "wordStart0": 0,
+          "wordEnd0": 0,
+          "matchedWords": [
+            "الشمس"
+          ],
+          "verseText": " اَ۬لشَّمْسُ وَالْقَمَرُ بِحُسْبَانٖۖ ٣",
+          "letterSpanVerified": false,
+          "publisherColorVerified": false
+        },
+        {
+          "printedPage": 571,
+          "printedPageEnd": 571,
+          "pdfPage": 573,
+          "surah": 71,
+          "surahName": "نُوح",
+          "ayah": 16,
+          "lineStart": 4,
+          "lineEnd": 4,
+          "wordStart0": 5,
+          "wordEnd0": 5,
+          "matchedWords": [
+            "الشمس"
+          ],
+          "verseText": "وَجَعَلَ اَ۬لْقَمَرَ فِيهِنَّ نُوراٗ وَجَعَلَ اَ۬لشَّمْسَ سِرَاجاٗۖ ١٦",
+          "letterSpanVerified": false,
+          "publisherColorVerified": false
+        },
+        {
+          "printedPage": 577,
+          "printedPageEnd": 577,
+          "pdfPage": 579,
+          "surah": 75,
+          "surahName": "القِيَامة",
+          "ayah": 9,
+          "lineStart": 11,
+          "lineEnd": 11,
+          "wordStart0": 1,
+          "wordEnd0": 1,
+          "matchedWords": [
+            "الشمس"
+          ],
+          "verseText": "وَجُمِعَ اَ۬لشَّمْسُ وَالْقَمَرُ ٩",
+          "letterSpanVerified": false,
+          "publisherColorVerified": false
+        },
+        {
+          "printedPage": 586,
+          "printedPageEnd": 586,
+          "pdfPage": 588,
+          "surah": 81,
+          "surahName": "التَّكوير",
+          "ayah": 1,
+          "lineStart": 4,
+          "lineEnd": 4,
+          "wordStart0": 1,
+          "wordEnd0": 1,
+          "matchedWords": [
+            "الشمس"
+          ],
+          "verseText": "إِذَا اَ۬لشَّمْسُ كُوِّرَتْ ١",
+          "letterSpanVerified": false,
+          "publisherColorVerified": false
+        }
+      ],
+      "triggerLetters": [
+        {
+          "wordOffset": 0,
+          "letterIndexes": [
+            2
+          ],
+          "role": "لام التعريف قبل الحرف الشمسي؛ موضع اللام يحتاج تأكيد رسم المصحف"
+        }
+      ]
+    },
+    {
+      "ruleId": "r01",
+      "tableExample": "العين",
+      "transcriptionConfidence": "clear_table_example",
+      "matchCount": 1,
+      "matches": [
+        {
+          "printedPage": 51,
+          "printedPageEnd": 51,
+          "pdfPage": 53,
+          "surah": 3,
+          "surahName": "آل عِمران",
+          "ayah": 13,
+          "lineStart": 6,
+          "lineEnd": 9,
+          "wordStart0": 17,
+          "wordEnd0": 17,
+          "matchedWords": [
+            "العين"
+          ],
+          "verseText": " قَدْ كَانَ لَكُمُۥٓ ءَايَةٞ فِے فِئَتَيْنِ اِ۪لْتَقَتَاۖ فِئَةٞ تُقَٰتِلُ فِے سَبِيلِ اِ۬للَّهِ وَأُخْر۪ىٰ كَافِرَةٞ تَرَوْنَهُم مِّثْلَيْهِمْ رَأْيَ اَ۬لْعَيْنِۖ وَاللَّهُ يُوَ۬يِّدُ بِنَصْرِهِۦ مَنْ يَّشَآءُۖ اِ۪نَّ فِے ذَٰلِكَ لَعِبْرَةٗ لِّأُوْلِے اِ۬لَابْصٰ۪رِۖ ١٣",
+          "letterSpanVerified": false,
+          "publisherColorVerified": false
+        }
+      ],
+      "triggerLetters": [
+        {
+          "wordOffset": 0,
+          "letterIndexes": [
+            2
+          ],
+          "role": "لام التعريف قبل الحرف الشمسي؛ موضع اللام يحتاج تأكيد رسم المصحف"
+        }
+      ]
+    },
+    {
       "ruleId": "r02",
       "tableExample": "من ربك",
       "transcriptionConfidence": "clear_table_example",
@@ -10845,6 +11257,14 @@
       ]
     },
     {
+      "ruleId": "r16",
+      "tableExample": null,
+      "transcriptionConfidence": "not_transcribed_safely",
+      "matchCount": 0,
+      "matches": [],
+      "reason": "مثال المد في صف الصلة الكبرى غير واضح بما يكفي في الصورة الحالية لتثبيت نصه دون تخمين."
+    },
+    {
       "ruleId": "r17",
       "tableExample": "العالمين",
       "transcriptionConfidence": "uncertain_ocr_example",
@@ -11156,6 +11576,14 @@
           "role": "واو لين"
         }
       ]
+    },
+    {
+      "ruleId": "r19",
+      "tableExample": null,
+      "transcriptionConfidence": "not_transcribed_safely",
+      "matchCount": 0,
+      "matches": [],
+      "reason": "مثال صف الصلة الصغرى ومد الألف المقصورة يحتاج قصاصة أوضح للتفريق بين الأمثلة."
     },
     {
       "ruleId": "r20",
