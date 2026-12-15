@@ -19,6 +19,7 @@ const css = fs.readFileSync(root + 'assets/app.css', 'utf8');
 assert(reader.includes('renderTajweedText(pureText,x.surah,x.ayah)'), 'Both riwayat must use the shared tajweed renderer');
 assert(reader.includes("state.edition==='hafs'&&window.NOOR_TAJWEED_ENGINE"), 'Unverified generic heuristic rules must not be painted over Warsh text');
 assert(reader.includes("'علامات QTE — مصدر مستقل عن دار المعرفة'") && reader.includes('initialWarshQte=false') && reader.includes("noor_quran_warsh_qte_v1')==='1'"), 'Independent Warsh QTE annotations must remain opt-in and must not be confused with publisher colors');
+assert(reader.includes("localStorage.getItem('noor_quran_warsh_qte_v1')==='1'"), 'Switching to Warsh must not enable independent QTE colors unless the user explicitly opted in');
 assert(reader.includes('darAlMaarifahKeyHtml()') && reader.includes('دليل دار المعرفة — تفريغ جدول ورش الموجود في مكتبة المستخدم'), 'Dar Al-Maarifah printed key must remain visible as a reference only');
 assert(reader.includes('localLetterIndex'), 'Multiple Warsh annotations in one word must retain independent letter indexes');
 assert(reader.includes('window.NOOR_QURAN_BACK') && reader.includes('AndroidUsage.setQuranImmersive'), 'Quran reader must enter and exit native immersive mode');
