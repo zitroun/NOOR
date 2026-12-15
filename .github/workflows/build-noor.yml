@@ -1,5 +1,6 @@
 name: Build NOOR Android APK
 # Catalog and example-location validators run before the Android build.
+# Source-table phrase candidates remain explicitly separate from publisher-verified glyph spans.
 
 on:
   push:
