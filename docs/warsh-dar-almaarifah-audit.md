@@ -399,3 +399,44 @@ The reproduced legend describes:
 This is a useful coarse colour-family key. It does not establish exact sampled colour values, nor does it fully resolve how each of the 28 sectors maps to each printed letter in the Warsh edition.
 
 The same thesis reproduces a sample Qur'an page (its page 56) with side legends connected to the coloured positions by horizontal guide lines. This reinforces that the publisher's visual method includes explicit per-page guide markers, not merely generic text colour. The implementation should preserve/represent those markers if the original scan confirms them.
+
+
+## 2026-12-15 continuation — acquisition route and page coverage plan
+
+The source catalogue was opened and its link structure inspected. It exposes:
+- the complete Warsh PDF (606 PDF pages / 162 MB) as link 33;
+- an online Warsh reading edition as link 34;
+- separate PDF downloads for each of the 114 surahs, including the exact page ranges and file sizes.
+
+The complete-PDF download endpoint currently returns an access error to the automated page-fetch service. This does not invalidate the source; the catalogue itself remains readable and the per-surah PDF links are explicitly listed. The separate files provide a lower-risk staged acquisition route, especially for the final explanatory appendix and the surahs needed for page-by-page QA.
+
+Source catalogue: https://www.assabile.com/telecharger-le-coran-pdf/tajwid-warsh
+Online Warsh reader: https://www.assabile.com/quran/mushaf/warsh
+
+### Verified source facts from the opened catalogue
+- Publisher: Dar al-Ma'rifah, Damascus.
+- Riwayah: Warsh from Nafi', via al-Azraq.
+- Edition: 1436 H.
+- Printed body: 604 pages, 15 lines per page.
+- Complete file: 606 PDF pages, 162 MB.
+- Each of the 114 surahs is separately downloadable as a PDF; the catalogue lists the printed page span and approximate file size for each.
+
+### Important distinction for subsequent extraction
+The online Warsh reader is a generic Warsh reading layout; it is not identified as the colour-coded Dar Al-Ma'arifah page image. It can validate verse text and page navigation but must not be used as evidence for publisher colours. The catalogue page previews and the colour-coded PDF/per-surah PDFs are the visual evidence source.
+
+### Next extraction batch
+Priority order:
+1. Obtain the final explanatory appendix from the full PDF or final-surah/appendix PDF pages.
+2. Resolve the complete canonical 28-sector inventory from the original appendix against the publisher's wheel.
+3. Sample colours from actual colour-coded Warsh page images, retaining source image and pixel coordinates.
+4. Build an occurrence dataset for the first reviewed page batch, recording exact printed page, line, surah, ayah, word and grapheme span.
+5. Expand page coverage in batches and publish a per-page QA ledger. The 604-page gate remains closed until every page is reviewed and the mismatch report is empty or explicitly adjudicated.
+
+### Status after this continuation
+Source discovery and route verification: complete.
+Original appendix extraction: pending.
+Canonical 28-rule transcription: provisional, not release-ready.
+Exact colour sampling: pending.
+Publisher-matched occurrence mapping: not started.
+604-page visual QA: not started.
+No app colouring change or APK build is authorized by this audit state.
