@@ -470,3 +470,45 @@ Use the footer as the stable colour-group vocabulary, while keeping the detailed
 - Exact RGB/CMYK sampling: not done.
 - Rule-to-footer-swatch crosswalk for every named rule: partial only; must be completed from chart examples.
 - Per-letter occurrence mapping and 604-page review: not done.
+
+
+## 2026-12-15 — independent Warsh colour implementation located for cross-check
+
+Located and inspected MyCoran's public Warsh al-Azraq tajweed reader:
+https://mycoran.com/en/tajweed/
+
+Its visible control legend exposes these independent annotation groups:
+- obligatory madd (6 counts);
+- badal and leen madd (Warsh);
+- ghunnah on doubled nūn/mīm;
+- ikhfa;
+- idgham with ghunnah;
+- iqlab to mīm;
+- qalqalah;
+- heavy lām (Warsh);
+- taqlil and imala;
+- easing of hamza (tas-hil);
+- not pronounced.
+
+The page explicitly describes this as automatically applied Warsh al-Azraq colouring. It also explicitly says rāʾ rules are not coloured. This is useful as a second, independent Warsh implementation for candidate discovery and differential testing. It is NOT identified as the Dar Al-Ma'arifah print edition and its colour values/coverage cannot be assumed to match the publisher's 28-rule scheme.
+
+Quran Holder separately lists a Dar Al-Ma'arifah Warsh mushaf with 604 pages, 15 lines per page, page previews, word selection and precise verse highlighting:
+https://wursha.com/en/mushafs/tjwidwarsh/
+This corroborates that a digital publisher-attributed edition exists and offers a potential visual comparison target; its catalogue description alone does not establish the underlying per-letter data or exact colours.
+
+### Crosswalk rule for implementation
+
+Keep three layers distinct:
+1. Dar Al-Ma'arifah printed chart taxonomy and footer swatches (publisher target).
+2. MyCoran Warsh al-Azraq automatic annotation groups (independent candidate source).
+3. NOOR's existing QTE annotations (independent candidate source).
+
+A candidate is eligible for publisher review only after matching the same Warsh text span to the actual Dar Al-Ma'arifah printed page. Differences are expected: MyCoran includes Warsh-specific taqlil/imala, tas-hil and heavy-lām controls, while the printed chart's taxonomy includes additional named recitation/tajweed categories. Do not force a one-to-one mapping between these taxonomies.
+
+### Status
+
+- Independent Warsh implementation located and inspected: complete.
+- Candidate rule-group comparison: transcribed above.
+- Exact MyCoran colour values and full occurrence export: not retrieved.
+- Publisher-specific crosswalk: not yet verified.
+- No production colouring changes and no APK build from this comparison.
