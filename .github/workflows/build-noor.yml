@@ -1,4 +1,5 @@
 name: Build NOOR Android APK
+# Catalog and example-location validators run before the Android build.
 
 on:
   push:
