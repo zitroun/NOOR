@@ -303,3 +303,53 @@ Implementation commits:
 - Reader contract tests: `931220afae0599edab4b5420c83a38da6e74deca`
 
 Last updated: 2026-12-14.
+
+
+## 2026-12-15 execution log — source recovery and implementation boundary
+
+### Primary Warsh edition located
+
+A current public catalogue page identifies the exact reference edition as Dar Al-Ma'arifah, Warsh 'an Nafi' via al-Azraq, 1436 H, 604 printed pages / 15 lines per page, distributed as a 606-page PDF (162 MB). It also exposes individual surah PDF downloads, which is a practical route for staged page-image acquisition when the monolithic PDF endpoint is unavailable.
+
+- Catalogue / page previews / per-surah downloads: https://ar.assabile.com/telecharger-le-coran-pdf/tajwid-warsh
+- Online reading view: https://ar.assabile.com/telecharger-le-coran-pdf/tajwid-warsh/read
+- The page explicitly identifies publisher, riwayah, edition, page count, and the separate-surah PDFs.
+- The PDF download endpoint linked by the catalogue is /telecharger-le-coran-pdf/tajwid-warsh/download. Automated retrieval from that endpoint was not successful in this execution; this is a retrieval limitation, not evidence that the PDF is unavailable to a human browser.
+
+### Publisher's own description recovered
+
+The publisher's official introduction states that the 28 rules are applied during recitation and explained in the final pages of the mushaf. It describes the main visual families as red shades for madd, green for ghunnah, blue for articulation/phonetic qualities, and grey for written material that is not pronounced. The publisher's Warsh-specific video description further clarifies: red for madd, green for ghunnah, dark blue for tafkhim, light blue for qalqalah, and grey for unpronounced material.
+
+- Official publisher introduction: https://www.dar-al-maarifah.com/arabic/intro_ar.html
+- Publisher's Warsh explanation/video: https://www.youtube.com/watch?v=NM86fhhFoOI
+- This general palette is a family-level key only. It does NOT supply exact RGB values or the full 28-rule per-letter positions.
+
+### Current implementation truth
+
+- The existing `warsh-tajweed-data.js` annotation pack contains 8 independent QTE classes and must remain explicitly separate.
+- The generated `warsh-letter-map.js` indexes 14,139 independent annotations against a 604-page Warsh text source. It is not a Dar Al-Ma'arifah map.
+- `darAlMaarifah28RuleMapStatus` remains `not-yet-verified`; `darAlMaarifahLocations` remains empty.
+- Do not enable these QTE annotations as publisher-matched colouring. Do not substitute the broad colour-family legend for rule-level mapping.
+- No publisher-matched page/line/word/letter dataset has been created in this execution. No 604-page QA has passed.
+
+### Required machine-readable target for publisher-matched annotations
+
+Each verified occurrence must carry at minimum:
+`editionId, printedPage, printedLine, surah, ayah, wordIndex0, graphemeStart0, graphemeEnd0, ruleId, sourceColorId, evidencePageImage, verificationStatus`.
+
+A rule definition must separately carry:
+`ruleId, canonicalArabicName, publisherDefinition, WarshAlAzraqCondition, colorFamily, sampledColor, sourceExplanationPage, reviewerStatus`.
+
+Rules:
+1. No guessed RGB/hex values. Sample from a scan/photo of the actual Warsh edition after colour calibration; store both raw sample and normalized display value.
+2. No Hafs examples as evidence for Warsh occurrences.
+3. Every occurrence must be tied to the printed page and line and checked against the publisher's actual Warsh page image.
+4. Automated rule detection may propose candidates; it cannot mark a candidate verified without page-image evidence.
+5. QA must report per-rule counts, unreviewed candidates, false positives, missed occurrences, and page coverage for all 604 printed pages.
+6. Build and UI must keep publisher-matched colouring disabled until the verified dataset passes the release gate.
+
+### Work completed in this execution
+
+- Created branch `audit/warsh-dar-almaarifah-28` from `main`.
+- Added this evidence/retrieval log to the audit document.
+- No app code or colour behaviour was changed; no build was triggered because the verified publisher occurrence dataset is still absent.
