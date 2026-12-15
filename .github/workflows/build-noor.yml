@@ -5,6 +5,8 @@ on:
     paths:
       - "app/**"
       - "scripts/**"
+      - "docs/dar-almaarifah-warsh-28-rule-catalog.json"
+      - "docs/dar-almaarifah-example-location-candidates.json"
       - "*.gradle"
       - "settings.gradle"
       - "gradle.properties"
@@ -78,6 +80,9 @@ jobs:
 
       - name: Validate Dar Al-Ma'arifah 28-rule source-table catalog
         run: node scripts/validate-dar-almaarifah-catalog.js
+
+      - name: Validate Warsh example phrase page and word candidates
+        run: node scripts/validate-dar-almaarifah-example-candidates.js
 
       - name: Generate independent KFGQPC Warsh letter index (not publisher color locations)
         run: node scripts/build-warsh-letter-map.js
