@@ -55,17 +55,18 @@
           "ruleId": "r18",
           "example": "خوف",
           "surah": 106,
-          "ayah": 5,
           "lineStart": 5,
           "lineEnd": 5,
           "wordStart0": 2,
           "wordEnd0": 2,
           "letterSpanVerified": false,
-          "publisherColorVerified": false
+          "publisherColorVerified": false,
+          "candidateIndexAyah": 5,
+          "visuallyReadAyah": 4
         }
       ],
       "unresolved": [
-        "Resolve verse numbering/printed line alignment for the candidate record before assigning letter offsets.",
+        "The candidate index reports ayah 5, while the printed verse marker on the page appears to be ayah 4; resolve this source/tokenization offset before accepting the candidate.",
         "Confirm the exact madd al-līn letters and colour boundary."
       ]
     },
