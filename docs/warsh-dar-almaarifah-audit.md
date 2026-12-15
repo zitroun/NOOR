@@ -580,3 +580,13 @@ This resolves the previous retrieval uncertainty: the uploaded PDF itself is now
 - No candidate is promoted to verified publisher colouring by this inspection alone.
 
 Next valid operation: use the full PDF's page images to visually review candidate locations in bounded page batches, first confirming the exact printed words and coloured grapheme spans; store the source page/crop and reviewer state for every accepted occurrence. The 604-page release gate remains closed until the full page ledger and mismatch report are complete.
+
+
+## 2026-12-15 — first printed-page review batch (pages 603–604)
+
+Created `docs/dar-almaarifah-page-review-ledger.json` and visually reviewed the two final numbered pages directly from the uploaded PDF:
+- Printed page 603 / PDF page 605: a pink/red marking is visible in the phrase `يا أيها` on line 3. The existing candidate index links this phrase to rule r15 (المد المنفصل الجائز), but the exact coloured grapheme range is still unresolved.
+- Printed page 604 / PDF page 606: green markings are visible in repeated `الناس` and `من شر / من الجنة` examples; light-blue markings are visible on qalqalah-bearing words including `الفلق` and `العقد`. These are recorded as visual candidates only; no exact character spans or individual rule IDs have been promoted to verified.
+
+The ledger explicitly records 2 pages visually inspected, 0 pages with a complete publisher letter map, and 0 verified publisher spans. This is intentional: colour visibility on a page is not sufficient to claim exact character-level alignment.
+
