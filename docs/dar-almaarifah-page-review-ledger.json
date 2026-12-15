@@ -8,6 +8,68 @@
   "policy": "Page inspection does not verify individual grapheme spans unless a span record explicitly says letterSpanVerified=true and publisherColorVerified=true.",
   "pages": [
     {
+      "printedPage": 601,
+      "pdfPage": 603,
+      "status": "visual_inspected_partial",
+      "evidence": {
+        "source": "user_uploaded_pdf",
+        "renderDpi": 120
+      },
+      "visibleFeatures": [
+        "The page contains Surahs al-Asr, al-Humazah and al-Fil, with multiple publisher colour families visible.",
+        "The phrase ترميهم بحجارة is visible in Surah al-Fil 105:4; its printed treatment is visually consistent with the ikhfa shafawi example in the chart, but the exact grapheme span is not transcribed."
+      ],
+      "candidateRefs": [
+        {
+          "ruleId": "r08",
+          "example": "ترميهم بحجارة",
+          "surah": 105,
+          "ayah": 4,
+          "lineStart": 15,
+          "lineEnd": 15,
+          "wordStart0": 0,
+          "wordEnd0": 1,
+          "letterSpanVerified": false,
+          "publisherColorVerified": false
+        }
+      ],
+      "unresolved": [
+        "Confirm exact meem/bāʾ span and printed colour boundary from a zoomed crop.",
+        "Transcribe all remaining visible rule spans on the page."
+      ]
+    },
+    {
+      "printedPage": 602,
+      "pdfPage": 604,
+      "status": "visual_inspected_partial",
+      "evidence": {
+        "source": "user_uploaded_pdf",
+        "renderDpi": 120
+      },
+      "visibleFeatures": [
+        "The page contains Surahs Quraysh, al-Ma'un and al-Kawthar; the footer legend is visible.",
+        "The word خوف in Quraysh 106:4 is a candidate for madd al-līn at the verse stop; exact coloured grapheme span and shade are not yet verified."
+      ],
+      "candidateRefs": [
+        {
+          "ruleId": "r18",
+          "example": "خوف",
+          "surah": 106,
+          "ayah": 5,
+          "lineStart": 5,
+          "lineEnd": 5,
+          "wordStart0": 2,
+          "wordEnd0": 2,
+          "letterSpanVerified": false,
+          "publisherColorVerified": false
+        }
+      ],
+      "unresolved": [
+        "Resolve verse numbering/printed line alignment for the candidate record before assigning letter offsets.",
+        "Confirm the exact madd al-līn letters and colour boundary."
+      ]
+    },
+    {
       "printedPage": 603,
       "pdfPage": 605,
       "status": "visual_inspected_partial",
@@ -60,7 +122,7 @@
     }
   ],
   "totals": {
-    "pagesVisuallyInspected": 2,
+    "pagesVisuallyInspected": 4,
     "pagesWithCompleteLetterMap": 0,
     "verifiedPublisherSpans": 0
   }
