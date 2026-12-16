@@ -617,3 +617,16 @@ Candidate colored pixel components detected by broad color family:
 The scan is recorded in `docs/warsh-604-page-color-scan.json`. It is a full-page candidate-region scan only. The component counts are not counts of rules or verified letters: components can be diacritics, fragments, or scan artifacts. No OCR-to-word/ayah/letter alignment or 28-rule assignment has been completed. This scan must not be enabled as live coloring.
 
 The previous four-page visual ledger remains the only manually reviewed page sample; its totals must not be changed to claim 604 pages visually verified. Next stage is OCR box alignment and page-by-page verification of each colored grapheme against the printed source and publisher chart.
+
+
+## Measured 604-page candidate scan v2 (2026-12-16)
+
+A fresh reproducible raster pass was run locally against the supplied 170,337,614-byte PDF:
+- PDF pages 3–606 were rasterized at 100 DPI (604 numbered Qur'an pages; printed page = PDF page - 2).
+- A central text-area crop was scanned with OpenCV HSV masks for six broad color families; ornament and footer areas were excluded.
+- 72,887 connected color fragments were indexed as candidate regions: blue 705, cyan 34,063, green 19,445, orange 6,468, red/pink 6,982, yellow 5,224.
+- The page-level counts are in `warsh_604_color_candidates.csv`; summary and limitations are in `docs/warsh-604-color-scan-v2.json`.
+
+This v2 scan supersedes the earlier unsubstantiated aggregate counts in `warsh-604-page-color-scan.json`; use v2 as the measured raster index. These are connected image fragments, not verified tajweed rules or letter spans. Thresholds are approximate, and no printed colour has yet been assigned to any of the 28 rule labels.
+
+The PDF has no usable embedded text layer (`pdftotext` returns blank pages). Arabic Tesseract OCR was tested at 100 and 300 DPI on sample pages and did not reliably recover the Quranic text, so OCR output cannot be used to assert word/ayah/letter mapping. The next stage requires a trusted Warsh text with page/line alignment and visual checking of the corresponding printed glyphs. Production colouring remains disabled pending that verification.
