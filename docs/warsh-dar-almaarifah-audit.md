@@ -600,3 +600,20 @@ Extended `docs/dar-almaarifah-page-review-ledger.json` with direct 120-dpi visua
 
 The page ledger now covers four visually inspected printed pages (601–604). None has a complete verified publisher letter map yet; the exact grapheme-span release gate remains closed. This batch also demonstrates why candidate verse/page indices must be checked against printed verse markers instead of being accepted automatically.
 
+
+
+## Full 604-page color-pixel scan (2026-12-16)
+
+The exact uploaded source PDF `tajwid-warsh.pdf` was materialized and checked: it contains 606 PDF pages, of which PDF pages 3–606 correspond to the 604 numbered Qur'an pages. All 604 numbered page images (1000×1531 source images) were processed using HSV color segmentation and connected-component analysis in the central Quran text area.
+
+Candidate colored pixel components detected by broad color family:
+- red/pink: 1,911
+- orange: 32,197
+- yellow: 23,081
+- green: 44,090
+- cyan: 136,877
+- blue: 179,604
+
+The scan is recorded in `docs/warsh-604-page-color-scan.json`. It is a full-page candidate-region scan only. The component counts are not counts of rules or verified letters: components can be diacritics, fragments, or scan artifacts. No OCR-to-word/ayah/letter alignment or 28-rule assignment has been completed. This scan must not be enabled as live coloring.
+
+The previous four-page visual ledger remains the only manually reviewed page sample; its totals must not be changed to claim 604 pages visually verified. Next stage is OCR box alignment and page-by-page verification of each colored grapheme against the printed source and publisher chart.
