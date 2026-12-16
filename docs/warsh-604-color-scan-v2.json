@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 2,
+  "edition": "Dar Al-Ma'arifah Warsh an Nafi via al-Azraq",
+  "sourcePdf": "tajwid-warsh.pdf",
+  "pdfPageCount": 606,
+  "printedQuranPageCount": 604,
+  "printedToPdfPageMapping": "pdfPage = printedPage + 2",
+  "rasterDpi": 100,
+  "scanRegion": "central text block x=16%-84%, y=22%-82%; ornament and footer excluded",
+  "method": "OpenCV HSV color masks; 2x2 morphological opening; connected components with area >= 3 pixels",
+  "status": "all_604_pages_rasterized_and_candidate_color_regions_indexed; semantic_rule_mapping_pending",
+  "candidateComponents": {
+    "blue": 705,
+    "cyan": 34063,
+    "green": 19445,
+    "orange": 6468,
+    "red_pink": 6982,
+    "yellow": 5224,
+    "total": 72887
+  },
+  "limitations": [
+    "Color thresholds are approximate and are not publisher-calibrated print swatches.",
+    "Connected components are image fragments, not counts of tajweed rules or graphemes.",
+    "Small marks may be split into multiple components; adjacent letters may merge.",
+    "No OCR, surah/ayah, word, letter-span, or 28-rule classification is asserted.",
+    "Do not use this candidate index as production coloring without visual and textual verification."
+  ],
+  "pageLevelCounts": "Downloadable CSV: warsh_604_color_candidates.csv"
+}
