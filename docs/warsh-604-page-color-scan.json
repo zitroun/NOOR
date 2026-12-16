@@ -1,1 +1,26 @@
-See generated file content
+{
+  "schemaVersion": 1,
+  "edition": "Dar Al-Ma'arifah Warsh an Nafi via al-Azraq",
+  "sourceFile": "tajwid-warsh.pdf",
+  "pdfPageCount": 606,
+  "printedQuranPageCount": 604,
+  "processedPrintedPages": 604,
+  "status": "color-pixel-scan-complete; semantic-letter-audit-pending",
+  "method": "HSV color segmentation and connected-component counting in the Quran text block on every printed page. This is a candidate-region scan, not OCR-to-letter alignment.",
+  "candidateComponentsByColor": {
+    "red_pink": 1911,
+    "orange": 32197,
+    "yellow": 23081,
+    "green": 44090,
+    "cyan": 136877,
+    "blue": 179604
+  },
+  "limitations": [
+    "Counts are connected pixel fragments, not counts of tajweed rules or letters.",
+    "No component has yet been assigned to one of the publisher's 28 rules.",
+    "No OCR-to-word/ayah/letter alignment has been verified.",
+    "Some components may be diacritics, scan artifacts, or multiple fragments of one colored grapheme.",
+    "Do not enable this scan as live Quran coloring; retain it as an audit index only."
+  ],
+  "nextRequiredStage": "For each page, align candidate color regions to OCR word boxes, then manually verify surah, ayah, word, grapheme span, publisher rule, and exact printed color against the source page."
+}
