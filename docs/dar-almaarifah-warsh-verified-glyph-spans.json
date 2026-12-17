@@ -7,6 +7,7 @@
     "referencePage": 147,
     "reviewedPrintedPages": [
       6,
+      14,
       19,
       23,
       147,
@@ -21,7 +22,7 @@
     "lineNumber": "1-based printed page text row; independently checked against page scan"
   },
   "status": "partial-manual-glyph-verification",
-  "verifiedGlyphSpanCount": 15,
+  "verifiedGlyphSpanCount": 16,
   "locations": [
     {
       "ruleId": "r13",
@@ -293,11 +294,29 @@
       "publisherColorVerified": true,
       "letterSpanVerified": true,
       "verification": "600dpi page crop: the initial rā' in رَّبِّكَ at the next line start is dark blue for tafkhim."
+    },
+    {
+      "ruleId": "r14",
+      "ruleName": "المد الواجب المتصل",
+      "printedPage": 14,
+      "pdfPage": 16,
+      "surah": 2,
+      "ayah": 89,
+      "lineNumber": 5,
+      "wordIndex0": 17,
+      "wordText": "يَّشَآءُ",
+      "letterIndexStart0": 2,
+      "letterIndexEnd0": 2,
+      "letterText": "ا",
+      "colorFamily": "pink",
+      "publisherColorVerified": true,
+      "letterSpanVerified": true,
+      "verification": "600dpi page crop, printed page 14 line 5: the madd-bearing alif in يَّشَآءُ is highlighted pink; source verse match is 2:89, word token 17."
     }
   ],
   "limitations": [
-    "This file now verifies fifteen exact glyph spans at eleven word occurrences on seven printed pages; it does not verify every occurrence of these rules.",
-    "The visual review was made from 600dpi crops of the supplied Dar Al-Ma'arifah PDF. Text-row numbering is manually checked against the printed page and its line layout.",
+    "This file now verifies sixteen exact glyph spans on eight printed pages; it does not verify every occurrence of these rules.",
+    "The visual review was made from 600dpi crops of the supplied Dar Al-Ma'arifah PDF. Text-row numbering was checked against horizontal line projections and the printed page.",
     "Printed page 601 has a visually observed r08 example (the final mīm of تَرْمِيهِم is green), but it is not counted as a verified span yet because the special multi-surah page's printed-row indexing needs a consistent manual convention.",
     "The remaining 28-rule map is not approved for production until all occurrences and exact colored glyph boundaries are verified across all 604 printed pages."
   ]
