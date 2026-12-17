@@ -27,7 +27,7 @@
     "lineNumber": "1-based printed page text row; independently checked against page scan"
   },
   "status": "partial-manual-glyph-verification",
-  "verifiedGlyphSpanCount": 21,
+  "verifiedGlyphSpanCount": 23,
   "locations": [
     {
       "ruleId": "r13",
@@ -92,7 +92,6 @@
       "ayah": 145,
       "lineNumber": 4,
       "wordIndex0": 7,
-      "wordIndexEnd0": 7,
       "wordText": "آٰلذَّكَرَيْنِ",
       "letterIndexStart0": 1,
       "letterIndexEnd0": 1,
@@ -408,10 +407,46 @@
       "publisherColorVerified": true,
       "letterSpanVerified": true,
       "verification": "600dpi page crop: the second طسم occurrence at the start of Surah al-Qasas has cyan/blue ṭā' and deep-magenta seen-mīm span; printed row 10 follows the surah divider/Basmala."
+    },
+    {
+      "ruleId": "r11",
+      "ruleName": "الميم المشددة",
+      "printedPage": 5,
+      "pdfPage": 7,
+      "surah": 2,
+      "ayah": 25,
+      "lineNumber": 6,
+      "wordIndex0": 11,
+      "wordText": "فَأَمَّا",
+      "letterIndexStart0": 2,
+      "letterIndexEnd0": 2,
+      "letterText": "م",
+      "colorFamily": "green",
+      "publisherColorVerified": true,
+      "letterSpanVerified": true,
+      "verification": "600dpi crop from the supplied Dar Al-Ma'arifah PDF, printed page 5 line 6: the mīm (with its shadda) in فَأَمَّا is green; matched to Warsh verse 2:25 and token index 11."
+    },
+    {
+      "ruleId": "r11",
+      "ruleName": "الميم المشددة",
+      "printedPage": 5,
+      "pdfPage": 7,
+      "surah": 2,
+      "ayah": 25,
+      "lineNumber": 7,
+      "wordIndex0": 19,
+      "wordText": "وَأَمَّا",
+      "letterIndexStart0": 2,
+      "letterIndexEnd0": 2,
+      "letterText": "م",
+      "colorFamily": "green",
+      "publisherColorVerified": true,
+      "letterSpanVerified": true,
+      "verification": "600dpi crop from the supplied Dar Al-Ma'arifah PDF, printed page 5 line 7: the mīm (with its shadda) in وَأَمَّا is green; matched to Warsh verse 2:25 and token index 19."
     }
   ],
   "limitations": [
-    "This file now verifies twenty-one exact glyph spans on thirteen printed pages; it does not verify every occurrence of these rules.",
+    "This file now verifies twenty-three exact glyph spans on thirteen printed pages; it does not verify every occurrence of these rules.",
     "The visual review was made from 600dpi crops of the supplied Dar Al-Ma'arifah PDF. Row numbers on pages 367 and 385 were checked against the source page layout and verse start positions.",
     "The remaining 28-rule map is not approved for production until all occurrences and exact colored glyph boundaries are verified across all 604 printed pages."
   ]
