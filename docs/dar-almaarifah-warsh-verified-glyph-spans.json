@@ -9,7 +9,8 @@
       6,
       19,
       147,
-      206
+      206,
+      419
     ]
   },
   "coordinateConvention": {
@@ -18,7 +19,7 @@
     "lineNumber": "1-based printed page text row; independently checked against page scan"
   },
   "status": "partial-manual-glyph-verification",
-  "verifiedGlyphSpanCount": 9,
+  "verifiedGlyphSpanCount": 11,
   "locations": [
     {
       "ruleId": "r13",
@@ -182,11 +183,48 @@
       "publisherColorVerified": true,
       "letterSpanVerified": true,
       "verification": "600dpi visual line crop, printed page 206 line 11: the sākin qāf in يَقْطَعُونَ is highlighted in the light-blue qalqalah family."
+    },
+    {
+      "ruleId": "r21",
+      "ruleName": "الإدغام المتجانسين",
+      "printedPage": 419,
+      "pdfPage": 421,
+      "surah": 33,
+      "ayah": 13,
+      "lineNumber": 10,
+      "wordIndex0": 1,
+      "wordText": "قَالَت",
+      "letterIndexStart0": 3,
+      "letterIndexEnd0": 3,
+      "letterText": "ت",
+      "colorFamily": "light_gray",
+      "publisherColorVerified": true,
+      "letterSpanVerified": true,
+      "verification": "600dpi visual crop, printed page 419 line 10: final tā' in قَالَت is greyed for the mutajanisayn assimilation before ṭā'."
+    },
+    {
+      "ruleId": "r27",
+      "ruleName": "تفخيم أحرف الاستعلاء",
+      "printedPage": 419,
+      "pdfPage": 421,
+      "surah": 33,
+      "ayah": 13,
+      "lineNumber": 10,
+      "wordIndex0": 2,
+      "wordText": "طَّآئِفَةٞ",
+      "letterIndexStart0": 0,
+      "letterIndexEnd0": 0,
+      "letterText": "ط",
+      "colorFamily": "dark_blue",
+      "publisherColorVerified": true,
+      "letterSpanVerified": true,
+      "verification": "600dpi visual crop, printed page 419 line 10: initial ṭā' in طَّآئِفَةٞ is dark blue for isti'laa."
     }
   ],
   "limitations": [
-    "This file now verifies nine exact glyph spans at five word occurrences on four printed pages; it does not verify every occurrence of these rules.",
+    "This file now verifies eleven exact glyph spans at seven word occurrences on five printed pages; it does not verify every occurrence of these rules.",
     "The visual review was made from 600dpi crops of the supplied Dar Al-Ma'arifah PDF. Text-row numbering is manually checked on the printed page image.",
+    "Printed page 601 has a visually observed r08 example (the final mīm of تَرْمِيهِم is green), but it is not counted as a verified span yet because the special multi-surah page's printed-row indexing needs a consistent manual convention.",
     "The remaining 28-rule map is not approved for production until all occurrences and exact colored glyph boundaries are verified across all 604 printed pages."
   ]
 }
