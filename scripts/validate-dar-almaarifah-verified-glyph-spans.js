@@ -5,19 +5,24 @@ const p=path.join(__dirname,"..","docs","dar-almaarifah-warsh-verified-glyph-spa
 const d=JSON.parse(fs.readFileSync(p,"utf8"));
 if(d.schema!=="dar-almaarifah-warsh-verified-glyph-spans-v1")throw Error("Invalid verified glyph-span schema");
 if(d.status!=="partial-manual-glyph-verification")throw Error("This evidence file must remain partial until full approval");
-if(!Array.isArray(d.locations)||d.locations.length!==4||d.verifiedGlyphSpanCount!==4)throw Error("Expected exactly four manually verified glyph spans");
+if(!Array.isArray(d.locations)||d.locations.length!==9||d.verifiedGlyphSpanCount!==9)throw Error("Expected exactly nine manually verified glyph spans");
 const expected=[
- ["r13",144,2,9,0,"ا","deep_magenta"],
- ["r01",144,2,9,1,"ل","gray"],
- ["r13",145,4,7,0,"ا","deep_magenta"],
- ["r01",145,4,7,1,"ل","gray"]
+ ["r13",6,144,147,2,9,0,"ا","deep_magenta","آٰلذَّكَرَيْنِ"],
+ ["r01",6,144,147,2,9,1,"ل","gray","آٰلذَّكَرَيْنِ"],
+ ["r13",6,145,147,4,7,0,"ا","deep_magenta","آٰلذَّكَرَيْنِ"],
+ ["r01",6,145,147,4,7,1,"ل","gray","آٰلذَّكَرَيْنِ"],
+ ["r24",2,32,6,8,15,4,"ر","dark_blue","وَالَارْضِ"],
+ ["r27",2,32,6,8,15,5,"ض","dark_blue","وَالَارْضِ"],
+ ["r27",2,120,19,4,4,1,"ق","dark_blue","حَقَّ"],
+ ["r27",9,122,206,11,7,2,"ط","dark_blue","يَقْطَعُونَ"],
+ ["r28",9,122,206,11,7,1,"ق","light_blue","يَقْطَعُونَ"]
 ];
 for(let i=0;i<expected.length;i++){
  const e=expected[i],m=d.locations[i];
- const got=[m.ruleId,m.ayah,m.lineNumber,m.wordIndex0,m.letterIndexStart0,m.letterText,m.colorFamily];
+ const got=[m.ruleId,m.surah,m.ayah,m.printedPage,m.lineNumber,m.wordIndex0,m.letterIndexStart0,m.letterText,m.colorFamily,m.wordText];
  if(JSON.stringify(got)!==JSON.stringify(e))throw Error("Glyph verification regression at record "+(i+1)+": "+JSON.stringify(got));
- if(m.printedPage!==147||m.pdfPage!==149||m.surah!==6||m.letterIndexEnd0!==m.letterIndexStart0||m.letterSpanVerified!==true||m.publisherColorVerified!==true)throw Error("Invalid visual evidence metadata at record "+(i+1));
- if(m.wordText!=="آٰلذَّكَرَيْنِ")throw Error("Unexpected source word at record "+(i+1));
+ if(m.pdfPage!==m.printedPage+2||m.letterIndexEnd0!==m.letterIndexStart0||m.letterSpanVerified!==true||m.publisherColorVerified!==true)throw Error("Invalid visual evidence metadata at record "+(i+1));
 }
-console.log("PASS: 4 visually verified glyph spans across two instances on printed page 147.");
+if(JSON.stringify(d.source.reviewedPrintedPages)!==JSON.stringify([6,19,147,206]))throw Error("Unexpected manually reviewed page set");
+console.log("PASS: 9 visually verified glyph spans across 4 printed pages and 5 rule IDs.");
 console.log("PASS: the evidence remains explicitly partial and cannot satisfy final 604-page approval.");
