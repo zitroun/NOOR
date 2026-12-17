@@ -85,6 +85,8 @@ jobs:
 
       - name: Validate Warsh example phrase page and word candidates
         run: node scripts/validate-dar-almaarifah-example-candidates.js
+      - name: Validate manually confirmed Dar Al-Ma'arifah glyph spans (partial evidence only)
+        run: node scripts/validate-dar-almaarifah-verified-glyph-spans.js
 
       - name: Generate independent KFGQPC Warsh letter index (not publisher color locations)
         run: node scripts/build-warsh-letter-map.js
