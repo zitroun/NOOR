@@ -15,7 +15,8 @@
       147,
       206,
       322,
-      419
+      419,
+      601
     ]
   },
   "coordinateConvention": {
@@ -24,7 +25,7 @@
     "lineNumber": "1-based printed page text row; independently checked against page scan"
   },
   "status": "partial-manual-glyph-verification",
-  "verifiedGlyphSpanCount": 18,
+  "verifiedGlyphSpanCount": 19,
   "locations": [
     {
       "ruleId": "r13",
@@ -350,12 +351,30 @@
       "publisherColorVerified": true,
       "letterSpanVerified": true,
       "verification": "600dpi page crop and line projection, printed page 5 line 2: the nūn of مِن before tā' in تَحْتِهَا is green; preceding mīm remains black."
+    },
+    {
+      "ruleId": "r08",
+      "ruleName": "الإخفاء الشفوي",
+      "printedPage": 601,
+      "pdfPage": 603,
+      "surah": 105,
+      "ayah": 4,
+      "lineNumber": null,
+      "candidateLineStart": 15,
+      "wordIndex0": 0,
+      "wordText": "تَرْمِيهِم",
+      "letterIndexStart0": 5,
+      "letterIndexEnd0": 5,
+      "letterText": "م",
+      "colorFamily": "green",
+      "publisherColorVerified": true,
+      "letterSpanVerified": true,
+      "verification": "600dpi page image: final mīm in تَرْمِيهِم is green before bā' in بِحِجَارَةٖ. Exact surah/ayah/word/letter are clear; printed row index is left null because p601 is a special three-surah layout."
     }
   ],
   "limitations": [
-    "This file now verifies eighteen exact glyph spans on ten printed pages; it does not verify every occurrence of these rules.",
-    "The visual review was made from 600dpi crops of the supplied Dar Al-Ma'arifah PDF. Text-row numbering was checked against horizontal line projections and the printed page.",
-    "Printed page 601 has a visually observed r08 example (the final mīm of تَرْمِيهِم is green), but it is not counted as a verified span yet because the special multi-surah page's printed-row indexing needs a consistent manual convention.",
+    "This file now verifies nineteen exact glyph spans on eleven printed pages; it does not verify every occurrence of these rules.",
+    "The visual review was made from 600dpi crops of the supplied Dar Al-Ma'arifah PDF. Most row numbers were checked against line projections; page 601 has null lineNumber due its special multi-surah layout.",
     "The remaining 28-rule map is not approved for production until all occurrences and exact colored glyph boundaries are verified across all 604 printed pages."
   ]
 }
