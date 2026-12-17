@@ -1,0 +1,95 @@
+{
+  "schema": "dar-almaarifah-warsh-verified-glyph-spans-v1",
+  "edition": "دار المعرفة - مصحف التجويد برواية ورش عن نافع من طريق الأزرق",
+  "source": {
+    "pdf": "tajwid-warsh.pdf supplied by user; 606 PDF pages; printed page = PDF page - 2",
+    "visualResolutionDpi": 600,
+    "referencePage": 147
+  },
+  "coordinateConvention": {
+    "wordIndex0": "zero-based whitespace-token index in KFGQPC warshData_v10.letter-aligned verse text",
+    "letterIndex0": "zero-based base-letter index in the word after ignoring diacritics and combining marks",
+    "lineNumber": "1-based printed page text row; independently checked against page scan"
+  },
+  "status": "partial-manual-glyph-verification",
+  "verifiedGlyphSpanCount": 4,
+  "locations": [
+    {
+      "ruleId": "r13",
+      "ruleName": "مد الفرق",
+      "printedPage": 147,
+      "pdfPage": 149,
+      "surah": 6,
+      "ayah": 144,
+      "lineNumber": 2,
+      "wordIndex0": 9,
+      "wordText": "آٰلذَّكَرَيْنِ",
+      "letterIndexStart0": 0,
+      "letterIndexEnd0": 0,
+      "letterText": "ا",
+      "colorFamily": "deep_magenta",
+      "publisherColorVerified": true,
+      "letterSpanVerified": true,
+      "verification": "600dpi visual crop shows the initial madd-bearing alif highlighted in the dark-magenta madd color."
+    },
+    {
+      "ruleId": "r01",
+      "ruleName": "اللام الشمسية وما لا يلفظ",
+      "printedPage": 147,
+      "pdfPage": 149,
+      "surah": 6,
+      "ayah": 144,
+      "lineNumber": 2,
+      "wordIndex0": 9,
+      "wordText": "آٰلذَّكَرَيْنِ",
+      "letterIndexStart0": 1,
+      "letterIndexEnd0": 1,
+      "letterText": "ل",
+      "colorFamily": "gray",
+      "publisherColorVerified": true,
+      "letterSpanVerified": true,
+      "verification": "600dpi visual crop shows the lam of the solar definite article grey/unpronounced before dhal."
+    },
+    {
+      "ruleId": "r13",
+      "ruleName": "مد الفرق",
+      "printedPage": 147,
+      "pdfPage": 149,
+      "surah": 6,
+      "ayah": 145,
+      "lineNumber": 4,
+      "wordIndex0": 7,
+      "wordText": "آٰلذَّكَرَيْنِ",
+      "letterIndexStart0": 0,
+      "letterIndexEnd0": 0,
+      "letterText": "ا",
+      "colorFamily": "deep_magenta",
+      "publisherColorVerified": true,
+      "letterSpanVerified": true,
+      "verification": "Second occurrence on printed page 147; initial madd-bearing alif is highlighted dark magenta."
+    },
+    {
+      "ruleId": "r01",
+      "ruleName": "اللام الشمسية وما لا يلفظ",
+      "printedPage": 147,
+      "pdfPage": 149,
+      "surah": 6,
+      "ayah": 145,
+      "lineNumber": 4,
+      "wordIndex0": 7,
+      "wordIndexEnd0": 7,
+      "wordText": "آٰلذَّكَرَيْنِ",
+      "letterIndexStart0": 1,
+      "letterIndexEnd0": 1,
+      "letterText": "ل",
+      "colorFamily": "gray",
+      "publisherColorVerified": true,
+      "letterSpanVerified": true,
+      "verification": "Second occurrence on printed page 147; lam of the solar definite article is grey/unpronounced."
+    }
+  ],
+  "limitations": [
+    "This verifies four glyph spans at two word occurrences on one printed page, not all occurrences of either rule.",
+    "The remaining 28-rule map is not approved for production until each rule's occurrences and exact colored glyph boundaries are verified across all 604 pages."
+  ]
+}
