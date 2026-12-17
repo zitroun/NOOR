@@ -27,7 +27,7 @@
     "lineNumber": "1-based printed page text row; independently checked against page scan"
   },
   "status": "partial-manual-glyph-verification",
-  "verifiedGlyphSpanCount": 23,
+  "verifiedGlyphSpanCount": 25,
   "locations": [
     {
       "ruleId": "r13",
@@ -443,10 +443,46 @@
       "publisherColorVerified": true,
       "letterSpanVerified": true,
       "verification": "600dpi crop from the supplied Dar Al-Ma'arifah PDF, printed page 5 line 7: the mīm (with its shadda) in وَأَمَّا is green; matched to Warsh verse 2:25 and token index 19."
+    },
+    {
+      "ruleId": "r05",
+      "ruleName": "الإقلاب",
+      "printedPage": 5,
+      "pdfPage": 7,
+      "surah": 2,
+      "ayah": 26,
+      "lineNumber": 10,
+      "wordIndex0": 4,
+      "wordText": "مِنۢ",
+      "letterIndexStart0": 1,
+      "letterIndexEnd0": 1,
+      "letterText": "نۢ",
+      "colorFamily": "green",
+      "publisherColorVerified": true,
+      "letterSpanVerified": true,
+      "verification": "600dpi crop of printed page 5 line 10: the small high-meem iqlab sign attached to nūn in مِنۢ is green. The base nūn body remains grey; the verified green publisher mark is the attached sign."
+    },
+    {
+      "ruleId": "r07",
+      "ruleName": "الإدغام الشفوي",
+      "printedPage": 5,
+      "pdfPage": 7,
+      "surah": 2,
+      "ayah": 28,
+      "lineNumber": 14,
+      "wordIndex0": 4,
+      "wordText": "مَّا",
+      "letterIndexStart0": 0,
+      "letterIndexEnd0": 0,
+      "letterText": "م",
+      "colorFamily": "green",
+      "publisherColorVerified": true,
+      "letterSpanVerified": true,
+      "verification": "600dpi crop of printed page 5 line 14: the initial mīm in مَّا after the sākin mīm of لَكُم is green for shafawi idghām/ghunnah; the following alif is not included in the span."
     }
   ],
   "limitations": [
-    "This file now verifies twenty-three exact glyph spans on thirteen printed pages; it does not verify every occurrence of these rules.",
+    "This file now verifies twenty-five exact glyph/grapheme spans on thirteen printed pages; it does not verify every occurrence of these rules.",
     "The visual review was made from 600dpi crops of the supplied Dar Al-Ma'arifah PDF. Row numbers on pages 367 and 385 were checked against the source page layout and verse start positions.",
     "The remaining 28-rule map is not approved for production until all occurrences and exact colored glyph boundaries are verified across all 604 printed pages."
   ]
