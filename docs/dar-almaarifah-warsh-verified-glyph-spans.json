@@ -7,6 +7,7 @@
     "referencePage": 147,
     "reviewedPrintedPages": [
       4,
+      5,
       6,
       14,
       19,
@@ -23,7 +24,7 @@
     "lineNumber": "1-based printed page text row; independently checked against page scan"
   },
   "status": "partial-manual-glyph-verification",
-  "verifiedGlyphSpanCount": 17,
+  "verifiedGlyphSpanCount": 18,
   "locations": [
     {
       "ruleId": "r13",
@@ -331,10 +332,28 @@
       "publisherColorVerified": true,
       "letterSpanVerified": true,
       "verification": "600dpi crop, printed page 4 line 8: pink madd mark/superscript alif is attached to the initial yā' in the combined Uthmani token يَٰٓأَيُّهَا; it is not treated as a standalone base letter."
+    },
+    {
+      "ruleId": "r03",
+      "ruleName": "الإخفاء",
+      "printedPage": 5,
+      "pdfPage": 7,
+      "surah": 2,
+      "ayah": 24,
+      "lineNumber": 2,
+      "wordIndex0": 9,
+      "wordText": "مِن",
+      "letterIndexStart0": 1,
+      "letterIndexEnd0": 1,
+      "letterText": "ن",
+      "colorFamily": "green",
+      "publisherColorVerified": true,
+      "letterSpanVerified": true,
+      "verification": "600dpi page crop and line projection, printed page 5 line 2: the nūn of مِن before tā' in تَحْتِهَا is green; preceding mīm remains black."
     }
   ],
   "limitations": [
-    "This file now verifies seventeen exact glyph spans on nine printed pages; it does not verify every occurrence of these rules.",
+    "This file now verifies eighteen exact glyph spans on ten printed pages; it does not verify every occurrence of these rules.",
     "The visual review was made from 600dpi crops of the supplied Dar Al-Ma'arifah PDF. Text-row numbering was checked against horizontal line projections and the printed page.",
     "Printed page 601 has a visually observed r08 example (the final mīm of تَرْمِيهِم is green), but it is not counted as a verified span yet because the special multi-surah page's printed-row indexing needs a consistent manual convention.",
     "The remaining 28-rule map is not approved for production until all occurrences and exact colored glyph boundaries are verified across all 604 printed pages."
