@@ -5,7 +5,7 @@ const p=path.join(__dirname,"..","docs","dar-almaarifah-warsh-verified-glyph-spa
 const d=JSON.parse(fs.readFileSync(p,"utf8"));
 if(d.schema!=="dar-almaarifah-warsh-verified-glyph-spans-v1")throw Error("Invalid verified glyph-span schema");
 if(d.status!=="partial-manual-glyph-verification")throw Error("This evidence file must remain partial until full approval");
-if(!Array.isArray(d.locations)||d.locations.length!==9||d.verifiedGlyphSpanCount!==9)throw Error("Expected exactly nine manually verified glyph spans");
+if(!Array.isArray(d.locations)||d.locations.length!==11||d.verifiedGlyphSpanCount!==11)throw Error("Expected exactly eleven manually verified glyph spans");
 const expected=[
  ["r13",6,144,147,2,9,0,"ا","deep_magenta","آٰلذَّكَرَيْنِ"],
  ["r01",6,144,147,2,9,1,"ل","gray","آٰلذَّكَرَيْنِ"],
@@ -15,7 +15,9 @@ const expected=[
  ["r27",2,32,6,8,15,5,"ض","dark_blue","وَالَارْضِ"],
  ["r27",2,120,19,4,4,1,"ق","dark_blue","حَقَّ"],
  ["r27",9,122,206,11,7,2,"ط","dark_blue","يَقْطَعُونَ"],
- ["r28",9,122,206,11,7,1,"ق","light_blue","يَقْطَعُونَ"]
+ ["r28",9,122,206,11,7,1,"ق","light_blue","يَقْطَعُونَ"],
+ ["r21",33,13,419,10,1,3,"ت","light_gray","قَالَت"],
+ ["r27",33,13,419,10,2,0,"ط","dark_blue","طَّآئِفَةٞ"]
 ];
 for(let i=0;i<expected.length;i++){
  const e=expected[i],m=d.locations[i];
@@ -23,6 +25,6 @@ for(let i=0;i<expected.length;i++){
  if(JSON.stringify(got)!==JSON.stringify(e))throw Error("Glyph verification regression at record "+(i+1)+": "+JSON.stringify(got));
  if(m.pdfPage!==m.printedPage+2||m.letterIndexEnd0!==m.letterIndexStart0||m.letterSpanVerified!==true||m.publisherColorVerified!==true)throw Error("Invalid visual evidence metadata at record "+(i+1));
 }
-if(JSON.stringify(d.source.reviewedPrintedPages)!==JSON.stringify([6,19,147,206]))throw Error("Unexpected manually reviewed page set");
-console.log("PASS: 9 visually verified glyph spans across 4 printed pages and 5 rule IDs.");
+if(JSON.stringify(d.source.reviewedPrintedPages)!==JSON.stringify([6,19,147,206,419]))throw Error("Unexpected manually reviewed page set");
+console.log("PASS: 11 visually verified glyph spans across 5 printed pages and 6 rule IDs.");
 console.log("PASS: the evidence remains explicitly partial and cannot satisfy final 604-page approval.");
