@@ -5,7 +5,7 @@ const p=path.join(__dirname,"..","docs","dar-almaarifah-warsh-verified-glyph-spa
 const d=JSON.parse(fs.readFileSync(p,"utf8"));
 if(d.schema!=="dar-almaarifah-warsh-verified-glyph-spans-v1")throw Error("Invalid verified glyph-span schema");
 if(d.status!=="partial-manual-glyph-verification")throw Error("This evidence file must remain partial until full approval");
-const expected=[["r13",6,144,147,2,9,0,"ا","deep_magenta","آٰلذَّكَرَيْنِ"],["r01",6,144,147,2,9,1,"ل","gray","آٰلذَّكَرَيْنِ"],["r13",6,145,147,4,7,0,"ا","deep_magenta","آٰلذَّكَرَيْنِ"],["r01",6,145,147,4,7,1,"ل","gray","آٰلذَّكَرَيْنِ"],["r24",2,32,6,8,15,4,"ر","dark_blue","وَالَارْضِ"],["r27",2,32,6,8,15,5,"ض","dark_blue","وَالَارْضِ"],["r27",2,120,19,4,4,1,"ق","dark_blue","حَقَّ"],["r02",2,146,23,2,1,1,"ن","gray","مِن"],["r24",2,146,23,3,2,0,"ر","dark_blue","رَّبِّكَۖ"],["r14",2,89,14,5,17,2,"ا","pink","يَّشَآءُ"],["r27",9,122,206,11,7,2,"ط","dark_blue","يَقْطَعُونَ"],["r28",9,122,206,11,7,1,"ق","light_blue","يَقْطَعُونَ"],["r22",21,4,322,7,0,1,"ل","light_gray","قُل"],["r24",21,4,322,7,1,0,"ر","dark_blue","رَّبِّے"],["r21",33,13,419,10,1,3,"ت","light_gray","قَالَت"],["r27",33,13,419,10,2,0,"ط","dark_blue","طَّآئِفَةٞ"],["r15",2,20,4,8,0,0,"ي","pink","يَٰٓأَيُّهَا"]];
+const expected=[["r13",6,144,147,2,9,0,"ا","deep_magenta","آٰلذَّكَرَيْنِ"],["r01",6,144,147,2,9,1,"ل","gray","آٰلذَّكَرَيْنِ"],["r13",6,145,147,4,7,0,"ا","deep_magenta","آٰلذَّكَرَيْنِ"],["r01",6,145,147,4,7,1,"ل","gray","آٰلذَّكَرَيْنِ"],["r24",2,32,6,8,15,4,"ر","dark_blue","وَالَارْضِ"],["r27",2,32,6,8,15,5,"ض","dark_blue","وَالَارْضِ"],["r03",2,24,5,2,9,1,"ن","green","مِن"],["r27",2,120,19,4,4,1,"ق","dark_blue","حَقَّ"],["r02",2,146,23,2,1,1,"ن","gray","مِن"],["r24",2,146,23,3,2,0,"ر","dark_blue","رَّبِّكَۖ"],["r14",2,89,14,5,17,2,"ا","pink","يَّشَآءُ"],["r27",9,122,206,11,7,2,"ط","dark_blue","يَقْطَعُونَ"],["r28",9,122,206,11,7,1,"ق","light_blue","يَقْطَعُونَ"],["r22",21,4,322,7,0,1,"ل","light_gray","قُل"],["r24",21,4,322,7,1,0,"ر","dark_blue","رَّبِّے"],["r21",33,13,419,10,1,3,"ت","light_gray","قَالَت"],["r27",33,13,419,10,2,0,"ط","dark_blue","طَّآئِفَةٞ"],["r15",2,20,4,8,0,0,"ي","pink","يَٰٓأَيُّهَا"]];
 if(!Array.isArray(d.locations)||d.locations.length!==expected.length||d.verifiedGlyphSpanCount!==expected.length)throw Error("Expected "+expected.length+" manually verified glyph spans");
 for(let i=0;i<expected.length;i++){
  const e=expected[i],m=d.locations[i];
@@ -13,6 +13,6 @@ for(let i=0;i<expected.length;i++){
  if(JSON.stringify(got)!==JSON.stringify(e))throw Error("Glyph verification regression at record "+(i+1)+": "+JSON.stringify(got));
  if(m.pdfPage!==m.printedPage+2||m.letterIndexEnd0!==m.letterIndexStart0||m.letterSpanVerified!==true||m.publisherColorVerified!==true)throw Error("Invalid visual evidence metadata at record "+(i+1));
 }
-if(JSON.stringify(d.source.reviewedPrintedPages)!==JSON.stringify([4,6,14,19,23,147,206,322,419]))throw Error("Unexpected manually reviewed page set");
-console.log("PASS: "+expected.length+" visually verified glyph spans across 9 printed pages and 10 rule IDs.");
+if(JSON.stringify(d.source.reviewedPrintedPages)!==JSON.stringify([4,5,6,14,19,23,147,206,322,419]))throw Error("Unexpected manually reviewed page set");
+console.log("PASS: "+expected.length+" visually verified glyph spans across 10 printed pages and 11 rule IDs.");
 console.log("PASS: evidence remains partial and cannot satisfy final 604-page approval.");
