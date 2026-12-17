@@ -50,7 +50,7 @@ jobs:
           python-version: "3.12"
 
       - name: Validate Dar Al-Ma'arifah image-index script syntax
-        run: python -m py_compile scripts/extract-dar-almaarifah-colors.py scripts/extract-dar-almaarifah-colors-v4.py scripts/align-dar-almaarifah-colors-to-lines.py
+        run: python -m py_compile scripts/extract-dar-almaarifah-colors.py scripts/extract-dar-almaarifah-colors-v4.py scripts/align-dar-almaarifah-colors-to-lines.py scripts/extract-dar-almaarifah-row-centers.py
 
       - name: Configure Android SDK
         shell: bash
