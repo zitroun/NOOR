@@ -10,6 +10,7 @@
       19,
       147,
       206,
+      322,
       419
     ]
   },
@@ -19,7 +20,7 @@
     "lineNumber": "1-based printed page text row; independently checked against page scan"
   },
   "status": "partial-manual-glyph-verification",
-  "verifiedGlyphSpanCount": 11,
+  "verifiedGlyphSpanCount": 13,
   "locations": [
     {
       "ruleId": "r13",
@@ -219,11 +220,47 @@
       "publisherColorVerified": true,
       "letterSpanVerified": true,
       "verification": "600dpi visual crop, printed page 419 line 10: initial ṭā' in طَّآئِفَةٞ is dark blue for isti'laa."
+    },
+    {
+      "ruleId": "r22",
+      "ruleName": "الإدغام المتقاربين",
+      "printedPage": 322,
+      "pdfPage": 324,
+      "surah": 21,
+      "ayah": 4,
+      "lineNumber": 7,
+      "wordIndex0": 0,
+      "wordText": "قُل",
+      "letterIndexStart0": 1,
+      "letterIndexEnd0": 1,
+      "letterText": "ل",
+      "colorFamily": "light_gray",
+      "publisherColorVerified": true,
+      "letterSpanVerified": true,
+      "verification": "600dpi page crop and row guide, printed page 322 line 7: the lām in قُل is light gray for mutaqāribayn idgham."
+    },
+    {
+      "ruleId": "r24",
+      "ruleName": "تفخيم الراء",
+      "printedPage": 322,
+      "pdfPage": 324,
+      "surah": 21,
+      "ayah": 4,
+      "lineNumber": 7,
+      "wordIndex0": 1,
+      "wordText": "رَّبِّے",
+      "letterIndexStart0": 0,
+      "letterIndexEnd0": 0,
+      "letterText": "ر",
+      "colorFamily": "dark_blue",
+      "publisherColorVerified": true,
+      "letterSpanVerified": true,
+      "verification": "600dpi page crop and row guide, printed page 322 line 7: the initial rā' in رَّبِّے is dark blue for tafkhim."
     }
   ],
   "limitations": [
-    "This file now verifies eleven exact glyph spans at seven word occurrences on five printed pages; it does not verify every occurrence of these rules.",
-    "The visual review was made from 600dpi crops of the supplied Dar Al-Ma'arifah PDF. Text-row numbering is manually checked on the printed page image.",
+    "This file now verifies thirteen exact glyph spans at nine word occurrences on six printed pages; it does not verify every occurrence of these rules.",
+    "The visual review was made from 600dpi crops of the supplied Dar Al-Ma'arifah PDF. Text-row numbering is manually checked against page-row guides and the printed page.",
     "Printed page 601 has a visually observed r08 example (the final mīm of تَرْمِيهِم is green), but it is not counted as a verified span yet because the special multi-surah page's printed-row indexing needs a consistent manual convention.",
     "The remaining 28-rule map is not approved for production until all occurrences and exact colored glyph boundaries are verified across all 604 printed pages."
   ]
