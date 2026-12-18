@@ -18,7 +18,8 @@
       367,
       385,
       419,
-      601
+      601,
+      602
     ]
   },
   "coordinateConvention": {
@@ -716,7 +717,7 @@
     }
   ],
   "limitations": [
-    "This file now verifies thirty-eight exact glyph spans on thirteen printed pages; it does not verify every occurrence of these rules.",
+    "This file now verifies thirty-eight exact glyph spans on fourteen printed pages; it does not verify every occurrence of these rules.",
     "The visual review was made from 600dpi crops of the supplied Dar Al-Ma'arifah PDF. Row numbers on pages 367 and 385 were checked against the source page layout and verse start positions.",
     "The remaining 28-rule map is not approved for production until all occurrences and exact colored glyph boundaries are verified across all 604 printed pages."
   ]
