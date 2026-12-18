@@ -30,7 +30,13 @@ const expected=[
 ["r11",2,25,5,6,11,2,"م","green","فَأَمَّا"],
 ["r11",2,25,5,7,19,2,"م","green","وَأَمَّا"],
 ["r05",2,26,5,10,4,1,"نۢ","green","مِنۢ"],
-["r07",2,28,5,14,4,0,"م","green","مَّا"]
+["r07",2,28,5,14,4,0,"م","green","مَّا"],
+["r16",2,25,5,9,37,1,"ه","pink","بِهِۦٓ"],
+["r16",2,26,5,10,11,1,"ه","pink","بِهِۦٓ"],
+["r19",2,24,5,3,25,1,"ه","yellow","بِهِۦ"],
+["r19",2,25,5,8,30,1,"ه","yellow","بِهِۦ"],
+["r19",2,25,5,8,33,1,"ه","yellow","بِهِۦ"],
+["r19",2,26,5,10,6,4,"ه","yellow","مِيثَٰقِهِۦ"]
 ];
 if(!Array.isArray(d.locations)||d.locations.length!==expected.length||d.verifiedGlyphSpanCount!==expected.length)throw Error("Expected "+expected.length+" manually verified glyph spans");
 for(let i=0;i<expected.length;i++){
@@ -42,6 +48,6 @@ for(let i=0;i<expected.length;i++){
 }
 if(JSON.stringify(d.source.reviewedPrintedPages)!==JSON.stringify([4,5,6,14,19,23,147,206,322,367,385,419,601]))throw Error("Unexpected manually reviewed page set");
 if(d.locations[18].candidateLineStart!==15||d.locations[18].lineNumber!==null)throw Error("Special-page row uncertainty must remain explicit");
-if(new Set(d.locations.map(x=>x.ruleId)).size!==16)throw Error("Expected 16 represented rule IDs");
-console.log("PASS: "+expected.length+" visually verified glyph spans across 13 printed pages and 16 rule IDs.");
+if(new Set(d.locations.map(x=>x.ruleId)).size!==18)throw Error("Expected 18 represented rule IDs");
+console.log("PASS: "+expected.length+" visually verified glyph spans across 13 printed pages and 18 rule IDs.");
 console.log("PASS: evidence remains partial and cannot satisfy final 604-page approval.");
