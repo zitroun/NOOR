@@ -684,3 +684,16 @@ Supporting ledgers:
 - `scripts/validate-dar-almaarifah-verified-glyph-spans.js` — regression checks.
 
 Last updated: 2026-12-18.
+
+
+## 2026-12-18 — r20 madd-badal conflict retained outside the verified map
+
+Two additional 300-DPI page crops were reviewed:
+- Printed page 6, 2:30, token 1 `ءَادَمَ`: an orange vertical mark appears at the madd-bearing alif.
+- Printed page 14, 2:92, token 23 `إِيمَٰنُكُمُۥٓ`: an orange mark appears at or adjacent to the madd-bearing yāʾ.
+
+Both observations conflict with the publisher's two-page rule table, which assigns **black** to r20 madd badal. Neither has been promoted to a verified glyph span. They are stored separately in `disputedCandidates` in the evidence JSON and in the page ledger, with `letterSpanVerified=false` and `publisherColorVerified=false`. This keeps the conflict traceable without falsely colouring either letter.
+
+The regression script now explicitly requires two disputed r20 records to remain outside the 44 verified spans. The 604-page production approval gate remains closed until this colour mismatch and the full occurrence map are resolved.
+
+Last updated: 2026-12-18.
