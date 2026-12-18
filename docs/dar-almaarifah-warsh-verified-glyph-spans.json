@@ -865,14 +865,14 @@
       "lineNumber": 15,
       "wordIndex0": 23,
       "wordText": "إِيمَٰنُكُمُۥٓ",
-      "possibleLetterIndex0": 1,
-      "possibleLetterText": "ي",
+      "possibleLetterIndex0": null,
+      "possibleLetterText": null,
       "observedColorFamily": "orange",
       "chartColorFamily": "black",
       "letterSpanVerified": false,
       "publisherColorVerified": false,
       "status": "disputed-not-verified",
-      "evidence": "300dpi page-14 crop shows an orange mark at or adjacent to the madd-bearing yā' in إيمانكم, conflicting with the chart's black swatch; exact mark-to-glyph boundary is not accepted."
+      "evidence": "300dpi page-14 crop shows an orange stroke at/near the initial hamza-madd cluster in إِيمَٰنُكُمُۥٓ, but the exact base glyph/attached mark boundary is unclear. The chart assigns a black swatch to r20; not accepted as a verified span."
     }
   ]
 }
