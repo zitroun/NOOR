@@ -16,4 +16,9 @@ for (const [rule,color] of givenPaletteColors) {
 }
 if (!s.includes('المعطى من الملف المرفوع')) throw new Error('The supplied palette must be identified as the uploaded file palette');
 
+
+for (const [rule,light,dark] of givenPaletteColors) {
+  const selector = '#quranReader.quran-dark.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-' + rule;
+  if (!css.includes(selector + ',') && !css.includes(selector + '{color:')) throw new Error('Uploaded palette dark color missing for ' + rule);
+}
 console.log('Quran reader contracts passed');
