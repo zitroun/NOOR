@@ -7,6 +7,9 @@ if(d.schema!=="dar-almaarifah-warsh-verified-glyph-spans-v1")throw Error("Invali
 if(d.status!=="partial-manual-glyph-verification")throw Error("This evidence file must remain partial until full approval");
 if(d.verifiedGlyphSpanCount!==44||!Array.isArray(d.disputedCandidates)||d.disputedCandidates.length!==2)throw Error("Expected 44 verified spans plus two separately disputed r20 candidates");
 if(d.disputedCandidates.some(x=>x.ruleId!=="r20"||x.status!=="disputed-not-verified"||x.letterSpanVerified!==false||x.publisherColorVerified!==false))throw Error("Disputed r20 candidates must never enter the verified layer");
+const r20Iman=d.disputedCandidates.find(x=>x.surah===2&&x.ayah===92);
+if(!r20Iman||r20Iman.possibleLetterIndex0!==null||r20Iman.chartColorFamily!=="black"||r20Iman.observedColorFamily!=="orange")throw Error("Page 14 r20 glyph boundary and colour conflict must remain unresolved");
+if(d.locations.some(x=>x.ruleId==="r20"))throw Error("Unresolved madd badal must not enter verified locations");
 
 const expected=[
 ["r13",6,144,147,2,9,0,"ا","deep_magenta","آٰلذَّكَرَيْنِ"],
