@@ -478,7 +478,7 @@
       ],
       "unresolved": [
         "Partial review only: 1 verified span(s) recorded; other coloured rules and all remaining occurrences on this page are not fully mapped.",
-        "Resolve the r20 black-vs-orange discrepancy for the madd-bearing yā' in إِيمَٰنُكُمُۥٓ before assigning a production color.",
+        "Resolve the r20 black-vs-orange discrepancy for the initial hamza-madd cluster in إِيمَٰنُكُمُۥٓ before assigning a production color.",
         "R20 madd-badal candidate has an orange-versus-black colour conflict with the chart; excluded from verified spans."
       ],
       "disputedCandidateRefs": [
@@ -489,8 +489,8 @@
           "line": 15,
           "wordIndex0": 23,
           "word": "إِيمَٰنُكُمُۥٓ",
-          "possibleLetterIndex0": 1,
-          "possibleLetterText": "ي",
+          "possibleLetterIndex0": null,
+          "possibleLetterText": null,
           "observedColor": "orange",
           "chartColor": "black",
           "letterSpanVerified": false,
