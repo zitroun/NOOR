@@ -653,3 +653,34 @@ Updated supporting files:
 - `scripts/validate-dar-almaarifah-verified-glyph-spans.js`
 
 Last updated: 2026-12-18.
+
+
+## 2026-12-18 — expanded manual glyph evidence, rules 4–9 and 17–28
+
+The verified glyph ledger now contains **44 exact glyph or attached-mark spans** across **18 printed pages**. Twenty-seven of the 28 publisher catalogue rules are represented by one or more reviewed examples. Newly reviewed pages include 1, 12, 105, 525; page 19 and page 602 also gained further verified samples.
+
+Additional accepted samples:
+- r04 — idgham with ghunnah: the green shadda attached to yā' in أَنْ يَّكُونَ (4:170, printed p105). The yā' body is a different blue shade; only the green shadda is tagged.
+- r06 — izhar: nūn in مِنْ before ʿayn in عِندِ (2:78, p12), printed black.
+- r09 — shafawi izhar: final mīm of عَلَيْهِمْ before وَلَا (1:7, p1), printed black.
+- r23 — identical-letter idgham: final lām of بَل before لَّا (52:31, p525), printed black.
+- r25 — light rā': final rā' in نَصِيرٍ (2:119, p19), printed black.
+- r26 — tafkhim of the pronounced second lām in اَ۬للَّهَ after إِنَّ (2:25, p5), dark blue.
+- r17 — madd arid: yā' in اَ۬لْعَٰلَمِينَ at stop (2:121, p19), orange.
+- r18 — madd al-līn: wāw in خَوْفٍ (106:5, p602), orange; the printed Quraysh verse marker is five, not four.
+
+### Black-family rules and unresolved r20
+
+The publisher's two-page key assigns black to izhar, shafawi izhar, madd badal, idgham mutamathilayn, and tarqiq ar-ra. Four of these now have exact black-letter examples (r06, r09, r23, r25). These are recorded as black/no-recolour evidence, not as high-contrast highlights. The fifth, r20 madd badal, remains unresolved at letter level: the candidate أُوتُوا on p15 has adjacent orange marking, and I have not isolated the intended black madd letter without risking a false assignment.
+
+### Scope and release gate
+
+Despite the larger sample, this is **not** a complete 604-page map. Only 18 of 604 printed pages have direct manual glyph review; no page yet has a complete all-rule letter map. r20 lacks a verified letter span, and many occurrences of every represented rule remain unenumerated. Production colouring must remain disabled. The QTE layer stays independent from publisher annotations. A release claiming full Dar Al-Ma'arifah colouring is not approved.
+
+Supporting ledgers:
+- `docs/dar-almaarifah-warsh-verified-glyph-spans.json` — sampled glyph/mark evidence.
+- `docs/dar-almaarifah-page-review-ledger.json` — partially reviewed page ledger.
+- `docs/dar-almaarifah-warsh-manual-glyph-review-v2-ar.md` — Arabic audit summary.
+- `scripts/validate-dar-almaarifah-verified-glyph-spans.js` — regression checks.
+
+Last updated: 2026-12-18.
