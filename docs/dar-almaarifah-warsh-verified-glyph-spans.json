@@ -29,7 +29,7 @@
     "lineNumber": "1-based printed page text row; independently checked against page scan"
   },
   "status": "partial-manual-glyph-verification",
-  "verifiedGlyphSpanCount": 39,
+  "verifiedGlyphSpanCount": 40,
   "locations": [
     {
       "ruleId": "r13",
@@ -733,10 +733,28 @@
       "publisherColorVerified": true,
       "letterSpanVerified": true,
       "verification": "300dpi crop rendered from the supplied Dar Al-Ma'arifah PDF, printed page 105: in the table's example أَنْ يَّكُونَ (4:170), the green mark is the shadda attached to initial yā' (base letter index 0). The yā' body itself is blue, so only the green attached shadda is assigned to the idgham-with-ghunnah layer."
+    },
+    {
+      "ruleId": "r26",
+      "ruleName": "تفخيم لام لفظ الجلالة",
+      "printedPage": 5,
+      "pdfPage": 7,
+      "surah": 2,
+      "ayah": 25,
+      "lineNumber": 5,
+      "wordIndex0": 2,
+      "wordText": "اَ۬للَّهَ",
+      "letterIndexStart0": 2,
+      "letterIndexEnd0": 2,
+      "letterText": "ل",
+      "colorFamily": "dark_blue",
+      "publisherColorVerified": true,
+      "letterSpanVerified": true,
+      "verification": "300dpi crop rendered from the supplied Dar Al-Ma'arifah PDF, printed page 5: in the chart example إِنَّ اَ۬للَّهَ (2:25), the pronounced second lām of the divine name is dark blue for tafkhim. The initial silent article lām is not included; matched to KFGQPC Warsh v10 token index 2."
     }
   ],
   "limitations": [
-    "This file now verifies thirty-nine exact glyph/attached-mark spans on fifteen printed pages; it does not verify every occurrence of these rules.",
+    "This file now verifies forty exact glyph/attached-mark spans on fifteen printed pages; it does not verify every occurrence of these rules.",
     "The visual review was made from 600dpi crops of the supplied Dar Al-Ma'arifah PDF. Row numbers on pages 367 and 385 were checked against the source page layout and verse start positions.",
     "The remaining 28-rule map is not approved for production until all occurrences and exact colored glyph boundaries are verified across all 604 printed pages."
   ]
