@@ -630,3 +630,26 @@ A fresh reproducible raster pass was run locally against the supplied 170,337,61
 This v2 scan supersedes the earlier unsubstantiated aggregate counts in `warsh-604-page-color-scan.json`; use v2 as the measured raster index. These are connected image fragments, not verified tajweed rules or letter spans. Thresholds are approximate, and no printed colour has yet been assigned to any of the 28 rule labels.
 
 The PDF has no usable embedded text layer (`pdftotext` returns blank pages). Arabic Tesseract OCR was tested at 100 and 300 DPI on sample pages and did not reliably recover the Quranic text, so OCR output cannot be used to assert word/ayah/letter mapping. The next stage requires a trusted Warsh text with page/line alignment and visual checking of the corresponding printed glyphs. Production colouring remains disabled pending that verification.
+
+
+## 2026-12-18 — new page-5 glyph verification batch
+
+The supplied 606-page PDF was rendered directly at 300 DPI for printed page 5 (PDF page 7). The new page crops were compared with the KFGQPC Warsh v10 verse text and its word-token indices. Eleven additional exact spans were accepted in this batch:
+
+- r16 madd silah kubra: hāʾ in بِهِۦٓ at 2:25 and 2:26 (pink).
+- r19 madd silah sughra: hāʾ in بِهِۦ at 2:24 and twice at 2:25, plus hāʾ in مِيثَٰقِهِۦ at 2:26 (yellow).
+- r10 doubled nūn: nūn in أَنَّ and جَنَّٰتٖ at 2:24, إِنَّ and أَنَّهُ at 2:25, and فَسَوّ۪يٰهُنَّ at 2:28 (green).
+
+The existing page-5 evidence in this branch also includes r03, r05, r07, and r11 examples. Each accepted record keeps surah, ayah, printed page, exact line, zero-based word index, base-letter index, and publisher colour family. The manual glyph ledger now contains 36 records across 13 printed pages and represents 19 of the 28 catalogue rules.
+
+### Current limits — unchanged release gate
+
+This is a stronger set of sampled evidence, not a complete occurrence map. Page 5 itself is still only partially transcribed; 13 of 604 pages have any direct manual glyph review, and no page has a complete all-rule letter map. The full 604-page comparison, the remaining nine catalogue rules, and all repeated occurrences still require systematic review. Production colouring stays disabled; QTE annotations remain an independent layer. No final approval is asserted.
+
+Updated supporting files:
+- `docs/dar-almaarifah-warsh-verified-glyph-spans.json`
+- `docs/dar-almaarifah-warsh-manual-glyph-review-v2-ar.md`
+- `docs/dar-almaarifah-page-review-ledger.json`
+- `scripts/validate-dar-almaarifah-verified-glyph-spans.js`
+
+Last updated: 2026-12-18.
