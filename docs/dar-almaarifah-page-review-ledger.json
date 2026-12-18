@@ -148,6 +148,46 @@
       ]
     },
     {
+      "printedPage": 19,
+      "pdfPage": 21,
+      "status": "visual_inspected_partial",
+      "evidence": {
+        "source": "user_uploaded_pdf",
+        "renderDpi": 300
+      },
+      "visibleFeatures": [
+        "The qāf in حَقَّ (2:120) remains dark blue for tafkhim of isti'laa, as already recorded in the verified glyph ledger.",
+        "At the end of 2:121, the madd-bearing yā' in اَ۬لْعَٰلَمِينَۖ is orange for madd arid lis-sukun; the word is matched to KFGQPC Warsh v10 token index 10."
+      ],
+      "candidateRefs": [
+        {
+          "ruleId": "r27",
+          "surah": 2,
+          "ayah": 120,
+          "line": 4,
+          "wordIndex0": 4,
+          "word": "حَقَّ",
+          "letterIndex0": 1,
+          "letterSpanVerified": true,
+          "publisherColorVerified": true
+        },
+        {
+          "ruleId": "r17",
+          "surah": 2,
+          "ayah": 121,
+          "line": 6,
+          "wordIndex0": 10,
+          "word": "اَ۬لْعَٰلَمِينَۖ",
+          "letterIndex0": 5,
+          "letterSpanVerified": true,
+          "publisherColorVerified": true
+        }
+      ],
+      "unresolved": [
+        "The page is partially reviewed only; other coloured spans and occurrences of all 28 rules on the page have not been exhaustively transcribed."
+      ]
+    },
+    {
       "printedPage": 601,
       "pdfPage": 603,
       "status": "visual_inspected_partial",
@@ -263,8 +303,8 @@
     }
   ],
   "totals": {
-    "pagesVisuallyInspected": 5,
+    "pagesVisuallyInspected": 6,
     "pagesWithCompleteLetterMap": 0,
-    "verifiedPublisherSpans": 36
+    "verifiedPublisherSpans": 37
   }
 }
