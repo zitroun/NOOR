@@ -16,7 +16,8 @@
         "renderDpi": 300
       },
       "visibleFeatures": [
-        "The final line of Surah al-Fatiha contains عَلَيْهِمْ وَلَا; the final mīm in عَلَيْهِمْ is black for the publisher's izhar shafawi example (r09)."
+        "The final line of Surah al-Fatiha contains عَلَيْهِمْ وَلَا; the final mīm in عَلَيْهِمْ is black for the publisher's izhar shafawi example (r09).",
+        "r09 الإظهار الشفوي: 1:7, عَلَيْهِمْ, م (black)."
       ],
       "candidateRefs": [
         {
@@ -27,6 +28,7 @@
           "wordIndex0": 2,
           "word": "عَلَيْهِمْ",
           "letterIndex0": 4,
+          "letterIndexEnd0": 4,
           "letterText": "م",
           "colorFamily": "black",
           "letterSpanVerified": true,
@@ -34,7 +36,39 @@
         }
       ],
       "unresolved": [
-        "Only this publisher example was checked; other occurrences of izhar shafawi across the edition are not enumerated."
+        "Only this publisher example was checked; other occurrences of izhar shafawi across the edition are not enumerated.",
+        "Partial review only: 1 verified span(s) recorded; other coloured rules and all remaining occurrences on this page are not fully mapped."
+      ]
+    },
+    {
+      "printedPage": 4,
+      "pdfPage": 6,
+      "status": "visual_inspected_partial",
+      "evidence": {
+        "source": "user_uploaded_pdf",
+        "renderDpi": 600
+      },
+      "visibleFeatures": [
+        "r15 المد المنفصل الجائز: 2:20, يَٰٓأَيُّهَا, ي (pink)."
+      ],
+      "candidateRefs": [
+        {
+          "ruleId": "r15",
+          "surah": 2,
+          "ayah": 20,
+          "line": 8,
+          "wordIndex0": 0,
+          "word": "يَٰٓأَيُّهَا",
+          "letterIndex0": 0,
+          "letterIndexEnd0": 0,
+          "letterText": "ي",
+          "colorFamily": "pink",
+          "letterSpanVerified": true,
+          "publisherColorVerified": true
+        }
+      ],
+      "unresolved": [
+        "Partial review only: 1 verified span(s) recorded; other coloured rules and all remaining occurrences on this page are not fully mapped."
       ]
     },
     {
@@ -43,16 +77,102 @@
       "status": "visual_inspected_partial",
       "evidence": {
         "source": "user_uploaded_pdf",
-        "renderDpi": 300
+        "renderDpi": "300/600"
       },
       "visibleFeatures": [
         "Direct 300-dpi visual inspection confirms pink marking on the hā' of بِهِۦٓ in 2:25 before إِلَّا and in 2:26 before أَنْ (madd silah kubra, r16).",
         "Yellow marking is visible on the hā' of بِهِۦ in 2:24 before مُتَشَٰبِهاٗ, twice in 2:25 before كَثِيراٗ, and in مِيثَٰقِهِۦ in 2:26 before وَيَقْطَعُونَ (madd silah sughra, r19).",
         "Earlier verified green and grey spans on the page include ikhfa, iqlab, shafawi idgham and mushaddad mīm.",
         "Five green nūn-shaddah spans are directly visible on the same page: أَنَّ and جَنَّٰتٖ in 2:24, إِنَّ and أَنَّهُ in 2:25, and the final nūn of فَسَوّ۪يٰهُنَّ in 2:28.",
-        "The pronounced second lām in اَ۬للَّهَ after إِنَّ (2:25) is dark blue for tafkhim of lafz al-jalalah; the silent article lām is excluded."
+        "The pronounced second lām in اَ۬للَّهَ after إِنَّ (2:25) is dark blue for tafkhim of lafz al-jalalah; the silent article lām is excluded.",
+        "r03 الإخفاء: 2:24, مِن, ن (green).",
+        "r11 الميم المشددة: 2:25, فَأَمَّا, م (green).",
+        "r11 الميم المشددة: 2:25, وَأَمَّا, م (green).",
+        "r05 الإقلاب: 2:26, مِنۢ, نۢ (green).",
+        "r07 الإدغام الشفوي: 2:28, مَّا, م (green).",
+        "r16 مد الصلة الكبرى: 2:25, بِهِۦٓ, ه (pink).",
+        "r16 مد الصلة الكبرى: 2:26, بِهِۦٓ, ه (pink).",
+        "r19 مد الصلة الصغرى ومد الألف الخنجرية: 2:24, بِهِۦ, ه (yellow).",
+        "r19 مد الصلة الصغرى ومد الألف الخنجرية: 2:25, بِهِۦ, ه (yellow).",
+        "r19 مد الصلة الصغرى ومد الألف الخنجرية: 2:26, مِيثَٰقِهِۦ, ه (yellow).",
+        "r10 النون المشددة: 2:24, أَنَّ, ن (green).",
+        "r10 النون المشددة: 2:24, جَنَّٰتٖ, ن (green).",
+        "r10 النون المشددة: 2:25, إِنَّ, ن (green).",
+        "r10 النون المشددة: 2:25, أَنَّهُ, ن (green).",
+        "r10 النون المشددة: 2:28, فَسَوّ۪يٰهُنَّ, ن (green).",
+        "r26 تفخيم لام لفظ الجلالة: 2:25, اَ۬للَّهَ, ل (dark_blue)."
       ],
       "candidateRefs": [
+        {
+          "ruleId": "r03",
+          "surah": 2,
+          "ayah": 24,
+          "line": 2,
+          "wordIndex0": 9,
+          "word": "مِن",
+          "letterIndex0": 1,
+          "letterIndexEnd0": 1,
+          "letterText": "ن",
+          "colorFamily": "green",
+          "letterSpanVerified": true,
+          "publisherColorVerified": true
+        },
+        {
+          "ruleId": "r11",
+          "surah": 2,
+          "ayah": 25,
+          "line": 6,
+          "wordIndex0": 11,
+          "word": "فَأَمَّا",
+          "letterIndex0": 2,
+          "letterIndexEnd0": 2,
+          "letterText": "م",
+          "colorFamily": "green",
+          "letterSpanVerified": true,
+          "publisherColorVerified": true
+        },
+        {
+          "ruleId": "r11",
+          "surah": 2,
+          "ayah": 25,
+          "line": 7,
+          "wordIndex0": 19,
+          "word": "وَأَمَّا",
+          "letterIndex0": 2,
+          "letterIndexEnd0": 2,
+          "letterText": "م",
+          "colorFamily": "green",
+          "letterSpanVerified": true,
+          "publisherColorVerified": true
+        },
+        {
+          "ruleId": "r05",
+          "surah": 2,
+          "ayah": 26,
+          "line": 10,
+          "wordIndex0": 4,
+          "word": "مِنۢ",
+          "letterIndex0": 1,
+          "letterIndexEnd0": 1,
+          "letterText": "نۢ",
+          "colorFamily": "green",
+          "letterSpanVerified": true,
+          "publisherColorVerified": true
+        },
+        {
+          "ruleId": "r07",
+          "surah": 2,
+          "ayah": 28,
+          "line": 14,
+          "wordIndex0": 4,
+          "word": "مَّا",
+          "letterIndex0": 0,
+          "letterIndexEnd0": 0,
+          "letterText": "م",
+          "colorFamily": "green",
+          "letterSpanVerified": true,
+          "publisherColorVerified": true
+        },
         {
           "ruleId": "r16",
           "surah": 2,
@@ -61,6 +181,9 @@
           "wordIndex0": 37,
           "word": "بِهِۦٓ",
           "letterIndex0": 1,
+          "letterIndexEnd0": 1,
+          "letterText": "ه",
+          "colorFamily": "pink",
           "letterSpanVerified": true,
           "publisherColorVerified": true
         },
@@ -72,6 +195,9 @@
           "wordIndex0": 11,
           "word": "بِهِۦٓ",
           "letterIndex0": 1,
+          "letterIndexEnd0": 1,
+          "letterText": "ه",
+          "colorFamily": "pink",
           "letterSpanVerified": true,
           "publisherColorVerified": true
         },
@@ -83,6 +209,9 @@
           "wordIndex0": 25,
           "word": "بِهِۦ",
           "letterIndex0": 1,
+          "letterIndexEnd0": 1,
+          "letterText": "ه",
+          "colorFamily": "yellow",
           "letterSpanVerified": true,
           "publisherColorVerified": true
         },
@@ -92,7 +221,11 @@
           "ayah": 25,
           "line": 8,
           "wordIndex0": 30,
+          "word": "بِهِۦ",
           "letterIndex0": 1,
+          "letterIndexEnd0": 1,
+          "letterText": "ه",
+          "colorFamily": "yellow",
           "letterSpanVerified": true,
           "publisherColorVerified": true
         },
@@ -102,7 +235,11 @@
           "ayah": 25,
           "line": 8,
           "wordIndex0": 33,
+          "word": "بِهِۦ",
           "letterIndex0": 1,
+          "letterIndexEnd0": 1,
+          "letterText": "ه",
+          "colorFamily": "yellow",
           "letterSpanVerified": true,
           "publisherColorVerified": true
         },
@@ -114,6 +251,9 @@
           "wordIndex0": 6,
           "word": "مِيثَٰقِهِۦ",
           "letterIndex0": 4,
+          "letterIndexEnd0": 4,
+          "letterText": "ه",
+          "colorFamily": "yellow",
           "letterSpanVerified": true,
           "publisherColorVerified": true
         },
@@ -125,6 +265,9 @@
           "wordIndex0": 5,
           "word": "أَنَّ",
           "letterIndex0": 1,
+          "letterIndexEnd0": 1,
+          "letterText": "ن",
+          "colorFamily": "green",
           "letterSpanVerified": true,
           "publisherColorVerified": true
         },
@@ -136,6 +279,9 @@
           "wordIndex0": 7,
           "word": "جَنَّٰتٖ",
           "letterIndex0": 1,
+          "letterIndexEnd0": 1,
+          "letterText": "ن",
+          "colorFamily": "green",
           "letterSpanVerified": true,
           "publisherColorVerified": true
         },
@@ -147,6 +293,9 @@
           "wordIndex0": 1,
           "word": "إِنَّ",
           "letterIndex0": 1,
+          "letterIndexEnd0": 1,
+          "letterText": "ن",
+          "colorFamily": "green",
           "letterSpanVerified": true,
           "publisherColorVerified": true
         },
@@ -158,6 +307,9 @@
           "wordIndex0": 16,
           "word": "أَنَّهُ",
           "letterIndex0": 1,
+          "letterIndexEnd0": 1,
+          "letterText": "ن",
+          "colorFamily": "green",
           "letterSpanVerified": true,
           "publisherColorVerified": true
         },
@@ -169,6 +321,9 @@
           "wordIndex0": 12,
           "word": "فَسَوّ۪يٰهُنَّ",
           "letterIndex0": 5,
+          "letterIndexEnd0": 5,
+          "letterText": "ن",
+          "colorFamily": "green",
           "letterSpanVerified": true,
           "publisherColorVerified": true
         },
@@ -180,7 +335,9 @@
           "wordIndex0": 2,
           "word": "اَ۬للَّهَ",
           "letterIndex0": 2,
+          "letterIndexEnd0": 2,
           "letterText": "ل",
+          "colorFamily": "dark_blue",
           "letterSpanVerified": true,
           "publisherColorVerified": true
         }
@@ -188,7 +345,54 @@
       "unresolved": [
         "The page still lacks a complete transcription of all coloured spans and all 28 rules, so its status remains partial.",
         "The six silah-madd and five shaddah-nūn examples on this page are verified, but other occurrences and the full 28-rule page coverage remain incomplete.",
-        "The full page remains partially reviewed; other occurrences of lafz al-jalalah and remaining rule spans are not yet exhaustively mapped."
+        "The full page remains partially reviewed; other occurrences of lafz al-jalalah and remaining rule spans are not yet exhaustively mapped.",
+        "Partial review only: 17 verified span(s) recorded; other coloured rules and all remaining occurrences on this page are not fully mapped."
+      ]
+    },
+    {
+      "printedPage": 6,
+      "pdfPage": 8,
+      "status": "visual_inspected_partial",
+      "evidence": {
+        "source": "user_uploaded_pdf",
+        "renderDpi": 600
+      },
+      "visibleFeatures": [
+        "r24 تفخيم الراء: 2:32, وَالَارْضِ, ر (dark_blue).",
+        "r27 تفخيم أحرف الاستعلاء: 2:32, وَالَارْضِ, ض (dark_blue)."
+      ],
+      "candidateRefs": [
+        {
+          "ruleId": "r24",
+          "surah": 2,
+          "ayah": 32,
+          "line": 8,
+          "wordIndex0": 15,
+          "word": "وَالَارْضِ",
+          "letterIndex0": 4,
+          "letterIndexEnd0": 4,
+          "letterText": "ر",
+          "colorFamily": "dark_blue",
+          "letterSpanVerified": true,
+          "publisherColorVerified": true
+        },
+        {
+          "ruleId": "r27",
+          "surah": 2,
+          "ayah": 32,
+          "line": 8,
+          "wordIndex0": 15,
+          "word": "وَالَارْضِ",
+          "letterIndex0": 5,
+          "letterIndexEnd0": 5,
+          "letterText": "ض",
+          "colorFamily": "dark_blue",
+          "letterSpanVerified": true,
+          "publisherColorVerified": true
+        }
+      ],
+      "unresolved": [
+        "Partial review only: 2 verified span(s) recorded; other coloured rules and all remaining occurrences on this page are not fully mapped."
       ]
     },
     {
@@ -200,7 +404,8 @@
         "renderDpi": 300
       },
       "visibleFeatures": [
-        "In 2:78 the phrase مِنْ عِندِ is visible. The nūn sākinah of مِنْ is black, matching the publisher's izhar example (r06)."
+        "In 2:78 the phrase مِنْ عِندِ is visible. The nūn sākinah of مِنْ is black, matching the publisher's izhar example (r06).",
+        "r06 الإظهار: 2:78, مِنْ, ن (black)."
       ],
       "candidateRefs": [
         {
@@ -211,6 +416,7 @@
           "wordIndex0": 8,
           "word": "مِنْ",
           "letterIndex0": 1,
+          "letterIndexEnd0": 1,
           "letterText": "ن",
           "colorFamily": "black",
           "letterSpanVerified": true,
@@ -218,7 +424,39 @@
         }
       ],
       "unresolved": [
-        "This page's colour map remains partial; the complete set of izhar occurrences is not transcribed."
+        "This page's colour map remains partial; the complete set of izhar occurrences is not transcribed.",
+        "Partial review only: 1 verified span(s) recorded; other coloured rules and all remaining occurrences on this page are not fully mapped."
+      ]
+    },
+    {
+      "printedPage": 14,
+      "pdfPage": 16,
+      "status": "visual_inspected_partial",
+      "evidence": {
+        "source": "user_uploaded_pdf",
+        "renderDpi": 600
+      },
+      "visibleFeatures": [
+        "r14 المد الواجب المتصل: 2:89, يَّشَآءُ, ا (pink)."
+      ],
+      "candidateRefs": [
+        {
+          "ruleId": "r14",
+          "surah": 2,
+          "ayah": 89,
+          "line": 5,
+          "wordIndex0": 17,
+          "word": "يَّشَآءُ",
+          "letterIndex0": 2,
+          "letterIndexEnd0": 2,
+          "letterText": "ا",
+          "colorFamily": "pink",
+          "letterSpanVerified": true,
+          "publisherColorVerified": true
+        }
+      ],
+      "unresolved": [
+        "Partial review only: 1 verified span(s) recorded; other coloured rules and all remaining occurrences on this page are not fully mapped."
       ]
     },
     {
@@ -232,7 +470,10 @@
       "visibleFeatures": [
         "The qāf in حَقَّ (2:120) remains dark blue for tafkhim of isti'laa, as already recorded in the verified glyph ledger.",
         "At the end of 2:121, the madd-bearing yā' in اَ۬لْعَٰلَمِينَۖ is orange for madd arid lis-sukun; the word is matched to KFGQPC Warsh v10 token index 10.",
-        "The final rā' in نَصِيرٍۖ (2:119) is black as the publisher's tarqiq-ar-ra example (r25); adjacent vowel/ending marks are excluded from the letter span."
+        "The final rā' in نَصِيرٍۖ (2:119) is black as the publisher's tarqiq-ar-ra example (r25); adjacent vowel/ending marks are excluded from the letter span.",
+        "r27 تفخيم أحرف الاستعلاء: 2:120, حَقَّ, ق (dark_blue).",
+        "r17 المد العارض للسكون: 2:121, اَ۬لْعَٰلَمِينَۖ, ي (orange).",
+        "r25 ترقيق الراء: 2:119, نَصِيرٍۖ, ر (black)."
       ],
       "candidateRefs": [
         {
@@ -243,6 +484,9 @@
           "wordIndex0": 4,
           "word": "حَقَّ",
           "letterIndex0": 1,
+          "letterIndexEnd0": 1,
+          "letterText": "ق",
+          "colorFamily": "dark_blue",
           "letterSpanVerified": true,
           "publisherColorVerified": true
         },
@@ -254,6 +498,9 @@
           "wordIndex0": 10,
           "word": "اَ۬لْعَٰلَمِينَۖ",
           "letterIndex0": 5,
+          "letterIndexEnd0": 5,
+          "letterText": "ي",
+          "colorFamily": "orange",
           "letterSpanVerified": true,
           "publisherColorVerified": true
         },
@@ -265,6 +512,7 @@
           "wordIndex0": 30,
           "word": "نَصِيرٍۖ",
           "letterIndex0": 3,
+          "letterIndexEnd0": 3,
           "letterText": "ر",
           "colorFamily": "black",
           "letterSpanVerified": true,
@@ -272,7 +520,54 @@
         }
       ],
       "unresolved": [
-        "The page is partially reviewed only; other coloured spans and occurrences of all 28 rules on the page have not been exhaustively transcribed."
+        "The page is partially reviewed only; other coloured spans and occurrences of all 28 rules on the page have not been exhaustively transcribed.",
+        "Partial review only: 3 verified span(s) recorded; other coloured rules and all remaining occurrences on this page are not fully mapped."
+      ]
+    },
+    {
+      "printedPage": 23,
+      "pdfPage": 25,
+      "status": "visual_inspected_partial",
+      "evidence": {
+        "source": "user_uploaded_pdf",
+        "renderDpi": 600
+      },
+      "visibleFeatures": [
+        "r02 الإدغام الكامل (بلا غنة): 2:146, مِن, ن (gray).",
+        "r24 تفخيم الراء: 2:146, رَّبِّكَۖ, ر (dark_blue)."
+      ],
+      "candidateRefs": [
+        {
+          "ruleId": "r02",
+          "surah": 2,
+          "ayah": 146,
+          "line": 2,
+          "wordIndex0": 1,
+          "word": "مِن",
+          "letterIndex0": 1,
+          "letterIndexEnd0": 1,
+          "letterText": "ن",
+          "colorFamily": "gray",
+          "letterSpanVerified": true,
+          "publisherColorVerified": true
+        },
+        {
+          "ruleId": "r24",
+          "surah": 2,
+          "ayah": 146,
+          "line": 3,
+          "wordIndex0": 2,
+          "word": "رَّبِّكَۖ",
+          "letterIndex0": 0,
+          "letterIndexEnd0": 0,
+          "letterText": "ر",
+          "colorFamily": "dark_blue",
+          "letterSpanVerified": true,
+          "publisherColorVerified": true
+        }
+      ],
+      "unresolved": [
+        "Partial review only: 2 verified span(s) recorded; other coloured rules and all remaining occurrences on this page are not fully mapped."
       ]
     },
     {
@@ -285,7 +580,8 @@
       },
       "visibleFeatures": [
         "The table's example أَنْ يَّكُونَ is visible in Surah an-Nisa 4:170 on printed page 105.",
-        "The attached shadda on the initial yā' of يَّكُونَ is green for idgham with ghunnah; the yā' body is a separate blue mark and is not included in the green span."
+        "The attached shadda on the initial yā' of يَّكُونَ is green for idgham with ghunnah; the yā' body is a separate blue mark and is not included in the green span.",
+        "r04 الإدغام بغنة: 4:170, يَّكُونَ, يّ (green)."
       ],
       "candidateRefs": [
         {
@@ -296,14 +592,292 @@
           "wordIndex0": 40,
           "word": "يَّكُونَ",
           "letterIndex0": 0,
+          "letterIndexEnd0": 0,
           "letterText": "يّ",
+          "colorFamily": "green",
           "letterSpanVerified": true,
-          "publisherColorVerified": true,
-          "greenMark": "shadda only"
+          "publisherColorVerified": true
         }
       ],
       "unresolved": [
-        "Page 105 is only partially reviewed; the second instance of أَنْ يَّكُونَ (4:171) and all other coloured rules on the page still need separate review."
+        "Page 105 is only partially reviewed; the second instance of أَنْ يَّكُونَ (4:171) and all other coloured rules on the page still need separate review.",
+        "Partial review only: 1 verified span(s) recorded; other coloured rules and all remaining occurrences on this page are not fully mapped."
+      ]
+    },
+    {
+      "printedPage": 147,
+      "pdfPage": 149,
+      "status": "visual_inspected_partial",
+      "evidence": {
+        "source": "user_uploaded_pdf",
+        "renderDpi": 600
+      },
+      "visibleFeatures": [
+        "r13 مد الفرق: 6:144, آٰلذَّكَرَيْنِ, ا (deep_magenta).",
+        "r01 اللام الشمسية وما لا يلفظ: 6:144, آٰلذَّكَرَيْنِ, ل (gray).",
+        "r13 مد الفرق: 6:145, آٰلذَّكَرَيْنِ, ا (deep_magenta).",
+        "r01 اللام الشمسية وما لا يلفظ: 6:145, آٰلذَّكَرَيْنِ, ل (gray)."
+      ],
+      "candidateRefs": [
+        {
+          "ruleId": "r13",
+          "surah": 6,
+          "ayah": 144,
+          "line": 2,
+          "wordIndex0": 9,
+          "word": "آٰلذَّكَرَيْنِ",
+          "letterIndex0": 0,
+          "letterIndexEnd0": 0,
+          "letterText": "ا",
+          "colorFamily": "deep_magenta",
+          "letterSpanVerified": true,
+          "publisherColorVerified": true
+        },
+        {
+          "ruleId": "r01",
+          "surah": 6,
+          "ayah": 144,
+          "line": 2,
+          "wordIndex0": 9,
+          "word": "آٰلذَّكَرَيْنِ",
+          "letterIndex0": 1,
+          "letterIndexEnd0": 1,
+          "letterText": "ل",
+          "colorFamily": "gray",
+          "letterSpanVerified": true,
+          "publisherColorVerified": true
+        },
+        {
+          "ruleId": "r13",
+          "surah": 6,
+          "ayah": 145,
+          "line": 4,
+          "wordIndex0": 7,
+          "word": "آٰلذَّكَرَيْنِ",
+          "letterIndex0": 0,
+          "letterIndexEnd0": 0,
+          "letterText": "ا",
+          "colorFamily": "deep_magenta",
+          "letterSpanVerified": true,
+          "publisherColorVerified": true
+        },
+        {
+          "ruleId": "r01",
+          "surah": 6,
+          "ayah": 145,
+          "line": 4,
+          "wordIndex0": 7,
+          "word": "آٰلذَّكَرَيْنِ",
+          "letterIndex0": 1,
+          "letterIndexEnd0": 1,
+          "letterText": "ل",
+          "colorFamily": "gray",
+          "letterSpanVerified": true,
+          "publisherColorVerified": true
+        }
+      ],
+      "unresolved": [
+        "Partial review only: 4 verified span(s) recorded; other coloured rules and all remaining occurrences on this page are not fully mapped."
+      ]
+    },
+    {
+      "printedPage": 206,
+      "pdfPage": 208,
+      "status": "visual_inspected_partial",
+      "evidence": {
+        "source": "user_uploaded_pdf",
+        "renderDpi": 600
+      },
+      "visibleFeatures": [
+        "r27 تفخيم أحرف الاستعلاء: 9:122, يَقْطَعُونَ, ط (dark_blue).",
+        "r28 القلقلة: 9:122, يَقْطَعُونَ, ق (light_blue)."
+      ],
+      "candidateRefs": [
+        {
+          "ruleId": "r27",
+          "surah": 9,
+          "ayah": 122,
+          "line": 11,
+          "wordIndex0": 7,
+          "word": "يَقْطَعُونَ",
+          "letterIndex0": 2,
+          "letterIndexEnd0": 2,
+          "letterText": "ط",
+          "colorFamily": "dark_blue",
+          "letterSpanVerified": true,
+          "publisherColorVerified": true
+        },
+        {
+          "ruleId": "r28",
+          "surah": 9,
+          "ayah": 122,
+          "line": 11,
+          "wordIndex0": 7,
+          "word": "يَقْطَعُونَ",
+          "letterIndex0": 1,
+          "letterIndexEnd0": 1,
+          "letterText": "ق",
+          "colorFamily": "light_blue",
+          "letterSpanVerified": true,
+          "publisherColorVerified": true
+        }
+      ],
+      "unresolved": [
+        "Partial review only: 2 verified span(s) recorded; other coloured rules and all remaining occurrences on this page are not fully mapped."
+      ]
+    },
+    {
+      "printedPage": 322,
+      "pdfPage": 324,
+      "status": "visual_inspected_partial",
+      "evidence": {
+        "source": "user_uploaded_pdf",
+        "renderDpi": 600
+      },
+      "visibleFeatures": [
+        "r22 الإدغام المتقاربين: 21:4, قُل, ل (light_gray).",
+        "r24 تفخيم الراء: 21:4, رَّبِّے, ر (dark_blue)."
+      ],
+      "candidateRefs": [
+        {
+          "ruleId": "r22",
+          "surah": 21,
+          "ayah": 4,
+          "line": 7,
+          "wordIndex0": 0,
+          "word": "قُل",
+          "letterIndex0": 1,
+          "letterIndexEnd0": 1,
+          "letterText": "ل",
+          "colorFamily": "light_gray",
+          "letterSpanVerified": true,
+          "publisherColorVerified": true
+        },
+        {
+          "ruleId": "r24",
+          "surah": 21,
+          "ayah": 4,
+          "line": 7,
+          "wordIndex0": 1,
+          "word": "رَّبِّے",
+          "letterIndex0": 0,
+          "letterIndexEnd0": 0,
+          "letterText": "ر",
+          "colorFamily": "dark_blue",
+          "letterSpanVerified": true,
+          "publisherColorVerified": true
+        }
+      ],
+      "unresolved": [
+        "Partial review only: 2 verified span(s) recorded; other coloured rules and all remaining occurrences on this page are not fully mapped."
+      ]
+    },
+    {
+      "printedPage": 367,
+      "pdfPage": 369,
+      "status": "visual_inspected_partial",
+      "evidence": {
+        "source": "user_uploaded_pdf",
+        "renderDpi": 600
+      },
+      "visibleFeatures": [
+        "r12 المد اللازم الحرفي المثقل: 26:1, طَسِٓمِّٓۖ, سم (deep_magenta)."
+      ],
+      "candidateRefs": [
+        {
+          "ruleId": "r12",
+          "surah": 26,
+          "ayah": 1,
+          "line": 3,
+          "wordIndex0": 0,
+          "word": "طَسِٓمِّٓۖ",
+          "letterIndex0": 1,
+          "letterIndexEnd0": 2,
+          "letterText": "سم",
+          "colorFamily": "deep_magenta",
+          "letterSpanVerified": true,
+          "publisherColorVerified": true
+        }
+      ],
+      "unresolved": [
+        "Partial review only: 1 verified span(s) recorded; other coloured rules and all remaining occurrences on this page are not fully mapped."
+      ]
+    },
+    {
+      "printedPage": 385,
+      "pdfPage": 387,
+      "status": "visual_inspected_partial",
+      "evidence": {
+        "source": "user_uploaded_pdf",
+        "renderDpi": 600
+      },
+      "visibleFeatures": [
+        "r12 المد اللازم الحرفي المثقل: 28:1, طَسِٓمِّٓۖ, سم (deep_magenta)."
+      ],
+      "candidateRefs": [
+        {
+          "ruleId": "r12",
+          "surah": 28,
+          "ayah": 1,
+          "line": 10,
+          "wordIndex0": 0,
+          "word": "طَسِٓمِّٓۖ",
+          "letterIndex0": 1,
+          "letterIndexEnd0": 2,
+          "letterText": "سم",
+          "colorFamily": "deep_magenta",
+          "letterSpanVerified": true,
+          "publisherColorVerified": true
+        }
+      ],
+      "unresolved": [
+        "Partial review only: 1 verified span(s) recorded; other coloured rules and all remaining occurrences on this page are not fully mapped."
+      ]
+    },
+    {
+      "printedPage": 419,
+      "pdfPage": 421,
+      "status": "visual_inspected_partial",
+      "evidence": {
+        "source": "user_uploaded_pdf",
+        "renderDpi": 600
+      },
+      "visibleFeatures": [
+        "r21 الإدغام المتجانسين: 33:13, قَالَت, ت (light_gray).",
+        "r27 تفخيم أحرف الاستعلاء: 33:13, طَّآئِفَةٞ, ط (dark_blue)."
+      ],
+      "candidateRefs": [
+        {
+          "ruleId": "r21",
+          "surah": 33,
+          "ayah": 13,
+          "line": 10,
+          "wordIndex0": 1,
+          "word": "قَالَت",
+          "letterIndex0": 3,
+          "letterIndexEnd0": 3,
+          "letterText": "ت",
+          "colorFamily": "light_gray",
+          "letterSpanVerified": true,
+          "publisherColorVerified": true
+        },
+        {
+          "ruleId": "r27",
+          "surah": 33,
+          "ayah": 13,
+          "line": 10,
+          "wordIndex0": 2,
+          "word": "طَّآئِفَةٞ",
+          "letterIndex0": 0,
+          "letterIndexEnd0": 0,
+          "letterText": "ط",
+          "colorFamily": "dark_blue",
+          "letterSpanVerified": true,
+          "publisherColorVerified": true
+        }
+      ],
+      "unresolved": [
+        "Partial review only: 2 verified span(s) recorded; other coloured rules and all remaining occurrences on this page are not fully mapped."
       ]
     },
     {
@@ -315,7 +889,8 @@
         "renderDpi": 300
       },
       "visibleFeatures": [
-        "The example بَل لَّا in 52:31 is visible in printed line 2. The final lām of بَل is black for idgham mutamathilayn (r23)."
+        "The example بَل لَّا in 52:31 is visible in printed line 2. The final lām of بَل is black for idgham mutamathilayn (r23).",
+        "r23 الإدغام المتماثلين: 52:31, بَل, ل (black)."
       ],
       "candidateRefs": [
         {
@@ -326,6 +901,7 @@
           "wordIndex0": 3,
           "word": "بَل",
           "letterIndex0": 1,
+          "letterIndexEnd0": 1,
           "letterText": "ل",
           "colorFamily": "black",
           "letterSpanVerified": true,
@@ -333,7 +909,8 @@
         }
       ],
       "unresolved": [
-        "Only the chart example was reviewed; other identical-letter idgham positions on the remaining pages are not mapped."
+        "Only the chart example was reviewed; other identical-letter idgham positions on the remaining pages are not mapped.",
+        "Partial review only: 1 verified span(s) recorded; other coloured rules and all remaining occurrences on this page are not fully mapped."
       ]
     },
     {
@@ -342,29 +919,33 @@
       "status": "visual_inspected_partial",
       "evidence": {
         "source": "user_uploaded_pdf",
-        "renderDpi": 120
+        "renderDpi": 600
       },
       "visibleFeatures": [
         "The page contains Surahs al-Asr, al-Humazah and al-Fil, with multiple publisher colour families visible.",
-        "The phrase ترميهم بحجارة is visible in Surah al-Fil 105:4; its printed treatment is visually consistent with the ikhfa shafawi example in the chart, but the exact grapheme span is not transcribed."
+        "The phrase ترميهم بحجارة is visible in Surah al-Fil 105:4; its printed treatment is visually consistent with the ikhfa shafawi example in the chart, but the exact grapheme span is not transcribed.",
+        "r08 الإخفاء الشفوي: 105:4, تَرْمِيهِم, م (green)."
       ],
       "candidateRefs": [
         {
           "ruleId": "r08",
-          "example": "ترميهم بحجارة",
           "surah": 105,
           "ayah": 4,
-          "lineStart": 15,
-          "lineEnd": 15,
-          "wordStart0": 0,
-          "wordEnd0": 1,
-          "letterSpanVerified": false,
-          "publisherColorVerified": false
+          "line": null,
+          "wordIndex0": 0,
+          "word": "تَرْمِيهِم",
+          "letterIndex0": 5,
+          "letterIndexEnd0": 5,
+          "letterText": "م",
+          "colorFamily": "green",
+          "letterSpanVerified": true,
+          "publisherColorVerified": true
         }
       ],
       "unresolved": [
         "Confirm exact meem/bāʾ span and printed colour boundary from a zoomed crop.",
-        "Transcribe all remaining visible rule spans on the page."
+        "Transcribe all remaining visible rule spans on the page.",
+        "Partial review only: 1 verified span(s) recorded; other coloured rules and all remaining occurrences on this page are not fully mapped."
       ]
     },
     {
@@ -378,26 +959,28 @@
       "visibleFeatures": [
         "The page contains Surahs Quraysh, al-Ma'un and al-Kawthar; the footer legend is visible.",
         "The page header for Surah Quraysh states five verses, and the printed end-of-ayah marker after خَوْفٍ is 5. This agrees with KFGQPC Warsh v10 record 106:5; the earlier apparent ayah-4 discrepancy was a visual misread.",
-        "The wāw in خَوْفٍ on the final Quraish verse is orange for madd al-līn (r18); exact letter span and colour were confirmed from a 300-dpi crop."
+        "The wāw in خَوْفٍ on the final Quraish verse is orange for madd al-līn (r18); exact letter span and colour were confirmed from a 300-dpi crop.",
+        "r18 مد اللين: 106:5, خَوْفٍۖ, و (orange)."
       ],
       "candidateRefs": [
         {
           "ruleId": "r18",
-          "example": "خَوْفٍ",
           "surah": 106,
           "ayah": 5,
-          "lineStart": 5,
-          "lineEnd": 5,
-          "wordStart0": 2,
-          "wordEnd0": 2,
+          "line": 5,
+          "wordIndex0": 2,
+          "word": "خَوْفٍۖ",
           "letterIndex0": 1,
+          "letterIndexEnd0": 1,
           "letterText": "و",
+          "colorFamily": "orange",
           "letterSpanVerified": true,
           "publisherColorVerified": true
         }
       ],
       "unresolved": [
-        "The page is partially reviewed only; remaining visible colour spans and all occurrences of the 28 rules have not been exhaustively mapped."
+        "The page is partially reviewed only; remaining visible colour spans and all occurrences of the 28 rules have not been exhaustively mapped.",
+        "Partial review only: 1 verified span(s) recorded; other coloured rules and all remaining occurrences on this page are not fully mapped."
       ]
     },
     {
@@ -453,8 +1036,9 @@
     }
   ],
   "totals": {
-    "pagesVisuallyInspected": 10,
+    "pagesVisuallyInspected": 20,
     "pagesWithCompleteLetterMap": 0,
-    "verifiedPublisherSpans": 44
+    "verifiedPublisherSpans": 44,
+    "pagesWithAnyVerifiedGlyphSpans": 18
   }
 }
