@@ -30,3 +30,5 @@ console.log('Mushaf Tajweed palette visibility regression guard passed');
 if(!s.includes("noor_quran_tajweed_color_recovery_v1")||!s.includes("localStorage.setItem('noor_quran_warsh_qte_v1','1')"))throw new Error('One-time recovery must re-enable Tajweed coloring for existing installs after the broken-color update');
 
 console.log('Tajweed recovery validation active');
+
+// Trigger full Android validation after the final reader changes.
