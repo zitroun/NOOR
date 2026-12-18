@@ -6,9 +6,11 @@
     "visualResolutionDpi": 600,
     "referencePage": 147,
     "reviewedPrintedPages": [
+      1,
       4,
       5,
       6,
+      12,
       14,
       19,
       23,
@@ -19,6 +21,7 @@
       367,
       385,
       419,
+      525,
       601,
       602
     ]
@@ -29,7 +32,7 @@
     "lineNumber": "1-based printed page text row; independently checked against page scan"
   },
   "status": "partial-manual-glyph-verification",
-  "verifiedGlyphSpanCount": 40,
+  "verifiedGlyphSpanCount": 44,
   "locations": [
     {
       "ruleId": "r13",
@@ -751,11 +754,84 @@
       "publisherColorVerified": true,
       "letterSpanVerified": true,
       "verification": "300dpi crop rendered from the supplied Dar Al-Ma'arifah PDF, printed page 5: in the chart example إِنَّ اَ۬للَّهَ (2:25), the pronounced second lām of the divine name is dark blue for tafkhim. The initial silent article lām is not included; matched to KFGQPC Warsh v10 token index 2."
+    },
+    {
+      "ruleId": "r06",
+      "ruleName": "الإظهار",
+      "printedPage": 12,
+      "pdfPage": 14,
+      "surah": 2,
+      "ayah": 78,
+      "lineNumber": 4,
+      "wordIndex0": 8,
+      "wordText": "مِنْ",
+      "letterIndexStart0": 1,
+      "letterIndexEnd0": 1,
+      "letterText": "ن",
+      "colorFamily": "black",
+      "publisherColorVerified": true,
+      "letterSpanVerified": true,
+      "verification": "300dpi crop of printed page 12, 2:78: the nūn sākinah in مِنْ before ʿayn in عِندِ is black, matching the publisher's black izhar swatch. It remains ordinary black text; no contrasting highlight is implied."
+    },
+    {
+      "ruleId": "r09",
+      "ruleName": "الإظهار الشفوي",
+      "printedPage": 1,
+      "pdfPage": 3,
+      "surah": 1,
+      "ayah": 7,
+      "lineNumber": 8,
+      "wordIndex0": 2,
+      "wordText": "عَلَيْهِمْ",
+      "letterIndexStart0": 4,
+      "letterIndexEnd0": 4,
+      "letterText": "م",
+      "colorFamily": "black",
+      "publisherColorVerified": true,
+      "letterSpanVerified": true,
+      "verification": "300dpi crop of printed page 1, 1:7: the final sākin mīm in عَلَيْهِمْ before wāw in وَلَا is black, matching the publisher's black izhar shafawi swatch. It remains ordinary black text."
+    },
+    {
+      "ruleId": "r23",
+      "ruleName": "الإدغام المتماثلين",
+      "printedPage": 525,
+      "pdfPage": 527,
+      "surah": 52,
+      "ayah": 31,
+      "lineNumber": 2,
+      "wordIndex0": 3,
+      "wordText": "بَل",
+      "letterIndexStart0": 1,
+      "letterIndexEnd0": 1,
+      "letterText": "ل",
+      "colorFamily": "black",
+      "publisherColorVerified": true,
+      "letterSpanVerified": true,
+      "verification": "300dpi crop of printed page 525, 52:31: the final lām in بَل before lām in لَّا is black, matching the publisher's black idgham-mutamathilayn swatch. It remains ordinary black text; the adjoining lām is recorded separately."
+    },
+    {
+      "ruleId": "r25",
+      "ruleName": "ترقيق الراء",
+      "printedPage": 19,
+      "pdfPage": 21,
+      "surah": 2,
+      "ayah": 119,
+      "lineNumber": 3,
+      "wordIndex0": 30,
+      "wordText": "نَصِيرٍۖ",
+      "letterIndexStart0": 3,
+      "letterIndexEnd0": 3,
+      "letterText": "ر",
+      "colorFamily": "black",
+      "publisherColorVerified": true,
+      "letterSpanVerified": true,
+      "verification": "300dpi crop of printed page 19, 2:119: the final rā' in نَصِيرٍۖ is black, matching the publisher's black tarqiq-ar-ra swatch. The adjacent orange vowel/ending marks are not included in the rā' span."
     }
   ],
   "limitations": [
-    "This file now verifies forty exact glyph/attached-mark spans on fifteen printed pages; it does not verify every occurrence of these rules.",
+    "This file now verifies forty-four exact glyph/attached-mark spans on eighteen printed pages; it does not verify every occurrence of these rules.",
     "The visual review was made from 600dpi crops of the supplied Dar Al-Ma'arifah PDF. Row numbers on pages 367 and 385 were checked against the source page layout and verse start positions.",
-    "The remaining 28-rule map is not approved for production until all occurrences and exact colored glyph boundaries are verified across all 604 printed pages."
+    "The remaining 28-rule map is not approved for production until all occurrences and exact colored glyph boundaries are verified across all 604 printed pages.",
+    "Black-family rule samples are recorded as black publisher text, not as contrasting highlights; these spans should not be recoloured in the reader. The madd-badal black example (r20) remains unresolved at letter-level."
   ]
 }
