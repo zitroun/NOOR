@@ -394,7 +394,8 @@
       ],
       "unresolved": [
         "Partial review only: 2 verified span(s) recorded; other coloured rules and all remaining occurrences on this page are not fully mapped.",
-        "Resolve the r20 black-vs-orange discrepancy for the badal alif in ءَادَمَ before assigning a production color."
+        "Resolve the r20 black-vs-orange discrepancy for the badal alif in ءَادَمَ before assigning a production color.",
+        "R20 madd-badal candidate has an orange-versus-black colour conflict with the chart; excluded from verified spans."
       ],
       "disputedCandidateRefs": [
         {
@@ -405,11 +406,12 @@
           "wordIndex0": 1,
           "word": "ءَادَمَ",
           "possibleLetterIndex0": 1,
+          "possibleLetterText": "ا",
           "observedColor": "orange",
           "chartColor": "black",
           "letterSpanVerified": false,
           "publisherColorVerified": false,
-          "status": "disputed-colour-conflict"
+          "status": "disputed-not-verified"
         }
       ]
     },
@@ -476,7 +478,8 @@
       ],
       "unresolved": [
         "Partial review only: 1 verified span(s) recorded; other coloured rules and all remaining occurrences on this page are not fully mapped.",
-        "Resolve the r20 black-vs-orange discrepancy for the madd-bearing yā' in إِيمَٰنُكُمُۥٓ before assigning a production color."
+        "Resolve the r20 black-vs-orange discrepancy for the madd-bearing yā' in إِيمَٰنُكُمُۥٓ before assigning a production color.",
+        "R20 madd-badal candidate has an orange-versus-black colour conflict with the chart; excluded from verified spans."
       ],
       "disputedCandidateRefs": [
         {
@@ -487,11 +490,12 @@
           "wordIndex0": 23,
           "word": "إِيمَٰنُكُمُۥٓ",
           "possibleLetterIndex0": 1,
+          "possibleLetterText": "ي",
           "observedColor": "orange",
           "chartColor": "black",
           "letterSpanVerified": false,
           "publisherColorVerified": false,
-          "status": "disputed-colour-conflict"
+          "status": "disputed-not-verified"
         }
       ]
     },
