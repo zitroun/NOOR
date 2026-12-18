@@ -5,6 +5,9 @@ const p=path.join(__dirname,"..","docs","dar-almaarifah-warsh-verified-glyph-spa
 const d=JSON.parse(fs.readFileSync(p,"utf8"));
 if(d.schema!=="dar-almaarifah-warsh-verified-glyph-spans-v1")throw Error("Invalid verified glyph-span schema");
 if(d.status!=="partial-manual-glyph-verification")throw Error("This evidence file must remain partial until full approval");
+if(d.verifiedGlyphSpanCount!==44||!Array.isArray(d.disputedCandidates)||d.disputedCandidates.length!==2)throw Error("Expected 44 verified spans plus two separately disputed r20 candidates");
+if(d.disputedCandidates.some(x=>x.ruleId!=="r20"||x.status!=="disputed-not-verified"||x.letterSpanVerified!==false||x.publisherColorVerified!==false))throw Error("Disputed r20 candidates must never enter the verified layer");
+
 const expected=[
 ["r13",6,144,147,2,9,0,"ا","deep_magenta","آٰلذَّكَرَيْنِ"],
 ["r01",6,144,147,2,9,1,"ل","gray","آٰلذَّكَرَيْنِ"],
@@ -63,4 +66,5 @@ if(JSON.stringify(d.source.reviewedPrintedPages)!==JSON.stringify([1,4,5,6,12,14
 if(d.locations[18].candidateLineStart!==15||d.locations[18].lineNumber!==null)throw Error("Special-page row uncertainty must remain explicit");
 if(new Set(d.locations.map(x=>x.ruleId)).size!==27)throw Error("Expected 27 represented rule IDs");
 console.log("PASS: "+expected.length+" visually verified glyph spans across 18 printed pages and 27 rule IDs.");
+console.log("PASS: two disputed r20 examples remain excluded from verified publisher colouring.");
 console.log("PASS: evidence remains partial and cannot satisfy final 604-page approval.");
