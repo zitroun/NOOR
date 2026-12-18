@@ -303,3 +303,16 @@ Implementation commits:
 - Reader contract tests: `931220afae0599edab4b5420c83a38da6e74deca`
 
 Last updated: 2026-12-14.
+
+
+## Machine-checked coverage snapshot — 2026-12-18
+
+The shipped independent QTE Warsh annotation pack was counted against the pinned KFGQPC `warshData_v10.json` text:
+
+- 6,214 verses in the text; 4,777 verses contain at least one annotation.
+- 13,366 annotated word slots and 14,139 letter-range spans.
+- Eight annotation families only: khilaf_harf, idgham, taqlil, madd_badal, raa_muraqqaqah, lam_mughallazah, madd_leen, and silah_meem.
+- At least one indexed annotation occurs on 603 of the 604 printed Quran pages (pages 2–604); page 1 has no spans in this pack.
+- The uploaded 606-page PDF includes two explanatory/key pages beyond the 604 printed Quran pages; they are not Quran-page annotation coverage.
+
+This is a coverage measurement of the existing QTE pack, **not** proof that all Warsh tajweed rules have been detected, that every marked occurrence is scientifically correct, or that the 28-rule publisher scheme has been implemented. The missing categories and per-letter occurrence verification remain open work.
