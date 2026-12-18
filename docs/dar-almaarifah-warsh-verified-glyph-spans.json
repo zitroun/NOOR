@@ -27,7 +27,7 @@
     "lineNumber": "1-based printed page text row; independently checked against page scan"
   },
   "status": "partial-manual-glyph-verification",
-  "verifiedGlyphSpanCount": 37,
+  "verifiedGlyphSpanCount": 38,
   "locations": [
     {
       "ruleId": "r13",
@@ -695,10 +695,28 @@
       "publisherColorVerified": true,
       "letterSpanVerified": true,
       "verification": "300dpi crop rendered from the supplied Dar Al-Ma'arifah PDF, printed page 19 line 6: the madd-bearing yā' before final nūn in اَ۬لْعَٰلَمِينَۖ is orange at the ayah stop; matched to 2:121, token index 10."
+    },
+    {
+      "ruleId": "r18",
+      "ruleName": "مد اللين",
+      "printedPage": 602,
+      "pdfPage": 604,
+      "surah": 106,
+      "ayah": 5,
+      "lineNumber": 5,
+      "wordIndex0": 2,
+      "wordText": "خَوْفٍۖ",
+      "letterIndexStart0": 1,
+      "letterIndexEnd0": 1,
+      "letterText": "و",
+      "colorFamily": "orange",
+      "publisherColorVerified": true,
+      "letterSpanVerified": true,
+      "verification": "300dpi crop rendered from the supplied Dar Al-Ma'arifah PDF, printed page 602: the wāw of خَوْفٍۖ is orange for madd al-līn. The printed verse marker is 5, matching KFGQPC Warsh v10 106:5; token index 2."
     }
   ],
   "limitations": [
-    "This file now verifies thirty-seven exact glyph spans on thirteen printed pages; it does not verify every occurrence of these rules.",
+    "This file now verifies thirty-eight exact glyph spans on thirteen printed pages; it does not verify every occurrence of these rules.",
     "The visual review was made from 600dpi crops of the supplied Dar Al-Ma'arifah PDF. Row numbers on pages 367 and 385 were checked against the source page layout and verse start positions.",
     "The remaining 28-rule map is not approved for production until all occurrences and exact colored glyph boundaries are verified across all 604 printed pages."
   ]
