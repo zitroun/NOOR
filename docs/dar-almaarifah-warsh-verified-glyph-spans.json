@@ -27,7 +27,7 @@
     "lineNumber": "1-based printed page text row; independently checked against page scan"
   },
   "status": "partial-manual-glyph-verification",
-  "verifiedGlyphSpanCount": 36,
+  "verifiedGlyphSpanCount": 37,
   "locations": [
     {
       "ruleId": "r13",
@@ -677,10 +677,28 @@
       "publisherColorVerified": true,
       "letterSpanVerified": true,
       "verification": "300dpi crop rendered from the supplied PDF, printed page 5 line 15: the final nūn with shadda in فَسَوّ۪يٰهُنَّ is green; matched to 2:28, token index 12."
+    },
+    {
+      "ruleId": "r17",
+      "ruleName": "المد العارض للسكون",
+      "printedPage": 19,
+      "pdfPage": 21,
+      "surah": 2,
+      "ayah": 121,
+      "lineNumber": 6,
+      "wordIndex0": 10,
+      "wordText": "اَ۬لْعَٰلَمِينَۖ",
+      "letterIndexStart0": 5,
+      "letterIndexEnd0": 5,
+      "letterText": "ي",
+      "colorFamily": "orange",
+      "publisherColorVerified": true,
+      "letterSpanVerified": true,
+      "verification": "300dpi crop rendered from the supplied Dar Al-Ma'arifah PDF, printed page 19 line 6: the madd-bearing yā' before final nūn in اَ۬لْعَٰلَمِينَۖ is orange at the ayah stop; matched to 2:121, token index 10."
     }
   ],
   "limitations": [
-    "This file now verifies thirty-six exact glyph spans on thirteen printed pages; it does not verify every occurrence of these rules.",
+    "This file now verifies thirty-seven exact glyph spans on thirteen printed pages; it does not verify every occurrence of these rules.",
     "The visual review was made from 600dpi crops of the supplied Dar Al-Ma'arifah PDF. Row numbers on pages 367 and 385 were checked against the source page layout and verse start positions.",
     "The remaining 28-rule map is not approved for production until all occurrences and exact colored glyph boundaries are verified across all 604 printed pages."
   ]
