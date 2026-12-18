@@ -85,6 +85,7 @@
  function tajweedLegendHtml(){
   var html=state.edition==='hafs'?Object.keys(tajweedRuleNames).map(function(rule){return '<span class="quran-tajweed-legend-item"><i class="quran-tajweed-swatch quran-tajweed-'+rule+'"></i>'+tajweedRuleNames[rule]+'</span>'}).join(''):'';
   if(state.edition==='warsh'&&warshTajweed&&Array.isArray(warshTajweed.legend))html+=warshTajweed.legend.map(function(entry){return '<span class="quran-tajweed-legend-item"><i class="quran-tajweed-swatch quran-tajweed-'+esc(entry.rule)+'"></i>'+esc(entry.arabic||entry.english||entry.rule)+'</span>'}).join('');
+  if(state.edition==='warsh'&&window.NOOR_TAJWEED_EXTRA)html+=window.NOOR_TAJWEED_EXTRA.legendHtml('warsh');
   return html;
  }
  function darAlMaarifahKeyHtml(){
@@ -123,6 +124,7 @@
     });wordIndex++;
    }
   }
+  if(state.edition==='warsh'&&window.NOOR_TAJWEED_EXTRA)window.NOOR_TAJWEED_EXTRA.apply(text,marks,warshClusters);
   var out='',run='',runRule=null,offset=0;
   function flush(){if(!run)return;var label=tajweedRuleNames[runRule]||((warshLegendByCode[Object.keys(warshLegendByCode).find(function(k){return warshLegendByCode[k].rule===runRule})]||{}).arabic)||runRule;out+=runRule?'<span class="quran-tajweed quran-tajweed-'+esc(runRule)+'" title="'+esc(label)+'">'+esc(run)+'</span>':esc(run);run=''}
   Array.from(text).forEach(function(ch){var rule=marks[offset]||null;if(run&&rule!==runRule)flush();if(!run)runRule=rule;run+=ch;offset+=ch.length});flush();return out;
@@ -225,6 +227,16 @@
  host.querySelector('#quranSearch').oninput=function(){search(this.value)};
  var swipeStart=null;host.querySelector('#quranPage').addEventListener('touchstart',function(e){if(e.touches&&e.touches.length===1)swipeStart={x:e.touches[0].clientX,y:e.touches[0].clientY}},{passive:true});host.querySelector('#quranPage').addEventListener('touchend',function(e){if(!swipeStart||!e.changedTouches||!e.changedTouches.length)return;var dx=e.changedTouches[0].clientX-swipeStart.x,dy=e.changedTouches[0].clientY-swipeStart.y;swipeStart=null;if(Math.abs(dx)>65&&Math.abs(dx)>Math.abs(dy)*1.25){if(dx<0&&state.page<604)state.page++;else if(dx>0&&state.page>1)state.page--;renderReader();host.querySelector('#quranPage').scrollTop=0}},{passive:true});
  host.querySelector('#quranPage').addEventListener('click',function(e){var el=e.target.closest('[data-ayah]');if(!el)return;var x=state.rows.find(function(r){return r.surah===Number(el.dataset.surah)&&r.ayah===Number(el.dataset.ayah)});if(!x)return;if(host.querySelector('#quranPage').classList.contains('quran-memorize-hidden')){el.classList.toggle('memorize-revealed');return}host.querySelectorAll('.quran-verse.selected').forEach(function(v){v.classList.remove('selected')});el.classList.add('selected');state.selectedAyah=x;var notes=ayahNotes(),note=notes[state.edition+':'+x.surah+':'+x.ayah];host.querySelector('#quranNoteText').value=note?note.note:'';loadAyahStudy();if(window.AndroidUsage&&typeof AndroidUsage.speakDisplayedAyah==='function'){try{AndroidUsage.speakDisplayedAyah('الآية: '+x.text)}catch(_){}}saveBookmark(x)});
+ host.addEventListener('click',function(e){
+  var b=e.target.closest('[data-qtj],[data-qtj-preset],[data-qtj-ul]'),E=window.NOOR_TAJWEED_EXTRA;
+  if(!b||!E)return;
+  if(b.dataset.qtj)E.toggle(b.dataset.qtj);
+  else if(b.dataset.qtjPreset)E.preset(b.dataset.qtjPreset);
+  else E.setUl(!E.ul());
+  host.classList.toggle('quran-ul',E.ul());
+  renderReader();
+ });
+ if(window.NOOR_TAJWEED_EXTRA)host.classList.toggle('quran-ul',window.NOOR_TAJWEED_EXTRA.ul());
  function setQuranImmersive(enabled){document.body.classList.toggle('quran-immersive',!!enabled);try{if(window.AndroidUsage&&typeof AndroidUsage.setQuranImmersive==='function')AndroidUsage.setQuranImmersive(!!enabled)}catch(_){}}
   window.NOOR_QURAN_BACK=function(){var settings=host.querySelector('#quranSettings');if(settings&&settings.open){settings.open=false;return true}setQuranImmersive(false);document.dispatchEvent(new CustomEvent('alislah:tab',{detail:'more'}));return true};
   document.addEventListener('alislah:tab',function(e){setQuranImmersive(e.detail==='quran');if(e.detail==='quran'){Object.keys(editions).forEach(status);host.querySelector('#quranEdition').value=state.edition;isDownloaded(state.edition).then(function(ok){if(ok)openEdition(state.edition);else{host.querySelector('#quranReadTools').hidden=true;host.querySelector('#quranSettings').open=true;host.querySelector('#quranPage').style.display='none'}})}});
