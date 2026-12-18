@@ -625,3 +625,19 @@ body.quran-immersive #quranReader .quran-shell{height:100%!important;min-height:
 #quranReader .quran-dar-rule-groups strong{display:block;font-size:.82rem;margin-bottom:.18rem}
 #quranReader .quran-dar-rule-groups small{display:block;margin:0;font-size:.78rem;line-height:1.65}
 
+
+
+/* NOOR 1.3 — supplementary Warsh tajweed palette and controls */
+#quranReader{--qframe:#8a6d2f;--qframe2:#c9a24c}
+#quranReader.quran-theme-white{--qframe:#0f6b58;--qframe2:#c9a24c}
+#quranReader.quran-theme-green{--qframe:#2f7d4f;--qframe2:#b8923a}
+#quranReader.quran-theme-night,#quranReader.quran-dark{--qframe:#c9a24c;--qframe2:#6f93ec}
+#quranReader .quran-page{border:2px solid var(--qframe)!important;outline:1px solid var(--qframe2);outline-offset:-7px;position:relative}
+#quranReader .quran-tajweed{font-weight:inherit!important;text-decoration:none!important}
+#quranReader.quran-ul .quran-tajweed{text-decoration:underline!important;text-decoration-thickness:.07em!important;text-underline-offset:.16em}
+#quranReader .qtj-presets{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+#quranReader .qtj-presets button{padding:7px 11px;border-radius:999px;border:1px solid var(--line);background:var(--soft-2);color:var(--ink);font-size:.78rem;font-weight:600}
+#quranReader .qtj-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#quranReader .qtj-chip{display:flex;align-items:center;gap:7px;text-align:right;padding:8px 9px;border-radius:10px;border:1px solid var(--line);background:var(--soft-2);color:var(--ink);font-size:.78rem;line-height:1.4}
+#quranReader .qtj-chip i{flex:0 0 12px;width:12px;height:12px;border-radius:50%;box-shadow:0 0 0 1px rgba(0,0,0,.18)}
+#quranReader .qtj-chip[aria-pressed="false"]{opacity:.4}
