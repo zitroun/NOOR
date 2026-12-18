@@ -889,3 +889,51 @@ body.quran-immersive #quranReader .quran-shell{height:100%!important;min-height:
 #quranReader.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-taqlil{color:#8a3f26!important;-webkit-text-fill-color:#8a3f26!important}
 #quranReader.quran-dark.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-taqlil,
 #quranReader.quran-theme-night.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-taqlil{color:#d99a7a!important;-webkit-text-fill-color:#d99a7a!important}
+
+/* ===== NOOR UI 1.3 — adhkar counters, hijri month grid, prayer progress, global polish ===== */
+.prayer-row .pr-time,.np-in,.np-name,.cg-cell b,.cg-cell small,.dh-count span{font-variant-numeric:tabular-nums}
+:where(button,[role=button],summary,select,input):focus-visible{outline:2px solid var(--brand-2);outline-offset:2px}
+.btn:active,.more-card:active,.tab:active{transform:scale(.98)}
+@media (prefers-reduced-motion:reduce){.btn:active,.more-card:active,.tab:active{transform:none}}
+/* prayer progress */
+.next-prayer{position:relative;overflow:hidden}
+.np-prog{position:absolute;inset:auto 0 0 0;height:5px;background:rgba(255,255,255,.28)}
+.np-prog i{display:block;height:100%;width:0;background:rgba(255,255,255,.92);border-radius:0 3px 3px 0;transition:width .6s ease}
+/* adhkar */
+.dhikr{position:relative}
+.dhikr[data-target]{padding-bottom:62px}
+.dh-count{position:absolute;inset-inline-start:12px;bottom:10px;width:50px;height:50px;border:0;border-radius:50%;background:var(--soft);color:var(--brand);display:grid;place-items:center;font-weight:800;font-size:.72rem;padding:0}
+.dh-count svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.dh-count .bg{fill:none;stroke:var(--line-strong);stroke-width:3.5}
+.dh-count .fg{fill:none;stroke:var(--brand-2);stroke-width:3.5;stroke-linecap:round;transition:stroke-dashoffset .25s ease}
+.dh-count span{position:relative}
+.dh-count:active{transform:scale(.94)}
+.dhikr.dh-done{opacity:.72}
+.dhikr.dh-done .dh-count{background:var(--brand);color:var(--on-brand)}
+.dhikr.dh-done .dh-count .bg{stroke:transparent}.dhikr.dh-done .dh-count .fg{stroke:var(--on-brand)}
+.dh-summary{margin:10px 0 2px}
+.dh-sum-top{display:flex;justify-content:space-between;align-items:center;font-size:.86rem;margin-bottom:6px}
+.dh-reset{border:0;background:none;color:var(--muted);font-size:.78rem;text-decoration:underline;padding:6px}
+.dh-bar{height:8px;border-radius:999px;background:var(--soft);overflow:hidden}
+.dh-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--brand),var(--brand-2));border-radius:999px;transition:width .3s ease}
+@media (prefers-reduced-motion:no-preference){.dh-pulse{animation:dhPulse 1.6s ease-in-out 3}@keyframes dhPulse{50%{box-shadow:0 0 0 7px rgba(31,154,124,.28)}}}
+/* hijri month grid */
+.cg-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.cg-title{text-align:center;display:grid;gap:2px}.cg-title b{font-size:1.1rem;color:var(--brand)}.cg-title small{color:var(--muted);font-size:.74rem}
+.cg-nav{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--soft-2);color:var(--ink);font-size:1.3rem}
+.cg-week,.cg-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cg-week span{text-align:center;font-size:.7rem;color:var(--muted);padding:4px 0;font-weight:700}
+.cg-blank{display:block}
+.cg-cell{position:relative;display:grid;place-items:center;gap:0;min-height:52px;padding:4px 0;border-radius:12px;border:1px solid transparent;background:var(--soft-2);color:var(--ink)}
+.cg-cell b{font-size:1rem;line-height:1.2}.cg-cell small{font-size:.62rem;color:var(--muted);line-height:1}
+.cg-cell.fri{background:var(--soft)}
+.cg-cell.today{background:var(--brand);color:var(--on-brand)}.cg-cell.today small{color:var(--on-brand);opacity:.85}
+.cg-cell.spec{border-color:var(--gold)}
+.cg-cell.sel{outline:2px solid var(--brand-2);outline-offset:1px}
+.cg-cell em{position:absolute;bottom:3px;display:flex;gap:2px}
+.cg-cell u,.cg-legend u{display:inline-block;width:6px;height:6px;border-radius:50%;text-decoration:none;vertical-align:middle}
+.cg-cell u.s,.cg-legend u.s{background:var(--gold)}.cg-cell u.w,.cg-legend u.w{background:#4aa8e8}.cg-cell u.f,.cg-legend u.f{background:var(--brand-2)}
+.cg-legend{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:10px 0 6px;font-size:.72rem;color:var(--muted)}.cg-legend span{display:inline-flex;gap:5px;align-items:center}
+.cg-info{display:grid;gap:3px;min-height:56px;padding:10px 12px;border-radius:14px;background:var(--gold-soft);color:var(--ink);font-size:.86rem}
+.cg-info span{color:var(--muted);font-size:.8rem}
+.cg-today{display:block;margin:10px auto 0;padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:var(--soft);color:var(--brand);font-weight:700}
