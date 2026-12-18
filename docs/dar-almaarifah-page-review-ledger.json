@@ -224,30 +224,31 @@
       "status": "visual_inspected_partial",
       "evidence": {
         "source": "user_uploaded_pdf",
-        "renderDpi": 120
+        "renderDpi": 300
       },
       "visibleFeatures": [
         "The page contains Surahs Quraysh, al-Ma'un and al-Kawthar; the footer legend is visible.",
-        "The word خوف in Quraysh 106:4 is a candidate for madd al-līn at the verse stop; exact coloured grapheme span and shade are not yet verified."
+        "The page header for Surah Quraysh states five verses, and the printed end-of-ayah marker after خَوْفٍ is 5. This agrees with KFGQPC Warsh v10 record 106:5; the earlier apparent ayah-4 discrepancy was a visual misread.",
+        "The wāw in خَوْفٍ on the final Quraish verse is orange for madd al-līn (r18); exact letter span and colour were confirmed from a 300-dpi crop."
       ],
       "candidateRefs": [
         {
           "ruleId": "r18",
-          "example": "خوف",
+          "example": "خَوْفٍ",
           "surah": 106,
+          "ayah": 5,
           "lineStart": 5,
           "lineEnd": 5,
           "wordStart0": 2,
           "wordEnd0": 2,
-          "letterSpanVerified": false,
-          "publisherColorVerified": false,
-          "candidateIndexAyah": 5,
-          "visuallyReadAyah": 4
+          "letterIndex0": 1,
+          "letterText": "و",
+          "letterSpanVerified": true,
+          "publisherColorVerified": true
         }
       ],
       "unresolved": [
-        "The candidate index reports ayah 5, while the printed verse marker on the page appears to be ayah 4; resolve this source/tokenization offset before accepting the candidate.",
-        "Confirm the exact madd al-līn letters and colour boundary."
+        "The page is partially reviewed only; remaining visible colour spans and all occurrences of the 28 rules have not been exhaustively mapped."
       ]
     },
     {
@@ -303,8 +304,8 @@
     }
   ],
   "totals": {
-    "pagesVisuallyInspected": 6,
+    "pagesVisuallyInspected": 7,
     "pagesWithCompleteLetterMap": 0,
-    "verifiedPublisherSpans": 37
+    "verifiedPublisherSpans": 38
   }
 }
