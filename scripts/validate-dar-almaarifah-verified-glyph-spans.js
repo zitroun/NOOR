@@ -53,8 +53,8 @@ for(let i=0;i<expected.length;i++){
  if(Object.prototype.hasOwnProperty.call(m,"wordIndexEnd0")||!Number.isInteger(m.letterIndexEnd0))throw Error("Invalid letter-index fields at record "+(i+1));
  if(m.pdfPage!==m.printedPage+2||m.letterIndexEnd0<m.letterIndexStart0||m.letterSpanVerified!==true||m.publisherColorVerified!==true)throw Error("Invalid visual evidence metadata at record "+(i+1));
 }
-if(JSON.stringify(d.source.reviewedPrintedPages)!==JSON.stringify([4,5,6,14,19,23,147,206,322,367,385,419,601]))throw Error("Unexpected manually reviewed page set");
+if(JSON.stringify(d.source.reviewedPrintedPages)!==JSON.stringify([4,5,6,14,19,23,147,206,322,367,385,419,601,602]))throw Error("Unexpected manually reviewed page set");
 if(d.locations[18].candidateLineStart!==15||d.locations[18].lineNumber!==null)throw Error("Special-page row uncertainty must remain explicit");
 if(new Set(d.locations.map(x=>x.ruleId)).size!==21)throw Error("Expected 21 represented rule IDs");
-console.log("PASS: "+expected.length+" visually verified glyph spans across 13 printed pages and 21 rule IDs.");
+console.log("PASS: "+expected.length+" visually verified glyph spans across 14 printed pages and 21 rule IDs.");
 console.log("PASS: evidence remains partial and cannot satisfy final 604-page approval.");
