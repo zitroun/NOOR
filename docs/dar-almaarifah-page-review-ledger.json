@@ -359,7 +359,8 @@
       },
       "visibleFeatures": [
         "r24 تفخيم الراء: 2:32, وَالَارْضِ, ر (dark_blue).",
-        "r27 تفخيم أحرف الاستعلاء: 2:32, وَالَارْضِ, ض (dark_blue)."
+        "r27 تفخيم أحرف الاستعلاء: 2:32, وَالَارْضِ, ض (dark_blue).",
+        "Disputed r20 candidate: initial madd-bearing alif in ءَادَمَ (2:30) appears orange in a 300-dpi crop, while the publisher's two-page rule table assigns a black swatch to madd badal. This mismatch is not accepted as verified."
       ],
       "candidateRefs": [
         {
@@ -392,7 +393,24 @@
         }
       ],
       "unresolved": [
-        "Partial review only: 2 verified span(s) recorded; other coloured rules and all remaining occurrences on this page are not fully mapped."
+        "Partial review only: 2 verified span(s) recorded; other coloured rules and all remaining occurrences on this page are not fully mapped.",
+        "Resolve the r20 black-vs-orange discrepancy for the badal alif in ءَادَمَ before assigning a production color."
+      ],
+      "disputedCandidateRefs": [
+        {
+          "ruleId": "r20",
+          "surah": 2,
+          "ayah": 30,
+          "line": 4,
+          "wordIndex0": 1,
+          "word": "ءَادَمَ",
+          "possibleLetterIndex0": 1,
+          "observedColor": "orange",
+          "chartColor": "black",
+          "letterSpanVerified": false,
+          "publisherColorVerified": false,
+          "status": "disputed-colour-conflict"
+        }
       ]
     },
     {
@@ -437,7 +455,8 @@
         "renderDpi": 600
       },
       "visibleFeatures": [
-        "r14 المد الواجب المتصل: 2:89, يَّشَآءُ, ا (pink)."
+        "r14 المد الواجب المتصل: 2:89, يَّشَآءُ, ا (pink).",
+        "Disputed r20 candidate: madd-bearing yā' in إِيمَٰنُكُمُۥٓ (2:92) appears to carry an orange mark in a 300-dpi crop, which conflicts with the black swatch assigned to madd badal in the publisher table. The exact glyph boundary and source-rule mapping are not accepted."
       ],
       "candidateRefs": [
         {
@@ -456,7 +475,24 @@
         }
       ],
       "unresolved": [
-        "Partial review only: 1 verified span(s) recorded; other coloured rules and all remaining occurrences on this page are not fully mapped."
+        "Partial review only: 1 verified span(s) recorded; other coloured rules and all remaining occurrences on this page are not fully mapped.",
+        "Resolve the r20 black-vs-orange discrepancy for the madd-bearing yā' in إِيمَٰنُكُمُۥٓ before assigning a production color."
+      ],
+      "disputedCandidateRefs": [
+        {
+          "ruleId": "r20",
+          "surah": 2,
+          "ayah": 92,
+          "line": 15,
+          "wordIndex0": 23,
+          "word": "إِيمَٰنُكُمُۥٓ",
+          "possibleLetterIndex0": 1,
+          "observedColor": "orange",
+          "chartColor": "black",
+          "letterSpanVerified": false,
+          "publisherColorVerified": false,
+          "status": "disputed-colour-conflict"
+        }
       ]
     },
     {
