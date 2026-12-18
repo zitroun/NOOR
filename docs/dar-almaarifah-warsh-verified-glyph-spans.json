@@ -832,6 +832,47 @@
     "This file now verifies forty-four exact glyph/attached-mark spans on eighteen printed pages; it does not verify every occurrence of these rules.",
     "The visual review was made from 600dpi crops of the supplied Dar Al-Ma'arifah PDF. Row numbers on pages 367 and 385 were checked against the source page layout and verse start positions.",
     "The remaining 28-rule map is not approved for production until all occurrences and exact colored glyph boundaries are verified across all 604 printed pages.",
-    "Black-family rule samples are recorded as black publisher text, not as contrasting highlights; these spans should not be recoloured in the reader. The madd-badal black example (r20) remains unresolved at letter-level."
+    "Black-family rule samples are recorded as black publisher text, not as contrasting highlights; these spans should not be recoloured in the reader. The madd-badal black example (r20) remains unresolved at letter-level.",
+    "Two madd-badal examples (آدم and إيمانكم) are retained in disputedCandidates because orange marks on the page conflict with the publisher table's black swatch. They are excluded from locations and from verifiedGlyphSpanCount until the conflict is resolved."
+  ],
+  "disputedCandidates": [
+    {
+      "ruleId": "r20",
+      "ruleName": "مد بدل",
+      "printedPage": 6,
+      "pdfPage": 8,
+      "surah": 2,
+      "ayah": 30,
+      "lineNumber": 4,
+      "wordIndex0": 1,
+      "wordText": "ءَادَمَ",
+      "possibleLetterIndex0": 1,
+      "possibleLetterText": "ا",
+      "observedColorFamily": "orange",
+      "chartColorFamily": "black",
+      "letterSpanVerified": false,
+      "publisherColorVerified": false,
+      "status": "disputed-not-verified",
+      "evidence": "300dpi page-6 crop shows an orange vertical mark at the madd-bearing alif in the publisher's table example آدم, but the two-page chart assigns r20 a black swatch."
+    },
+    {
+      "ruleId": "r20",
+      "ruleName": "مد بدل",
+      "printedPage": 14,
+      "pdfPage": 16,
+      "surah": 2,
+      "ayah": 92,
+      "lineNumber": 15,
+      "wordIndex0": 23,
+      "wordText": "إِيمَٰنُكُمُۥٓ",
+      "possibleLetterIndex0": 1,
+      "possibleLetterText": "ي",
+      "observedColorFamily": "orange",
+      "chartColorFamily": "black",
+      "letterSpanVerified": false,
+      "publisherColorVerified": false,
+      "status": "disputed-not-verified",
+      "evidence": "300dpi page-14 crop shows an orange mark at or adjacent to the madd-bearing yā' in إيمانكم, conflicting with the chart's black swatch; exact mark-to-glyph boundary is not accepted."
+    }
   ]
 }
