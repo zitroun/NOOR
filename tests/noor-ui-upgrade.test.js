@@ -25,6 +25,8 @@ for (const selector of ['.dh-count', '.dh-summary', '.cg-grid', '.cg-cell', '.np
   assert.ok(css.includes(selector), 'Missing UI upgrade CSS selector: ' + selector);
 }
 // The ZIP carried older Quran assets. Keep the newer branch reader and tajweed switch API intact.
+assert.ok(read('app/src/main/assets/js/calendar-grid.js').includes('ALI_HIJRI'), 'calendar must use the existing local Hijri helper');
+assert.ok(read('app/src/main/assets/js/prayer-progress.js').includes('ALI_NEXT_PRAYER'), 'prayer progress must use the existing next-prayer API');
 const reader = read('app/src/main/assets/js/quran-reader.js');
 const extra = read('app/src/main/assets/js/quran-tajweed-extra.js');
 assert.ok(reader.includes('setQuranImmersive'), 'newer immersive Quran reader must be preserved');
