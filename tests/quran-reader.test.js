@@ -22,3 +22,5 @@ for (const [rule,light,dark] of givenPaletteColors) {
   if (!css.includes(selector + ',') && !css.includes(selector + '{color:')) throw new Error('Uploaded palette dark color missing for ' + rule);
 }
 console.log('Quran reader contracts passed');
+if(!s.includes('<details class="quran-tajweed-legend" open>'))throw new Error('Tajweed color key must be expanded by default so color samples are visible in settings');
+if(!s.includes("host.classList.add('quran-palette-'+state.tajweedPalette)"))throw new Error('Selected Tajweed palette must be applied to the reader root');
