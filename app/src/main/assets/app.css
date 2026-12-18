@@ -734,3 +734,56 @@ body.quran-immersive #quranReader .quran-shell{height:100%!important;min-height:
 #quranReader.quran-palette-dar .quran-tajweed-maddNatural,
 #quranReader.quran-palette-dar .quran-tajweed-maddNaturalMiniature{color:#e6c34c!important;-webkit-text-fill-color:#e6c34c!important}
 #quranReader.quran-palette-dar .quran-tajweed-idghamBilaGhunnah{color:#171717!important;-webkit-text-fill-color:#171717!important}
+
+
+/* Palette overrides: higher specificity than the legacy per-rule style injected by quran-tajweed-extra.js. */
+#quranReader.quran-palette-qte .quran-page-text .quran-tajweed.quran-tajweed-khilaf_harf{color:#8e3fc7!important;-webkit-text-fill-color:#8e3fc7!important}
+#quranReader.quran-palette-qte .quran-page-text .quran-tajweed.quran-tajweed-idgham,
+#quranReader.quran-palette-qte .quran-page-text .quran-tajweed.quran-tajweed-idghamGhunnah,
+#quranReader.quran-palette-qte .quran-page-text .quran-tajweed.quran-tajweed-generalGhunnah{color:#0b9f55!important;-webkit-text-fill-color:#0b9f55!important}
+#quranReader.quran-palette-qte .quran-page-text .quran-tajweed.quran-tajweed-taqlil{color:#8a3f26!important;-webkit-text-fill-color:#8a3f26!important}
+#quranReader.quran-palette-qte .quran-page-text .quran-tajweed.quran-tajweed-madd_badal{color:#3a0f5c!important;-webkit-text-fill-color:#3a0f5c!important}
+#quranReader.quran-palette-qte .quran-page-text .quran-tajweed.quran-tajweed-raa_muraqqaqah{color:#000!important;-webkit-text-fill-color:#000!important}
+#quranReader.quran-palette-qte .quran-page-text .quran-tajweed.quran-tajweed-lam_mughallazah{color:#3b4fc9!important;-webkit-text-fill-color:#3b4fc9!important}
+#quranReader.quran-palette-qte .quran-page-text .quran-tajweed.quran-tajweed-madd_leen{color:#f28c1c!important;-webkit-text-fill-color:#f28c1c!important}
+#quranReader.quran-palette-qte .quran-page-text .quran-tajweed.quran-tajweed-silah_meem{color:#bf3fc4!important;-webkit-text-fill-color:#bf3fc4!important}
+#quranReader.quran-palette-qte .quran-page-text .quran-tajweed.quran-tajweed-idghamBilaGhunnah,
+#quranReader.quran-palette-qte .quran-page-text .quran-tajweed.quran-tajweed-idghamMutamathilayn,
+#quranReader.quran-palette-qte .quran-page-text .quran-tajweed.quran-tajweed-idghamMutajanisayn,
+#quranReader.quran-palette-qte .quran-page-text .quran-tajweed.quran-tajweed-idghamMutaqaribayn,
+#quranReader.quran-palette-qte .quran-page-text .quran-tajweed.quran-tajweed-lamShamsiyyah,
+#quranReader.quran-palette-qte .quran-page-text .quran-tajweed.quran-tajweed-alifTafriq,
+#quranReader.quran-palette-qte .quran-page-text .quran-tajweed.quran-tajweed-hamzatWasl,
+#quranReader.quran-palette-qte .quran-page-text .quran-tajweed.quran-tajweed-hamzatWaslSilent{color:#a3a8b3!important;-webkit-text-fill-color:#a3a8b3!important}
+#quranReader.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-khilaf_harf{color:#4778dc!important;-webkit-text-fill-color:#4778dc!important}
+#quranReader.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-idgham,
+#quranReader.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-idghamGhunnah,
+#quranReader.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-generalGhunnah{color:#25a66a!important;-webkit-text-fill-color:#25a66a!important}
+#quranReader.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-taqlil{color:#9b55cf!important;-webkit-text-fill-color:#9b55cf!important}
+#quranReader.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-madd_badal{color:#e45b54!important;-webkit-text-fill-color:#e45b54!important}
+#quranReader.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-raa_muraqqaqah{color:#168f9e!important;-webkit-text-fill-color:#168f9e!important}
+#quranReader.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-lam_mughallazah{color:#b87916!important;-webkit-text-fill-color:#b87916!important}
+#quranReader.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-madd_leen{color:#b27b32!important;-webkit-text-fill-color:#b27b32!important}
+#quranReader.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-silah_meem{color:#d34a98!important;-webkit-text-fill-color:#d34a98!important}
+#quranReader.quran-palette-dar .quran-page-text .quran-tajweed.quran-tajweed-maddNecessary,
+#quranReader.quran-palette-dar .quran-page-text .quran-tajweed.quran-tajweed-maddConnected,
+#quranReader.quran-palette-dar .quran-page-text .quran-tajweed.quran-tajweed-maddSeparated,
+#quranReader.quran-palette-dar .quran-page-text .quran-tajweed.quran-tajweed-maddSukoon,
+#quranReader.quran-palette-dar .quran-page-text .quran-tajweed.quran-tajweed-madd_badal,
+#quranReader.quran-palette-dar .quran-page-text .quran-tajweed.quran-tajweed-madd_leen{color:#d94b91!important;-webkit-text-fill-color:#d94b91!important}
+#quranReader.quran-palette-dar .quran-page-text .quran-tajweed.quran-tajweed-idghamGhunnah,
+#quranReader.quran-palette-dar .quran-page-text .quran-tajweed.quran-tajweed-generalGhunnah,
+#quranReader.quran-palette-dar .quran-page-text .quran-tajweed.quran-tajweed-ikhfaaLight,
+#quranReader.quran-palette-dar .quran-page-text .quran-tajweed.quran-tajweed-ikhfaaHeavy,
+#quranReader.quran-palette-dar .quran-page-text .quran-tajweed.quran-tajweed-iqlaab,
+#quranReader.quran-palette-dar .quran-page-text .quran-tajweed.quran-tajweed-idgham{color:#269b5a!important;-webkit-text-fill-color:#269b5a!important}
+#quranReader.quran-palette-dar .quran-page-text .quran-tajweed.quran-tajweed-lamShamsiyah,
+#quranReader.quran-palette-dar .quran-page-text .quran-tajweed.quran-tajweed-lamShamsiyyah,
+#quranReader.quran-palette-dar .quran-page-text .quran-tajweed.quran-tajweed-droppedLetter,
+#quranReader.quran-palette-dar .quran-page-text .quran-tajweed.quran-tajweed-hamzatWaslSilent{color:#9b9b9b!important;-webkit-text-fill-color:#9b9b9b!important}
+#quranReader.quran-palette-dar .quran-page-text .quran-tajweed.quran-tajweed-tafkhim,
+#quranReader.quran-palette-dar .quran-page-text .quran-tajweed.quran-tajweed-lam_mughallazah{color:#087ba9!important;-webkit-text-fill-color:#087ba9!important}
+#quranReader.quran-palette-dar .quran-page-text .quran-tajweed.quran-tajweed-qalqalah{color:#57b8e4!important;-webkit-text-fill-color:#57b8e4!important}
+#quranReader.quran-palette-dar .quran-page-text .quran-tajweed.quran-tajweed-khilaf_harf{color:#2463c4!important;-webkit-text-fill-color:#2463c4!important}
+#quranReader.quran-palette-dar .quran-page-text .quran-tajweed.quran-tajweed-taqlil{color:#8a3f26!important;-webkit-text-fill-color:#8a3f26!important}
+#quranReader.quran-palette-dar .quran-page-text .quran-tajweed.quran-tajweed-raa_muraqqaqah{color:#111!important;-webkit-text-fill-color:#111!important}
