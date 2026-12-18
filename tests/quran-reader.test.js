@@ -24,3 +24,5 @@ for (const [rule,light,dark] of givenPaletteColors) {
 console.log('Quran reader contracts passed');
 if(!s.includes('<details class="quran-tajweed-legend" open>'))throw new Error('Tajweed color key must be expanded by default so color samples are visible in settings');
 if(!s.includes("host.classList.add('quran-palette-'+state.tajweedPalette)"))throw new Error('Selected Tajweed palette must be applied to the reader root');
+
+console.log('Mushaf Tajweed palette visibility regression guard passed');
