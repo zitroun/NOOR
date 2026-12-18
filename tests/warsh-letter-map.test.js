@@ -30,6 +30,8 @@ for(const row of map.locations){
  for(let p=pageStart;p<=pageEnd;p++)pages.add(p);codes.add(code);
 }
 assert.equal(codes.size,8,"Expected eight independent QTE annotation families");
-assert(pages.size>100,"Page coverage unexpectedly small");
+assert.equal(pages.size,603,"Expected Warsh annotations on 603 of 604 printed Quran pages");
+assert(!pages.has(1),"Page 1 is expected to contain no indexed Warsh annotation spans");
+for(let page=2;page<=604;page++)assert(pages.has(page),"Warsh annotation page coverage gap: "+page);
 assert(reader.includes("window.NOOR_WARSH_TAJWEED"),"Reader's current independent annotation source is missing");
 console.log("Warsh letter-map contract PASS: "+map.locationCount+" spans across "+pages.size+" printed pages; 8 QTE families; Dar Al-Ma'arifah remains explicitly unverified.");
