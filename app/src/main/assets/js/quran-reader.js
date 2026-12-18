@@ -7,6 +7,8 @@
   hafs:{label:'حفص عن عاصم',data:'https://cdn.jsdelivr.net/gh/thetruetruth/quran-data-kfgqpc@main/hafs/data/hafsData_v18.json',font:'https://cdn.jsdelivr.net/gh/thetruetruth/quran-data-kfgqpc@main/hafs/font/hafs.18.woff2',fontName:'NoorHafs',expected:6236},
   warsh:{label:'ورش عن نافع',data:'https://cdn.jsdelivr.net/gh/thetruetruth/quran-data-kfgqpc@main/warsh/data/warshData_v10.json',font:'https://cdn.jsdelivr.net/gh/thetruetruth/quran-data-kfgqpc@main/warsh/font/warsh.10.woff2',fontName:'NoorWarsh',expected:6214}
  };
+ // One-time recovery for installs where an earlier build persisted a disabled Tajweed flag while the color UI was not visible.
+ try{if(localStorage.getItem('noor_quran_tajweed_color_recovery_v1')!=='1'){localStorage.setItem('noor_quran_tajweed_v1','1');localStorage.setItem('noor_quran_warsh_qte_v1','1');localStorage.setItem('noor_quran_tajweed_color_recovery_v1','1')}}catch(_){}
  var initialTajweed=true;try{initialTajweed=localStorage.getItem('noor_quran_tajweed_v1')!=='0'}catch(_){}
  var initialWarshQte=true;try{initialWarshQte=localStorage.getItem('noor_quran_warsh_qte_v1')!=='0'}catch(_){}
  var initialEdition='hafs';try{var savedEdition=localStorage.getItem('noor_quran_edition_v1');if(savedEdition==='warsh'||savedEdition==='hafs')initialEdition=savedEdition}catch(_){}
