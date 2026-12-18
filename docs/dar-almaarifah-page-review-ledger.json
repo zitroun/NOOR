@@ -18,7 +18,8 @@
       "visibleFeatures": [
         "Direct 300-dpi visual inspection confirms pink marking on the hā' of بِهِۦٓ in 2:25 before إِلَّا and in 2:26 before أَنْ (madd silah kubra, r16).",
         "Yellow marking is visible on the hā' of بِهِۦ in 2:24 before مُتَشَٰبِهاٗ, twice in 2:25 before كَثِيراٗ, and in مِيثَٰقِهِۦ in 2:26 before وَيَقْطَعُونَ (madd silah sughra, r19).",
-        "Earlier verified green and grey spans on the page include ikhfa, iqlab, shafawi idgham and mushaddad mīm."
+        "Earlier verified green and grey spans on the page include ikhfa, iqlab, shafawi idgham and mushaddad mīm.",
+        "Five green nūn-shaddah spans are directly visible on the same page: أَنَّ and جَنَّٰتٖ in 2:24, إِنَّ and أَنَّهُ in 2:25, and the final nūn of فَسَوّ۪يٰهُنَّ in 2:28."
       ],
       "candidateRefs": [
         {
@@ -84,11 +85,66 @@
           "letterIndex0": 4,
           "letterSpanVerified": true,
           "publisherColorVerified": true
+        },
+        {
+          "ruleId": "r10",
+          "surah": 2,
+          "ayah": 24,
+          "line": 1,
+          "wordIndex0": 5,
+          "word": "أَنَّ",
+          "letterIndex0": 1,
+          "letterSpanVerified": true,
+          "publisherColorVerified": true
+        },
+        {
+          "ruleId": "r10",
+          "surah": 2,
+          "ayah": 24,
+          "line": 1,
+          "wordIndex0": 7,
+          "word": "جَنَّٰتٖ",
+          "letterIndex0": 1,
+          "letterSpanVerified": true,
+          "publisherColorVerified": true
+        },
+        {
+          "ruleId": "r10",
+          "surah": 2,
+          "ayah": 25,
+          "line": 5,
+          "wordIndex0": 1,
+          "word": "إِنَّ",
+          "letterIndex0": 1,
+          "letterSpanVerified": true,
+          "publisherColorVerified": true
+        },
+        {
+          "ruleId": "r10",
+          "surah": 2,
+          "ayah": 25,
+          "line": 6,
+          "wordIndex0": 16,
+          "word": "أَنَّهُ",
+          "letterIndex0": 1,
+          "letterSpanVerified": true,
+          "publisherColorVerified": true
+        },
+        {
+          "ruleId": "r10",
+          "surah": 2,
+          "ayah": 28,
+          "line": 15,
+          "wordIndex0": 12,
+          "word": "فَسَوّ۪يٰهُنَّ",
+          "letterIndex0": 5,
+          "letterSpanVerified": true,
+          "publisherColorVerified": true
         }
       ],
       "unresolved": [
-        "This sample verifies six additional spans for r16 and r19 on page 5, not every occurrence of either rule on all 604 pages.",
-        "The page still lacks a complete transcription of all coloured spans and all 28 rules, so its status remains partial."
+        "The page still lacks a complete transcription of all coloured spans and all 28 rules, so its status remains partial.",
+        "The six silah-madd and five shaddah-nūn examples on this page are verified, but other occurrences and the full 28-rule page coverage remain incomplete."
       ]
     },
     {
@@ -209,6 +265,6 @@
   "totals": {
     "pagesVisuallyInspected": 5,
     "pagesWithCompleteLetterMap": 0,
-    "verifiedPublisherSpans": 31
+    "verifiedPublisherSpans": 36
   }
 }
