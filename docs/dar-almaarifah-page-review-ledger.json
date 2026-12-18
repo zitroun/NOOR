@@ -8,6 +8,36 @@
   "policy": "Page inspection does not verify individual grapheme spans unless a span record explicitly says letterSpanVerified=true and publisherColorVerified=true.",
   "pages": [
     {
+      "printedPage": 1,
+      "pdfPage": 3,
+      "status": "visual_inspected_partial",
+      "evidence": {
+        "source": "user_uploaded_pdf",
+        "renderDpi": 300
+      },
+      "visibleFeatures": [
+        "The final line of Surah al-Fatiha contains عَلَيْهِمْ وَلَا; the final mīm in عَلَيْهِمْ is black for the publisher's izhar shafawi example (r09)."
+      ],
+      "candidateRefs": [
+        {
+          "ruleId": "r09",
+          "surah": 1,
+          "ayah": 7,
+          "line": 8,
+          "wordIndex0": 2,
+          "word": "عَلَيْهِمْ",
+          "letterIndex0": 4,
+          "letterText": "م",
+          "colorFamily": "black",
+          "letterSpanVerified": true,
+          "publisherColorVerified": true
+        }
+      ],
+      "unresolved": [
+        "Only this publisher example was checked; other occurrences of izhar shafawi across the edition are not enumerated."
+      ]
+    },
+    {
       "printedPage": 5,
       "pdfPage": 7,
       "status": "visual_inspected_partial",
@@ -162,6 +192,36 @@
       ]
     },
     {
+      "printedPage": 12,
+      "pdfPage": 14,
+      "status": "visual_inspected_partial",
+      "evidence": {
+        "source": "user_uploaded_pdf",
+        "renderDpi": 300
+      },
+      "visibleFeatures": [
+        "In 2:78 the phrase مِنْ عِندِ is visible. The nūn sākinah of مِنْ is black, matching the publisher's izhar example (r06)."
+      ],
+      "candidateRefs": [
+        {
+          "ruleId": "r06",
+          "surah": 2,
+          "ayah": 78,
+          "line": 4,
+          "wordIndex0": 8,
+          "word": "مِنْ",
+          "letterIndex0": 1,
+          "letterText": "ن",
+          "colorFamily": "black",
+          "letterSpanVerified": true,
+          "publisherColorVerified": true
+        }
+      ],
+      "unresolved": [
+        "This page's colour map remains partial; the complete set of izhar occurrences is not transcribed."
+      ]
+    },
+    {
       "printedPage": 19,
       "pdfPage": 21,
       "status": "visual_inspected_partial",
@@ -171,7 +231,8 @@
       },
       "visibleFeatures": [
         "The qāf in حَقَّ (2:120) remains dark blue for tafkhim of isti'laa, as already recorded in the verified glyph ledger.",
-        "At the end of 2:121, the madd-bearing yā' in اَ۬لْعَٰلَمِينَۖ is orange for madd arid lis-sukun; the word is matched to KFGQPC Warsh v10 token index 10."
+        "At the end of 2:121, the madd-bearing yā' in اَ۬لْعَٰلَمِينَۖ is orange for madd arid lis-sukun; the word is matched to KFGQPC Warsh v10 token index 10.",
+        "The final rā' in نَصِيرٍۖ (2:119) is black as the publisher's tarqiq-ar-ra example (r25); adjacent vowel/ending marks are excluded from the letter span."
       ],
       "candidateRefs": [
         {
@@ -193,6 +254,19 @@
           "wordIndex0": 10,
           "word": "اَ۬لْعَٰلَمِينَۖ",
           "letterIndex0": 5,
+          "letterSpanVerified": true,
+          "publisherColorVerified": true
+        },
+        {
+          "ruleId": "r25",
+          "surah": 2,
+          "ayah": 119,
+          "line": 3,
+          "wordIndex0": 30,
+          "word": "نَصِيرٍۖ",
+          "letterIndex0": 3,
+          "letterText": "ر",
+          "colorFamily": "black",
           "letterSpanVerified": true,
           "publisherColorVerified": true
         }
@@ -230,6 +304,36 @@
       ],
       "unresolved": [
         "Page 105 is only partially reviewed; the second instance of أَنْ يَّكُونَ (4:171) and all other coloured rules on the page still need separate review."
+      ]
+    },
+    {
+      "printedPage": 525,
+      "pdfPage": 527,
+      "status": "visual_inspected_partial",
+      "evidence": {
+        "source": "user_uploaded_pdf",
+        "renderDpi": 300
+      },
+      "visibleFeatures": [
+        "The example بَل لَّا in 52:31 is visible in printed line 2. The final lām of بَل is black for idgham mutamathilayn (r23)."
+      ],
+      "candidateRefs": [
+        {
+          "ruleId": "r23",
+          "surah": 52,
+          "ayah": 31,
+          "line": 2,
+          "wordIndex0": 3,
+          "word": "بَل",
+          "letterIndex0": 1,
+          "letterText": "ل",
+          "colorFamily": "black",
+          "letterSpanVerified": true,
+          "publisherColorVerified": true
+        }
+      ],
+      "unresolved": [
+        "Only the chart example was reviewed; other identical-letter idgham positions on the remaining pages are not mapped."
       ]
     },
     {
@@ -349,8 +453,8 @@
     }
   ],
   "totals": {
-    "pagesVisuallyInspected": 7,
+    "pagesVisuallyInspected": 10,
     "pagesWithCompleteLetterMap": 0,
-    "verifiedPublisherSpans": 40
+    "verifiedPublisherSpans": 44
   }
 }
