@@ -12,6 +12,7 @@
       14,
       19,
       23,
+      105,
       147,
       206,
       322,
@@ -28,7 +29,7 @@
     "lineNumber": "1-based printed page text row; independently checked against page scan"
   },
   "status": "partial-manual-glyph-verification",
-  "verifiedGlyphSpanCount": 38,
+  "verifiedGlyphSpanCount": 39,
   "locations": [
     {
       "ruleId": "r13",
@@ -714,10 +715,28 @@
       "publisherColorVerified": true,
       "letterSpanVerified": true,
       "verification": "300dpi crop rendered from the supplied Dar Al-Ma'arifah PDF, printed page 602: the wāw of خَوْفٍۖ is orange for madd al-līn. The printed verse marker is 5, matching KFGQPC Warsh v10 106:5; token index 2."
+    },
+    {
+      "ruleId": "r04",
+      "ruleName": "الإدغام بغنة",
+      "printedPage": 105,
+      "pdfPage": 107,
+      "surah": 4,
+      "ayah": 170,
+      "lineNumber": 5,
+      "wordIndex0": 40,
+      "wordText": "يَّكُونَ",
+      "letterIndexStart0": 0,
+      "letterIndexEnd0": 0,
+      "letterText": "يّ",
+      "colorFamily": "green",
+      "publisherColorVerified": true,
+      "letterSpanVerified": true,
+      "verification": "300dpi crop rendered from the supplied Dar Al-Ma'arifah PDF, printed page 105: in the table's example أَنْ يَّكُونَ (4:170), the green mark is the shadda attached to initial yā' (base letter index 0). The yā' body itself is blue, so only the green attached shadda is assigned to the idgham-with-ghunnah layer."
     }
   ],
   "limitations": [
-    "This file now verifies thirty-eight exact glyph spans on fourteen printed pages; it does not verify every occurrence of these rules.",
+    "This file now verifies thirty-nine exact glyph/attached-mark spans on fifteen printed pages; it does not verify every occurrence of these rules.",
     "The visual review was made from 600dpi crops of the supplied Dar Al-Ma'arifah PDF. Row numbers on pages 367 and 385 were checked against the source page layout and verse start positions.",
     "The remaining 28-rule map is not approved for production until all occurrences and exact colored glyph boundaries are verified across all 604 printed pages."
   ]
