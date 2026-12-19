@@ -60,5 +60,5 @@ css();
 window.NOOR_TAJWEED_EXTRA={labels:LABEL,isOn:function(r){return r in ON?ON[r]:true},
  toggle:function(r){if(r in ON){ON[r]=!ON[r];save()}},
  preset:function(p){C.forEach(function(c){ON[c[0]]=p==='all'?true:p==='none'?false:WARSH_ONLY.indexOf(c[0])>=0});save()},
- ul:ul,setUl:setUl,legendHtml:legendHtml,apply:apply};
+ ul:ul,setUl:setUl,legendHtml:legendHtml,apply:apply,colorVar:function(r){return C.some(function(c){return c[0]===r})?'var(--k-'+r+')':null}};
 })();
