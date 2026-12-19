@@ -14,7 +14,11 @@
  var initialEdition='hafs';try{var savedEdition=localStorage.getItem('noor_quran_edition_v1');if(savedEdition==='warsh'||savedEdition==='hafs')initialEdition=savedEdition}catch(_){}
  var initialPageTheme='paper';try{var storedPageTheme=localStorage.getItem('noor_quran_page_theme_v1');if(['paper','white','green','night'].indexOf(storedPageTheme)>=0)initialPageTheme=storedPageTheme}catch(_){}
  var initialPalette='given';try{var savedPalette=localStorage.getItem('noor_quran_tajweed_palette_v1');if(savedPalette==='qte'||savedPalette==='given')initialPalette=savedPalette;else if(savedPalette==='dar'){initialPalette='qte';localStorage.setItem('noor_quran_tajweed_palette_v1','qte')}}catch(_){}
- var state={edition:initialEdition,page:1,maxPage:604,fontSize:25,dark:false,pageTheme:initialPageTheme,rows:[],fontReady:false,selectedAyah:null,tajweedEnabled:initialEdition==='warsh'?initialWarshQte:initialTajweed,tajweedPalette:initialPalette};
+ function readSetting(key,fallback,allowed){try{var v=localStorage.getItem(key);return allowed.indexOf(v)>=0?v:fallback}catch(_){return fallback}}
+ var initialFontSize=Number(readSetting('noor_quran_font_size_v1','25',['18','20','22','24','25','26','28','30','32','34','36','38','40','42']))||25;
+ var initialReciter=readSetting('noor_quran_reciter_v1','ar.alafasy',['ar.alafasy','ar.husary','ar.minshawi','ar.sudais','ar.shuraim','ar.abdulbasit']);
+ var initialRepeat=readSetting('noor_quran_audio_repeat_v1','1',['1','3','5','10']);
+ var state={edition:initialEdition,page:1,maxPage:604,fontSize:initialFontSize,dark:false,pageTheme:initialPageTheme,rows:[],fontReady:false,selectedAyah:null,tajweedEnabled:initialEdition==='warsh'?initialWarshQte:initialTajweed,tajweedPalette:initialPalette};
  var quranAudio=null,audioRepeatRemaining=1,studyEditionsLoaded=false;
  var sheetMode='index',sheetTab={index:'s',marks:'b'},shownPage=0,dwellTimer=null,KEY_KHATMA='noor_quran_khatma_v1';
  var warshTajweed=window.NOOR_WARSH_TAJWEED||null,warshLegendByCode={};
@@ -215,6 +219,9 @@
  if(closeButton){closeButton.style.display=(window.AndroidUsage&&typeof AndroidUsage.isBubbleOverlay==='function'&&AndroidUsage.isBubbleOverlay())?'grid':'none';closeButton.onclick=function(){if(window.AndroidUsage&&typeof AndroidUsage.closeQuranReader==='function')AndroidUsage.closeQuranReader();else document.dispatchEvent(new CustomEvent('alislah:tab',{detail:'more'}))}}
  host.querySelectorAll('[data-download]').forEach(function(b){b.onclick=function(){download(b.dataset.download)}});
  host.querySelector('#quranEdition').onchange=function(){openEdition(this.value);host.querySelector('#quranSettings').open=false};
+ host.querySelector('#quranReciter').value=initialReciter;host.querySelector('#quranAudioRepeat').value=initialRepeat;
+ host.querySelector('#quranReciter').onchange=function(){try{localStorage.setItem('noor_quran_reciter_v1',this.value)}catch(_){}};
+ host.querySelector('#quranAudioRepeat').onchange=function(){try{localStorage.setItem('noor_quran_audio_repeat_v1',this.value)}catch(_){}};
  var pageThemeSelect=host.querySelector('#quranPageTheme');if(pageThemeSelect){pageThemeSelect.value=state.pageTheme;pageThemeSelect.onchange=function(){state.pageTheme=this.value;try{localStorage.setItem('noor_quran_page_theme_v1',state.pageTheme)}catch(_){}applyPageTheme()}}
  host.querySelector('#quranSettingsClose').onclick=function(){host.querySelector('#quranSettings').open=false};
  host.querySelector('#quranBarPrev').onclick=function(){if(state.page>1){state.page--;renderReader();host.querySelector('#quranPage').scrollTop=0}};
@@ -232,8 +239,8 @@
  host.querySelector('#quranPageSelect').onchange=function(){state.page=Number(this.value);renderReader()};
  host.querySelector('#quranSurahSelect').onchange=function(){var n=Number(this.value),x=state.rows.find(function(r){return r.surah===n});if(x){state.page=x.page;renderReader()}};
  host.querySelector('#quranJuzSelect').onchange=function(){var n=Number(this.value),x=state.rows.find(function(r){return r.juz===n});if(x){state.page=x.page;renderReader()}};
- host.querySelector('#quranSmaller').onclick=function(){state.fontSize=Math.max(18,state.fontSize-2);renderReader()};
- host.querySelector('#quranLarger').onclick=function(){state.fontSize=Math.min(42,state.fontSize+2);renderReader()};
+ host.querySelector('#quranSmaller').onclick=function(){state.fontSize=Math.max(18,state.fontSize-2);try{localStorage.setItem('noor_quran_font_size_v1',String(state.fontSize))}catch(_){}renderReader()};
+ host.querySelector('#quranLarger').onclick=function(){state.fontSize=Math.min(42,state.fontSize+2);try{localStorage.setItem('noor_quran_font_size_v1',String(state.fontSize))}catch(_){}renderReader()};
  host.querySelector('#quranDark').onclick=function(){state.dark=!state.dark;host.classList.toggle('quran-dark',state.dark);this.textContent=state.dark?'نهاري':'ليلي'};
  host.querySelector('#quranBookmark').onclick=function(){var x=state.selectedAyah||pageRows()[0];if(x)saveBookmark(x)};
  host.querySelector('#quranShowBookmarks').onclick=function(){var box=host.querySelector('#quranBookmarksList');box.hidden=!box.hidden;if(!box.hidden)renderBookmarks()};
