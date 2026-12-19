@@ -39,7 +39,7 @@ function apply(text,m,clusters){
  while((mt=re.exec(text))){var tk=mt[0];if(/^\s+$/u.test(tk)||/^[\u0660-\u0669\u06f0-\u06f9\d]+$/u.test(tk))continue;var cur=0;
   clusters(tk).forEach(function(c){if(c.letter)L.push({t:c.text,s:mt.index+cur,w:w});cur+=c.text.length});w++}
  var lw=w-1;
- function paint(c,cat,force){if(!ON[cat])return;for(var p=c.s;p<c.s+c.t.length;p++)if(force||!m[p])m[p]=cat}
+ function paint(c,cat,force){var allowed=false;for(var z=0;z<C.length;z++)if(C[z][0]===cat&&inEd(C[z],'warsh')){allowed=true;break}if(!allowed||!ON[cat])return;for(var p=c.s;p<c.s+c.t.length;p++)if(force||!m[p])m[p]=cat}
  for(var i=0;i<L.length;i++){var c=L[i],nx=L[i+1],b=c.t.charAt(0),nb=nx?nx.t.charAt(0):'',sk=/[\u0652\u06e1]/.test(c.t)&&c.t.indexOf('\u0651')<0,tw=/[\u064b-\u064d\u08f0-\u08f2]/.test(c.t);
   if(nx&&((b==='ن'&&sk&&THROAT[nb])||(b==='م'&&sk&&nb!=='ب'&&nb!=='م')||(tw&&THROAT[nb]))){paint(c,'izhar');if(tw&&b==='ا'&&i>0&&L[i-1].w===c.w)paint(L[i-1],'izhar')}
   if(c.w===lw&&(!nx||nx.w!==c.w)&&b==='ا'&&c.t.indexOf('\u064b')>=0)paint(c,'maddIwad',true);
@@ -53,7 +53,7 @@ function apply(text,m,clusters){
    else if(pr==='لر'||pr==='قك')paint(c,'idghamMutaqaribayn')}}
 }
 function css(){var L='',D='',R='';
- C.forEach(function(c){L+='--k-'+c[0]+':'+c[4]+';';D+='--k-'+c[0]+':'+c[5]+';';R+='#quranReader .quran-tajweed.quran-tajweed-'+c[0]+'{color:var(--k-'+c[0]+')!important;-webkit-text-fill-color:var(--k-'+c[0]+')!important}'});
+ C.forEach(function(c){L+='--k-'+c[0]+':'+c[4]+';';D+='--k-'+c[0]+':'+c[5]+';';R+='#quranReader.quran-palette-given .quran-tajweed.quran-tajweed-'+c[0]+'{color:var(--k-'+c[0]+')!important;-webkit-text-fill-color:var(--k-'+c[0]+')!important}'});
  var st=document.createElement('style');st.id='noorTajweedExtraCss';
  st.textContent='#quranReader{'+L+'}#quranReader.quran-dark,#quranReader.quran-theme-night{'+D+'}'+R;document.head.appendChild(st)}
 css();
