@@ -1,7 +1,7 @@
 /* NOOR UI 1.3 — progress between the previous and next prayer, shown inside the "next prayer" card. */
 (function(){'use strict';
 var card=document.getElementById('prayerNext');if(!card)return;
-function mins(s){var m=/(d{1,2}):(d{2})/.exec(String(s||''));return m?(+m[1])*60+(+m[2]):null}
+function mins(s){var m=/(\d{1,2}):(\d{2})/.exec(String(s||''));return m?(+m[1])*60+(+m[2]):null}
 function update(){try{var N=window.ALI_NEXT_PRAYER&&window.ALI_NEXT_PRAYER();if(!N)return;
  var rows=document.querySelectorAll('#prayerTimes .prayer-row .pr-time'),t=[];rows.forEach(function(e){var m=mins(e.textContent);if(m!=null)t.push(m)});if(t.length<2)return;t.sort(function(a,b){return a-b});
  var now=new Date(),nm=now.getHours()*60+now.getMinutes()+now.getSeconds()/60,prev=null,i;
