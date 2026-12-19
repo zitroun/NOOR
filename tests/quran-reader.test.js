@@ -19,7 +19,7 @@ for(const feature of [
 ])if(!reader.includes(feature))throw new Error('Missing Quran reader feature: '+feature);
 
 if(!html.includes('js/quran-reader.js')||!html.includes('id="quranReader"')||!html.includes('data-go="quran"'))throw new Error('Quran reader not mounted');
-if(!reader.includes("state.edition==='hafs'&&window.NOOR_TAJWEED_ENGINE"))throw new Error('Hafs engine must remain separate from Warsh');
+if(!reader.includes("state.edition==='hafs'||(state.edition==='warsh'&&state.tajweedPalette==='given')"))throw new Error('Shared engine spans must be included for the supplied Warsh palette, not QTE');
 if(!reader.includes("state.edition==='warsh'&&state.tajweedPalette==='qte'&&warshTajweed&&warshTajweed.rules"))throw new Error('QTE must render only its pinned Warsh annotations');
 if(!reader.includes("state.edition==='warsh'&&state.tajweedPalette==='given'&&window.NOOR_TAJWEED_EXTRA"))throw new Error('Supplied rules must render only in the supplied palette');
 if(!reader.includes("return window.NOOR_TAJWEED_EXTRA.legendHtml('warsh')"))throw new Error('Supplied palette must show its own rule key');
