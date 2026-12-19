@@ -24,11 +24,11 @@ if(!reader.includes("state.edition==='warsh'&&state.tajweedPalette==='qte'&&wars
 if(!reader.includes("state.edition==='warsh'&&state.tajweedPalette==='given'&&window.NOOR_TAJWEED_EXTRA"))throw new Error('Supplied rules must render only in the supplied palette');
 if(!reader.includes("return window.NOOR_TAJWEED_EXTRA.legendHtml('warsh')"))throw new Error('Supplied palette must show its own rule key');
 if(!reader.includes('warshTajweed.legend.map'))throw new Error('QTE must show its own eight-rule key');
-if(!reader.includes("if(savedPalette==='qte'||savedPalette==='given')"))throw new Error('Palette persistence must accept only the two independent systems');
-if(!reader.includes("if(['qte','given'].indexOf(v)<0)return;"))throw new Error('UI must expose only QTE and supplied systems');
-if(reader.includes('value="dar"')||reader.includes('darAlMaarifahKeyHtml()'))throw new Error('Dar al-Maarifah option must remain out of the current UI');
-if(!reader.includes("state.tajweedPalette==='qte'?'QTE — قواعد مستقلة':'المعطى — قواعد مستقلة'"))throw new Error('Legend heading must track selected source');
-if(!reader.includes("state.tajweedPalette==='qte'?'تلوين ورش — قواعد QTE فقط':'تلوين ورش — قواعد المعطى فقط'"))throw new Error('Toggle label must track selected source');
+if(!reader.includes("['qte','given','dar'].indexOf(savedPalette)>=0"))throw new Error('Palette persistence must accept the three distinct Warsh display modes');
+if(!reader.includes("if(['qte','given','dar'].indexOf(v)<0)return;"))throw new Error('UI must expose QTE, supplied and Dar reference modes');
+if(!reader.includes('value="dar"')||!reader.includes('darAlMaarifahKeyHtml')===false)throw new Error('Dar reference mode must be explicitly selectable');
+if(!reader.includes("state.tajweedPalette==='dar'?'دار المعرفة — مفتاح مرجعي'"))throw new Error('Legend heading must identify the Dar reference key');
+if(!reader.includes("state.tajweedPalette==='dar'?'مفتاح مرجعي — دون تلوين موضعي'"))throw new Error('Dar reference mode must not claim verse coloring');
 
 const paletteMatch=/var C=(\[[\s\S]*?\]);\s*var G=/.exec(extra);
 if(!paletteMatch)throw new Error('Supplied palette table cannot be parsed');
