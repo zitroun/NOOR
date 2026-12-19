@@ -33,7 +33,47 @@ console.log('Tajweed recovery validation active');
 
 // Trigger full Android validation after the final reader changes.
 
-const givenWarshPalette = {khilaf_harf:'#8e3fc7',idgham:'#7d8494',taqlil:'#8a3f26',madd_badal:'#3a0f5c',raa_muraqqaqah:'#000000',lam_mughallazah:'#3b4fc9',madd_leen:'#f28c1c',silah_meem:'#bf3fc4'};
-if(!s.includes('var givenWarshColors=')||!s.includes("state.tajweedPalette==='given'?givenWarshColors[runRule]:null"))throw new Error('The uploaded Warsh palette must be applied inline to rendered rule spans');
-for(const [rule,color] of Object.entries(givenWarshPalette))if(!s.includes(rule+":'"+color+"'"))throw new Error('Missing inline uploaded palette color for '+rule);
-console.log('Uploaded Warsh palette inline-color regression guard passed');
+const extra=fs.readFileSync('app/src/main/assets/js/quran-tajweed-extra.js','utf8');
+if(!s.includes("window.NOOR_TAJWEED_EXTRA.colorVar(runRule)")||!s.includes("givenColor+'!important;-webkit-text-fill-color:'+givenColor+'!important"))throw new Error('The given palette must apply all rule colors as important inline CSS variables, not a partial fixed map');
+if(!extra.includes("colorVar:function(r){return C.some(function(c){return c[0]===r})?'var(--k-'+r+')':null}"))throw new Error('The full uploaded palette variable resolver is missing');
+for(const [rule,light,dark] of [
+ ['maddNatural','#e0a800','#ffd23f'],
+ ['maddNaturalMiniature','#a07c00','#b5a642'],
+ ['maddSukoon','#d4500c','#ff7a3d'],
+ ['madd_leen','#f28c1c','#ffa24a'],
+ ['maddSeparated','#f0455f','#ff7388'],
+ ['maddConnected','#e5198a','#ff5cb3'],
+ ['silah_meem','#bf3fc4','#e080ea'],
+ ['maddNecessary','#8e0f4d','#d63a86'],
+ ['idghamGhunnah','#0b9f55','#34d98a'],
+ ['generalGhunnah','#55b82a','#8fe05a'],
+ ['ikhfaaLight','#12a69a','#4fe0d0'],
+ ['ikhfaaHeavy','#0b6b3f','#2fa86a'],
+ ['iqlaab','#b7c92a','#dcec5e'],
+ ['tafkhim','#0b6aa2','#4aa8e8'],
+ ['lam_mughallazah','#3b4fc9','#8da0ff'],
+ ['qalqalah','#19b0f0','#7fd8ff'],
+ ['raa_muraqqaqah','#000000','#ffffff'],
+ ['izhar','#0d2a73','#9ec5ff'],
+ ['idghamMutamathilayn','#0b4a3a','#b8f0d8'],
+ ['maddIwad','#5a2a0a','#ffd9b3'],
+ ['madd_badal','#3a0f5c','#e3c7ff'],
+ ['idghamBilaGhunnah','#7d8494','#6f778c'],
+ ['idgham','#7d8494','#6f778c'],
+ ['lamShamsiyyah','#a3a8b3','#8c93a6'],
+ ['lamShamsiyah','#a3a8b3','#8c93a6'],
+ ['alifTafriq','#b8a99a','#b3a592'],
+ ['droppedLetter','#b8a99a','#b3a592'],
+ ['idghamMutajanisayn','#8fa3ad','#7fa0ad'],
+ ['idghamMutaqaribayn','#b0a3c0','#a79bc2'],
+ ['hamzatWasl','#c4c8d0','#5f6680'],
+ ['hamzatWaslSilent','#c4c8d0','#5f6680'],
+ ['khilaf_harf','#8e3fc7','#c49cf5'],
+ ['taqlil','#8a3f26','#d99a7a']
+]){
+ const variable="--k-"+rule;
+ if(!extra.includes("L+='"+variable+":'+c[4]+';'")||!extra.includes("D+='"+variable+":'+c[5]+';'"))throw new Error('Missing light/dark palette variable generation for '+rule);
+ if(!css.includes("#quranReader.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-"+rule+"{color:"+light+"!important"))throw new Error('Missing exact uploaded light color for '+rule);
+ if(!css.includes("#quranReader.quran-dark.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-"+rule))throw new Error('Missing uploaded dark color selector for '+rule);
+}
+console.log('Full 33-rule uploaded palette and dark-mode regression guard passed');
