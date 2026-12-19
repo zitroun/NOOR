@@ -65,6 +65,15 @@ if(!reader.includes("function khatmaStorageKey(){return KEY_KHATMA+'_'+state.edi
 if(!reader.includes("localStorage.setItem(key,JSON.stringify(legacy));localStorage.removeItem(KEY_KHATMA)"))throw new Error('Legacy khatma progress must migrate without being duplicated between editions');
 if(!reader.includes("localStorage.removeItem(khatmaStorageKey())"))throw new Error('Reset must clear only the selected edition khatma');
 
+// Reading preferences persist across app restarts without accepting unsupported values.
+for(const key of ['noor_quran_font_size_v1','noor_quran_reciter_v1','noor_quran_audio_repeat_v1'])if(!reader.includes(key))throw new Error('Missing persisted reader preference: '+key);
+if(!reader.includes("var initialFontSize=Number(readSetting('noor_quran_font_size_v1','25'"))throw new Error('Font size must restore a validated saved value');
+if(!reader.includes("var initialReciter=readSetting('noor_quran_reciter_v1','ar.alafasy'"))throw new Error('Reciter must restore only from the supported reciter list');
+if(!reader.includes("var initialRepeat=readSetting('noor_quran_audio_repeat_v1','1'"))throw new Error('Repeat count must restore only from supported values');
+if(!reader.includes("localStorage.setItem('noor_quran_font_size_v1',String(state.fontSize))"))throw new Error('Font size controls must save changes');
+if(!reader.includes("localStorage.setItem('noor_quran_reciter_v1',this.value)"))throw new Error('Reciter selection must save changes');
+if(!reader.includes("localStorage.setItem('noor_quran_audio_repeat_v1',this.value)"))throw new Error('Repeat selection must save changes');
+
 console.log('Quran reader feature contracts passed');
 console.log('QTE and supplied palette source-separation regression tests passed');
 console.log('All 33 supplied color definitions and independent light/dark palette tokens passed');
