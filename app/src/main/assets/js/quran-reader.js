@@ -15,7 +15,7 @@
  var initialPageTheme='paper';try{var storedPageTheme=localStorage.getItem('noor_quran_page_theme_v1');if(['paper','white','green','night'].indexOf(storedPageTheme)>=0)initialPageTheme=storedPageTheme}catch(_){}
  var initialPalette='given';try{var savedPalette=localStorage.getItem('noor_quran_tajweed_palette_v1');if(savedPalette==='qte'||savedPalette==='given')initialPalette=savedPalette;else if(savedPalette==='dar'){initialPalette='qte';localStorage.setItem('noor_quran_tajweed_palette_v1','qte')}}catch(_){}
  function readSetting(key,fallback,allowed){try{var v=localStorage.getItem(key);return allowed.indexOf(v)>=0?v:fallback}catch(_){return fallback}}
- var initialFontSize=Number(readSetting('noor_quran_font_size_v1','25',['18','20','22','24','25','26','28','30','32','34','36','38','40','42']))||25;
+ var initialFontSize=Number(readSetting('noor_quran_font_size_v1','25',['18','19','20','21','22','23','24','25','26','27','28','29','30','31','32','33','34','35','36','37','38','39','40','41','42']))||25;
  var initialReciter=readSetting('noor_quran_reciter_v1','ar.alafasy',['ar.alafasy','ar.husary','ar.minshawi','ar.sudais','ar.shuraim','ar.abdulbasit']);
  var initialRepeat=readSetting('noor_quran_audio_repeat_v1','1',['1','3','5','10']);
  var state={edition:initialEdition,page:1,maxPage:604,fontSize:initialFontSize,dark:false,pageTheme:initialPageTheme,rows:[],fontReady:false,selectedAyah:null,tajweedEnabled:initialEdition==='warsh'?initialWarshQte:initialTajweed,tajweedPalette:initialPalette};
