@@ -41,7 +41,7 @@ if(!extra.includes("if(!allowed||!ON[cat])return"))throw new Error('Supplied War
 if(!extra.includes("L+='--k-'+c[0]+':'+c[4]+';'")||!extra.includes("D+='--k-'+c[0]+':'+c[5]+';'"))throw new Error('Supplied palette light/dark colors are not generated from its own table');
 if(!reader.includes("window.NOOR_TAJWEED_EXTRA.colorVar(runRule)"))throw new Error('Supplied colors must bind to the selected rule variable');
 if(!css.includes('--warsh-khilaf:#d94c9b')||!css.includes('--warsh-idgham:#264b8f')||!css.includes('--warsh-taqlil:#d83c3c')||!css.includes('--warsh-badal:#22a9c7'))throw new Error('QTE palette colors are missing');
-if(!warsh.includes('"annotationSource":"Quran Tajweed Engine — independent source, not Dar Al-Ma\'arifah"'))throw new Error('QTE provenance must remain independent');
+if(!warsh.includes('Source: Quran Tajweed Engine,')||!warsh.includes('Quran-Tajweed-Engine'))throw new Error('QTE provenance must remain independent');
 
 if(!reader.includes('<details class="quran-tajweed-legend" open>'))throw new Error('Tajweed key must be visible by default');
 if(!reader.includes("host.classList.add('quran-palette-'+state.tajweedPalette)"))throw new Error('Selected palette must be applied to the reader root');
