@@ -17,7 +17,7 @@ const reader = fs.readFileSync(root + 'assets/js/quran-reader.js', 'utf8');
 const html = fs.readFileSync(root + 'assets/index.html', 'utf8');
 const css = fs.readFileSync(root + 'assets/app.css', 'utf8');
 assert(reader.includes('renderTajweedText(pureText,x.surah,x.ayah)'), 'Both riwayat must use the shared tajweed renderer');
-assert(reader.includes("state.edition==='hafs'&&window.NOOR_TAJWEED_ENGINE"), 'Unverified generic heuristic rules must not be painted over Warsh text');
+assert(reader.includes("state.edition==='hafs'||(state.edition==='warsh'&&state.tajweedPalette==='given')"), 'The supplied Warsh palette must include the shared tajweed-engine spans just like its HTML reference, while QTE remains isolated');
 assert(reader.includes('initialWarshQte=true') && reader.includes("noor_quran_warsh_qte_v1')!=='0'"), 'Warsh QTE annotations must be enabled by default and remain user-toggleable');
 assert(reader.includes("state.edition==='warsh'&&state.tajweedPalette==='qte'&&warshTajweed&&warshTajweed.rules"), 'QTE must use only its own pinned Warsh annotation map');
 assert(reader.includes("state.edition==='warsh'&&state.tajweedPalette==='given'&&window.NOOR_TAJWEED_EXTRA"), 'The supplied palette must use its own rule engine, without QTE overlays');
