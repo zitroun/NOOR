@@ -1026,3 +1026,8 @@ body.quran-immersive #quranReader .quran-shell{height:100%!important;min-height:
 #quranReader .qs-review-grades button{min-height:36px;border:1px solid var(--border,#ccc);border-radius:9px;background:var(--surface,#fff);color:inherit;font:inherit;font-size:12px;padding:6px 3px}
 #quranReader .qs-review-grades button:focus-visible{outline:2px solid var(--primary,#176b5b);outline-offset:2px}
 @media(max-width:360px){#quranReader .qs-review-grades{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Local Quran memorization recordings */
+#quranReader .quran-recording-panel{display:grid;gap:9px;margin-top:14px;padding:12px;border:1px solid var(--border,#ddd);border-radius:13px;background:var(--surface,#fff)}
+#quranReader .quran-recording-panel audio{width:100%;min-height:38px}
+#quranReader #quranRecordingStatus{line-height:1.7}
