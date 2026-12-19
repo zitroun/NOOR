@@ -104,6 +104,9 @@ for(const token of ['override fun onPermissionRequest(request: PermissionRequest
 // Dar al-Ma'arifah is exposed as a clearly reference-only Warsh key, never as fabricated letter coloring.
 for(const token of ["['qte','given','dar'].indexOf(savedPalette)>=0","<option value=\"dar\">دار المعرفة — مفتاح الألوان المرجعي</option>","state.tajweedPalette==='dar'","مفتاح مرجعي فقط؛ لن تُلوّن آية","dar-madd-lazim","dar-ghunnah","dar-idgham","dar-qalqalah","if(v==='dar'&&state.edition!=='warsh')","tajweedToggle.disabled=darReference"])if(!reader.includes(token))throw new Error('Missing Dar al-Ma\'arifah reference-key contract: '+token);
 if(!reader.includes("مفتاح الألوان المطبوع في مرجع دار المعرفة"))throw new Error('Dar key provenance must be explicit');
+// Teacher/learner assignments are local, schema-validated, and exchanged manually.
+for(const token of ['noor_quran_classroom_v1',"schema:'noor.quran.classroom.v1'",'function classroomCreateAssignment()','function classroomImport()','function classroomExport()','function classroomUpdate(id,action)','data-quran-classroom-action="complete"','data-quran-classroom-action="review"','id="quranClassroomMode"','id="quranClassroomCreate"','id="quranClassroomImport"','id="quranClassroomExport"','تم استيراد التكليفات وتحديث التقدم'])if(!reader.includes(token))throw new Error('Teacher/learner Quran assignment contract missing: '+token);
+if(!css.includes('.quran-classroom-panel')||!css.includes('.quran-classroom-item'))throw new Error('Teacher/learner assignment styling is missing');
 console.log('Quran reader feature contracts passed');
 console.log('QTE and supplied palette source-separation regression tests passed');
 console.log('All 33 supplied color definitions and independent light/dark palette tokens passed');

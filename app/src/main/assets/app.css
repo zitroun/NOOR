@@ -1042,3 +1042,11 @@ body.quran-immersive #quranReader .quran-shell{height:100%!important;min-height:
 #quranReader .quran-tajweed-legend .dar-tafkhim{background:#174b91!important}
 #quranReader .quran-tajweed-legend .dar-qalqalah{background:#45a6d8!important}
 #quranReader .quran-tajweed-toggle input:disabled{opacity:.55}
+
+/* Offline teacher/learner Quran assignments */
+#quranReader .quran-classroom-panel{display:grid;gap:10px;margin:14px 0;padding:12px;border:1px solid var(--border,#ddd);border-radius:14px;background:var(--surface,#fff)}
+#quranReader .quran-classroom-actions{display:flex;gap:8px;flex-wrap:wrap}
+#quranReader .quran-classroom-list{display:grid;gap:8px}
+#quranReader .quran-classroom-item{display:grid;gap:5px;padding:10px;border:1px solid var(--border,#ddd);border-radius:10px;background:var(--card,#fff)}
+#quranReader .quran-classroom-item small{line-height:1.6;color:var(--muted)}
+#quranReader .quran-classroom-item .btn{justify-self:start}
