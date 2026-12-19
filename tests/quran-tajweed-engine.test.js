@@ -21,6 +21,8 @@ assert(reader.includes("state.edition==='hafs'||(state.edition==='warsh'&&state.
 assert(reader.includes('initialWarshQte=true') && reader.includes("noor_quran_warsh_qte_v1')!=='0'"), 'Warsh QTE annotations must be enabled by default and remain user-toggleable');
 assert(reader.includes("state.edition==='warsh'&&state.tajweedPalette==='qte'&&warshTajweed&&warshTajweed.rules"), 'QTE must use only its own pinned Warsh annotation map');
 assert(reader.includes("state.edition==='warsh'&&state.tajweedPalette==='given'&&window.NOOR_TAJWEED_EXTRA"), 'The supplied palette must use its own rule engine, without QTE overlays');
+assert(reader.includes("if(category==='lamShamsiyah')category='lamShamsiyyah';else if(category==='hamzatWaslSilent')category='hamzatWasl'"), 'Shared engine category names must map to the supplied Warsh palette identifiers');
+assert(reader.includes("window.NOOR_TAJWEED_EXTRA.labels[runRule]"), 'Supplied rule names must be shown for shared engine spans');
 assert(!reader.includes('darAlMaarifahKeyHtml()')&&!reader.includes('value="dar"'), 'Dar Al-Maarifah is intentionally deferred and must not be offered in the UI');
 assert(reader.includes('localLetterIndex'), 'Multiple Warsh annotations in one word must retain independent letter indexes');
 assert(reader.includes('window.NOOR_QURAN_BACK') && reader.includes('AndroidUsage.setQuranImmersive'), 'Quran reader must enter and exit native immersive mode');
