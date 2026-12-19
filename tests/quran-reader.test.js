@@ -33,7 +33,7 @@ console.log('Tajweed recovery validation active');
 
 // Trigger full Android validation after the final reader changes.
 
-const givenWarshPalette = {khilaf_harf:'#4778dc',idgham:'#25a66a',taqlil:'#9b55cf',madd_badal:'#e45b54',raa_muraqqaqah:'#168f9e',lam_mughallazah:'#b87916',madd_leen:'#b27b32',silah_meem:'#d34a98'};
+const givenWarshPalette = {khilaf_harf:'#8e3fc7',idgham:'#7d8494',taqlil:'#8a3f26',madd_badal:'#3a0f5c',raa_muraqqaqah:'#000000',lam_mughallazah:'#3b4fc9',madd_leen:'#f28c1c',silah_meem:'#bf3fc4'};
 if(!s.includes('var givenWarshColors=')||!s.includes("state.tajweedPalette==='given'?givenWarshColors[runRule]:null"))throw new Error('The uploaded Warsh palette must be applied inline to rendered rule spans');
 for(const [rule,color] of Object.entries(givenWarshPalette))if(!s.includes(rule+":'"+color+"'"))throw new Error('Missing inline uploaded palette color for '+rule);
 console.log('Uploaded Warsh palette inline-color regression guard passed');
