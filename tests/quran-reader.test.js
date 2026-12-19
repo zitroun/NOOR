@@ -74,6 +74,11 @@ if(!reader.includes("localStorage.setItem('noor_quran_font_size_v1',String(state
 if(!reader.includes("localStorage.setItem('noor_quran_reciter_v1',this.value)"))throw new Error('Reciter selection must save changes');
 if(!reader.includes("localStorage.setItem('noor_quran_audio_repeat_v1',this.value)"))throw new Error('Repeat selection must save changes');
 
+// Spaced memorization review: independent by edition, due-date queue and four recall grades.
+for(const feature of ['noor_quran_review_v1','function reviewList(edition)','function scheduleReview(row)','function dueReviews(edition)','function gradeReview(key,grade)','function reviewHtml()','data-qa="review"','data-rgo=','data-rg=','data-grade="again"','data-grade="hard"','data-grade="good"','data-grade="easy"'])if(!reader.includes(feature))throw new Error('Missing spaced review feature: '+feature);
+if(!reader.includes("all[state.edition]=list"))throw new Error('Review records must be stored separately for Hafs and Warsh');
+if(!reader.includes("entry.nextReview=localDay(interval)"))throw new Error('Review grades must schedule the next review date');
+if(!reader.includes("tabs.innerHTML=tabsHtml([['b','العلامات'],['k','الختمة'],['r','المراجعة']]"))throw new Error('Review queue must be accessible from the marks sheet');
 console.log('Quran reader feature contracts passed');
 console.log('QTE and supplied palette source-separation regression tests passed');
 console.log('All 33 supplied color definitions and independent light/dark palette tokens passed');
