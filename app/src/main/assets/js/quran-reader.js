@@ -175,7 +175,7 @@
  function stopQuranAudio(){var audio=host.querySelector('#quranAudio');audioMode='idle';audioQueue=[];audioQueueIndex=0;if(audio){audio.pause();audio.currentTime=0}toast('تم إيقاف التلاوة')}
 
  // Personal memorization recordings are stored in a separate local database, isolated by riwayah and ayah.
- var REC_DB='noor-quran-recordings-v1',REC_STORE='recordings',recordingStream=null,recordingMedia=null,recordingChunks=[];
+ var REC_DB='noor-quran-recordings-v1',REC_STORE='recordings',recordingStream=null,recordingMedia=null,recordingStarting=false,recordingSaving=false;
  function recordingDb(){return new Promise(function(resolve,reject){var req=indexedDB.open(REC_DB,1);req.onupgradeneeded=function(){if(!req.result.objectStoreNames.contains(REC_STORE))req.result.createObjectStore(REC_STORE)};req.onsuccess=function(){resolve(req.result)};req.onerror=function(){reject(req.error||new Error('تعذر فتح قاعدة التسجيلات'))}})}
  function recordingKey(row){return state.edition+':'+row.surah+':'+row.ayah}
  function saveRecording(key,value){return recordingDb().then(function(d){return new Promise(function(resolve,reject){var tx=d.transaction(REC_STORE,'readwrite');tx.objectStore(REC_STORE).put(value,key);tx.oncomplete=function(){d.close();resolve()};tx.onerror=function(){d.close();reject(tx.error)}})})}
@@ -183,8 +183,42 @@
  function removeRecording(key){return recordingDb().then(function(d){return new Promise(function(resolve,reject){var tx=d.transaction(REC_STORE,'readwrite');tx.objectStore(REC_STORE).delete(key);tx.oncomplete=function(){d.close();resolve()};tx.onerror=function(){d.close();reject(tx.error)}})})}
  function selectedRecordingRow(){if(!state.selectedAyah){toast('حددي آية أولاً لتسجيل تسميعها');return null}return state.selectedAyah}
  function recordingStatus(message){var el=host.querySelector('#quranRecordingStatus');if(el)el.textContent=message;}
- function startAyahRecording(){var row=selectedRecordingRow();if(!row)return;if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||typeof MediaRecorder==='undefined'){toast('تسجيل الصوت غير مدعوم في إصدار WebView هذا. حدّث مكوّن Android System WebView.');return}if(recordingMedia&&recordingMedia.state==='recording'){toast('يوجد تسجيل جارٍ بالفعل');return}navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){recordingStream=stream;recordingChunks=[];var options={};if(MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported('audio/webm;codecs=opus'))options.mimeType='audio/webm;codecs=opus';recordingMedia=new MediaRecorder(stream,options);recordingMedia.ondataavailable=function(ev){if(ev.data&&ev.data.size)recordingChunks.push(ev.data)};recordingMedia.onerror=function(){recordingStatus('حدث خطأ أثناء التسجيل');toast('تعذر إكمال التسجيل')};recordingMedia.onstop=function(){var blob=new Blob(recordingChunks,{type:recordingMedia.mimeType||'audio/webm'});recordingStream&&recordingStream.getTracks().forEach(function(t){t.stop()});recordingStream=null;if(!blob.size){recordingStatus('لم يُحفظ تسجيل فارغ');return}saveRecording(recordingKey(row),{blob:blob,type:blob.type,createdAt:Date.now(),edition:state.edition,surah:row.surah,ayah:row.ayah}).then(function(){recordingStatus('حُفظ تسجيلك محلياً لهذه الآية والرواية');toast('تم حفظ تسجيل التسميع على الجهاز')}).catch(function(){recordingStatus('تعذر حفظ التسجيل؛ تحققي من مساحة الجهاز');toast('فشل حفظ التسجيل')})};recordingMedia.start();recordingStatus('جارٍ التسجيل… أوقفيه عند الانتهاء');toast('بدأ تسجيل تسميع الآية '+row.ayah)}).catch(function(err){recordingStatus(err&&err.name==='NotAllowedError'?'لم يُسمح باستخدام الميكروفون':'تعذر الوصول إلى الميكروفون');toast('اسمحي للميكروفون من نافذة الإذن ثم أعيدي المحاولة')})}
- function stopAyahRecording(){if(recordingMedia&&recordingMedia.state==='recording'){recordingMedia.stop();return}toast('لا يوجد تسجيل جارٍ')}
+ function startAyahRecording(){
+  var row=selectedRecordingRow();if(!row)return;
+  if(recordingStarting||recordingSaving){toast('انتظري حتى يكتمل بدء التسجيل أو حفظ التسجيل السابق');return}
+  if(recordingMedia&&recordingMedia.state==='recording'){toast('يوجد تسجيل جارٍ بالفعل');return}
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||typeof MediaRecorder==='undefined'){toast('تسجيل الصوت غير مدعوم في إصدار WebView هذا. حدّث مكوّن Android System WebView.');return}
+  recordingStarting=true;
+  navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
+   recordingStarting=false;
+   var chunks=[],edition=state.edition,key=edition+':'+row.surah+':'+row.ayah,recorder,options={};
+   try{
+    if(MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported('audio/webm;codecs=opus'))options.mimeType='audio/webm;codecs=opus';
+    recorder=new MediaRecorder(stream,options);
+   }catch(err){stream.getTracks().forEach(function(t){t.stop()});recordingStatus('تعذر تهيئة مسجل الصوت');toast('تعذر تشغيل مسجل الصوت في هذا الجهاز');return}
+   recordingStream=stream;recordingMedia=recorder;
+   recorder.ondataavailable=function(ev){if(ev.data&&ev.data.size)chunks.push(ev.data)};
+   recorder.onerror=function(){recordingStatus('حدث خطأ أثناء التسجيل');toast('تعذر إكمال التسجيل')};
+   recorder.onstop=function(){
+    var blob=new Blob(chunks,{type:recorder.mimeType||'audio/webm'});
+    stream.getTracks().forEach(function(t){t.stop()});
+    if(recordingMedia===recorder)recordingMedia=null;
+    if(recordingStream===stream)recordingStream=null;
+    if(!blob.size){recordingStatus('لم يُحفظ تسجيل فارغ');return}
+    recordingSaving=true;
+    saveRecording(key,{blob:blob,type:blob.type,createdAt:Date.now(),edition:edition,surah:row.surah,ayah:row.ayah}).then(function(){
+     recordingSaving=false;recordingStatus('حُفظ تسجيلك محلياً لهذه الآية والرواية');toast('تم حفظ تسجيل التسميع على الجهاز')
+    }).catch(function(){
+     recordingSaving=false;recordingStatus('تعذر حفظ التسجيل؛ تحققي من مساحة الجهاز');toast('فشل حفظ التسجيل')
+    });
+   };
+   try{recorder.start();recordingStatus('جارٍ التسجيل… أوقفيه عند الانتهاء');toast('بدأ تسجيل تسميع الآية '+row.ayah)}
+   catch(err){stream.getTracks().forEach(function(t){t.stop()});if(recordingMedia===recorder)recordingMedia=null;if(recordingStream===stream)recordingStream=null;recordingStatus('تعذر بدء التسجيل');toast('تعذر بدء التسجيل على هذا الجهاز')}
+  }).catch(function(err){
+   recordingStarting=false;recordingStatus(err&&err.name==='NotAllowedError'?'لم يُسمح باستخدام الميكروفون':'تعذر الوصول إلى الميكروفون');toast('اسمحي للميكروفون من نافذة الإذن ثم أعيدي المحاولة')
+  });
+ }
+ function stopAyahRecording(){if(recordingStarting){toast('انتظري اكتمال طلب إذن الميكروفون');return}if(recordingMedia&&recordingMedia.state==='recording'){recordingMedia.stop();return}if(recordingSaving){toast('جارٍ حفظ التسجيل السابق');return}toast('لا يوجد تسجيل جارٍ')}
  function playAyahRecording(){var row=selectedRecordingRow();if(!row)return;readRecording(recordingKey(row)).then(function(item){if(!item){toast('لا يوجد تسجيل محفوظ لهذه الآية');return}var audio=host.querySelector('#quranOwnRecordingAudio');if(!audio)return;if(audio.dataset.objectUrl)URL.revokeObjectURL(audio.dataset.objectUrl);var url=URL.createObjectURL(item.blob);audio.dataset.objectUrl=url;audio.src=url;audio.play().then(function(){recordingStatus('تشغيل تسجيلك الشخصي')}).catch(function(){toast('تعذر تشغيل التسجيل المحفوظ')})}).catch(function(){toast('تعذر قراءة التسجيل من التخزين المحلي')})}
  function deleteAyahRecording(){var row=selectedRecordingRow();if(!row)return;removeRecording(recordingKey(row)).then(function(){var audio=host.querySelector('#quranOwnRecordingAudio');if(audio){audio.pause();if(audio.dataset.objectUrl)URL.revokeObjectURL(audio.dataset.objectUrl);audio.removeAttribute('src')}recordingStatus('حُذف التسجيل المحلي لهذه الآية');toast('تم حذف التسجيل')}).catch(function(){toast('تعذر حذف التسجيل')})}
  function toggleMemorize(){var page=host.querySelector('#quranPage'),hidden=page.classList.toggle('quran-memorize-hidden');host.querySelector('#quranMemorizeToggle').textContent=hidden?'إظهار الآيات':'وضع الحفظ: إخفاء الآيات';toast(hidden?'وضع الحفظ مفعّل: حاولي استظهار الآيات':'تم إظهار نص الآيات')}

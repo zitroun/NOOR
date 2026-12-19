@@ -247,6 +247,8 @@ class MainActivity : Activity() {
     }
 
     override fun onDestroy() {
+        try { pendingWebPermission?.deny() } catch (_: Exception) { }
+        pendingWebPermission = null
         try { recognizer?.destroy() } catch (_: Exception) { }
         recognizer = null
         try { voiceTaskRecognizer?.destroy() } catch (_: Exception) { }

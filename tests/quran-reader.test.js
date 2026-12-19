@@ -4,6 +4,8 @@ const html=fs.readFileSync('app/src/main/assets/index.html','utf8');
 const css=fs.readFileSync('app/src/main/assets/app.css','utf8');
 const extra=fs.readFileSync('app/src/main/assets/js/quran-tajweed-extra.js','utf8');
 const warsh=fs.readFileSync('app/src/main/assets/js/warsh-tajweed-data.js','utf8');
+const nativeActivity=fs.readFileSync('app/src/main/java/dz/alislah/app/MainActivity.kt','utf8');
+const androidManifest=fs.readFileSync('app/src/main/AndroidManifest.xml','utf8');
 
 for(const feature of [
  'await openEdition(e)','quran-settings','quranPage','quranEditionLabel',
@@ -93,6 +95,10 @@ if(!reader.includes("if(state.edition==='warsh'){toast('لا نشغّل تلاو
 for(const feature of ['noor-quran-recordings-v1','function recordingDb()','function recordingKey(row){return state.edition+\':\'+row.surah+\':\'+row.ayah}','function startAyahRecording()','function stopAyahRecording()','function playAyahRecording()','function deleteAyahRecording()','id="quranRecordStart"','id="quranRecordStop"','id="quranRecordPlay"','id="quranRecordDelete"','id="quranOwnRecordingAudio"','getUserMedia({audio:true})','new MediaRecorder(stream','new Blob(recordingChunks'])if(!reader.includes(feature))throw new Error('Missing local recitation recording contract: '+feature);
 if(!reader.includes('لا تقيس صحة التجويد أو تطابق النطق آلياً'))throw new Error('Recording UI must not claim automated Tajweed assessment');
 if(!css.includes('.quran-recording-panel'))throw new Error('Recording panel styles are missing');
+for(const token of ['recordingStarting=false','recordingSaving=true','recordingSaving=false','var chunks=[],edition=state.edition,key=edition+','recorder.mimeType||\'audio/webm\'','if(recordingMedia===recorder)recordingMedia=null','stream.getTracks().forEach(function(t){t.stop()})'])if(!reader.includes(token))throw new Error('Recording race-safety contract missing: '+token);
+if(!androidManifest.includes('android.permission.RECORD_AUDIO'))throw new Error('Android manifest must request the microphone permission for Quran recitation');
+for(const token of ['override fun onPermissionRequest(request: PermissionRequest)','PermissionRequest.RESOURCE_AUDIO_CAPTURE','pendingWebPermission = request','requestPermissions(arrayOf(Manifest.permission.RECORD_AUDIO), AUDIO_PERMISSION_REQUEST)','request.grant(arrayOf(PermissionRequest.RESOURCE_AUDIO_CAPTURE))','request.deny()'])if(!nativeActivity.includes(token))throw new Error('Android WebView microphone permission bridge missing: '+token);
+
 // Dar al-Ma'arifah is exposed as a clearly reference-only Warsh key, never as fabricated letter coloring.
 for(const token of ["['qte','given','dar'].indexOf(savedPalette)>=0","<option value=\"dar\">دار المعرفة — مفتاح الألوان المرجعي</option>","state.tajweedPalette==='dar'","مفتاح مرجعي فقط؛ لن تُلوّن آية","dar-madd-lazim","dar-ghunnah","dar-idgham","dar-qalqalah","if(v==='dar'&&state.edition!=='warsh')","tajweedToggle.disabled=darReference"])if(!reader.includes(token))throw new Error('Missing Dar al-Ma\'arifah reference-key contract: '+token);
 if(!reader.includes("مفتاح الألوان المطبوع في مرجع دار المعرفة"))throw new Error('Dar key provenance must be explicit');
