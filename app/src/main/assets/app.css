@@ -1031,3 +1031,14 @@ body.quran-immersive #quranReader .quran-shell{height:100%!important;min-height:
 #quranReader .quran-recording-panel{display:grid;gap:9px;margin-top:14px;padding:12px;border:1px solid var(--border,#ddd);border-radius:13px;background:var(--surface,#fff)}
 #quranReader .quran-recording-panel audio{width:100%;min-height:38px}
 #quranReader #quranRecordingStatus{line-height:1.7}
+
+/* Dar Al-Ma'arifah printed Warsh footer key: reference swatches only, not verse-span rules. */
+#quranReader .quran-tajweed-legend .dar-madd-lazim{background:#b51f4b!important}
+#quranReader .quran-tajweed-legend .dar-madd-jaiz{background:#d97706!important}
+#quranReader .quran-tajweed-legend .dar-madd-wajib{background:#e65c9c!important}
+#quranReader .quran-tajweed-legend .dar-madd-two{background:#b38a21!important}
+#quranReader .quran-tajweed-legend .dar-ghunnah{background:#269c56!important}
+#quranReader .quran-tajweed-legend .dar-idgham{background:#909090!important}
+#quranReader .quran-tajweed-legend .dar-tafkhim{background:#174b91!important}
+#quranReader .quran-tajweed-legend .dar-qalqalah{background:#45a6d8!important}
+#quranReader .quran-tajweed-toggle input:disabled{opacity:.55}
