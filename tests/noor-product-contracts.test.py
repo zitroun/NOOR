@@ -7,6 +7,7 @@ bubble=(ROOT/'app/src/main/java/dz/alislah/app/FloatingBubbleService.kt').read_t
 main=(ROOT/'app/src/main/java/dz/alislah/app/MainActivity.kt').read_text(encoding='utf-8')
 manifest=(ROOT/'app/src/main/AndroidManifest.xml').read_text(encoding='utf-8')
 gradle=(ROOT/'app/build.gradle').read_text(encoding='utf-8')
+workflow=(ROOT/'.github/workflows/build-noor.yml').read_text(encoding='utf-8')
 router=(ROOT/'app/src/main/java/dz/alislah/app/OfflineCommandRouter.kt').read_text(encoding='utf-8')
 reminders=(ROOT/'app/src/main/java/dz/alislah/app/ReminderStore.kt').read_text(encoding='utf-8')
 adhkar=(ROOT/'app/src/main/assets/js/adhkar.js').read_text(encoding='utf-8')
@@ -51,6 +52,7 @@ checks={
  'assistant endpoint is validated before storage':'AssistantRules.sanitizeEndpoint(url)' in main and 'AssistantRules.isAllowedEndpoint(clean)' in main,
  'Android cleartext traffic disabled':'android:usesCleartextTraffic="false"' in manifest,
  'version bumped independently for in-place updates':"versionCode 25" in gradle and "versionName '1.3.3'" in gradle,
+ 'release artifact names match the current version':'NOOR-1.3.3-debug-validation' in workflow and 'NOOR-1.3.3-stable-signed-release' in workflow,
  'nine side icon themes with three new vector icon packs':'bubbleSideIconStyle' in main and 'setBubbleSideIconStyle' in main and 'coerceIn(0, 8)' in main and all(x in html for x in ['الطابع الإسلامي','الطبيعة الهادئة','الوضع الليلي','الخطوط الملكية','الأيقونات العصرية','الزجاج الملوّن']) and 'NoorSideIconDrawable' in bubble and all(x in bubble for x in ['"prayer"','"adhkar"','"quran"','"calendar"','"qibla"','"assistant"','"events"','"settings"']) and 'activeSideIconStyle' in bubble,
  'stable NOOR release signing reads only environment secrets':all(x in gradle for x in ["NOOR_KEYSTORE_PATH","NOOR_KEYSTORE_PASSWORD","NOOR_KEY_ALIAS","NOOR_KEY_PASSWORD","signingConfigs.noorRelease"]),
  'independent Android package':"applicationId 'dz.noor.islamic'" in gradle,
