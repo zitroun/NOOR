@@ -789,7 +789,7 @@ body.quran-immersive #quranReader .quran-shell{height:100%!important;min-height:
 #quranReader.quran-palette-dar .quran-page-text .quran-tajweed.quran-tajweed-raa_muraqqaqah{color:#111!important;-webkit-text-fill-color:#111!important}
 
 
-/* FIX: the 'given' palette must use the exact light/dark colors defined in the uploaded noor-quran-upgrade.zip. */
+/* FIX: the 'given' palette uses the exact light/dark colors supplied in noor-app-upgrade.zip. */
 #quranReader.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-maddNatural{color:#e0a800!important;-webkit-text-fill-color:#e0a800!important}
 #quranReader.quran-dark.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-maddNatural,
 #quranReader.quran-theme-night.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-maddNatural{color:#ffd23f!important;-webkit-text-fill-color:#ffd23f!important}
