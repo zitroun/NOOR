@@ -26,7 +26,7 @@ if(!reader.includes("return window.NOOR_TAJWEED_EXTRA.legendHtml('warsh')"))thro
 if(!reader.includes('warshTajweed.legend.map'))throw new Error('QTE must show its own eight-rule key');
 if(!reader.includes("['qte','given','dar'].indexOf(savedPalette)>=0"))throw new Error('Palette persistence must accept the three distinct Warsh display modes');
 if(!reader.includes("if(['qte','given','dar'].indexOf(v)<0)return;"))throw new Error('UI must expose QTE, supplied and Dar reference modes');
-if(!reader.includes('value="dar"')||!reader.includes('darAlMaarifahKeyHtml')===false)throw new Error('Dar reference mode must be explicitly selectable');
+if(!reader.includes('value="dar"')||reader.includes('darAlMaarifahKeyHtml()'))throw new Error('Dar reference mode must be explicitly selectable without invented letter mappings');
 if(!reader.includes("state.tajweedPalette==='dar'?'دار المعرفة — مفتاح مرجعي'"))throw new Error('Legend heading must identify the Dar reference key');
 if(!reader.includes("state.tajweedPalette==='dar'?'مفتاح مرجعي — دون تلوين موضعي'"))throw new Error('Dar reference mode must not claim verse coloring');
 
