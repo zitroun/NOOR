@@ -107,6 +107,8 @@ if(!reader.includes("مفتاح الألوان المطبوع في مرجع دا
 // Teacher/learner assignments are local, schema-validated, and exchanged manually.
 for(const token of ['noor_quran_classroom_v1',"schema:'noor.quran.classroom.v1'",'function classroomCreateAssignment()','function classroomImport()','function classroomExport()','function classroomUpdate(id,action)','data-quran-classroom-action="complete"','data-quran-classroom-action="review"','id="quranClassroomMode"','id="quranClassroomCreate"','id="quranClassroomImport"','id="quranClassroomExport"','تم استيراد التكليفات وتحديث التقدم'])if(!reader.includes(token))throw new Error('Teacher/learner Quran assignment contract missing: '+token);
 if(!css.includes('.quran-classroom-panel')||!css.includes('.quran-classroom-item'))throw new Error('Teacher/learner assignment styling is missing');
+for(const token of ['Object.create(null)','raw.length>200000','payload.assignments.length>500','Number(a.ayah)<=286'])if(!reader.includes(token))throw new Error('Classroom import safety limit missing: '+token);
+
 console.log('Quran reader feature contracts passed');
 console.log('QTE and supplied palette source-separation regression tests passed');
 console.log('All 33 supplied color definitions and independent light/dark palette tokens passed');
