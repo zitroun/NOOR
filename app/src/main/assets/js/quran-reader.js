@@ -85,9 +85,7 @@
    var html=renderWarshWord(part,rules[String(wordIndex)]||[]);wordIndex++;return html;
   }).join('');
  }
- // The uploaded 'given' palette is applied inline to Warsh's eight annotated rule classes,
- // so late-injected legacy CSS cannot override the user's selected colors.
- var givenWarshColors={khilaf_harf:'#8e3fc7',idgham:'#7d8494',taqlil:'#8a3f26',madd_badal:'#3a0f5c',raa_muraqqaqah:'#000000',lam_mughallazah:'#3b4fc9',madd_leen:'#f28c1c',silah_meem:'#bf3fc4'};
+ // The uploaded palette is resolved from the full 33-rule palette table in quran-tajweed-extra.js.
  var tajweedRuleNames={lamShamsiyah:'لام شمسية',droppedLetter:'حرف غير منطوق',hamzatWaslSilent:'همزة وصل',idghamBilaGhunnah:'إدغام بلا غنة',idghamGhunnah:'إدغام بغنة',generalGhunnah:'غنة',ikhfaaLight:'إخفاء مرقق',ikhfaaHeavy:'إخفاء مفخم',iqlaab:'إقلاب',qalqalah:'قلقلة',tafkhim:'تفخيم',maddNatural:'مد طبيعي',maddNaturalMiniature:'مد طبيعي صغير',maddSukoon:'مد عارض للسكون',maddSeparated:'مد منفصل',maddConnected:'مد متصل',maddNecessary:'مد لازم'};
  function tajweedLegendHtml(){
   var html=state.edition==='hafs'?Object.keys(tajweedRuleNames).map(function(rule){return '<span class="quran-tajweed-legend-item"><i class="quran-tajweed-swatch quran-tajweed-'+rule+'"></i>'+tajweedRuleNames[rule]+'</span>'}).join(''):'';
@@ -133,7 +131,7 @@
   }
   if(state.edition==='warsh'&&window.NOOR_TAJWEED_EXTRA)window.NOOR_TAJWEED_EXTRA.apply(text,marks,warshClusters);
   var out='',run='',runRule=null,offset=0;
-  function flush(){if(!run)return;var label=tajweedRuleNames[runRule]||((warshLegendByCode[Object.keys(warshLegendByCode).find(function(k){return warshLegendByCode[k].rule===runRule})]||{}).arabic)||runRule;var givenColor=state.edition==='warsh'&&state.tajweedPalette==='given'?givenWarshColors[runRule]:null;var inlineColor=givenColor?' style="color:'+givenColor+';-webkit-text-fill-color:'+givenColor+'"':'';out+=runRule?'<span class="quran-tajweed quran-tajweed-'+esc(runRule)+'"'+inlineColor+' title="'+esc(label)+'">'+esc(run)+'</span>':esc(run);run=''}
+  function flush(){if(!run)return;var label=tajweedRuleNames[runRule]||((warshLegendByCode[Object.keys(warshLegendByCode).find(function(k){return warshLegendByCode[k].rule===runRule})]||{}).arabic)||runRule;var givenColor=state.tajweedPalette==='given'&&window.NOOR_TAJWEED_EXTRA?window.NOOR_TAJWEED_EXTRA.colorVar(runRule):null;var inlineColor=givenColor?' style="color:'+givenColor+'!important;-webkit-text-fill-color:'+givenColor+'!important"':'';out+=runRule?'<span class="quran-tajweed quran-tajweed-'+esc(runRule)+'"'+inlineColor+' title="'+esc(label)+'">'+esc(run)+'</span>':esc(run);run=''}
   Array.from(text).forEach(function(ch){var rule=marks[offset]||null;if(run&&rule!==runRule)flush();if(!run)runRule=rule;run+=ch;offset+=ch.length});flush();return out;
  }
  function loadFont(edition,buffer){try{var def=editions[edition];if(!buffer||!window.FontFace)return Promise.resolve(false);var face=new FontFace(def.fontName,buffer);return face.load().then(function(f){document.fonts.add(f);state.fontReady=true;return true}).catch(function(){return false})}catch(_){return Promise.resolve(false)}}
