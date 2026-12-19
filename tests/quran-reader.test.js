@@ -79,6 +79,10 @@ for(const feature of ['noor_quran_review_v1','function reviewList(edition)','fun
 if(!reader.includes("all[state.edition]=list"))throw new Error('Review records must be stored separately for Hafs and Warsh');
 if(!reader.includes("entry.nextReview=localDay(interval)"))throw new Error('Review grades must schedule the next review date');
 if(!reader.includes("tabs.innerHTML=tabsHtml([['b','العلامات'],['k','الختمة'],['r','المراجعة']]"))throw new Error('Review queue must be accessible from the marks sheet');
+if(!reader.includes("function localDay(offset)"))throw new Error('Review scheduler must use local calendar dates');
+if(!reader.includes("interval=reps===0?1:reps===1?3:Math.max(1,Math.round(interval*ease))"))throw new Error('Successful recall must use increasing spaced intervals');
+if(!reader.includes("all[state.edition]=list;try{localStorage.setItem('noor_quran_review_v1'"))throw new Error('Review progress must persist independently for each edition');
+if(!css.includes('.qs-review-grades')||!css.includes('.qs-review-item'))throw new Error('Review queue controls need responsive styling');
 console.log('Quran reader feature contracts passed');
 console.log('QTE and supplied palette source-separation regression tests passed');
 console.log('All 33 supplied color definitions and independent light/dark palette tokens passed');
