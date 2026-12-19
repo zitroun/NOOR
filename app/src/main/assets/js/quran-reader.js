@@ -87,7 +87,7 @@
  }
  // The uploaded 'given' palette is applied inline to Warsh's eight annotated rule classes,
  // so late-injected legacy CSS cannot override the user's selected colors.
- var givenWarshColors={khilaf_harf:'#4778dc',idgham:'#25a66a',taqlil:'#9b55cf',madd_badal:'#e45b54',raa_muraqqaqah:'#168f9e',lam_mughallazah:'#b87916',madd_leen:'#b27b32',silah_meem:'#d34a98'};
+ var givenWarshColors={khilaf_harf:'#8e3fc7',idgham:'#7d8494',taqlil:'#8a3f26',madd_badal:'#3a0f5c',raa_muraqqaqah:'#000000',lam_mughallazah:'#3b4fc9',madd_leen:'#f28c1c',silah_meem:'#bf3fc4'};
  var tajweedRuleNames={lamShamsiyah:'لام شمسية',droppedLetter:'حرف غير منطوق',hamzatWaslSilent:'همزة وصل',idghamBilaGhunnah:'إدغام بلا غنة',idghamGhunnah:'إدغام بغنة',generalGhunnah:'غنة',ikhfaaLight:'إخفاء مرقق',ikhfaaHeavy:'إخفاء مفخم',iqlaab:'إقلاب',qalqalah:'قلقلة',tafkhim:'تفخيم',maddNatural:'مد طبيعي',maddNaturalMiniature:'مد طبيعي صغير',maddSukoon:'مد عارض للسكون',maddSeparated:'مد منفصل',maddConnected:'مد متصل',maddNecessary:'مد لازم'};
  function tajweedLegendHtml(){
   var html=state.edition==='hafs'?Object.keys(tajweedRuleNames).map(function(rule){return '<span class="quran-tajweed-legend-item"><i class="quran-tajweed-swatch quran-tajweed-'+rule+'"></i>'+tajweedRuleNames[rule]+'</span>'}).join(''):'';
