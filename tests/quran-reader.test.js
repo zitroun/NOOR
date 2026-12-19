@@ -48,6 +48,16 @@ if(!reader.includes("host.classList.add('quran-palette-'+state.tajweedPalette)")
 if(!reader.includes('noor_quran_tajweed_color_recovery_v1')||!reader.includes("localStorage.setItem('noor_quran_warsh_qte_v1','1')"))throw new Error('Existing installs must recover enabled Tajweed display');
 if(!html.includes('src="js/warsh-tajweed-data.js"')||!html.includes('src="js/quran-tajweed-extra.js"'))throw new Error('Both independent annotation sources must be loaded');
 
+
+// Edition-specific page totals: navigation, resume, and khatma must follow the
+// actual downloaded text rather than assuming every edition is exactly 604 pages.
+if(!reader.includes('function totalPages(){return Math.max(1,Number(state.maxPage)||604)}'))throw new Error('Reader must expose a safe page-count helper');
+if(!reader.includes('state.maxPage=Math.max.apply(null,state.rows.map(function(x){return Number(x.page)||1}))'))throw new Error('Reader must derive page count from downloaded edition rows');
+if(reader.includes('if(state.page<604)')||reader.includes('if(dx<0&&state.page<604)')||reader.includes('state.page>=604'))throw new Error('Reader navigation still hard-codes a 604-page limit');
+if(!reader.includes('Math.ceil(totalPages()/n)'))throw new Error('Khatma daily page target must follow edition page count');
+if(!reader.includes('state.page/totalPages()*100'))throw new Error('Reader must expose current page progress');
+if(!css.includes('--quran-page-progress')||!css.includes('.quran-page-chip:after'))throw new Error('Immersive reader progress indicator is missing');
+
 console.log('Quran reader feature contracts passed');
 console.log('QTE and supplied palette source-separation regression tests passed');
 console.log('All 33 supplied color definitions and independent light/dark palette tokens passed');
