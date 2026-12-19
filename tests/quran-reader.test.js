@@ -72,7 +72,7 @@ for(const [rule,light,dark] of [
  ['taqlil','#8a3f26','#d99a7a']
 ]){
  const variable="--k-"+rule;
- if(!extra.includes("L+='"+variable+":'+c[4]+';'")||!extra.includes("D+='"+variable+":'+c[5]+';'"))throw new Error('Missing light/dark palette variable generation for '+rule);
+ if(!extra.includes("L+='--k-'+c[0]+':'+c[4]+';'")||!extra.includes("D+='--k-'+c[0]+':'+c[5]+';"))throw new Error('Missing light/dark palette variable generation for '+rule);
  if(!css.includes("#quranReader.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-"+rule+"{color:"+light+"!important"))throw new Error('Missing exact uploaded light color for '+rule);
  if(!css.includes("#quranReader.quran-dark.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-"+rule))throw new Error('Missing uploaded dark color selector for '+rule);
 }
