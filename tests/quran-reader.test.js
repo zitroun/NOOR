@@ -94,7 +94,7 @@ for(const feature of ['noor-quran-recordings-v1','function recordingDb()','funct
 if(!reader.includes('لا تقيس صحة التجويد أو تطابق النطق آلياً'))throw new Error('Recording UI must not claim automated Tajweed assessment');
 if(!css.includes('.quran-recording-panel'))throw new Error('Recording panel styles are missing');
 // Dar al-Ma'arifah is exposed as a clearly reference-only Warsh key, never as fabricated letter coloring.
-for(const token of ["savedPalette==='dar'","<option value=\"dar\">دار المعرفة — مفتاح الألوان المرجعي</option>","state.tajweedPalette==='dar'","مفتاح مرجعي فقط؛ لن تُلوّن آية","dar-madd-lazim","dar-ghunnah","dar-idgham","dar-qalqalah","if(v==='dar'&&state.edition!=='warsh')","tajweedToggle.disabled=darReference"])if(!reader.includes(token))throw new Error('Missing Dar al-Ma\'arifah reference-key contract: '+token);
+for(const token of ["['qte','given','dar'].indexOf(savedPalette)>=0","<option value=\"dar\">دار المعرفة — مفتاح الألوان المرجعي</option>","state.tajweedPalette==='dar'","مفتاح مرجعي فقط؛ لن تُلوّن آية","dar-madd-lazim","dar-ghunnah","dar-idgham","dar-qalqalah","if(v==='dar'&&state.edition!=='warsh')","tajweedToggle.disabled=darReference"])if(!reader.includes(token))throw new Error('Missing Dar al-Ma\'arifah reference-key contract: '+token);
 if(!reader.includes("مفتاح الألوان المطبوع في مرجع دار المعرفة"))throw new Error('Dar key provenance must be explicit');
 console.log('Quran reader feature contracts passed');
 console.log('QTE and supplied palette source-separation regression tests passed');
