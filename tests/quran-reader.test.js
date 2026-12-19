@@ -89,6 +89,10 @@ if(!reader.includes("audioQueue=state.rows.filter(function(row){return row.surah
 if(!reader.includes("audioMode='idle';audioQueue=[];audioQueueIndex=0;if(audio){audio.pause();audio.currentTime=0}toast('تم إيقاف التلاوة')"))throw new Error('Stopping audio must cancel the queue and reset its index');
 if(!reader.includes("if(state.edition==='warsh'){toast('لا نشغّل تلاوة غير متحقق من مطابقتها لرواية ورش.')"))throw new Error('Surah playback must not imply unverified Warsh recitation compatibility');
 
+// Personal recitation recording: MediaRecorder + local IndexedDB, isolated per riwayah.
+for(const feature of ['noor-quran-recordings-v1','function recordingDb()','function recordingKey(row){return state.edition+\':\'+row.surah+\':\'+row.ayah}','function startAyahRecording()','function stopAyahRecording()','function playAyahRecording()','function deleteAyahRecording()','id="quranRecordStart"','id="quranRecordStop"','id="quranRecordPlay"','id="quranRecordDelete"','id="quranOwnRecordingAudio"','getUserMedia({audio:true})','new MediaRecorder(stream','new Blob(recordingChunks'])if(!reader.includes(feature))throw new Error('Missing local recitation recording contract: '+feature);
+if(!reader.includes('لا تقيس صحة التجويد أو تطابق النطق آلياً'))throw new Error('Recording UI must not claim automated Tajweed assessment');
+if(!css.includes('.quran-recording-panel'))throw new Error('Recording panel styles are missing');
 console.log('Quran reader feature contracts passed');
 console.log('QTE and supplied palette source-separation regression tests passed');
 console.log('All 33 supplied color definitions and independent light/dark palette tokens passed');
