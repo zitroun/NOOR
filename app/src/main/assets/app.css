@@ -1033,7 +1033,7 @@ body.quran-immersive #quranReader .quran-shell{height:100%!important;min-height:
 #quranReader #quranRecordingStatus{line-height:1.7}
 
 /* Dar al-Ma'arifah key colors copied from the supplied Warsh Mushaf guide; reference-only. */
-#quranReader .quran-tajweed-legend .dar-swatch{width:34px;min-width:34px;border-radius:5px}
+#quranReader .quran-tajweed-legend .dar-swatch{width:12px;min-width:12px;border-radius:50%}
 #quranReader .quran-tajweed-toggle input:disabled{opacity:.55}
 
 /* Offline teacher/learner Quran assignments */

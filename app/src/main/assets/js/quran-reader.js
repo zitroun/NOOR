@@ -98,13 +98,15 @@
    }
    if(state.tajweedPalette==='given'&&window.NOOR_TAJWEED_EXTRA)return window.NOOR_TAJWEED_EXTRA.legendHtml('warsh');
    if(state.tajweedPalette==='dar')return [
-    ['المدود — الأحمر بتدرجاته',['#e0a800','#f0455f','#e5198a','#8e0f4d']],
-    ['الغنّة — الأخضر',['#0b9f55','#55b82a','#12a69a','#0b6b3f']],
-    ['التفخيم والقلقلة — الأزرق',['#0b6aa2','#19b0f0']],
-    ['الأسود — الترقيق والإظهار والعوض والبدل',['#000000','#0d2a73','#5a2a0a','#3a0f5c']],
-    ['ما لا يُلفظ — الرمادي',['#a3a8b3','#c4c8d0','#7d8494']],
-    ['مواضع خاصة بورش',['#8e3fc7','#8a3f26','#3b4fc9']]
-   ].map(function(item){return '<span class="quran-tajweed-legend-item"><i class="quran-tajweed-swatch dar-swatch" style="background:linear-gradient(90deg,'+item[1].join(',')+')"></i>'+item[0]+'</span>'}).join('');
+    ['مد 6 حركات لازماً','#8e0f4d'],
+    ['مد مشبع 4 أو 5 حركات','#e5198a'],
+    ['مد 2 أو 4 أو 6 جوازاً','#f28c1c'],
+    ['مد حركتان','#e0a800'],
+    ['تفخيم','#0b6aa2'],
+    ['قلقلة','#19b0f0'],
+    ['إخفاء، ومواقع الغنة (حركتان)','#0b9f55'],
+    ['إدغام، وما لا يلفظ','#7d8494']
+   ].map(function(item){return '<span class="quran-tajweed-legend-item"><i class="quran-tajweed-swatch dar-swatch" style="background:'+item[1]+'"></i>'+item[0]+'</span>'}).join('');
    return '';
   }
   return Object.keys(tajweedRuleNames).map(function(rule){return '<span class="quran-tajweed-legend-item"><i class="quran-tajweed-swatch quran-tajweed-'+rule+'"></i>'+tajweedRuleNames[rule]+'</span>'}).join('');
