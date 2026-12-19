@@ -1018,3 +1018,11 @@ body.quran-immersive #quranReader .quran-shell{height:100%!important;min-height:
 @media(prefers-reduced-motion:reduce){
   #quranReader .quran-page-chip:after,#quranReader .quran-verse{transition:none}
 }
+
+
+/* Quran spaced-repetition review queue */
+#quranReader .qs-review-item{display:grid;gap:8px;padding:10px 0;border-bottom:1px solid var(--border,#ddd)}
+#quranReader .qs-review-grades{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+#quranReader .qs-review-grades button{min-height:36px;border:1px solid var(--border,#ccc);border-radius:9px;background:var(--surface,#fff);color:inherit;font:inherit;font-size:12px;padding:6px 3px}
+#quranReader .qs-review-grades button:focus-visible{outline:2px solid var(--primary,#176b5b);outline-offset:2px}
+@media(max-width:360px){#quranReader .qs-review-grades{grid-template-columns:repeat(2,minmax(0,1fr))}}
