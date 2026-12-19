@@ -98,15 +98,13 @@
    }
    if(state.tajweedPalette==='given'&&window.NOOR_TAJWEED_EXTRA)return window.NOOR_TAJWEED_EXTRA.legendHtml('warsh');
    if(state.tajweedPalette==='dar')return [
-    ['dar-madd-lazim','مد لازم — 6 حركات','#b51f4b'],
-    ['dar-madd-jaiz','مد جائز — 2 أو 4 أو 6','#d97706'],
-    ['dar-madd-wajib','مد واجب — 4 أو 5','#e65c9c'],
-    ['dar-madd-two','مد — حركتان','#b38a21'],
-    ['dar-ghunnah','إخفاء ومواقع الغنة — حركتان','#269c56'],
-    ['dar-idgham','إدغام وما لا يلفظ','#909090'],
-    ['dar-tafkhim','تفخيم','#174b91'],
-    ['dar-qalqalah','قلقلة','#45a6d8']
-   ].map(function(item){return '<span class="quran-tajweed-legend-item"><i class="quran-tajweed-swatch '+item[0]+'" style="background:'+item[2]+'"></i>'+item[1]+'</span>'}).join('');
+    ['المدود — الأحمر بتدرجاته',['#e0a800','#f0455f','#e5198a','#8e0f4d']],
+    ['الغنّة — الأخضر',['#0b9f55','#55b82a','#12a69a','#0b6b3f']],
+    ['التفخيم والقلقلة — الأزرق',['#0b6aa2','#19b0f0']],
+    ['الأسود — الترقيق والإظهار والعوض والبدل',['#000000','#0d2a73','#5a2a0a','#3a0f5c']],
+    ['ما لا يُلفظ — الرمادي',['#a3a8b3','#c4c8d0','#7d8494']],
+    ['مواضع خاصة بورش',['#8e3fc7','#8a3f26','#3b4fc9']]
+   ].map(function(item){return '<span class="quran-tajweed-legend-item"><i class="quran-tajweed-swatch dar-swatch" style="background:linear-gradient(90deg,'+item[1].join(',')+')"></i>'+item[0]+'</span>'}).join('');
    return '';
   }
   return Object.keys(tajweedRuleNames).map(function(rule){return '<span class="quran-tajweed-legend-item"><i class="quran-tajweed-swatch quran-tajweed-'+rule+'"></i>'+tajweedRuleNames[rule]+'</span>'}).join('');

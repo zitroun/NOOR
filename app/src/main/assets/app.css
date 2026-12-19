@@ -1032,15 +1032,8 @@ body.quran-immersive #quranReader .quran-shell{height:100%!important;min-height:
 #quranReader .quran-recording-panel audio{width:100%;min-height:38px}
 #quranReader #quranRecordingStatus{line-height:1.7}
 
-/* Dar Al-Ma'arifah printed Warsh footer key: reference swatches only, not verse-span rules. */
-#quranReader .quran-tajweed-legend .dar-madd-lazim{background:#b51f4b!important}
-#quranReader .quran-tajweed-legend .dar-madd-jaiz{background:#d97706!important}
-#quranReader .quran-tajweed-legend .dar-madd-wajib{background:#e65c9c!important}
-#quranReader .quran-tajweed-legend .dar-madd-two{background:#b38a21!important}
-#quranReader .quran-tajweed-legend .dar-ghunnah{background:#269c56!important}
-#quranReader .quran-tajweed-legend .dar-idgham{background:#909090!important}
-#quranReader .quran-tajweed-legend .dar-tafkhim{background:#174b91!important}
-#quranReader .quran-tajweed-legend .dar-qalqalah{background:#45a6d8!important}
+/* Dar al-Ma'arifah key colors copied from the supplied Warsh Mushaf guide; reference-only. */
+#quranReader .quran-tajweed-legend .dar-swatch{width:34px;min-width:34px;border-radius:5px}
 #quranReader .quran-tajweed-toggle input:disabled{opacity:.55}
 
 /* Offline teacher/learner Quran assignments */
