@@ -58,6 +58,13 @@ if(!reader.includes('Math.ceil(totalPages()/n)'))throw new Error('Khatma daily p
 if(!reader.includes('state.page/totalPages()*100'))throw new Error('Reader must expose current page progress');
 if(!css.includes('--quran-page-progress')||!css.includes('.quran-page-chip:after'))throw new Error('Immersive reader progress indicator is missing');
 
+
+// Khatma progress is edition-specific; migrate a legacy single-edition record
+// once, then keep Hafs and Warsh reading plans separate.
+if(!reader.includes("function khatmaStorageKey(){return KEY_KHATMA+'_'+state.edition}"))throw new Error('Khatma storage must be isolated by selected riwayah');
+if(!reader.includes("localStorage.setItem(key,JSON.stringify(legacy));localStorage.removeItem(KEY_KHATMA)"))throw new Error('Legacy khatma progress must migrate without being duplicated between editions');
+if(!reader.includes("localStorage.removeItem(khatmaStorageKey())"))throw new Error('Reset must clear only the selected edition khatma');
+
 console.log('Quran reader feature contracts passed');
 console.log('QTE and supplied palette source-separation regression tests passed');
 console.log('All 33 supplied color definitions and independent light/dark palette tokens passed');
