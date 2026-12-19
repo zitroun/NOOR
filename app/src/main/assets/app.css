@@ -937,3 +937,39 @@ body.quran-immersive #quranReader .quran-shell{height:100%!important;min-height:
 .cg-info{display:grid;gap:3px;min-height:56px;padding:10px 12px;border-radius:14px;background:var(--gold-soft);color:var(--ink);font-size:.86rem}
 .cg-info span{color:var(--muted);font-size:.8rem}
 .cg-today{display:block;margin:10px auto 0;padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:var(--soft);color:var(--brand);font-weight:700}
+
+
+/* Uploaded palette: render every one of the 33 supplied rule colors from the same light/dark variables used by the legend. */
+#quranReader.quran-palette-given .quran-tajweed-swatch.quran-tajweed-maddNatural{background:var(--k-maddNatural)!important}
+#quranReader.quran-palette-given .quran-tajweed-swatch.quran-tajweed-maddNaturalMiniature{background:var(--k-maddNaturalMiniature)!important}
+#quranReader.quran-palette-given .quran-tajweed-swatch.quran-tajweed-maddSukoon{background:var(--k-maddSukoon)!important}
+#quranReader.quran-palette-given .quran-tajweed-swatch.quran-tajweed-madd_leen{background:var(--k-madd_leen)!important}
+#quranReader.quran-palette-given .quran-tajweed-swatch.quran-tajweed-maddSeparated{background:var(--k-maddSeparated)!important}
+#quranReader.quran-palette-given .quran-tajweed-swatch.quran-tajweed-maddConnected{background:var(--k-maddConnected)!important}
+#quranReader.quran-palette-given .quran-tajweed-swatch.quran-tajweed-silah_meem{background:var(--k-silah_meem)!important}
+#quranReader.quran-palette-given .quran-tajweed-swatch.quran-tajweed-maddNecessary{background:var(--k-maddNecessary)!important}
+#quranReader.quran-palette-given .quran-tajweed-swatch.quran-tajweed-idghamGhunnah{background:var(--k-idghamGhunnah)!important}
+#quranReader.quran-palette-given .quran-tajweed-swatch.quran-tajweed-generalGhunnah{background:var(--k-generalGhunnah)!important}
+#quranReader.quran-palette-given .quran-tajweed-swatch.quran-tajweed-ikhfaaLight{background:var(--k-ikhfaaLight)!important}
+#quranReader.quran-palette-given .quran-tajweed-swatch.quran-tajweed-ikhfaaHeavy{background:var(--k-ikhfaaHeavy)!important}
+#quranReader.quran-palette-given .quran-tajweed-swatch.quran-tajweed-iqlaab{background:var(--k-iqlaab)!important}
+#quranReader.quran-palette-given .quran-tajweed-swatch.quran-tajweed-tafkhim{background:var(--k-tafkhim)!important}
+#quranReader.quran-palette-given .quran-tajweed-swatch.quran-tajweed-lam_mughallazah{background:var(--k-lam_mughallazah)!important}
+#quranReader.quran-palette-given .quran-tajweed-swatch.quran-tajweed-qalqalah{background:var(--k-qalqalah)!important}
+#quranReader.quran-palette-given .quran-tajweed-swatch.quran-tajweed-raa_muraqqaqah{background:var(--k-raa_muraqqaqah)!important}
+#quranReader.quran-palette-given .quran-tajweed-swatch.quran-tajweed-izhar{background:var(--k-izhar)!important}
+#quranReader.quran-palette-given .quran-tajweed-swatch.quran-tajweed-idghamMutamathilayn{background:var(--k-idghamMutamathilayn)!important}
+#quranReader.quran-palette-given .quran-tajweed-swatch.quran-tajweed-maddIwad{background:var(--k-maddIwad)!important}
+#quranReader.quran-palette-given .quran-tajweed-swatch.quran-tajweed-madd_badal{background:var(--k-madd_badal)!important}
+#quranReader.quran-palette-given .quran-tajweed-swatch.quran-tajweed-idghamBilaGhunnah{background:var(--k-idghamBilaGhunnah)!important}
+#quranReader.quran-palette-given .quran-tajweed-swatch.quran-tajweed-idgham{background:var(--k-idgham)!important}
+#quranReader.quran-palette-given .quran-tajweed-swatch.quran-tajweed-lamShamsiyyah{background:var(--k-lamShamsiyyah)!important}
+#quranReader.quran-palette-given .quran-tajweed-swatch.quran-tajweed-lamShamsiyah{background:var(--k-lamShamsiyah)!important}
+#quranReader.quran-palette-given .quran-tajweed-swatch.quran-tajweed-alifTafriq{background:var(--k-alifTafriq)!important}
+#quranReader.quran-palette-given .quran-tajweed-swatch.quran-tajweed-droppedLetter{background:var(--k-droppedLetter)!important}
+#quranReader.quran-palette-given .quran-tajweed-swatch.quran-tajweed-idghamMutajanisayn{background:var(--k-idghamMutajanisayn)!important}
+#quranReader.quran-palette-given .quran-tajweed-swatch.quran-tajweed-idghamMutaqaribayn{background:var(--k-idghamMutaqaribayn)!important}
+#quranReader.quran-palette-given .quran-tajweed-swatch.quran-tajweed-hamzatWasl{background:var(--k-hamzatWasl)!important}
+#quranReader.quran-palette-given .quran-tajweed-swatch.quran-tajweed-hamzatWaslSilent{background:var(--k-hamzatWaslSilent)!important}
+#quranReader.quran-palette-given .quran-tajweed-swatch.quran-tajweed-khilaf_harf{background:var(--k-khilaf_harf)!important}
+#quranReader.quran-palette-given .quran-tajweed-swatch.quran-tajweed-taqlil{background:var(--k-taqlil)!important}
