@@ -25,6 +25,7 @@ var KEY='noor_quran_tj_v2',KUL='noor_quran_tj_ul_v1',ON={},LABEL={};
 C.forEach(function(c){ON[c[0]]=!!c[3];LABEL[c[0]]=c[1]});
 try{var s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)for(var k in s)if(k in ON)ON[k]=!!s[k]}catch(_){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(ON))}catch(_){}}
+function ensureEnabled(){var any=false;for(var k in ON)if(ON[k]){any=true;break}if(!any){C.forEach(function(c){ON[c[0]]=true});save()}return any||C.length>0}
 function ul(){try{return localStorage.getItem(KUL)==='1'}catch(_){return false}}
 function setUl(v){try{localStorage.setItem(KUL,v?'1':'0')}catch(_){}}
 function inEd(c,ed){return c[6].indexOf(ed==='warsh'?'w':'h')>=0}
@@ -60,5 +61,5 @@ css();
 window.NOOR_TAJWEED_EXTRA={labels:LABEL,isOn:function(r){return r in ON?ON[r]:true},
  toggle:function(r){if(r in ON){ON[r]=!ON[r];save()}},
  preset:function(p){C.forEach(function(c){ON[c[0]]=p==='all'?true:p==='none'?false:WARSH_ONLY.indexOf(c[0])>=0});save()},
- ul:ul,setUl:setUl,legendHtml:legendHtml,apply:apply,colorVar:function(r){return C.some(function(c){return c[0]===r})?'var(--k-'+r+')':null}};
+ ul:ul,setUl:setUl,legendHtml:legendHtml,apply:apply,ensureEnabled:ensureEnabled,colorVar:function(r){return C.some(function(c){return c[0]===r})?'var(--k-'+r+')':null}};
 })();
