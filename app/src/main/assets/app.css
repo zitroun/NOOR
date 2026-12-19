@@ -973,3 +973,48 @@ body.quran-immersive #quranReader .quran-shell{height:100%!important;min-height:
 #quranReader.quran-palette-given .quran-tajweed-swatch.quran-tajweed-hamzatWaslSilent{background:var(--k-hamzatWaslSilent)!important}
 #quranReader.quran-palette-given .quran-tajweed-swatch.quran-tajweed-khilaf_harf{background:var(--k-khilaf_harf)!important}
 #quranReader.quran-palette-given .quran-tajweed-swatch.quran-tajweed-taqlil{background:var(--k-taqlil)!important}
+
+
+/* NOOR Mushaf refinement — calm, page-first reading hierarchy */
+#quranReader .quran-topbar{
+  position:relative;z-index:2;min-height:54px;padding:7px 10px;
+  background:color-mix(in srgb,var(--card) 94%,var(--brand) 6%);
+  box-shadow:0 3px 14px rgba(15,61,51,.06)
+}
+#quranReader .quran-page-chip{
+  position:relative;overflow:hidden;padding:7px 10px 9px;
+  font-variant-numeric:tabular-nums;font-weight:700
+}
+#quranReader .quran-page-chip:after{
+  content:"";position:absolute;inset-inline-start:0;bottom:0;height:3px;
+  width:var(--quran-page-progress,0%);background:var(--brand-2);
+  border-radius:0 4px 4px 0;transition:width .22s ease
+}
+#quranReader .quran-reading-area{overscroll-behavior:contain;scrollbar-width:thin}
+#quranReader .quran-page{
+  border-radius:16px;box-shadow:0 5px 22px rgba(54,45,26,.07);
+  scroll-margin-top:8px
+}
+#quranReader .quran-page-head{
+  align-items:center;padding:8px 4px 10px;border-bottom:1px solid color-mix(in srgb,currentColor 14%,transparent);
+  font-weight:700
+}
+#quranReader .quran-page-foot{
+  justify-content:center;border-top:1px solid color-mix(in srgb,currentColor 12%,transparent);
+  padding-top:10px
+}
+#quranReader .quran-page-text{
+  line-height:2.3;letter-spacing:0;word-spacing:.03em;
+  text-rendering:optimizeLegibility
+}
+#quranReader .quran-verse{transition:background-color .14s ease}
+#quranReader .quran-verse:focus-visible{outline:2px solid var(--brand-2);outline-offset:2px}
+#quranReader .quran-bottom-bar{
+  padding-inline:max(8px,env(safe-area-inset-left,0px)) max(8px,env(safe-area-inset-right,0px));
+  border-radius:18px 18px 0 0
+}
+#quranReader .quran-bottom-bar button{min-height:48px}
+#quranReader .quran-settings-body{padding-bottom:max(12px,env(safe-area-inset-bottom,0px))}
+@media(prefers-reduced-motion:reduce){
+  #quranReader .quran-page-chip:after,#quranReader .quran-verse{transition:none}
+}
