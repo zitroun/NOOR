@@ -316,19 +316,32 @@
   });
   return out;
  }
- function quranSplitWords(words,count){
-  var groups=[],cursor=0,total=words.reduce(function(n,w){return n+Math.max(1,w.replace(/<[^>]*>/g,'').length)},0),used=0;
+ function quranWordWidth(html,ctx){
+  var root=document.createElement('span');root.innerHTML=html;
+  var width=ctx.measureText(root.textContent||'').width;
+  if(html.indexOf('quran-ayah-number')>=0)width=width*.62+4;
+  return width;
+ }
+ function quranSplitWords(words,count,initialWidth,maxWidth,ctx){
+  var groups=[],cursor=0,space=ctx.measureText(' ').width,widths=words.map(function(w){return quranWordWidth(w,ctx)});
   for(var i=0;i<count;i++){
-   var remaining=words.length-cursor,slots=count-i;if(!remaining)break;
-   var target=slots===1?remaining:Math.max(1,Math.round(remaining/slots));
-   if(i<count-1&&total>0){var weight=0,limit=total*(i+1)/count;target=0;while(cursor+target<words.length&&(weight<limit-used||target===0)){weight+=Math.max(1,words[cursor+target].replace(/<[^>]*>/g,'').length);target++}used+=weight}
-   target=Math.min(remaining,Math.max(1,target));groups.push(words.slice(cursor,cursor+target));cursor+=target;
+   var remaining=words.length-cursor,remainingLines=count-i;if(!remaining)break;
+   var available=Math.max(1,maxWidth-(i===0?initialWidth:0)),maxTake=Math.max(1,remaining-(remainingLines-1)),group=[],used=0;
+   while(cursor<words.length&&group.length<maxTake){
+    var next=used+(group.length?space:0)+widths[cursor];
+    if(group.length&&next>available)break;
+    group.push(words[cursor++]);used=next;
+   }
+   if(!group.length&&cursor<words.length)group.push(words[cursor++]);
+   groups.push(group);
   }
   while(cursor<words.length){if(!groups.length)groups.push([]);groups[groups.length-1].push(words[cursor++])}
   return groups;
  }
  function renderMushafLines(rows){
-  var lines=Array.from({length:15},function(){return []}),valid=rows.length>0&&rows.every(function(x){return x.lineStart>=1&&x.lineEnd>=x.lineStart&&x.lineEnd<=15});
+  var lines=Array.from({length:15},function(){return []}),lineWidths=Array.from({length:15},function(){return 0}),valid=rows.length>0&&rows.every(function(x){return x.lineStart>=1&&x.lineEnd>=x.lineStart&&x.lineEnd<=15});
+  var page=host.querySelector('#quranPage'),maxWidth=Math.max(180,(page.clientWidth||window.innerWidth)-40),canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
+  ctx.font=state.fontSize+'px \"'+(state.fontReady?editions[state.edition].fontName:'serif')+'\"';var spaceWidth=ctx.measureText(' ').width;
   rows.forEach(function(x){
    if(valid&&x.ayah===1){
     var surahLine=Math.max(1,x.lineStart-(x.surah===9?1:2));
@@ -337,9 +350,9 @@
    }
    var pure=x.text.replace(/[\u00a0\s]*[٠-٩۰-۹0-9]+$/u,''),html=state.tajweedEnabled?renderTajweedText(pure,x.surah,x.ayah)+esc(x.text.slice(pure.length)):esc(x.text);
    var words=quranRichWords(html,x);if(!words.length)return;
-   var first=valid?x.lineStart:1,last=valid?x.lineEnd:Math.min(15,Math.max(1,Math.ceil(words.length/8)));
-   var count=Math.max(1,last-first+1),parts=quranSplitWords(words,count);
-   parts.forEach(function(part,i){var line=Math.max(1,Math.min(15,first+i));lines[line-1].push(part.join(' '))});
+   var first=valid?x.lineStart:1,last=valid?x.lineEnd:1;
+   var count=Math.max(1,last-first+1),parts=quranSplitWords(words,count,lineWidths[first-1]||0,maxWidth,ctx);
+   parts.forEach(function(part,i){var line=Math.max(1,Math.min(15,first+i)),width=part.reduce(function(n,w){return n+quranWordWidth(w,ctx)},0)+Math.max(0,part.length-1)*spaceWidth;lines[line-1].push(part.join(' '));lineWidths[line-1]+=width+(lines[line-1].length>1?spaceWidth:0)});
   });
   return '<div class="quran-mushaf-lines" data-line-count="15">'+lines.map(function(words,i){var special=words.some(function(w){return /quran-(?:surah-heading|basmala)/.test(w)});return '<div class="quran-mushaf-line'+(special?' quran-mushaf-special':'')+'" data-line="'+(i+1)+'">'+words.join(' ')+'</div>'}).join('')+'</div>';
  }

@@ -1147,7 +1147,7 @@ input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea{bo
 }
 
 
-/* NOOR 1.4.2 — unified visual language: inner screens and printed-Mushaf reading surface. */
+/* NOOR 1.4.3 — unified visual language: inner screens and printed-Mushaf reading surface. */
 #adhkar .panel,#qibla .panel,#calendar .panel,#settings>.panel,#settings>details.panel,#assistant .panel.chat{border-radius:23px}
 #adhkar .panel>h3,#qibla .panel>h3,#calendar .panel>h3{display:flex;align-items:center;gap:8px;margin-bottom:15px}
 #adhTabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;padding:5px;border:1px solid var(--line);border-radius:16px;background:var(--soft-2)}
@@ -1285,7 +1285,7 @@ input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea{bo
 }
 
 
-/* NOOR 1.4.2 — surah plaques, basmallah lines, ayah medallions and Warsh page styling. */
+/* NOOR 1.4.3 — surah plaques, basmallah lines, ayah medallions and Warsh page styling. */
 #quranReader .quran-page{
  border:3px double #4e8658!important;border-radius:3px!important;background-color:#fbf8ed!important;
  background-image:linear-gradient(90deg,rgba(69,117,72,.035),transparent 9%,transparent 91%,rgba(69,117,72,.035)),linear-gradient(180deg,rgba(255,255,255,.38),transparent 18%,rgba(139,111,55,.025))!important;
@@ -1304,3 +1304,6 @@ input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea{bo
 #quranReader.quran-theme-night .quran-surah-heading,#quranReader.quran-dark .quran-surah-heading{background:#1c3026;color:#d0e2cf;border-color:#789a77}
 #quranReader.quran-theme-night .quran-ayah-number,#quranReader.quran-dark .quran-ayah-number{color:#e2d3a2;border-color:#b49c65}
 @media(max-width:390px){#quranReader .quran-surah-heading{min-width:74%;padding:1px 8px;font-size:.78em}}
+
+/* NOOR 1.4.3 — measured Warsh glyph widths guide page line breaks. */
+#quranReader .quran-mushaf-line{overflow-wrap:normal;word-break:normal}
