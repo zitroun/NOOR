@@ -130,3 +130,6 @@ if(!reader.includes("function getCachedAudio(key)"))throw new Error('Offline aud
 if(!reader.includes("noor-quran-audio-cache-v1"))throw new Error('Offline audio database missing');
 if(!reader.includes("getCachedAudio(audioCacheKey(row,reciter))"))throw new Error('Audio playback must prefer offline cache');
 if(!reader.includes("quranDownloadAyahAudio"))throw new Error('Offline audio download control missing');
+
+if(!reader.includes("function quranStatsHtml()"))throw new Error('Quran learning statistics missing');
+if(!reader.includes("['s','إحصائياتي']"))throw new Error('Quran statistics tab missing');
