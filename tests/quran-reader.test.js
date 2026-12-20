@@ -118,3 +118,9 @@ if(!reader.includes("noor_quran_audio_speed_v1"))throw new Error('Audio speed pr
 if(!reader.includes("id=\"quranAudioSpeed\""))throw new Error('Audio speed selector is missing');
 if(!reader.includes("audio.playbackRate=Number(host.querySelector('#quranAudioSpeed').value)||1"))throw new Error('Playback speed must apply to each audio row');
 if(!reader.includes("[0.75,1,1.25,1.5].indexOf(speed)<0"))throw new Error('Audio speed must reject unsupported values');
+
+if(!reader.includes("format:'noor-quran-backup'"))throw new Error('Quran backup format missing');
+if(!reader.includes("function exportQuranBackup()"))throw new Error('Quran backup export missing');
+if(!reader.includes("function importQuranBackup(file)"))throw new Error('Quran backup restore missing');
+if(!reader.includes("noor-quran-recordings-v1")||!reader.includes("noor-quran-study-cache-v1"))throw new Error('Quran backup must include recording and study stores');
+if(!reader.includes("quranBackupExport")||!reader.includes("quranBackupImport"))throw new Error('Quran backup controls missing');
