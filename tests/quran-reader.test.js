@@ -112,3 +112,9 @@ for(const token of ['Object.create(null)','raw.length>200000','payload.assignmen
 console.log('Quran reader feature contracts passed');
 console.log('QTE and supplied palette source-separation regression tests passed');
 console.log('All 33 supplied color definitions and independent light/dark palette tokens passed');
+
+// Audio playback speed is user-selectable, validated, persisted and applied to each queued ayah.
+if(!reader.includes("noor_quran_audio_speed_v1"))throw new Error('Audio speed preference must persist');
+if(!reader.includes("id=\"quranAudioSpeed\""))throw new Error('Audio speed selector is missing');
+if(!reader.includes("audio.playbackRate=Number(host.querySelector('#quranAudioSpeed').value)||1"))throw new Error('Playback speed must apply to each audio row');
+if(!reader.includes("[0.75,1,1.25,1.5].indexOf(speed)<0"))throw new Error('Audio speed must reject unsupported values');
