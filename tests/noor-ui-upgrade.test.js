@@ -32,4 +32,9 @@ const extra = read('app/src/main/assets/js/quran-tajweed-extra.js');
 assert.ok(reader.includes('setQuranImmersive'), 'newer immersive Quran reader must be preserved');
 assert.ok(reader.includes('quranBarBookmark'), 'newer bookmark controls must be preserved');
 assert.ok(extra.includes('isOn:function'), 'per-rule enable/disable API must be preserved');
+
+for (const selector of ['#adhTabs button.on','#adhkar .dhikr','#qibla .compass-wrap','#qibla #qstate','#calendar .cg-head','#calendar .cg-nav','#settings details.panel[open]>summary','#assistant .messages','#assistant .compose']) {
+ assert.ok(css.includes(selector),'Missing inner-screen visual selector: '+selector);
+}
+assert.ok(html.includes('id="appVersion">1.4.0'),'About screen must show current app version');
 console.log('NOOR UI upgrade integration tests passed.');
