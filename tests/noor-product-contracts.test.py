@@ -16,6 +16,8 @@ worship=(ROOT/'app/src/main/assets/js/worship.js').read_text(encoding='utf-8')
 ET.fromstring(manifest)
 checks={
  'NOOR 1.4.0 visual system is present': 'NOOR 1.4.0 — unified visual language' in (ROOT/'app/src/main/assets/app.css').read_text(encoding='utf-8'),
+ 'printed Mushaf-style page has parchment frame and folio ornaments':all(x in (ROOT/'app/src/main/assets/app.css').read_text(encoding='utf-8') for x in ['#quranReader .quran-page:before','#quranReader .quran-page-head:after','#quranReader .quran-page-foot:before','Printed Mushaf-inspired reading page']),
+ 'Mushaf themes retain separate paper white green and night treatments':all(x in (ROOT/'app/src/main/assets/app.css').read_text(encoding='utf-8') for x in ['quran-theme-white .quran-page','quran-theme-green .quran-page','quran-theme-night .quran-page']),
  'responsive premium cards and bottom navigation are styled':all(x in (ROOT/'app/src/main/assets/app.css').read_text(encoding='utf-8') for x in ['.more-card::after','.tabs{max-width:820px','@media(max-width:380px)','@media(prefers-reduced-motion:reduce)']),
  'Mushaf page themes remain individually styled':all(x in (ROOT/'app/src/main/assets/app.css').read_text(encoding='utf-8') for x in ['.quran-theme-white .quran-page','.quran-theme-green .quran-page','.quran-theme-night .quran-page']),
 

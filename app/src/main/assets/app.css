@@ -1147,7 +1147,7 @@ input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea{bo
 }
 
 
-/* NOOR 1.4.0 — cohesive inner screens: adhkar, Qibla, Hijri calendar, settings and assistant. */
+/* NOOR 1.4.0 — unified visual language: inner screens and printed-Mushaf reading surface. */
 #adhkar .panel,#qibla .panel,#calendar .panel,#settings>.panel,#settings>details.panel,#assistant .panel.chat{border-radius:23px}
 #adhkar .panel>h3,#qibla .panel>h3,#calendar .panel>h3{display:flex;align-items:center;gap:8px;margin-bottom:15px}
 #adhTabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;padding:5px;border:1px solid var(--line);border-radius:16px;background:var(--soft-2)}
@@ -1210,3 +1210,61 @@ input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea{bo
  #assistant .messages{max-height:48vh;padding:9px}
 }
 @media(prefers-reduced-motion:reduce){#adhTabs button,#calendar .cg-cell{transition:none}}
+
+
+/* Printed Mushaf-inspired reading page: parchment, fine double frame, folio ornaments and calm Arabic typography. */
+#quranReader .quran-shell{background:linear-gradient(180deg,var(--bg),color-mix(in srgb,var(--soft) 36%,var(--bg)));gap:9px}
+#quranReader .quran-topbar{background:linear-gradient(115deg,var(--card),var(--soft-2));border-color:color-mix(in srgb,var(--gold) 28%,var(--line));box-shadow:0 4px 16px rgba(66,49,22,.06)}
+#quranReader .quran-topbar b{font-family:"Amiri","Noto Naskh Arabic",serif;font-size:1.18rem;letter-spacing:0}
+#quranReader .quran-topbar small{font-size:.78rem;letter-spacing:.01em}
+#quranReader .quran-page{
+ position:relative;isolation:isolate;overflow:auto;border:1px solid #cbbd9c!important;border-radius:5px!important;
+ background-color:#fbf6e9!important;
+ background-image:linear-gradient(90deg,rgba(139,105,55,.025),transparent 8%,transparent 92%,rgba(139,105,55,.025)),linear-gradient(180deg,rgba(255,255,255,.28),transparent 18%,rgba(145,113,63,.025))!important;
+ color:#30291e!important;
+ box-shadow:0 7px 24px rgba(75,57,27,.12),inset 0 0 0 3px #f7efdc,inset 0 0 0 4px #d8c9a7!important;
+ padding:clamp(18px,4vw,30px)!important;
+}
+#quranReader .quran-page:before{content:"";position:absolute;inset:8px;border:1px solid rgba(154,126,75,.24);border-radius:2px;pointer-events:none;z-index:-1}
+#quranReader .quran-page-head{
+ position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;
+ margin:0 0 13px;padding:7px 8px 12px;border-bottom:1px solid rgba(145,116,66,.38);
+ color:#6e5934!important;font-family:"Amiri","Noto Naskh Arabic",serif;font-size:.9rem;font-weight:800;
+}
+#quranReader .quran-page-head:after{content:"۞";position:absolute;bottom:-11px;left:50%;transform:translateX(-50%);padding:0 9px;background:#fbf6e9;color:#a78a51;font-size:1rem}
+#quranReader .quran-page-head span:last-child{font-family:inherit;font-size:.78rem;white-space:nowrap}
+#quranReader .quran-page-text{
+ position:relative;text-align:justify;text-align-last:center;text-justify:inter-word;
+ font-family:"NoorHafs","NoorWarsh","Amiri Quran","Noto Naskh Arabic",serif!important;
+ font-size:clamp(25px,5.4vw,35px)!important;line-height:2.38!important;
+ letter-spacing:0!important;word-spacing:.025em;padding:clamp(15px,3.4vh,28px) 3px!important;
+ color:#30291e;
+}
+#quranReader .quran-verse{border-radius:3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+#quranReader .quran-verse.selected{background:rgba(196,157,76,.18)!important;box-shadow:inset 0 0 0 1px rgba(155,119,47,.2)!important}
+#quranReader .quran-page-foot{
+ position:relative;display:flex;justify-content:center;align-items:center;gap:8px;
+ margin-top:10px;padding:12px 4px 3px;border-top:1px solid rgba(145,116,66,.32);
+ color:#816b45!important;font-family:"Amiri","Noto Naskh Arabic",serif;font-weight:700;font-size:.8rem;
+}
+#quranReader .quran-page-foot:before{content:"۞";position:absolute;top:-11px;left:50%;transform:translateX(-50%);padding:0 8px;background:#fbf6e9;color:#a78a51}
+#quranReader .quran-page-chip{border:1px solid color-mix(in srgb,var(--gold) 32%,var(--line));background:var(--soft-2);font-weight:850}
+#quranReader .quran-bottom-bar{background:color-mix(in srgb,var(--card) 94%,var(--gold));border:1px solid var(--line);border-bottom:0}
+#quranReader .quran-bottom-bar button{font-family:"Noto Naskh Arabic",sans-serif;font-weight:800}
+#quranReader.quran-theme-white .quran-page{background:#fff!important;color:#202a25!important;border-color:#d5d9d5!important;box-shadow:0 7px 24px rgba(0,0,0,.08),inset 0 0 0 3px #f7f8f7,inset 0 0 0 4px #d8ded8!important}
+#quranReader.quran-theme-white .quran-page-head,#quranReader.quran-theme-white .quran-page-foot{color:#536b5e!important;border-color:#d9e1db}
+#quranReader.quran-theme-white .quran-page-head:after,#quranReader.quran-theme-white .quran-page-foot:before{background:#fff}
+#quranReader.quran-theme-green .quran-page{background:#edf5e9!important;color:#26372b!important;border-color:#b8cbb4!important;box-shadow:0 7px 24px rgba(39,76,45,.09),inset 0 0 0 3px #e4efdf,inset 0 0 0 4px #c3d7bd!important}
+#quranReader.quran-theme-green .quran-page-head,#quranReader.quran-theme-green .quran-page-foot{color:#48684d!important;border-color:#c0d3ba}
+#quranReader.quran-theme-green .quran-page-head:after,#quranReader.quran-theme-green .quran-page-foot:before{background:#edf5e9}
+#quranReader.quran-theme-night .quran-page,#quranReader.quran-dark .quran-page{background:#111d19!important;color:#edf4e9!important;border-color:#536b5d!important;box-shadow:0 7px 24px rgba(0,0,0,.25),inset 0 0 0 3px #182a22,inset 0 0 0 4px #526b5c!important}
+#quranReader.quran-theme-night .quran-page-head,#quranReader.quran-theme-night .quran-page-foot,#quranReader.quran-dark .quran-page-head,#quranReader.quran-dark .quran-page-foot{color:#c2d7c8!important;border-color:#435b4d}
+#quranReader.quran-theme-night .quran-page-head:after,#quranReader.quran-theme-night .quran-page-foot:before,#quranReader.quran-dark .quran-page-head:after,#quranReader.quran-dark .quran-page-foot:before{background:#111d19}
+#quranReader.quran-theme-night .quran-page-text,#quranReader.quran-dark .quran-page-text{color:#edf4e9}
+@media(max-width:380px){
+ #quranReader .quran-page{padding:15px!important}
+ #quranReader .quran-page:before{inset:6px}
+ #quranReader .quran-page-text{font-size:clamp(23px,6.2vw,29px)!important;line-height:2.28!important;padding-block:14px!important}
+ #quranReader .quran-page-head{font-size:.8rem}
+}
+@media(prefers-reduced-motion:reduce){#quranReader .quran-verse{transition:none}}

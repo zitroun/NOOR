@@ -37,4 +37,8 @@ for (const selector of ['#adhTabs button.on','#adhkar .dhikr','#qibla .compass-w
  assert.ok(css.includes(selector),'Missing inner-screen visual selector: '+selector);
 }
 assert.ok(html.includes('id="appVersion">1.4.0'),'About screen must show current app version');
+
+for (const selector of ['#quranReader .quran-page:before','#quranReader .quran-page-head:after','#quranReader .quran-page-foot:before','#quranReader.quran-theme-white .quran-page','#quranReader.quran-theme-green .quran-page','#quranReader.quran-theme-night .quran-page']) {
+ assert.ok(css.includes(selector),'Missing Mushaf visual selector: '+selector);
+}
 console.log('NOOR UI upgrade integration tests passed.');
