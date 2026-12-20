@@ -124,3 +124,9 @@ if(!reader.includes("function exportQuranBackup()"))throw new Error('Quran backu
 if(!reader.includes("function importQuranBackup(file)"))throw new Error('Quran backup restore missing');
 if(!reader.includes("noor-quran-recordings-v1")||!reader.includes("noor-quran-study-cache-v1"))throw new Error('Quran backup must include recording and study stores');
 if(!reader.includes("quranBackupExport")||!reader.includes("quranBackupImport"))throw new Error('Quran backup controls missing');
+
+if(!reader.includes("function downloadSelectedAyahAudio()"))throw new Error('Offline audio download missing');
+if(!reader.includes("function getCachedAudio(key)"))throw new Error('Offline audio cache lookup missing');
+if(!reader.includes("noor-quran-audio-cache-v1"))throw new Error('Offline audio database missing');
+if(!reader.includes("getCachedAudio(audioCacheKey(row,reciter))"))throw new Error('Audio playback must prefer offline cache');
+if(!reader.includes("quranDownloadAyahAudio"))throw new Error('Offline audio download control missing');
