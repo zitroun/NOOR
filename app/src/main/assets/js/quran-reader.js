@@ -348,7 +348,7 @@
   var rows=pageRows();if(!rows.length)return;
   var first=rows[0],last=rows[rows.length-1],container=host.querySelector('#quranPage');
    var text=renderMushafLines(rows);
-  container.innerHTML='<div class="quran-page-head"><span>الجزء '+first.juz+'</span><span>الصفحة '+state.page+'</span></div>container.style.setProperty('--quran-font-size',state.fontSize+'px');<div class="quran-page-text" style="font-size:'+state.fontSize+'px;font-family:'+(state.fontReady?editions[state.edition].fontName:'serif')+'">'+text+'</div><div class="quran-page-foot">نور · رواية '+editions[state.edition].label+'</div>';
+  container.innerHTML='<div class="quran-page-head"><span>الجزء '+first.juz+'</span><span>الصفحة '+state.page+'</span></div><div class="quran-page-text" style="font-size:'+state.fontSize+'px;font-family:'+(state.fontReady?editions[state.edition].fontName:'serif')+'">'+text+'</div><div class="quran-page-foot">نور · رواية '+editions[state.edition].label+'</div>';container.style.setProperty('--quran-font-size',state.fontSize+'px');
   applyPageTheme();
   host.classList.remove('quran-palette-qte','quran-palette-given','quran-palette-dar');host.classList.add('quran-palette-'+state.tajweedPalette);
   host.querySelector('#quranPageInfo').textContent='الصفحة '+state.page+' من '+totalPages()+' · '+Math.round(state.page/totalPages()*100)+'٪';host.style.setProperty('--quran-page-progress',Math.round(state.page/totalPages()*100)+'%');host.querySelector('#quranEditionLabel').textContent='رواية '+editions[state.edition].label;host.querySelector('#quranPage').style.display='block';
