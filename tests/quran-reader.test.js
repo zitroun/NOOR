@@ -122,6 +122,12 @@ if(!reader.includes("[0.75,1,1.25,1.5].indexOf(speed)<0"))throw new Error('Audio
 if(!reader.includes("format:'noor-quran-backup'"))throw new Error('Quran backup format missing');
 if(!reader.includes("function exportQuranBackup()"))throw new Error('Quran backup export missing');
 if(!reader.includes("function importQuranBackup(file)"))throw new Error('Quran backup restore missing');
+if(!reader.includes('function validateBackupItems(items,limit,restoreBlob)'))throw new Error('Backup records must be validated before restore');
+if(!reader.includes('Decode every embedded audio blob before changing any existing data.'))throw new Error('Backup restore must stage audio decoding before changing existing data');
+if(!reader.includes('await writeAllStore(REC_DB,REC_STORE,preparedRecordings,false)'))throw new Error('Validated recordings must be committed only after staging');
+if(!reader.includes('data.local[keys[i]]'))throw new Error('Backup restore must preserve validated local values without coercion');
+if(!reader.includes("url.length>21*1024*1024"))throw new Error('Embedded audio must have a strict per-item size limit');
+
 if(!reader.includes("noor-quran-recordings-v1")||!reader.includes("noor-quran-study-cache-v1"))throw new Error('Quran backup must include recording and study stores');
 if(!reader.includes("quranBackupExport")||!reader.includes("quranBackupImport"))throw new Error('Quran backup controls missing');
 
