@@ -139,3 +139,7 @@ if(!reader.includes("quranDownloadAyahAudio"))throw new Error('Offline audio dow
 
 if(!reader.includes("function quranStatsHtml()"))throw new Error('Quran learning statistics missing');
 if(!reader.includes("['s','إحصائياتي']"))throw new Error('Quran statistics tab missing');
+
+for(const feature of ['function quranTextPoint(','function quranRichWords(','function quranSplitWords(','function renderMushafLines(','data-line-count="15"','quran-mushaf-line','quran-word'])if(!reader.includes(feature))throw new Error('Missing line-oriented Mushaf renderer contract: '+feature);
+if(!reader.includes('x.lineStart>=1&&x.lineEnd>=x.lineStart&&x.lineEnd<=15'))throw new Error('Printed line metadata must be validated before line rendering');
+if(!reader.includes('quran-verse[data-surah=')||!reader.includes("forEach(function(v){v.classList.add('selected')})"))throw new Error('Selecting an ayah spanning multiple lines must highlight all its words');
