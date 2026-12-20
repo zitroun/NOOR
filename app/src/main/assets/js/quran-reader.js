@@ -312,7 +312,7 @@
   matches.forEach(function(match){
    var start=quranTextPoint(root,match.index),end=quranTextPoint(root,match.index+match[0].length);if(!start||!end)return;
    var range=document.createRange();range.setStart(start.node,start.offset);range.setEnd(end.node,end.offset);
-   var word=document.createElement('span');word.className='quran-word quran-verse';word.dataset.ayah=String(row.ayah);word.dataset.surah=String(row.surah);word.tabIndex=out.length===0?0:-1;word.appendChild(range.cloneContents());out.push(word.outerHTML);
+   var word=document.createElement('span'),isNumber=/^[٠-٩۰-۹0-9]+$/u.test(match[0]);word.className='quran-word quran-verse'+(isNumber?' quran-ayah-number':'');word.dataset.ayah=String(row.ayah);word.dataset.surah=String(row.surah);word.tabIndex=out.length===0?0:-1;word.appendChild(range.cloneContents());out.push(word.outerHTML);
   });
   return out;
  }
@@ -330,20 +330,25 @@
  function renderMushafLines(rows){
   var lines=Array.from({length:15},function(){return []}),valid=rows.length>0&&rows.every(function(x){return x.lineStart>=1&&x.lineEnd>=x.lineStart&&x.lineEnd<=15});
   rows.forEach(function(x){
+   if(valid&&x.ayah===1){
+    var surahLine=Math.max(1,x.lineStart-(x.surah===9?1:2));
+    lines[surahLine-1].push('<span class="quran-surah-heading">سورة '+esc(x.surahName||('السورة '+x.surah))+'</span>');
+    if(x.surah!==9){var basmallahLine=Math.max(1,x.lineStart-1);lines[basmallahLine-1].push('<span class="quran-basmala">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</span>')}
+   }
    var pure=x.text.replace(/[\u00a0\s]*[٠-٩۰-۹0-9]+$/u,''),html=state.tajweedEnabled?renderTajweedText(pure,x.surah,x.ayah)+esc(x.text.slice(pure.length)):esc(x.text);
    var words=quranRichWords(html,x);if(!words.length)return;
    var first=valid?x.lineStart:1,last=valid?x.lineEnd:Math.min(15,Math.max(1,Math.ceil(words.length/8)));
    var count=Math.max(1,last-first+1),parts=quranSplitWords(words,count);
    parts.forEach(function(part,i){var line=Math.max(1,Math.min(15,first+i));lines[line-1].push(part.join(' '))});
   });
-  return '<div class="quran-mushaf-lines" data-line-count="15">'+lines.map(function(words,i){return '<div class="quran-mushaf-line" data-line="'+(i+1)+'">'+words.join(' ')+'</div>'}).join('')+'</div>';
+  return '<div class="quran-mushaf-lines" data-line-count="15">'+lines.map(function(words,i){var special=words.some(function(w){return /quran-(?:surah-heading|basmala)/.test(w)});return '<div class="quran-mushaf-line'+(special?' quran-mushaf-special':'')+'" data-line="'+(i+1)+'">'+words.join(' ')+'</div>'}).join('')+'</div>';
  }
 
  function renderReader(){
   var rows=pageRows();if(!rows.length)return;
   var first=rows[0],last=rows[rows.length-1],container=host.querySelector('#quranPage');
    var text=renderMushafLines(rows);
-  container.innerHTML='<div class="quran-page-head"><span style="font-family:'+(state.fontReady?editions[state.edition].fontName:'inherit')+'">'+esc(first.surahName||'المصحف')+'</span><span>الجزء '+first.juz+' · الصفحة '+state.page+'</span></div><div class="quran-page-text" style="font-size:'+state.fontSize+'px;font-family:'+(state.fontReady?editions[state.edition].fontName:'serif')+'">'+text+'</div><div class="quran-page-foot">نور · رواية '+editions[state.edition].label+'</div>';
+  container.innerHTML='<div class="quran-page-head"><span>الجزء '+first.juz+'</span><span>الصفحة '+state.page+'</span></div>container.style.setProperty('--quran-font-size',state.fontSize+'px');<div class="quran-page-text" style="font-size:'+state.fontSize+'px;font-family:'+(state.fontReady?editions[state.edition].fontName:'serif')+'">'+text+'</div><div class="quran-page-foot">نور · رواية '+editions[state.edition].label+'</div>';
   applyPageTheme();
   host.classList.remove('quran-palette-qte','quran-palette-given','quran-palette-dar');host.classList.add('quran-palette-'+state.tajweedPalette);
   host.querySelector('#quranPageInfo').textContent='الصفحة '+state.page+' من '+totalPages()+' · '+Math.round(state.page/totalPages()*100)+'٪';host.style.setProperty('--quran-page-progress',Math.round(state.page/totalPages()*100)+'%');host.querySelector('#quranEditionLabel').textContent='رواية '+editions[state.edition].label;host.querySelector('#quranPage').style.display='block';

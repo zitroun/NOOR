@@ -143,3 +143,6 @@ if(!reader.includes("['s','إحصائياتي']"))throw new Error('Quran statist
 for(const feature of ['function quranTextPoint(','function quranRichWords(','function quranSplitWords(','function renderMushafLines(','data-line-count="15"','quran-mushaf-line','quran-word'])if(!reader.includes(feature))throw new Error('Missing line-oriented Mushaf renderer contract: '+feature);
 if(!reader.includes('x.lineStart>=1&&x.lineEnd>=x.lineStart&&x.lineEnd<=15'))throw new Error('Printed line metadata must be validated before line rendering');
 if(!reader.includes('quran-verse[data-surah=')||!reader.includes("forEach(function(v){v.classList.add('selected')})"))throw new Error('Selecting an ayah spanning multiple lines must highlight all its words');
+
+for(const feature of ['quran-surah-heading','quran-basmala','quran-ayah-number','quran-mushaf-special','--quran-font-size'])if(!reader.includes(feature))throw new Error('Missing printed Mushaf detail: '+feature);
+if(!reader.includes('if(valid&&x.ayah===1)')||!reader.includes('if(x.surah!==9)'))throw new Error('Surah headings and basmallah must follow the printed page layout and omit basmallah for At-Tawbah');
