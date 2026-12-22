@@ -630,3 +630,14 @@ body.quran-immersive #quranReader .quran-shell{height:100%!important;min-height:
 #quranReader .quran-page{box-sizing:border-box;width:100%;max-width:1050px;overflow-x:hidden;}
 #quranReader .quran-page-text{box-sizing:border-box;width:100%;max-width:100%;min-width:0;padding-inline:clamp(8px,2.5vw,18px);overflow-wrap:anywhere;}
 #quranReader .quran-verse{white-space:normal;overflow-wrap:anywhere;}
+
+
+/* NOOR Quran typography: prevent browser justification from creating oversized gaps between Arabic words. */
+#quranReader .quran-page-text{direction:rtl;text-align:center;text-align-last:center;white-space:normal;word-break:normal;overflow-wrap:normal;hyphens:none;word-spacing:0.02em;letter-spacing:0;font-kerning:normal;font-variant-ligatures:normal;text-rendering:optimizeLegibility;line-height:2.2;}
+#quranReader .quran-verse{white-space:normal;word-break:normal;overflow-wrap:normal;}
+#quranReader .quran-page{overflow-x:hidden;}
+
+/* Keep the Quran text inside the page frame on narrow WebView screens. */
+#quranReader .quran-page{box-sizing:border-box;width:100%;max-width:1050px;overflow-x:hidden;}
+#quranReader .quran-page-text{box-sizing:border-box;width:100%;max-width:100%;min-width:0;padding-inline:clamp(8px,2.5vw,18px);overflow-wrap:anywhere;}
+#quranReader .quran-verse{white-space:normal;overflow-wrap:anywhere;}
