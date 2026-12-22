@@ -199,3 +199,5 @@ jobs:
             app/build/outputs/apk/release/signing-certificate.txt
           if-no-files-found: error
           retention-days: 90
+
+# NOOR 1.3.3 build contract: Quran layout and reader regression coverage.
