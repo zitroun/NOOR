@@ -1471,3 +1471,35 @@ input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea{bo
  text-align:center!important;
  text-align-last:center!important;
 }
+
+/* Word-level shaping: never justify Arabic Quran words or stretch spaces. */
+#quranReader .quran-mushaf-line,
+#quranReader .quran-mushaf-line *{
+ text-align:initial!important;
+ text-justify:none!important;
+ word-spacing:0!important;
+ letter-spacing:normal!important;
+}
+#quranReader .quran-mushaf-line{
+ text-align:center!important;
+ text-align-last:center!important;
+ white-space:normal!important;
+}
+#quranReader .quran-mushaf-line .quran-word{
+ display:inline-block!important;
+ white-space:nowrap!important;
+ word-break:keep-all!important;
+ overflow-wrap:normal!important;
+ vertical-align:baseline!important;
+ margin-inline:.035em!important;
+}
+#quranReader .quran-mushaf-line .quran-ayah-number{
+ display:inline-block!important;
+ white-space:nowrap!important;
+}
+#quranReader .quran-mushaf-line .quran-surah-heading,
+#quranReader .quran-mushaf-line .quran-basmala{
+ display:inline-block!important;
+ max-width:100%!important;
+ white-space:nowrap!important;
+}
