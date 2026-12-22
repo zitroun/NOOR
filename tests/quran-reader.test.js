@@ -51,6 +51,12 @@ if(!reader.includes('noor_quran_tajweed_color_recovery_v1')||!reader.includes("l
 if(!html.includes('src="js/warsh-tajweed-data.js"')||!html.includes('src="js/quran-tajweed-extra.js"'))throw new Error('Both independent annotation sources must be loaded');
 
 
+// Mushaf compositor must balance source-line spans without stretching or clipping Arabic words.
+if(!reader.includes('var lineCount=Math.max(1,Math.min(Number(count)||1,words.length))'))throw new Error('Mushaf lines must be balanced to the source line span');
+if(!reader.includes('var target=remainingWidth/remainingLines'))throw new Error('Mushaf line partition must use balanced target widths');
+if(!css.includes('quran-mushaf-line{overflow:visible!important;min-width:0!important;max-width:100%!important;line-height:1.72!important'))throw new Error('Mushaf Arabic glyphs must not be clipped by line containers');
+if(!css.includes('.quran-mushaf-line .quran-word{display:inline-block!important;max-width:100%!important;white-space:nowrap!important'))throw new Error('Quran words must remain unbroken inline units');
+
 // Edition-specific page totals: navigation, resume, and khatma must follow the
 // actual downloaded text rather than assuming every edition is exactly 604 pages.
 if(!reader.includes('function totalPages(){return Math.max(1,Number(state.maxPage)||604)}'))throw new Error('Reader must expose a safe page-count helper');
