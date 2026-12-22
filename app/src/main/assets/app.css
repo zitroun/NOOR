@@ -625,3 +625,9 @@ body.quran-immersive #quranReader .quran-shell{height:100%!important;min-height:
 #quranReader .quran-dar-rule-groups strong{display:block;font-size:.82rem;margin-bottom:.18rem}
 #quranReader .quran-dar-rule-groups small{display:block;margin:0;font-size:.78rem;line-height:1.65}
 
+
+
+/* NOOR Quran typography: prevent browser justification from creating oversized gaps between Arabic words. */
+#quranReader .quran-page-text{direction:rtl;text-align:center;text-align-last:center;white-space:normal;word-break:normal;overflow-wrap:normal;hyphens:none;word-spacing:0.02em;letter-spacing:0;font-kerning:normal;font-variant-ligatures:normal;text-rendering:optimizeLegibility;line-height:2.2;}
+#quranReader .quran-verse{white-space:normal;word-break:normal;overflow-wrap:normal;}
+#quranReader .quran-page{overflow-x:hidden;}
