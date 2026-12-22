@@ -1343,3 +1343,23 @@ input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea{bo
  #quranReader .quran-page{max-width:720px;width:100%;margin-inline:auto}
  #quranReader .quran-page-text{font-size:clamp(28px,3.8vw,38px)}
 }
+
+/* Final narrow-screen dock correction: keep all seven actions on one row. */
+#quranReader .quran-bottom-bar{
+ display:flex!important;flex-flow:row nowrap!important;align-items:stretch!important;
+ justify-content:space-between!important;gap:0!important;overflow:hidden!important;
+ width:100%;box-sizing:border-box;
+}
+#quranReader .quran-bottom-bar>button{
+ flex:1 1 0!important;width:0!important;max-width:none!important;min-width:0!important;
+ min-height:58px!important;margin:0!important;padding:4px 0!important;
+ white-space:normal!important;overflow:hidden!important;
+}
+#quranReader .quran-bottom-bar>button small{
+ display:block!important;max-width:100%;white-space:nowrap!important;
+ font-size:clamp(7px,2.15vw,10px)!important;letter-spacing:-.25px;
+}
+@media(max-width:390px){
+ #quranReader .quran-bottom-bar>button{font-size:16px!important}
+ #quranReader .quran-bottom-bar>button small{font-size:7.5px!important}
+}
