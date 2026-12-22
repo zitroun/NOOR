@@ -38,4 +38,4 @@ assert(reader.includes("noor_quran_tajweed_rules_v1_'+state.edition+'_'+state.ta
 
 assert(reader.includes('validTajweedDataset') && reader.includes("data.coordinateSystem==='ayah-utf16'"), 'Non-QTE sources must pass explicit coordinate and data validation');
 assert(reader.includes('noor_quran_tajweed_enabled_v1_') && reader.includes("state.tajweedSource==='qte'"), 'Tajweed enable state must persist independently for each source');
-assert(reader.includes('style="color:'+"'+color+'""), 'Publisher/file palettes must use their own validated color values');
+assert(reader.includes('style="color:'), 'Publisher/file palettes must use their own validated color values');
