@@ -1309,7 +1309,7 @@ input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea{bo
 #quranReader .quran-mushaf-line{overflow-wrap:normal;word-break:normal}
 
 /* Screenshot-driven Mushaf polish: stable single-row navigation and balanced page canvas */
-#quranReader .quran-shell{height:100dvh;min-height:0;gap:0;padding:0;overflow:hidden;background:#edf3e9}
+#quranReader .quran-shell{height:100vh;height:100dvh;min-height:0;gap:0;padding:0;overflow:hidden;background:#edf3e9}
 #quranReader .quran-topbar{position:relative;z-index:20;flex:0 0 auto;min-height:76px;padding:10px 14px;border:0;border-radius:0 0 20px 20px;box-shadow:0 3px 14px rgba(20,55,42,.08)}
 #quranReader .quran-topbar>div{min-width:0}
 #quranReader .quran-topbar b{font-size:clamp(15px,4.2vw,21px);white-space:nowrap}
