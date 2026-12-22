@@ -17,6 +17,7 @@ checks={
  'Quran download immediately opens selected edition':'await openEdition(e)' in quran and "quranSettings').open=false" in quran,
  'offline Hafs and Warsh Quran downloads and reading':'quran-reader.js' in html and 'id="quranReader"' in html and 'hafsData_v18.json' in quran and 'warshData_v10.json' in quran and 'hafs.18.woff2' in quran and 'warsh.10.woff2' in quran and 'indexedDB' in quran and 'noor_quran_bookmarks_v1' in quran and 'speakDisplayedAyah' in quran and 'KFGQPC' in quran,
 
+ 'per-rule tajweed controls preserve text and persist per edition':all(x in quran for x in ['quranTajweedRuleOptions','tajweedRuleDefinitions','noor_quran_tajweed_rules_v1_','quran-tajweed-muted','data-tajweed-rule','تفعيل الكل','إخفاء الكل','إعادة الضبط']),
  'Warsh reader keeps generic heuristic coloring off and labels QTE scope honestly':"state.edition==='hafs'&&window.NOOR_TAJWEED_ENGINE" in quran and "علامات QTE — مصدر مستقل عن دار المعرفة" in quran and 'initialWarshQte=false' in quran and 'دار المعرفة — من صفحات ورش المطبوعة' in quran,
  'QTE Warsh and Dar Al-Maarifah palettes remain separate':all(x in (ROOT/'app/src/main/assets/app.css').read_text(encoding='utf-8') for x in ['--warsh-khilaf:#d94c9b','--warsh-idgham:#264b8f','--warsh-taqlil:#d83c3c','--warsh-badal:#22a9c7','--warsh-raa:#27945b','--warsh-lam:#2878bd','--warsh-leen:#9caf32','--warsh-meem:#e58a24','--dar-madd-lazim:','--dar-madd-jaiz:','--dar-madd-wajib:','--dar-madd-two:']),
  'Warsh tajweed coloring uses only verified Warsh data':'js/warsh-tajweed-data.js' in html and 'window.NOOR_WARSH_TAJWEED' in (ROOT/'app/src/main/assets/js/warsh-tajweed-data.js').read_text(encoding='utf-8') and 'renderWarshText' in quran and 'quranTajweedToggle' in quran and (ROOT/'app/src/main/assets/licenses/quran-tajweed-engine-MIT.txt').is_file() and 'warsh-tajweed' in (ROOT/'.github/workflows/build-noor.yml').read_text(encoding='utf-8').lower(),
@@ -50,7 +51,7 @@ checks={
  'deprecated file-origin WebView switches removed':'allowFileAccessFromFileURLs' not in main+bubble and 'allowUniversalAccessFromFileURLs' not in main+bubble,
  'assistant endpoint is validated before storage':'AssistantRules.sanitizeEndpoint(url)' in main and 'AssistantRules.isAllowedEndpoint(clean)' in main,
  'Android cleartext traffic disabled':'android:usesCleartextTraffic="false"' in manifest,
- 'version bumped independently for in-place updates':"versionCode 26" in gradle and "versionName '1.3.4'" in gradle,
+ 'version bumped independently for in-place updates':"versionCode 27" in gradle and "versionName '1.3.5'" in gradle,
  'nine side icon themes with three new vector icon packs':'bubbleSideIconStyle' in main and 'setBubbleSideIconStyle' in main and 'coerceIn(0, 8)' in main and all(x in html for x in ['الطابع الإسلامي','الطبيعة الهادئة','الوضع الليلي','الخطوط الملكية','الأيقونات العصرية','الزجاج الملوّن']) and 'NoorSideIconDrawable' in bubble and all(x in bubble for x in ['"prayer"','"adhkar"','"quran"','"calendar"','"qibla"','"assistant"','"events"','"settings"']) and 'activeSideIconStyle' in bubble,
  'stable NOOR release signing reads only environment secrets':all(x in gradle for x in ["NOOR_KEYSTORE_PATH","NOOR_KEYSTORE_PASSWORD","NOOR_KEY_ALIAS","NOOR_KEY_PASSWORD","signingConfigs.noorRelease"]),
  'independent Android package':"applicationId 'dz.noor.islamic'" in gradle,
