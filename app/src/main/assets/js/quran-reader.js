@@ -323,18 +323,29 @@
   return width;
  }
  function quranSplitWords(words,count,initialWidth,maxWidth,ctx){
+  // Keep every word intact and balance each ayah across its source line span.
+  // Greedy "fill to the edge" wrapping creates a very short final line and
+  // makes adjacent ayat look detached; target-width partitioning is steadier.
   var groups=[],cursor=0,space=ctx.measureText(' ').width,widths=words.map(function(w){return quranWordWidth(w,ctx)});
-  for(var i=0;i<count;i++){
-   var remaining=words.length-cursor,remainingLines=count-i;if(!remaining)break;
-   var available=Math.max(1,maxWidth-(i===0?initialWidth:0)),maxTake=Math.max(1,remaining-(remainingLines-1)),group=[],used=0;
-   while(cursor<words.length&&group.length<maxTake){
+  var lineCount=Math.max(1,Math.min(Number(count)||1,words.length));
+  for(var i=0;i<lineCount;i++){
+   var remaining=words.length-cursor,remainingLines=lineCount-i;if(!remaining)break;
+   var available=Math.max(1,maxWidth-(i===0?initialWidth:0));
+   var remainingWidth=0;for(var j=cursor;j<words.length;j++)remainingWidth+=widths[j];
+   remainingWidth+=Math.max(0,remaining-1)*space;
+   var target=remainingWidth/remainingLines,group=[],used=0;
+   while(cursor<words.length){
     var next=used+(group.length?space:0)+widths[cursor];
     if(group.length&&next>available)break;
+    if(group.length&&used>=target)break;
+    if(group.length&&Math.abs(next-target)>Math.abs(used-target)&&used>0)break;
     group.push(words[cursor++]);used=next;
+    if(used>=available)break;
    }
    if(!group.length&&cursor<words.length)group.push(words[cursor++]);
    groups.push(group);
   }
+  // Never discard a word if source metadata is incomplete or unusually dense.
   while(cursor<words.length){if(!groups.length)groups.push([]);groups[groups.length-1].push(words[cursor++])}
   return groups;
  }
