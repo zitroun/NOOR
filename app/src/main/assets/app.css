@@ -1431,3 +1431,16 @@ input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea{bo
  #quranReader .quran-page-text{font-size:clamp(18px,4.9vw,23px)!important;line-height:1.82!important}
  #quranReader .quran-mushaf-line{min-height:1.55em!important;line-height:1.55!important}
 }
+
+/* Explicit requirement: Mushaf toolbar is anchored to the bottom edge of the reader. */
+#quranReader .quran-shell{position:relative!important;isolation:isolate!important}
+#quranReader .quran-bottom-bar{
+ position:absolute!important;left:0!important;right:0!important;bottom:0!important;top:auto!important;
+ z-index:50!important;order:3!important;display:flex!important;flex-flow:row nowrap!important;
+ width:100%!important;min-height:64px!important;max-height:76px!important;
+ padding-bottom:calc(4px + env(safe-area-inset-bottom,0px))!important;
+ border-radius:18px 18px 0 0!important;
+}
+#quranReader .quran-reading-area{
+ padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))!important;
+}
