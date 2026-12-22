@@ -641,3 +641,17 @@ body.quran-immersive #quranReader .quran-shell{height:100%!important;min-height:
 #quranReader .quran-page{box-sizing:border-box;width:100%;max-width:1050px;overflow-x:hidden;}
 #quranReader .quran-page-text{box-sizing:border-box;width:100%;max-width:100%;min-width:0;padding-inline:clamp(8px,2.5vw,18px);overflow-wrap:anywhere;}
 #quranReader .quran-verse{white-space:normal;overflow-wrap:anywhere;}
+
+/* Per-rule Tajweed color controls: preserve Quran letters when a color category is muted. */
+#quranReader .quran-tajweed.quran-tajweed-muted{color:inherit!important;-webkit-text-fill-color:currentColor!important;text-decoration:none!important;background:transparent!important}
+#quranReader .quran-rule-options{border:1px solid var(--line);border-radius:12px;padding:10px;margin:8px 0;background:var(--panel,var(--soft-2))}
+#quranReader .quran-rule-options[hidden]{display:none!important}
+#quranReader .quran-rule-options-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}
+#quranReader .quran-rule-options-head>div{display:flex;flex-wrap:wrap;gap:5px}
+#quranReader .quran-rule-options-head button{border:1px solid var(--line-strong);border-radius:8px;background:var(--soft-2);color:var(--ink);padding:6px 8px;font:inherit;font-size:.75rem}
+#quranReader .quran-rule-options-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#quranReader .quran-rule-option{display:flex;align-items:center;gap:7px;min-width:0;padding:6px 7px;border:1px solid var(--line);border-radius:8px;font-size:.78rem}
+#quranReader .quran-rule-option input{width:17px;height:17px;flex:0 0 17px;accent-color:var(--brand)}
+#quranReader .quran-rule-option span{min-width:0;line-height:1.45}
+#quranReader .quran-rule-options-note{display:block;color:var(--muted);line-height:1.6;margin-top:8px}
+@media(max-width:380px){#quranReader .quran-rule-options-grid{grid-template-columns:1fr}}
