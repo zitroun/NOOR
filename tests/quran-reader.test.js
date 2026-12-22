@@ -148,3 +148,10 @@ for(const feature of ['quran-surah-heading','quran-basmala','quran-ayah-number',
 if(!reader.includes('if(valid&&x.ayah===1)')||!reader.includes('if(x.surah!==9)'))throw new Error('Surah headings and basmallah must follow the printed page layout and omit basmallah for At-Tawbah');
 
 for(const feature of ['function quranWordWidth(','ctx.measureText(root.textContent||\'\').width','lineWidths[first-1]||0','maxWidth,ctx'])if(!reader.includes(feature))throw new Error('Missing font-measured line fitting: '+feature);
+
+const mushafLineCss=css.slice(css.lastIndexOf('/* Word-level shaping: never justify Arabic Quran words or stretch spaces. */'));
+if(!mushafLineCss.includes('text-align:center!important')||!mushafLineCss.includes('text-align-last:center!important'))throw new Error('Mushaf lines must remain centered without justification');
+if(!mushafLineCss.includes('word-spacing:0!important')||!mushafLineCss.includes('text-justify:none!important'))throw new Error('Mushaf must never stretch inter-word spaces');
+if(!mushafLineCss.includes('.quran-mushaf-line .quran-word')||!mushafLineCss.includes('display:inline-block!important')||!mushafLineCss.includes('white-space:nowrap!important'))throw new Error('Quran words must remain indivisible inline blocks');
+if(!mushafLineCss.includes('margin-inline:.035em!important'))throw new Error('Word spacing must use a controlled natural margin, not text justification');
+console.log('Mushaf word-spacing regression tests passed');
