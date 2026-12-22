@@ -1444,3 +1444,30 @@ input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea{bo
 #quranReader .quran-reading-area{
  padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))!important;
 }
+
+/* NOOR Mushaf typography fix: preserve source line breaks; never stretch inter-word spaces. */
+#quranReader .quran-page-text{
+ text-align:center!important;
+ text-align-last:center!important;
+ text-justify:none!important;
+ word-spacing:normal!important;
+ letter-spacing:normal!important;
+}
+#quranReader .quran-mushaf-lines{
+ direction:rtl!important;
+}
+#quranReader .quran-mushaf-line{
+ direction:rtl!important;
+ text-align:center!important;
+ text-align-last:center!important;
+ text-justify:none!important;
+ word-spacing:normal!important;
+ letter-spacing:normal!important;
+ white-space:normal!important;
+ overflow-wrap:normal!important;
+ word-break:normal!important;
+}
+#quranReader .quran-mushaf-line.quran-mushaf-special{
+ text-align:center!important;
+ text-align-last:center!important;
+}
