@@ -655,3 +655,9 @@ body.quran-immersive #quranReader .quran-shell{height:100%!important;min-height:
 #quranReader .quran-rule-option span{min-width:0;line-height:1.45}
 #quranReader .quran-rule-options-note{display:block;color:var(--muted);line-height:1.6;margin-top:8px}
 @media(max-width:380px){#quranReader .quran-rule-options-grid{grid-template-columns:1fr}}
+
+/* Independent Quran tajweed source selector */
+.quran-tajweed-source-select{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0;font-size:13px}
+.quran-tajweed-source-select select{min-width:150px;max-width:62%;padding:8px 10px;border:1px solid var(--border,#d8d2c4);border-radius:10px;background:var(--surface,#fff);color:inherit;font:inherit}
+.quran-tajweed-source-select option:disabled{color:#999}
+.quran-tajweed-source-status{display:block;margin:4px 0 8px;color:var(--muted,#777);font-size:11px;line-height:1.6}
