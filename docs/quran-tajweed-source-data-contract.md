@@ -19,7 +19,7 @@ Both use this shape:
   source: "dar-almaarifah-warsh" /* or "supplied-file" */,
   riwayah: "warsh",
   coordinateSystem: "ayah-utf16",
-  legend: [{ rule: "rule-id", label: "Arabic rule name" }],
+  legend: [{ rule: "rule-id", label: "Arabic rule name", color: "#RRGGBB" }],
   rules: {
     "surah-number": {
       "ayah-number": [
@@ -30,7 +30,7 @@ Both use this shape:
 }
 ```
 
-Offsets are zero-based UTF-16 code-unit ranges against the exact ayah text delivered by the selected Quran edition, with `end` exclusive. A mapping must be generated and validated against the exact text/font edition before it is enabled. The reader must not infer publisher positions from QTE tags, generic tajweed heuristics, word alignment, or approximate image components.
+Offsets are zero-based UTF-16 code-unit ranges against the exact ayah text delivered by the selected Quran edition, with `end` exclusive. A mapping must be generated and validated against the exact text/font edition before it is enabled. Each legend entry must provide an exact six-digit hexadecimal `color`; the reader validates the bundle version, coordinate system, riwayah, and legend before enabling it. The reader must not infer publisher positions from QTE tags, generic tajweed heuristics, word alignment, or approximate image components.
 
 ## Current data status
 
