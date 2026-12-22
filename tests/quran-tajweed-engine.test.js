@@ -35,3 +35,7 @@ assert(reader.includes('noor_quran_tajweed_source_v1'), 'Selected tajweed source
 assert(reader.includes('NOOR_DAR_ALMAARIFAH_TAJWEED') && reader.includes('NOOR_FILE_TAJWEED'), 'Publisher and supplied-file adapters must remain separate');
 assert(reader.includes('لن نستبدلها بألوان QTE') && reader.includes('لن نخترع ألواناً له'), 'Missing source mappings must never silently fall back to QTE');
 assert(reader.includes("noor_quran_tajweed_rules_v1_'+state.edition+'_'+state.tajweedSource"), 'Per-rule preferences must be isolated by source and riwayah');
+
+assert(reader.includes('validTajweedDataset') && reader.includes("data.coordinateSystem==='ayah-utf16'"), 'Non-QTE sources must pass explicit coordinate and data validation');
+assert(reader.includes('noor_quran_tajweed_enabled_v1_') && reader.includes("state.tajweedSource==='qte'"), 'Tajweed enable state must persist independently for each source');
+assert(reader.includes('style="color:'+"'+color+'""), 'Publisher/file palettes must use their own validated color values');
