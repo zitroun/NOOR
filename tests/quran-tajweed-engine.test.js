@@ -27,3 +27,11 @@ for (const rule of ['lamShamsiyah','idghamGhunnah','ikhfaaLight','ikhfaaHeavy','
   assert(css.includes('quran-tajweed-' + rule), 'Missing Tajweed color style for ' + rule);
 }
 console.log('Quran Tajweed and immersive reader contracts passed');
+
+const sourceSelector = reader.indexOf('id="quranTajweedSource"');
+assert(sourceSelector >= 0, 'Reader must expose the three independent tajweed sources');
+assert(reader.includes('ألوان QTE') && reader.includes('ألوان دار المعرفة') && reader.includes('ألوان الملف المعطى'), 'All three named sources must be visible');
+assert(reader.includes('noor_quran_tajweed_source_v1'), 'Selected tajweed source must persist');
+assert(reader.includes('NOOR_DAR_ALMAARIFAH_TAJWEED') && reader.includes('NOOR_FILE_TAJWEED'), 'Publisher and supplied-file adapters must remain separate');
+assert(reader.includes('لن نستبدلها بألوان QTE') && reader.includes('لن نخترع ألواناً له'), 'Missing source mappings must never silently fall back to QTE');
+assert(reader.includes("noor_quran_tajweed_rules_v1_'+state.edition+'_'+state.tajweedSource"), 'Per-rule preferences must be isolated by source and riwayah');
