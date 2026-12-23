@@ -19,7 +19,7 @@ const rows = lines.map((line, index) => {
   assert.equal(cells.length, header.length, `Malformed CSV row ${index + 2}`);
   return Object.fromEntries(header.map((key, i) => [key, cells[i]]));
 });
-assert.equal(rows.length, 29, "Expected 29 candidate example rows");
+assert.equal(rows.length, 30, "Expected 30 candidate example rows");
 const ids = new Set(rows.map(row => row.rule_id));
 assert.equal(ids.size, 28, "Expected the 28 publisher rule identifiers r01-r28");
 for (let i = 1; i <= 28; i++) {
@@ -49,7 +49,7 @@ for (const row of rows) {
     `Invalid candidate word range: ${row.rule_id}`);
   positioned++;
 }
-assert.equal(positioned, 26, "Expected 26 candidate positions and 3 unindexed examples");
+assert.equal(positioned, 27, "Expected 27 candidate positions and 3 unindexed examples");
 
 // This audit file is evidence-tracking only. It must never be mistaken for a
 // production letter-span dataset or used to colour Quran text automatically.
