@@ -164,3 +164,18 @@ if(!mushafLineCss.includes('word-spacing:0!important')||!mushafLineCss.includes(
 if(!mushafLineCss.includes('.quran-mushaf-line .quran-word')||!mushafLineCss.includes('display:inline-block!important')||!mushafLineCss.includes('white-space:nowrap!important'))throw new Error('Quran words must remain indivisible inline blocks');
 if(!mushafLineCss.includes('margin-inline:.035em!important'))throw new Error('Word spacing must use a controlled natural margin, not text justification');
 console.log('Mushaf word-spacing regression tests passed');
+
+\n// Regression contracts: keep adjacent ayat flowing naturally across the line;
+ // do not distribute each verse fragment as a separate flex item.
+for(const token of [
+ 'quran-mushaf-line{',
+ 'text-align:justify!important',
+ 'text-align-last:justify!important',
+ 'quran-word{',
+ 'display:inline-block!important',
+ 'quran-ayah-number',
+ 'quran-page:after',
+ 'content:"۞"',
+ 'grid-template-rows:repeat(15,minmax(1.8em,auto))'
+])if(!css.includes(token))throw new Error('Missing traditional Mushaf composition/ornament rule: '+token);
+if(!css.includes('justify-content:space-around')&&css.includes('quran-mushaf-line{display:flex'))throw new Error('Verse fragments must not be spaced as independent flex children');
