@@ -352,7 +352,7 @@
  }
  function renderMushafLines(rows){
   var lines=Array.from({length:15},function(){return []}),lineWidths=Array.from({length:15},function(){return 0}),valid=rows.length>0&&rows.every(function(x){return x.lineStart>=1&&x.lineEnd>=x.lineStart&&x.lineEnd<=15});
-  var page=host.querySelector('#quranPage'),reading=host.querySelector('.quran-reading-area'),availableWidth=(reading&&reading.clientWidth)||(page&&page.clientWidth)||window.innerWidth,maxWidth=Math.max(150,Math.floor(availableWidth- Math.max(28,availableWidth*.09))),canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
+  var page=host.querySelector('#quranPage'),reading=host.querySelector('.quran-reading-area'),availableWidth=(reading&&reading.clientWidth)||(page&&page.clientWidth)||window.innerWidth,maxWidth=Math.max(150,Math.floor(availableWidth- Math.max(48,availableWidth*.16))),canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
   lastReaderWidth=availableWidth;ctx.font=state.fontSize+'px \"'+(state.fontReady?editions[state.edition].fontName:'serif')+'\"';var spaceWidth=ctx.measureText(' ').width;
   rows.forEach(function(x){
    if(valid&&x.ayah===1){
