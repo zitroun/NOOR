@@ -104,6 +104,9 @@ jobs:
       - name: Validate Warsh tajweed alignment against both source texts
         run: node scripts/validate-warsh-tajweed.js
 
+      - name: Validate Dar al-Ma'arifah candidate mapping evidence
+        run: node scripts/validate-dar-almaarifah-candidates.js
+
       - name: Run NOOR product contract tests
         shell: bash
         run: |
