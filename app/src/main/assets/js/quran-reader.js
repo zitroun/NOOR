@@ -20,6 +20,7 @@
  var initialRepeat=readSetting('noor_quran_audio_repeat_v1','1',['1','3','5','10']);
  var initialAudioSpeed=readSetting('noor_quran_audio_speed_v1','1',['0.75','1','1.25','1.5']);
  var state={edition:initialEdition,page:1,maxPage:604,fontSize:initialFontSize,dark:false,pageTheme:initialPageTheme,rows:[],fontReady:false,selectedAyah:null,tajweedEnabled:initialEdition==='warsh'?initialWarshQte:initialTajweed,tajweedPalette:initialPalette};
+ var lastReaderWidth=0,responsiveLayoutFrame=0;
  var quranAudio=null,audioRepeatRemaining=1,audioQueue=[],audioQueueIndex=0,audioMode='idle',studyEditionsLoaded=false;
  var sheetMode='index',sheetTab={index:'s',marks:'b'},shownPage=0,dwellTimer=null,KEY_KHATMA='noor_quran_khatma_v1';
  var warshTajweed=window.NOOR_WARSH_TAJWEED||null,warshLegendByCode={};
@@ -352,7 +353,7 @@
  function renderMushafLines(rows){
   var lines=Array.from({length:15},function(){return []}),lineWidths=Array.from({length:15},function(){return 0}),valid=rows.length>0&&rows.every(function(x){return x.lineStart>=1&&x.lineEnd>=x.lineStart&&x.lineEnd<=15});
   var page=host.querySelector('#quranPage'),reading=host.querySelector('.quran-reading-area'),availableWidth=(reading&&reading.clientWidth)||(page&&page.clientWidth)||window.innerWidth,maxWidth=Math.max(150,Math.floor(availableWidth- Math.max(28,availableWidth*.09))),canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
-  ctx.font=state.fontSize+'px \"'+(state.fontReady?editions[state.edition].fontName:'serif')+'\"';var spaceWidth=ctx.measureText(' ').width;
+  lastReaderWidth=availableWidth;ctx.font=state.fontSize+'px \"'+(state.fontReady?editions[state.edition].fontName:'serif')+'\"';var spaceWidth=ctx.measureText(' ').width;
   rows.forEach(function(x){
    if(valid&&x.ayah===1){
     var surahLine=Math.max(1,x.lineStart-(x.surah===9?1:2));
@@ -479,4 +480,24 @@
  function setQuranImmersive(enabled){document.body.classList.toggle('quran-immersive',!!enabled);try{if(window.AndroidUsage&&typeof AndroidUsage.setQuranImmersive==='function')AndroidUsage.setQuranImmersive(!!enabled)}catch(_){}}
   window.NOOR_QURAN_BACK=function(){var sheet=host.querySelector('#quranSheet');if(sheet&&!sheet.hidden){closeSheet();return true}var ayahBar=host.querySelector('#quranAyahBar');if(ayahBar&&!ayahBar.hidden){ayahBar.hidden=true;return true}var settings=host.querySelector('#quranSettings');if(settings&&settings.open){settings.open=false;return true}setQuranImmersive(false);document.dispatchEvent(new CustomEvent('alislah:tab',{detail:'more'}));return true};
   document.addEventListener('alislah:tab',function(e){setQuranImmersive(e.detail==='quran');if(e.detail==='quran'){Object.keys(editions).forEach(status);host.querySelector('#quranEdition').value=state.edition;isDownloaded(state.edition).then(function(ok){if(ok)openEdition(state.edition);else{host.querySelector('#quranReadTools').hidden=true;host.querySelector('#quranSettings').open=true;host.querySelector('#quranPage').style.display='none'}})}});
+ // Reflow the 15-line Mushaf page whenever the available reading width changes.
+ // This keeps word grouping correct after rotation, split-screen, or overlay resizing.
+ function refreshReaderLayout(){
+  var reading=host.querySelector('.quran-reading-area'),page=host.querySelector('#quranPage');
+  var width=(reading&&reading.clientWidth)||(page&&page.clientWidth)||window.innerWidth;
+  if(!state.rows.length||width<150||Math.abs(width-lastReaderWidth)<2)return;
+  lastReaderWidth=width;
+  if(responsiveLayoutFrame){(window.cancelAnimationFrame||window.clearTimeout)(responsiveLayoutFrame)}
+  var schedule=window.requestAnimationFrame||function(fn){return window.setTimeout(fn,16)};
+  responsiveLayoutFrame=schedule(function(){responsiveLayoutFrame=0;if(state.rows.length)renderReader()});
+ }
+ var readerArea=host.querySelector('.quran-reading-area');
+ if(readerArea&&'ResizeObserver' in window){
+  var readerLayoutObserver=new window.ResizeObserver(refreshReaderLayout);
+  readerLayoutObserver.observe(readerArea);
+ }else{
+  window.addEventListener('resize',refreshReaderLayout,{passive:true});
+ }
+ window.addEventListener('orientationchange',refreshReaderLayout,{passive:true});
+
 })();
