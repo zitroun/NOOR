@@ -22,6 +22,7 @@ checks={
  'Mushaf page themes remain individually styled':all(x in (ROOT/'app/src/main/assets/app.css').read_text(encoding='utf-8') for x in ['.quran-theme-white .quran-page','.quran-theme-green .quran-page','.quran-theme-night .quran-page']),
 
  'Mushaf line layout recalculates after viewport changes':'ResizeObserver' in quran and 'orientationchange' in quran and 'lastReaderWidth' in quran,
+ 'Mushaf reflow uses bound animation scheduling':'window.requestAnimationFrame(refresh)' in quran and 'window.cancelAnimationFrame(responsiveLayoutFrame)' in quran and 'window.setTimeout(refresh,16)' in quran,
  'Quran download immediately opens selected edition':'await openEdition(e)' in quran and "quranSettings').open=false" in quran,
  'offline Hafs and Warsh Quran downloads and reading':'quran-reader.js' in html and 'id="quranReader"' in html and 'hafsData_v18.json' in quran and 'warshData_v10.json' in quran and 'hafs.18.woff2' in quran and 'warsh.10.woff2' in quran and 'indexedDB' in quran and 'noor_quran_bookmarks_v1' in quran and 'speakDisplayedAyah' in quran and 'KFGQPC' in quran,
 
