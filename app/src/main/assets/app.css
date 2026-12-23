@@ -1147,7 +1147,7 @@ input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea{bo
 }
 
 
-/* NOOR 1.4.3 — unified visual language: inner screens and printed-Mushaf reading surface. */
+/* NOOR 1.4.4 — unified visual language: inner screens and printed-Mushaf reading surface. */
 #adhkar .panel,#qibla .panel,#calendar .panel,#settings>.panel,#settings>details.panel,#assistant .panel.chat{border-radius:23px}
 #adhkar .panel>h3,#qibla .panel>h3,#calendar .panel>h3{display:flex;align-items:center;gap:8px;margin-bottom:15px}
 #adhTabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;padding:5px;border:1px solid var(--line);border-radius:16px;background:var(--soft-2)}
