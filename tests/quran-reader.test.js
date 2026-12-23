@@ -52,6 +52,7 @@ if(!html.includes('src="js/warsh-tajweed-data.js"')||!html.includes('src="js/qur
 
 
 // Mushaf compositor must balance source-line spans without stretching or clipping Arabic words.
+if(!reader.includes('for(var attempt=0;attempt<10;attempt++)')||!reader.includes('data-font-scale=')||!reader.includes('data-overflow='))throw new Error('Mushaf page must auto-fit measured Arabic lines without changing saved font preference');
 if(!reader.includes('availableWidth*.16')||!reader.includes('Math.max(48,availableWidth*.16)'))throw new Error('Mushaf line composition must reserve measured inner margins');
 if(!css.includes('clip-path:inset(-.18em 0 -.18em 0)'))throw new Error('Mushaf lines must be horizontally contained without cutting Arabic marks vertically');
 if(!reader.includes('var lineCount=Math.max(1,Math.min(Number(count)||1,words.length))'))throw new Error('Mushaf lines must be balanced to the source line span');
