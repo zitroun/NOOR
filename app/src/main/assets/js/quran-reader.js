@@ -487,9 +487,13 @@
   var width=(reading&&reading.clientWidth)||(page&&page.clientWidth)||window.innerWidth;
   if(!state.rows.length||width<150||Math.abs(width-lastReaderWidth)<2)return;
   lastReaderWidth=width;
-  if(responsiveLayoutFrame){(window.cancelAnimationFrame||window.clearTimeout)(responsiveLayoutFrame)}
-  var schedule=window.requestAnimationFrame||function(fn){return window.setTimeout(fn,16)};
-  responsiveLayoutFrame=schedule(function(){responsiveLayoutFrame=0;if(state.rows.length)renderReader()});
+  if(responsiveLayoutFrame){
+   if(window.cancelAnimationFrame)window.cancelAnimationFrame(responsiveLayoutFrame);
+   else window.clearTimeout(responsiveLayoutFrame);
+  }
+  var refresh=function(){responsiveLayoutFrame=0;if(state.rows.length)renderReader()};
+  if(window.requestAnimationFrame)responsiveLayoutFrame=window.requestAnimationFrame(refresh);
+  else responsiveLayoutFrame=window.setTimeout(refresh,16);
  }
  var readerArea=host.querySelector('.quran-reading-area');
  if(readerArea&&'ResizeObserver' in window){
