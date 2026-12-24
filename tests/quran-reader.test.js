@@ -182,3 +182,12 @@ for(const token of [
  'data-qa="review"'
 ])if(!css.includes(token)&&!reader.includes(token))throw new Error('Missing stable Mushaf composition or direct ayah tool: '+token);
 if(!reader.includes('else if(a===\'share\'){shareSelectedAyah()}')||!reader.includes("loadStudyEditions()")||!reader.includes("note.focus()"))throw new Error('Selected ayah actions must work directly from the context bar');
+ 
+// Useful navigation patterns from the reviewed reader: complete hizb index and local surah favorites.
+const hizbMatch=/var HIZB_STARTS=(\\[[\\s\\S]*?\\]);/.exec(reader);
+if(!hizbMatch)throw new Error('Quran hizb start index is missing');
+const hizbStarts=JSON.parse(hizbMatch[1]);
+if(hizbStarts.length!==60||hizbStarts.some(x=>!Array.isArray(x)||x.length!==2||x[0]<1||x[0]>114||x[1]<1))throw new Error('Hizb index must contain 60 valid surah/ayah starting points');
+for(const feature of ['function hizbRows()','HIZB_STARTS.map','function togglePinnedSurah(value)','function surahIndexCard(x)','noor_quran_pinned_surahs_v1','data-pin-surah','sheetTab.index===\'h\'','sheetTab.index===\'p\''])if(!reader.includes(feature))throw new Error('Missing Quran index/favorite feature: '+feature);
+for(const feature of ['.qs-surah-grid','.qs-index-row','.qs-pin.is-pinned'])if(!css.includes(feature))throw new Error('Missing Quran index/favorite styling: '+feature);
+console.log('Quran hizb index and pinned-surah navigation tests passed');
