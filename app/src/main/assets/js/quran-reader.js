@@ -323,80 +323,143 @@
   if(html.indexOf('quran-ayah-number')>=0)width=width*.62+4;
   return width;
  }
- function quranSplitWords(words,count,initialWidth,maxWidth,ctx){
-  // Keep every word intact and balance each ayah across its source line span.
-  // Greedy "fill to the edge" wrapping creates a very short final line and
-  // makes adjacent ayat look detached; target-width partitioning is steadier.
-  var groups=[],cursor=0,space=ctx.measureText(' ').width,widths=words.map(function(w){return quranWordWidth(w,ctx)});
-  var lineCount=Math.max(1,Math.min(Number(count)||1,words.length));
-  for(var i=0;i<lineCount;i++){
-   var remaining=words.length-cursor,remainingLines=lineCount-i;if(!remaining)break;
-   var available=Math.max(1,maxWidth-(i===0?initialWidth:0));
-   var remainingWidth=0;for(var j=cursor;j<words.length;j++)remainingWidth+=widths[j];
-   remainingWidth+=Math.max(0,remaining-1)*space;
-   var target=remainingWidth/remainingLines,group=[],used=0;
-   while(cursor<words.length){
-    var next=used+(group.length?space:0)+widths[cursor];
-    if(group.length&&next>available)break;
-    if(group.length&&used>=target)break;
-    if(group.length&&Math.abs(next-target)>Math.abs(used-target)&&used>0)break;
-    group.push(words[cursor++]);used=next;
-    if(used>=available)break;
+
+ function quranSplitWords(words,firstLine,lastLine,lineWidths,maxWidth,ctx){
+  // Keep printed line boundaries and account for text already placed by
+  // preceding ayat on every affected line, not only the first one.
+  var total=words.length,space=ctx.measureText(' ').width;
+  var lineCount=Math.max(1,Math.min(Math.max(1,lastLine-firstLine+1),total));
+  var widths=words.map(function(w){return quranWordWidth(w,ctx)}),prefix=[0];
+  widths.forEach(function(w){prefix.push(prefix[prefix.length-1]+w)});
+  var dp=Array.from({length:lineCount+1},function(){return Array(total+1).fill(Infinity)});
+  var prev=Array.from({length:lineCount+1},function(){return Array(total+1).fill(-1)});
+  dp[0][0]=0;
+  for(var line=0;line<lineCount;line++){
+   var absoluteLine=firstLine+line,occupied=Number(lineWidths[absoluteLine-1])||0;
+   var separator=occupied>0?space:0,capacity=Math.max(1,maxWidth-occupied-separator);
+   var remainingLines=lineCount-line;
+   for(var from=line;from<=total-remainingLines;from++){
+    if(!isFinite(dp[line][from]))continue;
+    var remaining=total-from;
+    var remainingWidth=prefix[total]-prefix[from]+Math.max(0,remaining-1)*space;
+    var target=Math.min(capacity,remainingWidth/remainingLines);
+    var lastTo=total-(remainingLines-1);
+    for(var to=from+1;to<=lastTo;to++){
+     var segmentWidth=prefix[to]-prefix[from]+(to-from-1)*space;
+     var overflow=Math.max(0,segmentWidth-capacity),delta=segmentWidth-target;
+     var cost=dp[line][from]+delta*delta+overflow*(overflow+maxWidth)*1200;
+     if(cost<dp[line+1][to]){dp[line+1][to]=cost;prev[line+1][to]=from}
+    }
    }
-   if(!group.length&&cursor<words.length)group.push(words[cursor++]);
-   groups.push(group);
   }
-  // Never discard a word if source metadata is incomplete or unusually dense.
-  while(cursor<words.length){if(!groups.length)groups.push([]);groups[groups.length-1].push(words[cursor++])}
-  return groups;
+  var groups=[],cursor=total;
+  for(var n=lineCount;n>0;n--){
+   var from=prev[n][cursor];
+   if(from<0){groups=[];break}
+   groups.unshift(words.slice(from,cursor));cursor=from;
+  }
+  if(groups.length===lineCount&&cursor===0)return groups;
+  // Defensive fallback: no word is ever dropped if a page has dense metadata.
+  var fallback=[],at=0;
+  for(var k=0;k<lineCount&&at<total;k++){
+   var left=total-at,slots=lineCount-k,take=Math.max(1,Math.ceil(left/slots));
+   fallback.push(words.slice(at,at+take));at+=take;
+  }
+  while(at<total){fallback[fallback.length-1].push(words[at++])}
+  return fallback;
+ }
+ function quranContentWidth(page,reading){
+  var base=(page&&page.clientWidth)||(reading&&reading.clientWidth)||window.innerWidth;
+  var pageGutter=0,textGutter=8;
+  try{
+   if(page&&window.getComputedStyle){
+    var ps=window.getComputedStyle(page);
+    pageGutter=(parseFloat(ps.paddingLeft)||0)+(parseFloat(ps.paddingRight)||0);
+    var text=page.querySelector('.quran-page-text');
+    if(text){var ts=window.getComputedStyle(text);textGutter=(parseFloat(ts.paddingLeft)||0)+(parseFloat(ts.paddingRight)||0)}
+   }
+  }catch(_){}
+  return Math.max(150,Math.floor(base-pageGutter-textGutter-4));
  }
  function renderMushafLines(rows){
   var page=host.querySelector('#quranPage'),reading=host.querySelector('.quran-reading-area');
-  var availableWidth=(reading&&reading.clientWidth)||(page&&page.clientWidth)||window.innerWidth;
-  var maxWidth=Math.max(150,Math.floor(availableWidth-Math.max(48,availableWidth*.16)));
+  var maxWidth=quranContentWidth(page,reading);
   var canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
   var valid=rows.length>0&&rows.every(function(x){return x.lineStart>=1&&x.lineEnd>=x.lineStart&&x.lineEnd<=15});
   var fontFamily=state.fontReady?editions[state.edition].fontName:'serif';
   var fittedFontSize=Math.max(14,Number(state.fontSize)||25),lines=[],lineWidths=[],spaceWidth=0;
-  function compose(){
+  function resetLines(){
    lines=Array.from({length:15},function(){return []});
    lineWidths=Array.from({length:15},function(){return 0});
    ctx.font=fittedFontSize+'px "'+fontFamily+'"';
    spaceWidth=ctx.measureText(' ').width;
+  }
+  function appendPart(lineIndex,part){
+   if(lineIndex<0||lineIndex>14||!part.length)return;
+   var separator=lines[lineIndex].length?spaceWidth:0;
+   var width=part.reduce(function(n,w){return n+quranWordWidth(w,ctx)},0)+Math.max(0,part.length-1)*spaceWidth;
+   lines[lineIndex].push(part.join(' '));
+   lineWidths[lineIndex]+=separator+width;
+  }
+  function addSpecial(lineIndex,html){
+   if(lineIndex<0||lineIndex>14)return;
+   lines[lineIndex].push(html);
+  }
+  function composeFlow(){
+   resetLines();
+   var line=0;
    rows.forEach(function(x){
+    if(x.ayah===1&&line<13){
+     addSpecial(line,'<span class="quran-surah-heading">سورة '+esc(x.surahName||('السورة '+x.surah))+'</span>');line++;
+     if(x.surah!==9&&line<14){addSpecial(line,'<span class="quran-basmala">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</span>');line++}
+    }
+    var pure=x.text.replace(/[\u00a0\s]*[٠-٩۰-۹0-9]+$/u,'');
+    var html=state.tajweedEnabled?renderTajweedText(pure,x.surah,x.ayah)+esc(x.text.slice(pure.length)):esc(x.text);
+    quranRichWords(html,x).forEach(function(word){
+     if(line<14&&lines[line].length&&lineWidths[line]+spaceWidth+quranWordWidth(word,ctx)>maxWidth*.96)line++;
+     line=Math.min(14,line);
+     appendPart(line,[word]);
+    });
+   });
+  }
+  function compose(){
+   resetLines();
+   if(!valid){composeFlow();return}
+   var surahStart=rows.find(function(x){return x.ayah===1}),lineShift=0;
+   if(surahStart&&rows[0].surah===surahStart.surah&&rows[0].ayah===1){
+    var requiredStart=surahStart.surah===9?2:3;
+    lineShift=Math.max(0,requiredStart-surahStart.lineStart);
+   }
+   rows.forEach(function(x){
+    var first=x.lineStart+lineShift,last=x.lineEnd+lineShift;
     if(valid&&x.ayah===1){
-     var surahLine=Math.max(1,x.lineStart-(x.surah===9?1:2));
-     lines[surahLine-1].push('<span class="quran-surah-heading">سورة '+esc(x.surahName||('السورة '+x.surah))+'</span>');
-     if(x.surah!==9){var basmallahLine=Math.max(1,x.lineStart-1);lines[basmallahLine-1].push('<span class="quran-basmala">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</span>')}
+     var titleLine=first-(x.surah===9?1:2);
+     if(titleLine>=1)addSpecial(titleLine-1,'<span class="quran-surah-heading">سورة '+esc(x.surahName||('السورة '+x.surah))+'</span>');
+     if(x.surah!==9&&first-1>=1)addSpecial(first-2,'<span class="quran-basmala">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</span>');
     }
     var pure=x.text.replace(/[\u00a0\s]*[٠-٩۰-۹0-9]+$/u,'');
     var html=state.tajweedEnabled?renderTajweedText(pure,x.surah,x.ayah)+esc(x.text.slice(pure.length)):esc(x.text);
     var words=quranRichWords(html,x);if(!words.length)return;
-    var first=valid?x.lineStart:1,last=valid?x.lineEnd:1;
-    var count=Math.max(1,last-first+1),parts=quranSplitWords(words,count,lineWidths[first-1]||0,maxWidth,ctx);
-    parts.forEach(function(part,i){
-     var line=Math.max(1,Math.min(15,first+i));
-     var width=part.reduce(function(n,w){return n+quranWordWidth(w,ctx)},0)+Math.max(0,part.length-1)*spaceWidth;
-     lines[line-1].push(part.join(' '));
-     lineWidths[line-1]+=width+(lines[line-1].length>1?spaceWidth:0);
-    });
+    first=Math.max(1,Math.min(15,first));last=Math.max(first,Math.min(15,last));
+    var parts=quranSplitWords(words,first,last,lineWidths,maxWidth,ctx);
+    parts.forEach(function(part,i){appendPart(first+i-1,part)});
    });
   }
   compose();
-  // Fit the measured Arabic lines while preserving the user's saved font preference.
-  for(var attempt=0;attempt<10;attempt++){
+  // Fit the current page without overwriting the reader's saved font preference.
+  for(var attempt=0;attempt<12;attempt++){
    var widest=Math.max.apply(null,lineWidths);
-   if(widest<=maxWidth*.98||fittedFontSize<=14)break;
-   fittedFontSize=Math.max(14,fittedFontSize-2);
+   if(widest<=maxWidth*.985||fittedFontSize<=12)break;
+   fittedFontSize=Math.max(12,fittedFontSize-1);
    compose();
   }
-  lastReaderWidth=availableWidth;
-  var finalWidest=Math.max.apply(null,lineWidths),overflow=finalWidest>maxWidth*1.02;
+  lastReaderWidth=page&&page.clientWidth?page.clientWidth:(reading&&reading.clientWidth)||window.innerWidth;
+  var finalWidest=Math.max.apply(null,lineWidths),overflow=finalWidest>maxWidth*1.025;
   var scale=(fittedFontSize/Math.max(1,Number(state.fontSize)||25)).toFixed(3);
-  return '<div class="quran-mushaf-lines" data-line-count="15" data-font-scale="'+scale+'" data-overflow="'+(overflow?'true':'false')+'" style="font-size:'+fittedFontSize+'px">'+lines.map(function(words,i){var special=words.some(function(w){return /quran-(?:surah-heading|basmala)/.test(w)});return '<div class="quran-mushaf-line'+(special?' quran-mushaf-special':'')+'" data-line="'+(i+1)+'">'+words.join(' ')+'</div>'}).join('')+'</div>';
+  return '<div class="quran-mushaf-lines" data-line-count="15" data-layout="'+(valid?'metadata':'flow')+'" data-font-scale="'+scale+'" data-overflow="'+(overflow?'true':'false')+'" style="font-size:'+fittedFontSize+'px">'+lines.map(function(words,i){var special=words.some(function(w){return /quran-(?:surah-heading|basmala)/.test(w)});return '<div class="quran-mushaf-line'+(special?' quran-mushaf-special':'')+'" data-line="'+(i+1)+'">'+words.join(' ')+'</div>'}).join('')+'</div>';
  }
  
-function renderReader(){
+ function renderReader(){
   var rows=pageRows();if(!rows.length)return;
   var first=rows[0],last=rows[rows.length-1],container=host.querySelector('#quranPage');
    var text=renderMushafLines(rows);
@@ -450,9 +513,9 @@ function renderReader(){
  function renderSheet(){var sh=host.querySelector('#quranSheet'),title=sh.querySelector('.qs-title'),tabs=sh.querySelector('.qs-tabs'),body=sh.querySelector('.qs-body');if(!state.rows.length){title.textContent='المصحف';tabs.innerHTML='';body.innerHTML='<div class="qs-empty">حمّلي الرواية أولاً من الإعدادات.</div>';return}if(sheetMode==='index'){title.textContent='فهرس المصحف';tabs.innerHTML=tabsHtml([['s','السور'],['j','الأجزاء']],sheetTab.index);body.innerHTML='<div class="qs-grid">'+(sheetTab.index==='s'?firstRows('surah').map(function(x){return '<button type="button" class="qs-cell" data-go="'+x.page+'"><i>'+x.surah+'</i><b>'+esc(String(x.surahName||'').replace(/^\\s*سورة\\s*/,''))+'</b><small>صفحة '+x.page+'</small></button>'}):firstRows('juz').map(function(x){return '<button type="button" class="qs-cell" data-go="'+x.page+'"><i>'+x.juz+'</i><b>الجزء '+x.juz+'</b><small>صفحة '+x.page+'</small></button>'})).join('')+'</div>'}else if(sheetMode==='search'){title.textContent='البحث في الآيات';tabs.innerHTML='';body.innerHTML='<input id="qsInput" class="qs-input" type="search" inputmode="search" placeholder="كلمة من الآية أو رقم مثل 2:255" autocomplete="off"><div id="qsCount" class="qs-count"></div><div id="qsResults" class="qs-results"></div>';runSheetSearch('')}else{title.textContent='علاماتي والختمة';tabs.innerHTML=tabsHtml([['b','العلامات'],['k','الختمة'],['r','المراجعة'],['s','إحصائياتي']],sheetTab.marks);body.innerHTML=sheetTab.marks==='b'?marksHtml():sheetTab.marks==='r'?reviewHtml():sheetTab.marks==='s'?quranStatsHtml():khatmaHtml()}}
  function runSheetSearch(q){var box=host.querySelector('#qsResults'),cnt=host.querySelector('#qsCount');if(!box)return;q=String(q||'').trim();var normalizedDigits=q.replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d)}),ref=/^(\\d{1,3})\\s*[:：،\\-\\/. ]\\s*(\\d{1,3})$/.exec(normalizedDigits);if(ref){var row=state.rows.find(function(x){return x.surah===+ref[1]&&x.ayah===+ref[2]});cnt.textContent='';box.innerHTML=row?sheetResult(row):'<div class="qs-empty">لا توجد آية بهذا الرقم.</div>';return}var term=normalizeSearch(q);if(term.length<2){cnt.textContent='';box.innerHTML='<div class="qs-empty">اكتبي حرفين فأكثر للبحث، أو رقم آية مثل 2:255.</div>';return}var found=state.rows.filter(function(x){return normalizeSearch(x.search).indexOf(term)>=0});cnt.textContent=found.length?found.length+' نتيجة'+(found.length>80?' — تظهر أول 80':''):'';box.innerHTML=found.length?found.slice(0,80).map(sheetResult).join(''):'<div class="qs-empty">لا توجد نتائج.</div>'}
  function goSheetTo(page,s,a){closeSheet();state.page=Number(page)||1;renderReader();if(s&&a){var x=state.rows.find(function(r){return r.surah===Number(s)&&r.ayah===Number(a)}),el=host.querySelector('.quran-verse[data-surah="'+s+'"][data-ayah="'+a+'"]');if(x&&el){host.querySelectorAll('.quran-verse[data-surah="'+s+'"][data-ayah="'+a+'"]').forEach(function(v){v.classList.add('selected')});state.selectedAyah=x;showAyahBar(x,'');el.scrollIntoView({block:'center'})}}else{var p=host.querySelector('#quranPage');if(p)p.scrollTop=0}}
- function showAyahBar(x,rule){var bar=host.querySelector('#quranAyahBar');if(!bar)return;bar.hidden=false;bar.innerHTML='<div class="qab-info"><b>'+esc(String(x.surahName||'').replace(/^\\s*سورة\\s*/,''))+' · '+x.ayah+'</b>'+(rule?'<span class="qab-rule">'+esc(rule)+'</span>':'')+'</div><div class="qab-actions"><button type="button" data-qa="review">للمراجعة</button><button type="button" data-qa="mark">☆ علامة</button><button type="button" data-qa="copy">نسخ</button><button type="button" data-qa="speak">استماع</button><button type="button" data-qa="close" aria-label="إغلاق">×</button></div>'}
+ function showAyahBar(x,rule){var bar=host.querySelector('#quranAyahBar');if(!bar)return;bar.hidden=false;bar.innerHTML='<div class="qab-info"><b>'+esc(String(x.surahName||'').replace(/^\\s*سورة\\s*/,''))+' · '+x.ayah+'</b>'+(rule?'<span class="qab-rule">'+esc(rule)+'</span>':'')+'</div><div class="qab-actions"><button type="button" data-qa="review">للمراجعة</button><button type="button" data-qa="mark">☆ علامة</button><button type="button" data-qa="copy">نسخ</button><button type="button" data-qa="share">مشاركة</button><button type="button" data-qa="study">تفسير</button><button type="button" data-qa="note">ملاحظة</button><button type="button" data-qa="speak">استماع</button><button type="button" data-qa="close" aria-label="إغلاق">×</button></div>}
  function onQuranPageShown(){try{localStorage.setItem('noor_quran_last_v2_'+state.edition,String(state.page))}catch(_){}if(shownPage!==state.page){var ab=host.querySelector('#quranAyahBar');if(ab)ab.hidden=true;state.selectedAyah=null;shownPage=state.page}clearTimeout(dwellTimer);if(khatmaData()){var pg=state.page;dwellTimer=setTimeout(function(){if(state.page===pg)khatmaMark(pg)},6000)}}
- function wireQuranSheets(){var sheet=host.querySelector('#quranSheet'),bar=host.querySelector('#quranAyahBar');if(!sheet||sheet.dataset.wired)return;sheet.dataset.wired='1';sheet.addEventListener('click',function(e){var t=e.target;if(t===this||t.closest('[data-qs-close]')){closeSheet();return}var tab=t.closest('[data-tab]');if(tab){if(sheetMode==='index')sheetTab.index=tab.dataset.tab;else sheetTab.marks=tab.dataset.tab;renderSheet();return}var del=t.closest('[data-md]');if(del){var list=allMarks(),v=list[Number(del.dataset.md)];if(v){var all=saved(),arr=bookmarkList(v.e).filter(function(x){return !(x.surah===v.x.surah&&x.ayah===v.x.ayah)});all[v.e]=arr;try{localStorage.setItem('noor_quran_bookmarks_v1',JSON.stringify(all))}catch(_){}renderSheet()}return}var mk=t.closest('[data-mk]');if(mk){var v=allMarks()[Number(mk.dataset.mk)];if(v){if(v.e!==state.edition){closeSheet();openEdition(v.e).then(function(){goSheetTo(v.x.page,v.x.surah,v.x.ayah)})}else goSheetTo(v.x.page,v.x.surah,v.x.ayah)}return}var kh=t.closest('[data-kh]');if(kh){var a=kh.dataset.kh,k=khatmaData();if(a.indexOf('new:')===0){var n=Number(a.slice(4)),d=new Date();khatmaSave({start:d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2),days:n,read:{}})}else if(a==='reset'){try{localStorage.removeItem(khatmaStorageKey())}catch(_){}}else if(a==='mark'){khatmaMark(state.page)}else if(a==='go'&&k){goSheetTo(khatmaInfo(k).next);return}renderSheet();return}var reviewGrade=t.closest('[data-rg]');if(reviewGrade){gradeReview(reviewGrade.dataset.rg,reviewGrade.dataset.grade);return}var reviewGo=t.closest('[data-rgo]');if(reviewGo){var parts=reviewGo.dataset.rgo.split(':'),row=state.rows.find(function(x){return x.surah===Number(parts[0])&&x.ayah===Number(parts[1])});if(row)goSheetTo(row.page,row.surah,row.ayah);return}var go=t.closest('[data-go]');if(go)goSheetTo(go.dataset.go,go.dataset.s,go.dataset.a)});sheet.addEventListener('input',function(e){if(e.target.id==='qsInput'){clearTimeout(this._searchTimer);var v=e.target.value;this._searchTimer=setTimeout(function(){runSheetSearch(v)},160)}});bar.addEventListener('click',function(e){var b=e.target.closest('[data-qa]'),x=state.selectedAyah;if(!b||!x)return;var a=b.dataset.qa;if(a==='review'){scheduleReview(x);showAyahBar(x,'')}else if(a==='mark'){saveBookmark(x);showAyahBar(x,'')}else if(a==='copy'){var text=plainAyah(x.text)+' ﴿'+x.ayah+'﴾ — '+x.surahName;if(window.AndroidUsage&&typeof AndroidUsage.copyText==='function')AndroidUsage.copyText(text);else if(navigator.clipboard)navigator.clipboard.writeText(text).then(function(){toast('تم نسخ الآية')}).catch(function(){toast('تعذر النسخ')})}else if(a==='speak'){if(state.edition==='warsh'){toast('لا نشغّل تلاوة غير متحقق من مطابقتها لرواية ورش.')}else if(window.AndroidUsage&&typeof AndroidUsage.speakDisplayedAyah==='function'){try{AndroidUsage.speakDisplayedAyah('الآية: '+x.text)}catch(_){playSelectedAyah()}}else playSelectedAyah()}else{bar.hidden=true;host.querySelectorAll('.quran-verse.selected').forEach(function(v){v.classList.remove('selected')});state.selectedAyah=null}})}
+ function wireQuranSheets(){var sheet=host.querySelector('#quranSheet'),bar=host.querySelector('#quranAyahBar');if(!sheet||sheet.dataset.wired)return;sheet.dataset.wired='1';sheet.addEventListener('click',function(e){var t=e.target;if(t===this||t.closest('[data-qs-close]')){closeSheet();return}var tab=t.closest('[data-tab]');if(tab){if(sheetMode==='index')sheetTab.index=tab.dataset.tab;else sheetTab.marks=tab.dataset.tab;renderSheet();return}var del=t.closest('[data-md]');if(del){var list=allMarks(),v=list[Number(del.dataset.md)];if(v){var all=saved(),arr=bookmarkList(v.e).filter(function(x){return !(x.surah===v.x.surah&&x.ayah===v.x.ayah)});all[v.e]=arr;try{localStorage.setItem('noor_quran_bookmarks_v1',JSON.stringify(all))}catch(_){}renderSheet()}return}var mk=t.closest('[data-mk]');if(mk){var v=allMarks()[Number(mk.dataset.mk)];if(v){if(v.e!==state.edition){closeSheet();openEdition(v.e).then(function(){goSheetTo(v.x.page,v.x.surah,v.x.ayah)})}else goSheetTo(v.x.page,v.x.surah,v.x.ayah)}return}var kh=t.closest('[data-kh]');if(kh){var a=kh.dataset.kh,k=khatmaData();if(a.indexOf('new:')===0){var n=Number(a.slice(4)),d=new Date();khatmaSave({start:d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2),days:n,read:{}})}else if(a==='reset'){try{localStorage.removeItem(khatmaStorageKey())}catch(_){}}else if(a==='mark'){khatmaMark(state.page)}else if(a==='go'&&k){goSheetTo(khatmaInfo(k).next);return}renderSheet();return}var reviewGrade=t.closest('[data-rg]');if(reviewGrade){gradeReview(reviewGrade.dataset.rg,reviewGrade.dataset.grade);return}var reviewGo=t.closest('[data-rgo]');if(reviewGo){var parts=reviewGo.dataset.rgo.split(':'),row=state.rows.find(function(x){return x.surah===Number(parts[0])&&x.ayah===Number(parts[1])});if(row)goSheetTo(row.page,row.surah,row.ayah);return}var go=t.closest('[data-go]');if(go)goSheetTo(go.dataset.go,go.dataset.s,go.dataset.a)});sheet.addEventListener('input',function(e){if(e.target.id==='qsInput'){clearTimeout(this._searchTimer);var v=e.target.value;this._searchTimer=setTimeout(function(){runSheetSearch(v)},160)}});bar.addEventListener('click',function(e){var b=e.target.closest('[data-qa]'),x=state.selectedAyah;if(!b||!x)return;var a=b.dataset.qa;if(a==='review'){scheduleReview(x);showAyahBar(x,'')}else if(a==='mark'){saveBookmark(x);showAyahBar(x,'')}else if(a==='copy'){var text=plainAyah(x.text)+' ﴿'+x.ayah+'﴾ — '+x.surahName;if(window.AndroidUsage&&typeof AndroidUsage.copyText==='function')AndroidUsage.copyText(text);else if(navigator.clipboard)navigator.clipboard.writeText(text).then(function(){toast('تم نسخ الآية')}).catch(function(){toast('تعذر النسخ')})}else if(a==='share'){shareSelectedAyah()}else if(a==='study'){var settings=host.querySelector('#quranSettings'),panel=host.querySelector('.quran-study-panel');if(settings)settings.open=true;loadStudyEditions();if(panel)panel.scrollIntoView({block:'nearest',behavior:'smooth'})}else if(a==='note'){var settings=host.querySelector('#quranSettings'),note=host.querySelector('#quranNoteText');if(settings)settings.open=true;if(note){note.scrollIntoView({block:'nearest',behavior:'smooth'});note.focus()}}else if(a==='speak'){if(state.edition==='warsh'){toast('لا نشغّل تلاوة غير متحقق من مطابقتها لرواية ورش.')else if(window.AndroidUsage&&typeof AndroidUsage.speakDisplayedAyah==='function'){try{AndroidUsage.speakDisplayedAyah('الآية: '+x.text)}catch(_){playSelectedAyah()}}else playSelectedAyah()}else{bar.hidden=true;host.querySelectorAll('.quran-verse.selected').forEach(function(v){v.classList.remove('selected')});state.selectedAyah=null}})}
 
   host.innerHTML='<div class="quran-shell"><header class="quran-topbar"><div><b>📖 المصحف الشريف</b><small id="quranEditionLabel">اختاري رواية القراءة</small></div><span class="quran-page-chip" id="quranPageInfo">جاهز للقراءة</span><button class="quran-close" id="quranClose" type="button" aria-label="إغلاق المصحف" title="إغلاق المصحف">×</button></header><details class="quran-settings" id="quranSettings"><summary>⚙ إعدادات القراءة والمصحف <span>الرواية · المظهر · التجويد · التنزيل</span></summary><div class="quran-settings-body"><div class="quran-settings-head"><b>إعدادات المصحف</b><button class="btn soft" id="quranSettingsClose" type="button">إغلاق</button></div><div class="panel quran-download-panel"><div class="row"><div><h3>تنزيل الروايات</h3><p class="muted">حمّلي الرواية مرة واحدة للقراءة دون اتصال.</p></div><span class="chip">مصدر موثوق</span></div><div class="quran-editions">'+Object.keys(editions).map(function(e){return '<article class="quran-edition"><div><b>'+editions[e].label+'</b><small>'+(e==='hafs'?'حفص عن عاصم':'ورش عن نافع')+' · نص عثماني وخط مخصص</small><span class="chip gray" data-status="'+e+'">جارٍ التحقق…</span></div><button class="btn primary" type="button" data-download="'+e+'">تحميل</button><div class="quran-progress" data-progress="'+e+'">لم يتم التنزيل</div></article>'}).join('')+'</div><div class="notice info">بيانات النص والخط من مجمع الملك فهد لطباعة المصحف الشريف، وتحفظ كل رواية بشكل مستقل.</div></div><div class="panel quran-controls" id="quranReadTools" hidden><div class="field two"><label class="fld"><span>الرواية</span><select id="quranEdition"><option value="hafs">حفص عن عاصم</option><option value="warsh">ورش عن نافع</option></select></label><label class="fld"><span>السورة</span><select id="quranSurahSelect"></select></label><label class="fld"><span>الصفحة</span><select id="quranPageSelect"></select></label><label class="fld"><span>الجزء</span><select id="quranJuzSelect"></select></label></div><div class="quran-tajweed-panel" id="quranTajweedPanel"><label class="quran-tajweed-toggle"><input id="quranTajweedToggle" type="checkbox" checked><span id="quranTajweedToggleLabel">تلوين أحكام التجويد</span></label><label class="fld"><span>نظام ألوان التجويد</span><select id="quranTajweedPalette"><option value="qte">QTE — قواعده وألوانه</option><option value="given">المعطى — قواعده وألوانه</option><option value="dar">دار المعرفة — مفتاح الألوان المرجعي</option></select></label><details class="quran-tajweed-legend" open><summary>مفتاح الألوان — '+(state.edition==='warsh'?(state.tajweedPalette==='qte'?'QTE — قواعد مستقلة':state.tajweedPalette==='dar'?'دار المعرفة — مفتاح مرجعي':'المعطى — قواعد مستقلة'):'17 قاعدة عامة')+'</summary><div class="quran-tajweed-legend-items">'+tajweedLegendHtml()+'</div>'+'<small id="quranTajweedPaletteDescription">'+(state.edition==='warsh'?(state.tajweedPalette==='qte'?'QTE: مواضع ورش الحرفية من مصدر مستقل، ولا تختلط بقواعد المعطى.':state.tajweedPalette==='dar'?'مفتاح دار المعرفة المرجعي: يعرض مجموعات الألوان المطبوعة فقط؛ لا يلوّن الحروف حتى تُوثّق مطابقة كل موضع من نسخة ورش الأصلية.':'المعطى: قواعد الملف وألوانه، ولا تختلط بمواضع QTE.'):'قواعد عامة للتجويد، وهي طبقة تعليمية آلية وليست بديلاً عن المصحف المعتمد أو التلقي.')+'</small></details><small class="quran-tajweed-source" id="quranTajweedPaletteSource">'+(state.edition==='warsh'?(state.tajweedPalette==='qte'?'مصدر QTE: 14,139 نطاقاً حرفياً موثقاً في بيانات ورش، موزعة على 6,214 آية.':state.tajweedPalette==='dar'?'مرجع مطبوع: مفتاح الصفحة في مصحف دار المعرفة؛ ألوان الشاشة تقريبية وليست مواصفة لونية مطبوعة، والمطابقة الموضعية للحروف غير معتمدة بعد.':'مصدر المعطى: جدول قواعد وألوان الملف المرفوع؛ التطبيق الآلي الحالي لا يكتشف جميع الأنواع الـ33 بعد.'):'محرك Quran Tajweed Engine مفتوح المصدر بترخيص MIT.')+'</small></div><label class="fld"><span>لون صفحة المصحف</span><select id="quranPageTheme"><option value="paper">ورقي دافئ</option><option value="white">أبيض</option><option value="green">أخضر هادئ</option><option value="night">ليلي داكن</option></select></label><label class="fld"><span>البحث في الآيات</span><input id="quranSearch" type="search" placeholder="كلمة أو جزء من آية"></label><div id="quranSearchResults" class="quran-search-results"></div><div class="quran-tool-actions"><button class="btn soft" id="quranPrev" type="button">السابق</button><button class="btn soft" id="quranNext" type="button">التالي</button><button class="btn soft" id="quranSmaller" type="button">A−</button><button class="btn soft" id="quranLarger" type="button">A+</button><button class="btn soft" id="quranDark" type="button">ليلي</button><button class="btn soft" id="quranBookmark" type="button">حفظ الموضع</button><button class="btn soft" id="quranCopy" type="button">نسخ الآية</button><button class="btn soft" id="quranStop" type="button">إيقاف الصوت</button></div><p class="muted" id="quranBookmarkInfo"></p><div class="quran-extra-tools"><button class="btn soft" id="quranShowBookmarks" type="button">العلامات المرجعية</button><button class="btn soft" id="quranShareAyah" type="button">مشاركة الآية</button></div><div id="quranBookmarksList" class="quran-search-results" hidden></div><label class="fld"><span>ملاحظتي على الآية المحددة</span><textarea id="quranNoteText" rows="2" maxlength="500" placeholder="اكتبي فائدة أو تدبراً أو ملاحظة للحفظ"></textarea></label><button class="btn soft" id="quranSaveNote" type="button">حفظ الملاحظة محلياً</button><div class="quran-extra-tools quran-backup-tools"><button class="btn soft" id="quranBackupExport" type="button">نسخ احتياطي لبيانات المصحف</button><button class="btn soft" id="quranBackupImport" type="button">استعادة نسخة المصحف</button><input id="quranBackupFile" type="file" accept="application/json,.json" hidden></div><div class="quran-classroom-panel" id="quranClassroomPanel"><b>متابعة الحفظ — المعلّم والمتعلّم</b><small class="muted">تعمل محلياً دون حساب. يتبادل الطرفان التكليفات وتحديث الإنجاز بنسخ النص واستيراده.</small><div class="field two"><label class="fld"><span>الدور</span><select id="quranClassroomMode"><option value="learner">متعلّم</option><option value="teacher">معلّم</option></select></label><label class="fld"><span>الاسم</span><input id="quranClassroomName" maxlength="50" placeholder="اسم المعلّم أو المتعلّم"></label></div><div id="quranClassroomTeacherTools" hidden><label class="fld"><span>عنوان التكليف</span><input id="quranClassroomTitle" maxlength="80" placeholder="مثلاً: حفظ الآية ومراجعتها"></label><label class="fld"><span>موعد التسميع</span><input id="quranClassroomDue" type="date"></label><button class="btn primary" id="quranClassroomCreate" type="button">إنشاء تكليف للآية المحددة</button></div><div id="quranClassroomLearnerTools" hidden><small class="muted">الصقي هنا نص التكليف الذي أرسله المعلّم، ثم استورديه.</small></div><label class="fld"><span>تبادل التكليفات والتقدم</span><textarea id="quranClassroomTransfer" rows="3" placeholder="الصقي نص التكليف هنا للاستيراد، أو سيظهر هنا النص عند التصدير"></textarea></label><div class="quran-classroom-actions"><button class="btn soft" id="quranClassroomImport" type="button">استيراد / تحديث التكليفات</button><button class="btn soft" id="quranClassroomExport" type="button">نسخ التكليفات للمشاركة</button></div><div id="quranClassroomAssignments" class="quran-classroom-list" aria-live="polite"></div></div><div class="quran-study-panel"><b>الترجمة والتفسير (يتطلبان الإنترنت)</b><button class="btn soft" id="quranLoadStudy" type="button">تحميل خيارات التفسير والترجمة</button><div class="field two"><label class="fld"><span>الترجمة</span><select id="quranTranslationSelect"><option value="">اختيار ترجمة</option></select></label><label class="fld"><span>التفسير</span><select id="quranTafsirSelect"><option value="">اختيار تفسير</option></select></label></div><div id="quranStudyInfo" class="muted" aria-live="polite">حددي آية ثم اختاري ترجمة أو تفسيراً.</div></div><div class="quran-audio-panel"><b>استماع للآية (اتصال بالإنترنت)</b><div class="field two"><label class="fld"><span>القارئ</span><select id="quranReciter"><option value="ar.alafasy">مشاري العفاسي</option><option value="ar.husary">محمود خليل الحصري</option><option value="ar.minshawi">محمد صديق المنشاوي</option><option value="ar.sudais">عبدالرحمن السديس</option><option value="ar.shuraim">سعود الشريم</option><option value="ar.abdulbasit">عبد الباسط عبد الصمد</option></select></label><label class="fld"><span>تكرار الآية</span><select id="quranAudioRepeat"><option value="1">مرة واحدة</option><option value="3">3 مرات</option><option value="5">5 مرات</option><option value="10">10 مرات</option></select></label><label class="fld"><span>سرعة التلاوة</span><select id="quranAudioSpeed"><option value="0.75">0.75× بطيئة</option><option value="1">1× عادية</option><option value="1.25">1.25×</option><option value="1.5">1.5× سريعة</option></select></label></div><div class="quran-extra-tools"><button class="btn primary" id="quranPlayAyah" type="button">استمع للآية المحددة</button><button class="btn soft" id="quranPlaySurah" type="button">استمع للسورة من الآية المحددة</button><button class="btn soft" id="quranStopAudio" type="button">إيقاف التلاوة</button><button class="btn soft" id="quranDownloadAyahAudio" type="button">تنزيل صوت الآية</button><button class="btn soft" id="quranDeleteAyahAudio" type="button">حذف الصوت المحفوظ</button><button class="btn soft" id="quranMemorizeToggle" type="button">وضع الحفظ: إخفاء الآيات</button></div><audio id="quranAudio" controls preload="none"></audio><div class="quran-recording-panel"><b>تسميعك الشخصي (يُحفظ على هذا الجهاز)</b><div class="quran-extra-tools"><button class="btn primary" id="quranRecordStart" type="button">ابدأ تسجيل الآية</button><button class="btn soft" id="quranRecordStop" type="button">إيقاف وحفظ التسجيل</button><button class="btn soft" id="quranRecordPlay" type="button">استمع إلى تسميعي</button><button class="btn soft" id="quranRecordDelete" type="button">حذف التسجيل</button></div><audio id="quranOwnRecordingAudio" controls preload="none"></audio><small id="quranRecordingStatus" class="muted" aria-live="polite">حددي آية ثم سجّلي تلاوتك. التسجيلات محلية ومنفصلة بين حفص وورش.</small><small class="muted">هذه الأداة تحفظ صوتك فقط؛ لا تقيس صحة التجويد أو تطابق النطق آلياً.</small></div><small class="muted">التلاوة عبر AlQuran Cloud. التلاوات المتاحة هنا لا تُعدّ دليلاً على مطابقة رواية ورش؛ استخدميها للمراجعة الصوتية فقط بعد التأكد من الرواية.</small></div></div></div></details><main class="quran-reading-area"><div id="quranPage" class="quran-page" aria-live="polite"><div class="quran-empty">اختاري رواية حفص أو ورش من الإعدادات، ثم حمّليها لبدء القراءة.</div></div><p id="quranFeedback" class="muted" role="status"></p><div class="notice info quran-reading-hint">المسّي الآية لتحديدها وسماعها وحفظ موضع القراءة. لكل رواية موضع محفوظ مستقل.</div></main><nav class="quran-bottom-bar" aria-label="أدوات المصحف"><button id="quranBarPrev" type="button" aria-label="الصفحة السابقة">‹<small>السابق</small></button><button id="quranBarIndex" type="button" aria-label="فهرس السور">☷<small>الفهرس</small></button><button id="quranBarBookmark" type="button" aria-label="حفظ الموضع">☆<small>حفظ</small></button><button id="quranBarMarks" type="button" aria-label="علاماتي والختمة">★<small>علاماتي</small></button><button id="quranBarSearch" type="button" aria-label="البحث">⌕<small>بحث</small></button><button id="quranBarSettings" type="button" aria-label="إعدادات المصحف">⚙<small>الإعدادات</small></button><button id="quranBarNext" type="button" aria-label="الصفحة التالية">›<small>التالي</small></button></nav><div class="quran-ayah-bar" id="quranAyahBar" hidden></div><div class="quran-sheet" id="quranSheet" hidden><section class="qs-panel" role="dialog" aria-modal="true" aria-label="أدوات المصحف"><header class="qs-head"><b class="qs-title">أدوات المصحف</b><button type="button" class="qs-close" data-qs-close aria-label="إغلاق">×</button></header><div class="qs-tabs"></div><div class="qs-body"></div></section></div></div>';
  Object.keys(editions).forEach(status);
