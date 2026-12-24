@@ -150,37 +150,35 @@ if(!reader.includes("quranDownloadAyahAudio"))throw new Error('Offline audio dow
 if(!reader.includes("function quranStatsHtml()"))throw new Error('Quran learning statistics missing');
 if(!reader.includes("['s','إحصائياتي']"))throw new Error('Quran statistics tab missing');
 
-for(const feature of ['function quranTextPoint(','function quranRichWords(','function quranSplitWords(','function renderMushafLines(','data-line-count="15"','quran-mushaf-line','quran-word'])if(!reader.includes(feature))throw new Error('Missing line-oriented Mushaf renderer contract: '+feature);
-if(!reader.includes('x.lineStart>=1&&x.lineEnd>=x.lineStart&&x.lineEnd<=15'))throw new Error('Printed line metadata must be validated before line rendering');
-if(!reader.includes('quran-verse[data-surah=')||!reader.includes("forEach(function(v){v.classList.add('selected')})"))throw new Error('Selecting an ayah spanning multiple lines must highlight all its words');
+for(const feature of ['function quranTextPoint(','function quranRichWords(','function quranSplitWords(','function renderMushafLines(','quran-mushaf-flow','data-first-word=','data-last-word=','stream.join(\' \')'])if(!reader.includes(feature))throw new Error('Missing continuous-page Mushaf renderer contract: '+feature);
+if(!reader.includes("var stream=[],firstWord='',lastWord='',wordCount=0")||!reader.includes('stream.push(word)'))throw new Error('Every page must be composed as one ordered text stream');
+if(!reader.includes("data-page-start=")||!reader.includes("data-page-end=")||!reader.includes("data-word-count="))throw new Error('Continuous Mushaf page endpoints and word count must be exposed');
+if(!reader.includes('quran-verse[data-surah=')||!reader.includes("forEach(function(v){v.classList.add('selected')})"))throw new Error('Selecting an ayah must highlight all its words');
 
 for(const feature of ['quran-surah-heading','quran-basmala','quran-ayah-number','quran-mushaf-special','--quran-font-size'])if(!reader.includes(feature))throw new Error('Missing printed Mushaf detail: '+feature);
 if(!reader.includes('if(valid&&x.ayah===1)')||!reader.includes('if(x.surah!==9&&first-1>=1)'))throw new Error('Surah headings and basmallah must follow printed page layout and omit basmallah for At-Tawbah');
-if(!reader.includes('if(lineShift&&sourceLastLine+lineShift>15){composeFlow();return}'))throw new Error('Surah heading insertion must never collapse ayat beyond the 15-line page');
 
-for(const feature of ['function quranWordWidth(','ctx.measureText(root.textContent||\'\').width','lineWidths[absoluteLine-1]','maxWidth,ctx'])if(!reader.includes(feature))throw new Error('Missing font-measured line fitting: '+feature);
+for(const feature of ['function quranWordWidth(','ctx.measureText(root.textContent||\'\').width','lineWidths[absoluteLine-1]','maxWidth,ctx'])if(!reader.includes(feature))throw new Error('Missing font-measured Mushaf fitting: '+feature);
 
-const mushafLineCss=css.slice(css.lastIndexOf('/* NOOR 1.4.4 — stable Mushaf typography, source-line layout and reader actions */'));
-if(!mushafLineCss.includes('text-align:right!important')||mushafLineCss.includes('text-align:justify!important'))throw new Error('Mushaf text must use natural RTL alignment, never full justification');
-if(!mushafLineCss.includes('text-align-last:auto!important')||!mushafLineCss.includes('word-spacing:0!important'))throw new Error('Mushaf must never expand inter-word spaces');
-if(!mushafLineCss.includes('.quran-mushaf-line .quran-word')||!mushafLineCss.includes('display:inline!important')||!mushafLineCss.includes('white-space:nowrap!important'))throw new Error('Quran words must remain indivisible without inline-block gaps');
-if(mushafLineCss.includes('margin-inline:.035em')||mushafLineCss.includes('text-align-last:justify'))throw new Error('Artificial word gaps or justified lines returned');
-if(mushafLineCss.includes('.quran-mushaf-line.quran-mushaf-special{display:flex'))throw new Error('Surah title and basmala lines must not use distributed flex layout');
-console.log('Mushaf natural-spacing regression tests passed');
+const mushafFlowCss=css.slice(css.lastIndexOf('/* NOOR continuous-page compositor: each page is one uninterrupted text stream. */'));
+if(!mushafFlowCss.includes('text-align:right!important')||mushafFlowCss.includes('text-align:justify'))throw new Error('Mushaf flow must use natural RTL alignment, never full justification');
+if(!mushafFlowCss.includes('text-align-last:auto!important')||!mushafFlowCss.includes('word-spacing:normal!important'))throw new Error('Mushaf flow must not expand inter-word spaces');
+if(!mushafFlowCss.includes('.quran-mushaf-flow .quran-word')||!mushafFlowCss.includes('display:inline!important')||!mushafFlowCss.includes('white-space:nowrap!important'))throw new Error('Quran words must remain indivisible inside one continuous flow');
+if(mushafFlowCss.includes('margin-inline:.035em')||mushafFlowCss.includes('text-align-last:justify')||mushafFlowCss.includes('justify-content:space-between'))throw new Error('Artificial word gaps or distributed page layout returned');
+console.log('Mushaf continuous-page natural-spacing regression tests passed');
 
 // Regression contracts: preserve the page ornament and make selected-ayah tools directly accessible.
 for(const token of [
- 'quran-mushaf-line{',
+ 'quran-mushaf-flow{',
  'text-align:right!important',
  'quran-ayah-number',
  'quran-page:after',
  'content:"۞"',
- 'grid-template-rows:repeat(15,minmax(1.58em,auto))',
  'data-qa="share"',
  'data-qa="study"',
  'data-qa="note"',
  'data-qa="review"'
-])if(!css.includes(token)&&!reader.includes(token))throw new Error('Missing stable Mushaf composition or direct ayah tool: '+token);
+])if(!css.includes(token)&&!reader.includes(token))throw new Error('Missing continuous Mushaf composition or direct ayah tool: '+token);
 if(!reader.includes('else if(a===\'share\'){shareSelectedAyah()}')||!reader.includes("loadStudyEditions()")||!reader.includes("note.focus()"))throw new Error('Selected ayah actions must work directly from the context bar');
  
 // Useful navigation patterns from the reviewed reader: complete hizb index and local surah favorites.
