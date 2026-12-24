@@ -155,7 +155,8 @@ if(!reader.includes('x.lineStart>=1&&x.lineEnd>=x.lineStart&&x.lineEnd<=15'))thr
 if(!reader.includes('quran-verse[data-surah=')||!reader.includes("forEach(function(v){v.classList.add('selected')})"))throw new Error('Selecting an ayah spanning multiple lines must highlight all its words');
 
 for(const feature of ['quran-surah-heading','quran-basmala','quran-ayah-number','quran-mushaf-special','--quran-font-size'])if(!reader.includes(feature))throw new Error('Missing printed Mushaf detail: '+feature);
-if(!reader.includes('if(valid&&x.ayah===1)')||!reader.includes('if(x.surah!==9)'))throw new Error('Surah headings and basmallah must follow the printed page layout and omit basmallah for At-Tawbah');
+if(!reader.includes('if(valid&&x.ayah===1)')||!reader.includes('if(x.surah!==9&&first-1>=1)'))throw new Error('Surah headings and basmallah must follow printed page layout and omit basmallah for At-Tawbah');
+if(!reader.includes('if(lineShift&&sourceLastLine+lineShift>15){composeFlow();return}'))throw new Error('Surah heading insertion must never collapse ayat beyond the 15-line page');
 
 for(const feature of ['function quranWordWidth(','ctx.measureText(root.textContent||\'\').width','lineWidths[absoluteLine-1]','maxWidth,ctx'])if(!reader.includes(feature))throw new Error('Missing font-measured line fitting: '+feature);
 
