@@ -165,7 +165,7 @@ if(!mushafLineCss.includes('.quran-mushaf-line .quran-word')||!mushafLineCss.inc
 if(!mushafLineCss.includes('margin-inline:.035em!important'))throw new Error('Word spacing must use a controlled natural margin, not text justification');
 console.log('Mushaf word-spacing regression tests passed');
 
-\n// Regression contracts: keep adjacent ayat flowing naturally across the line;
+// Regression contracts: keep adjacent ayat flowing naturally across the line;
  // do not distribute each verse fragment as a separate flex item.
 for(const token of [
  'quran-mushaf-line{',
