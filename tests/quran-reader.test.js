@@ -51,14 +51,15 @@ if(!reader.includes('noor_quran_tajweed_color_recovery_v1')||!reader.includes("l
 if(!html.includes('src="js/warsh-tajweed-data.js"')||!html.includes('src="js/quran-tajweed-extra.js"'))throw new Error('Both independent annotation sources must be loaded');
 
 
-// Mushaf compositor must balance source-line spans without stretching or clipping Arabic words.
-if(!reader.includes('for(var attempt=0;attempt<10;attempt++)')||!reader.includes('data-font-scale=')||!reader.includes('data-overflow='))throw new Error('Mushaf page must auto-fit measured Arabic lines without changing saved font preference');
-if(!reader.includes('availableWidth*.16')||!reader.includes('Math.max(48,availableWidth*.16)'))throw new Error('Mushaf line composition must reserve measured inner margins');
-if(!css.includes('clip-path:inset(-.18em 0 -.18em 0)'))throw new Error('Mushaf lines must be horizontally contained without cutting Arabic marks vertically');
-if(!reader.includes('var lineCount=Math.max(1,Math.min(Number(count)||1,words.length))'))throw new Error('Mushaf lines must be balanced to the source line span');
-if(!reader.includes('var target=remainingWidth/remainingLines'))throw new Error('Mushaf line partition must use balanced target widths');
-if(!css.includes('quran-mushaf-line{overflow:visible!important;min-width:0!important;max-width:100%!important;line-height:1.72!important'))throw new Error('Mushaf Arabic glyphs must not be clipped by line containers');
-if(!css.includes('.quran-mushaf-line .quran-word{display:inline-block!important;max-width:100%!important;white-space:nowrap!important'))throw new Error('Quran words must remain unbroken inline units');
+// Mushaf compositor must preserve printed line spans and use natural, unexpanded Arabic word spacing.
+if(!reader.includes('for(var attempt=0;attempt<12;attempt++)')||!reader.includes('data-font-scale=')||!reader.includes('data-overflow='))throw new Error('Mushaf page must auto-fit measured Arabic lines without changing saved font preference');
+if(!reader.includes('function quranContentWidth(')||reader.includes('availableWidth*.16'))throw new Error('Mushaf line width must derive from the actual page and text gutters');
+if(!reader.includes('function quranSplitWords(words,firstLine,lastLine,lineWidths,maxWidth,ctx)'))throw new Error('Mushaf words must be balanced within source line spans');
+if(!reader.includes('lineWidths[absoluteLine-1]')||!reader.includes('var dp=Array.from({length:lineCount+1}'))throw new Error('Ayah partition must account for occupied width on every affected line');
+if(!reader.includes('function composeFlow()')||!reader.includes("data-layout=\"'+(valid?'metadata':'flow')"))throw new Error('Invalid line metadata must fall back to continuous safe line flow');
+if(!reader.includes('var requiredStart=surahStart.surah===9?2:3'))throw new Error('Surah title and basmala must not collide with the first ayah line');
+if(!css.includes('overflow:visible!important')||css.includes('clip-path:inset(-.18em 0 -.18em 0)'))throw new Error('Arabic marks must remain unclipped above and below the line');
+if(!css.includes('text-align:right!important')||!css.includes('white-space:nowrap!important'))throw new Error('Mushaf words must retain natural RTL alignment and remain indivisible');
 
 // Edition-specific page totals: navigation, resume, and khatma must follow the
 // actual downloaded text rather than assuming every edition is exactly 604 pages.
@@ -158,24 +159,25 @@ if(!reader.includes('if(valid&&x.ayah===1)')||!reader.includes('if(x.surah!==9)'
 
 for(const feature of ['function quranWordWidth(','ctx.measureText(root.textContent||\'\').width','lineWidths[first-1]||0','maxWidth,ctx'])if(!reader.includes(feature))throw new Error('Missing font-measured line fitting: '+feature);
 
-const mushafLineCss=css.slice(css.lastIndexOf('/* Word-level shaping: never justify Arabic Quran words or stretch spaces. */'));
-if(!mushafLineCss.includes('text-align:center!important')||!mushafLineCss.includes('text-align-last:center!important'))throw new Error('Mushaf lines must remain centered without justification');
-if(!mushafLineCss.includes('word-spacing:0!important')||!mushafLineCss.includes('text-justify:none!important'))throw new Error('Mushaf must never stretch inter-word spaces');
-if(!mushafLineCss.includes('.quran-mushaf-line .quran-word')||!mushafLineCss.includes('display:inline-block!important')||!mushafLineCss.includes('white-space:nowrap!important'))throw new Error('Quran words must remain indivisible inline blocks');
-if(!mushafLineCss.includes('margin-inline:.035em!important'))throw new Error('Word spacing must use a controlled natural margin, not text justification');
-console.log('Mushaf word-spacing regression tests passed');
+const mushafLineCss=css.slice(css.lastIndexOf('/* NOOR 1.4.4 — stable Mushaf typography, source-line layout and reader actions */'));
+if(!mushafLineCss.includes('text-align:right!important')||mushafLineCss.includes('text-align:justify!important'))throw new Error('Mushaf text must use natural RTL alignment, never full justification');
+if(!mushafLineCss.includes('text-align-last:auto!important')||!mushafLineCss.includes('word-spacing:0!important'))throw new Error('Mushaf must never expand inter-word spaces');
+if(!mushafLineCss.includes('.quran-mushaf-line .quran-word')||!mushafLineCss.includes('display:inline!important')||!mushafLineCss.includes('white-space:nowrap!important'))throw new Error('Quran words must remain indivisible without inline-block gaps');
+if(mushafLineCss.includes('margin-inline:.035em')||mushafLineCss.includes('text-align-last:justify'))throw new Error('Artificial word gaps or justified lines returned');
+if(mushafLineCss.includes('.quran-mushaf-line.quran-mushaf-special{display:flex'))throw new Error('Surah title and basmala lines must not use distributed flex layout');
+console.log('Mushaf natural-spacing regression tests passed');
 
-// Regression contracts: keep adjacent ayat flowing naturally across the line;
- // do not distribute each verse fragment as a separate flex item.
+// Regression contracts: preserve the page ornament and make selected-ayah tools directly accessible.
 for(const token of [
  'quran-mushaf-line{',
- 'text-align:justify!important',
- 'text-align-last:justify!important',
- 'quran-word{',
- 'display:inline-block!important',
+ 'text-align:right!important',
  'quran-ayah-number',
  'quran-page:after',
  'content:"۞"',
- 'grid-template-rows:repeat(15,minmax(1.8em,auto))'
-])if(!css.includes(token))throw new Error('Missing traditional Mushaf composition/ornament rule: '+token);
-if(!css.includes('justify-content:space-around')&&css.includes('quran-mushaf-line{display:flex'))throw new Error('Verse fragments must not be spaced as independent flex children');
+ 'grid-template-rows:repeat(15,minmax(1.58em,auto))',
+ 'data-qa="share"',
+ 'data-qa="study"',
+ 'data-qa="note"',
+ 'data-qa="review"'
+])if(!css.includes(token)&&!reader.includes(token))throw new Error('Missing stable Mushaf composition or direct ayah tool: '+token);
+if(!reader.includes('else if(a===\'share\'){shareSelectedAyah()}')||!reader.includes("loadStudyEditions()")||!reader.includes("note.focus()"))throw new Error('Selected ayah actions must work directly from the context bar');
