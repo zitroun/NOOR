@@ -157,7 +157,7 @@ if(!reader.includes('quran-verse[data-surah=')||!reader.includes("forEach(functi
 for(const feature of ['quran-surah-heading','quran-basmala','quran-ayah-number','quran-mushaf-special','--quran-font-size'])if(!reader.includes(feature))throw new Error('Missing printed Mushaf detail: '+feature);
 if(!reader.includes('if(valid&&x.ayah===1)')||!reader.includes('if(x.surah!==9)'))throw new Error('Surah headings and basmallah must follow the printed page layout and omit basmallah for At-Tawbah');
 
-for(const feature of ['function quranWordWidth(','ctx.measureText(root.textContent||\'\').width','lineWidths[first-1]||0','maxWidth,ctx'])if(!reader.includes(feature))throw new Error('Missing font-measured line fitting: '+feature);
+for(const feature of ['function quranWordWidth(','ctx.measureText(root.textContent||\'\').width','lineWidths[absoluteLine-1]','maxWidth,ctx'])if(!reader.includes(feature))throw new Error('Missing font-measured line fitting: '+feature);
 
 const mushafLineCss=css.slice(css.lastIndexOf('/* NOOR 1.4.4 — stable Mushaf typography, source-line layout and reader actions */'));
 if(!mushafLineCss.includes('text-align:right!important')||mushafLineCss.includes('text-align:justify!important'))throw new Error('Mushaf text must use natural RTL alignment, never full justification');
