@@ -1,4 +1,5 @@
 name: Build NOOR Android APK
+# 1.4.5: validate the continuous-stream Mushaf compositor before release.
 
 on:
   push:
