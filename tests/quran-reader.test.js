@@ -179,12 +179,13 @@ for(const feature of [
  "data-page-number"
 ])if(!reader.includes(feature))throw new Error('Opening Mushaf page mode missing: '+feature);
 for(const feature of [
- 'quran-settings-nav',
+ 'id="quranSettingsTabs"',
+ 'role="tablist"',
  'data-quran-settings-target="quranSettingsDownload"',
  'data-quran-settings-target="quranSettingsRead"',
  'data-quran-settings-target="quranSettingsAppearance"',
- "settingsNav.addEventListener('click'",
- 'getBoundingClientRect()',
+ 'switchQuranSettingsTab=function(id,notify)',
+ "button.addEventListener('click',function(){switchQuranSettingsTab(",
  'quranStudyPanel',
  'quranAudioPanel'
 ])if(!reader.includes(feature))throw new Error('Mushaf settings navigation missing: '+feature);
