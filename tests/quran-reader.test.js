@@ -160,7 +160,9 @@ if(!reader.includes('if(valid&&x.ayah===1)')||!reader.includes('if(x.surah!==9&&
 
 for(const feature of ['function quranWordWidth(','ctx.measureText(root.textContent||\'\').width','lineWidths[absoluteLine-1]','maxWidth,ctx'])if(!reader.includes(feature))throw new Error('Missing font-measured Mushaf fitting: '+feature);
 
-const mushafFlowCss=css.slice(css.lastIndexOf('/* NOOR continuous-page compositor: each page is one uninterrupted text stream. */'));
+const mushafFlowStart=css.lastIndexOf('/* NOOR continuous-page compositor: each page is one uninterrupted text stream. */');
+const mushafFlowEnd=css.indexOf('/* NOOR 1.4.4 — opening Mushaf pages and organized settings navigation. */',mushafFlowStart);
+const mushafFlowCss=css.slice(mushafFlowStart,mushafFlowEnd>mushafFlowStart?mushafFlowEnd:css.length);
 if(!mushafFlowCss.includes('text-align:right!important')||mushafFlowCss.includes('text-align:justify'))throw new Error('Mushaf flow must use natural RTL alignment, never full justification');
 if(!mushafFlowCss.includes('text-align-last:auto!important')||!mushafFlowCss.includes('word-spacing:normal!important'))throw new Error('Mushaf flow must not expand inter-word spaces');
 if(!mushafFlowCss.includes('.quran-mushaf-flow .quran-word')||!mushafFlowCss.includes('display:inline!important')||!mushafFlowCss.includes('white-space:nowrap!important'))throw new Error('Quran words must remain indivisible inside one continuous flow');
