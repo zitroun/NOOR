@@ -184,7 +184,7 @@ for(const token of [
 if(!reader.includes('else if(a===\'share\'){shareSelectedAyah()}')||!reader.includes("loadStudyEditions()")||!reader.includes("note.focus()"))throw new Error('Selected ayah actions must work directly from the context bar');
  
 // Useful navigation patterns from the reviewed reader: complete hizb index and local surah favorites.
-const hizbMatch=/var HIZB_STARTS=(\\[[\\s\\S]*?\\]);/.exec(reader);
+const hizbMatch=/var HIZB_STARTS=(\[[\s\S]*?\]);/.exec(reader);
 if(!hizbMatch)throw new Error('Quran hizb start index is missing');
 const hizbStarts=JSON.parse(hizbMatch[1]);
 if(hizbStarts.length!==60||hizbStarts.some(x=>!Array.isArray(x)||x.length!==2||x[0]<1||x[0]>114||x[1]<1))throw new Error('Hizb index must contain 60 valid surah/ayah starting points');
