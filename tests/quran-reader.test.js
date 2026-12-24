@@ -159,6 +159,8 @@ for(const feature of ['quran-surah-heading','quran-basmala','quran-ayah-number',
 if(!reader.includes('if(valid&&x.ayah===1)')||!reader.includes('if(x.surah!==9&&first-1>=1)'))throw new Error('Surah headings and basmallah must follow printed page layout and omit basmallah for At-Tawbah');
 
 for(const feature of ['function quranWordWidth(','ctx.measureText(root.textContent||\'\').width','lineWidths[absoluteLine-1]','maxWidth,ctx'])if(!reader.includes(feature))throw new Error('Missing font-measured Mushaf fitting: '+feature);
+for(const feature of ['function continuousPageWords()','function measureContinuousFlow()','var measuredWords=measureContinuousFlow()','quranSplitWords(words,1,15,lineWidths,maxWidth,ctx)','var stream=measuredWords'])if(!reader.includes(feature))throw new Error('Continuous Mushaf stream must be the same content used for font fitting: '+feature);
+
 
 const mushafFlowStart=css.lastIndexOf('/* NOOR continuous-page compositor: each page is one uninterrupted text stream. */');
 const mushafFlowEnd=css.indexOf('/* NOOR 1.4.4 — opening Mushaf pages and organized settings navigation. */',mushafFlowStart);
