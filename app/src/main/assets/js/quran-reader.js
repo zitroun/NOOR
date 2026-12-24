@@ -430,6 +430,8 @@
     var requiredStart=surahStart.surah===9?2:3;
     lineShift=Math.max(0,requiredStart-surahStart.lineStart);
    }
+   var sourceLastLine=Math.max.apply(null,rows.map(function(x){return Number(x.lineEnd)||1}));
+   if(lineShift&&sourceLastLine+lineShift>15){composeFlow();return}
    rows.forEach(function(x){
     var first=x.lineStart+lineShift,last=x.lineEnd+lineShift;
     if(valid&&x.ayah===1){
