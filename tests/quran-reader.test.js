@@ -222,3 +222,36 @@ if(hizbStarts.length!==60||hizbStarts.some(x=>!Array.isArray(x)||x.length!==2||x
 for(const feature of ['function hizbRows()','HIZB_STARTS.map','function togglePinnedSurah(value)','function surahIndexCard(x)','noor_quran_pinned_surahs_v1','data-pin-surah','sheetTab.index===\'h\'','sheetTab.index===\'p\''])if(!reader.includes(feature))throw new Error('Missing Quran index/favorite feature: '+feature);
 for(const feature of ['.qs-surah-grid','.qs-index-row','.qs-pin.is-pinned'])if(!css.includes(feature))throw new Error('Missing Quran index/favorite styling: '+feature);
 console.log('Quran hizb index and pinned-surah navigation tests passed');
+
+
+// Quran settings must switch actual tab panels, not merely scroll to anchors.
+for(const feature of [
+ 'id="quranSettingsTabs"',
+ 'role="tablist"',
+ 'aria-controls="quranSettingsMemorization"',
+ 'function makeQuranSettingsPanel(',
+ 'function moveQuranSetting(',
+ "switchQuranSettingsTab=function(id,notify)",
+ "button.addEventListener('click',function(){switchQuranSettingsTab(",
+ "quranSettingsDownload.hidden=!isDownload",
+ "quranSettingsReadTools.hidden=isDownload||!state.rows.length",
+ "quranSettingsPanels[key].hidden=key!==id",
+ "button.setAttribute('aria-selected',active?'true':'false')",
+ "button.disabled=!state.rows.length",
+ "quranSettingsTab-quranSettingsRead",
+ "quranSettingsTab-quranSettingsAppearance",
+ "quranSettingsTab-quranTajweedSettings",
+ "quranSettingsTab-quranStudySettings",
+ "quranSettingsTab-quranAudioSettings",
+ "quranSettingsTab-quranSettingsMemorization"
+])if(!reader.includes(feature))throw new Error('Functional Quran settings tab contract missing: '+feature);
+if(reader.includes("body.scrollTop=Math.max(0,top)"))throw new Error('Scroll-only Quran settings navigation returned');
+for(const feature of [
+ '.quran-settings-nav button[aria-selected="true"]',
+ '.quran-settings-panel[hidden]',
+ '.quran-settings-panels #quranReadTools[hidden]',
+ '.quran-settings-panel-heading',
+ '.quran-settings-panel select',
+ '.quran-settings-panel .quran-tool-actions'
+])if(!css.includes(feature))throw new Error('Quran settings tab presentation missing: '+feature);
+console.log('Quran settings functional tabs and mobile panel contracts passed');
