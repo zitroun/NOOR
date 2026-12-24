@@ -1553,7 +1553,7 @@ input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea{bo
 #quranReader .quran-mushaf-line{
  box-sizing:border-box!important;
  max-width:100%!important;
- clip-path:inset(-.18em 0 -.18em 0);
+ clip-path:none!important;
 }
 
 /* NOOR page compositor v3: avoid clipping Arabic glyphs and use the measured text column. */
@@ -1639,6 +1639,7 @@ input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea{bo
  overflow:visible!important;
 }
 #quranReader .quran-mushaf-line{
+ clip-path:none!important;
  display:block!important;
  width:100%!important;
  min-width:0!important;
