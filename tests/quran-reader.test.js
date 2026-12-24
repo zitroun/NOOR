@@ -167,6 +167,37 @@ if(!mushafFlowCss.includes('.quran-mushaf-flow .quran-word')||!mushafFlowCss.inc
 if(mushafFlowCss.includes('margin-inline:.035em')||mushafFlowCss.includes('text-align-last:justify')||mushafFlowCss.includes('justify-content:space-between'))throw new Error('Artificial word gaps or distributed page layout returned');
 console.log('Mushaf continuous-page natural-spacing regression tests passed');
 
+for(const feature of [
+ "first.surah===1&&first.ayah===1?'fatihah'",
+ "first.surah===2&&first.ayah===1?'baqarah'",
+ "quran-opening-page",
+ "quran-opening-fatiha",
+ "quran-opening-baqarah",
+ "data-opening-page",
+ "data-page-number"
+])if(!reader.includes(feature))throw new Error('Opening Mushaf page mode missing: '+feature);
+for(const feature of [
+ 'quran-settings-nav',
+ 'data-quran-settings-target="quranSettingsDownload"',
+ 'data-quran-settings-target="quranSettingsRead"',
+ 'data-quran-settings-target="quranSettingsAppearance"',
+ "settingsNav.addEventListener('click'",
+ 'getBoundingClientRect()',
+ 'quranStudyPanel',
+ 'quranAudioPanel'
+])if(!reader.includes(feature))throw new Error('Mushaf settings navigation missing: '+feature);
+for(const feature of [
+ '.quran-page.quran-opening-page',
+ 'align-items:center!important',
+ 'justify-content:center!important',
+ 'quran-opening-fatiha',
+ 'quran-opening-baqarah',
+ '.quran-settings-nav',
+ '.quran-settings-nav button.is-active',
+ '#quranReader .quran-settings-body select'
+])if(!css.includes(feature))throw new Error('Opening-page or settings presentation style missing: '+feature);
+console.log('Opening pages ornamentation/centering and settings navigation tests passed');
+
 // Regression contracts: preserve the page ornament and make selected-ayah tools directly accessible.
 for(const token of [
  'quran-mushaf-flow{',
