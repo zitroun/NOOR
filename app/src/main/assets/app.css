@@ -1856,3 +1856,230 @@ input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea{bo
 @media(max-width:390px){
  #quranReader .quran-mushaf-flow{line-height:1.82!important}
 }
+
+
+/* NOOR 1.4.4 — opening Mushaf pages and organized settings navigation. */
+#quranReader .quran-page.quran-opening-page{
+ display:flex!important;
+ flex-direction:column!important;
+ justify-content:stretch!important;
+ min-height:100%!important;
+ padding:clamp(17px,4vw,28px) clamp(15px,4vw,26px)!important;
+ border:5px double #987b45!important;
+ border-radius:8px!important;
+ outline:1px solid rgba(93,126,78,.62)!important;
+ outline-offset:-7px!important;
+ background-color:#fbf7e9!important;
+ background-image:
+  linear-gradient(135deg,rgba(184,151,79,.075),transparent 24%,transparent 76%,rgba(184,151,79,.075)),
+  repeating-linear-gradient(0deg,rgba(119,143,95,.025) 0 1px,transparent 1px 5px)!important;
+ box-shadow:inset 0 0 0 3px rgba(245,235,207,.95),inset 0 0 0 6px rgba(154,126,69,.25),0 5px 20px rgba(38,53,31,.12)!important;
+}
+#quranReader .quran-page.quran-opening-page:before{
+ content:""!important;
+ position:absolute!important;
+ inset:13px!important;
+ z-index:0!important;
+ border:1px solid rgba(145,117,61,.65)!important;
+ border-radius:3px!important;
+ pointer-events:none!important;
+ background:
+  radial-gradient(circle at 0 0,#a8894c 0 3px,transparent 4px),
+  radial-gradient(circle at 100% 0,#a8894c 0 3px,transparent 4px),
+  radial-gradient(circle at 0 100%,#a8894c 0 3px,transparent 4px),
+  radial-gradient(circle at 100% 100%,#a8894c 0 3px,transparent 4px)!important;
+ box-shadow:inset 0 0 0 4px rgba(151,126,70,.10)!important;
+}
+#quranReader .quran-page.quran-opening-page:after{
+ content:""!important;
+ position:absolute!important;
+ inset:19px!important;
+ z-index:0!important;
+ border:1px solid rgba(94,133,85,.30)!important;
+ pointer-events:none!important;
+}
+#quranReader .quran-page.quran-opening-page .quran-page-text{
+ flex:1 1 auto!important;
+ display:flex!important;
+ align-items:center!important;
+ justify-content:center!important;
+ min-height:clamp(440px,calc(100dvh - 158px),760px)!important;
+ padding:clamp(24px,6vh,58px) clamp(3px,1.3vw,12px)!important;
+ text-align:center!important;
+}
+#quranReader .quran-page.quran-opening-page .quran-mushaf-flow{
+ width:100%!important;
+ max-width:760px!important;
+ margin-inline:auto!important;
+ text-align:center!important;
+ line-height:2.12!important;
+ font-size:clamp(22px,var(--quran-font-size,25px),34px)!important;
+}
+#quranReader .quran-page.quran-opening-page .quran-surah-heading{
+ min-width:min(82%,330px)!important;
+ padding:7px 38px!important;
+ border:4px double #927640!important;
+ border-radius:28px!important;
+ outline:1px solid rgba(84,127,79,.65)!important;
+ outline-offset:3px!important;
+ background:
+  linear-gradient(90deg,rgba(214,195,143,.25),#e8efdf 18%,#f4f0dc 50%,#e8efdf 82%,rgba(214,195,143,.25))!important;
+ color:#355b3c!important;
+ box-shadow:inset 0 0 0 2px rgba(255,255,255,.72),0 2px 8px rgba(70,83,47,.10)!important;
+ font-size:.88em!important;
+}
+#quranReader .quran-page.quran-opening-page .quran-surah-heading:before,
+#quranReader .quran-page.quran-opening-page .quran-surah-heading:after{
+ color:#987b42!important;
+ font-size:1em!important;
+}
+#quranReader .quran-page.quran-opening-page .quran-basmala{
+ display:block!important;
+ width:100%!important;
+ margin:.65em auto .8em!important;
+ padding:0!important;
+ text-align:center!important;
+ font-size:1.12em!important;
+}
+#quranReader .quran-page.quran-opening-fatiha .quran-mushaf-flow{line-height:2.24!important}
+#quranReader .quran-page.quran-opening-baqarah .quran-mushaf-flow{line-height:2.02!important}
+#quranReader .quran-page.quran-opening-page .quran-ayah-number{
+ margin-inline:.16em!important;
+ box-shadow:inset 0 0 0 2px rgba(164,137,75,.18),0 1px 3px rgba(74,58,31,.10)!important;
+}
+#quranReader.quran-theme-green .quran-page.quran-opening-page{
+ background-color:#f1f7e9!important;
+ border-color:#668b61!important;
+}
+#quranReader.quran-theme-white .quran-page.quran-opening-page{background-color:#fff!important}
+#quranReader.quran-theme-night .quran-page.quran-opening-page,
+#quranReader.quran-dark .quran-page.quran-opening-page{
+ background-color:#14231d!important;
+ background-image:linear-gradient(135deg,rgba(177,157,100,.08),transparent 32%,transparent 68%,rgba(177,157,100,.08))!important;
+ border-color:#9e8a5b!important;
+ outline-color:rgba(133,166,124,.65)!important;
+ box-shadow:inset 0 0 0 3px rgba(34,53,43,.95),inset 0 0 0 6px rgba(176,155,99,.22),0 5px 20px rgba(0,0,0,.25)!important;
+}
+#quranReader.quran-theme-night .quran-page.quran-opening-page:before,
+#quranReader.quran-dark .quran-page.quran-opening-page:before{border-color:rgba(180,157,100,.62)!important}
+#quranReader.quran-theme-night .quran-page.quran-opening-page .quran-surah-heading,
+#quranReader.quran-dark .quran-page.quran-opening-page .quran-surah-heading{
+ background:linear-gradient(90deg,#1b3026,#243b2e 50%,#1b3026)!important;
+ border-color:#b19b65!important;
+ color:#e6e2cb!important;
+}
+#quranReader .quran-settings-body{scroll-behavior:smooth!important}
+#quranReader .quran-settings-nav{
+ position:sticky!important;
+ top:0!important;
+ z-index:8!important;
+ display:flex!important;
+ align-items:center!important;
+ gap:6px!important;
+ width:100%!important;
+ margin:0 0 10px!important;
+ padding:8px 0!important;
+ overflow-x:auto!important;
+ overscroll-behavior-x:contain!important;
+ background:var(--card,#fff)!important;
+ scrollbar-width:none!important;
+}
+#quranReader .quran-settings-nav::-webkit-scrollbar{display:none!important}
+#quranReader .quran-settings-nav button{
+ flex:0 0 auto!important;
+ min-height:38px!important;
+ padding:7px 13px!important;
+ border:1px solid var(--line,#d8d3c5)!important;
+ border-radius:20px!important;
+ background:var(--soft,#f3f4ee)!important;
+ color:var(--ink,#26372e)!important;
+ font:600 .78rem/1.3 inherit!important;
+ white-space:nowrap!important;
+}
+#quranReader .quran-settings-nav button.is-active{
+ background:var(--brand,#315d48)!important;
+ border-color:var(--brand,#315d48)!important;
+ color:#fff!important;
+ box-shadow:0 2px 7px rgba(40,76,55,.18)!important;
+}
+#quranReader .quran-settings-head{
+ position:sticky!important;
+ top:0!important;
+ z-index:9!important;
+ display:flex!important;
+ align-items:center!important;
+ justify-content:space-between!important;
+ gap:8px!important;
+ padding:4px 0 9px!important;
+ background:var(--card,#fff)!important;
+}
+#quranReader .quran-settings-body>.panel,
+#quranReader .quran-tajweed-panel,
+#quranReader .quran-study-panel,
+#quranReader .quran-audio-panel,
+#quranReader .quran-classroom-panel{
+ border:1px solid var(--line,#ded9cc)!important;
+ border-radius:15px!important;
+ background:var(--card,#fff)!important;
+ box-shadow:0 2px 9px rgba(35,53,40,.055)!important;
+}
+#quranReader .quran-settings-body label.fld>span{
+ display:block!important;
+ margin-bottom:6px!important;
+ color:var(--muted,#65736a)!important;
+ font-size:.78rem!important;
+ font-weight:700!important;
+}
+#quranReader .quran-settings-body select,
+#quranReader .quran-settings-body input:not([type=checkbox]),
+#quranReader .quran-settings-body textarea{
+ width:100%!important;
+ min-height:43px!important;
+ box-sizing:border-box!important;
+ border:1px solid var(--line,#d6d9d1)!important;
+ border-radius:11px!important;
+ background:var(--soft,#f7f8f4)!important;
+ color:var(--ink,#25352c)!important;
+ padding:9px 11px!important;
+ font:inherit!important;
+}
+#quranReader .quran-settings-body select:focus,
+#quranReader .quran-settings-body input:focus,
+#quranReader .quran-settings-body textarea:focus{
+ outline:2px solid rgba(61,115,80,.26)!important;
+ border-color:var(--brand,#376b4e)!important;
+}
+#quranReader .quran-settings-body .field.two{
+ display:grid!important;
+ grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ gap:10px!important;
+}
+#quranReader .quran-settings-body .quran-tool-actions,
+#quranReader .quran-settings-body .quran-extra-tools{
+ display:grid!important;
+ grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ gap:7px!important;
+}
+#quranReader .quran-settings-body .quran-tool-actions .btn,
+#quranReader .quran-settings-body .quran-extra-tools .btn{
+ min-width:0!important;
+ min-height:42px!important;
+ border-radius:11px!important;
+ font-size:.8rem!important;
+}
+#quranReader.quran-dark .quran-settings-nav{background:#14231e!important}
+#quranReader.quran-dark .quran-settings-nav button{background:#20362d!important;color:#e6eee7!important;border-color:#3b594a!important}
+#quranReader.quran-dark .quran-settings-nav button.is-active{background:#52775e!important;color:#fff!important}
+#quranReader.quran-dark .quran-settings-body select,
+#quranReader.quran-dark .quran-settings-body input:not([type=checkbox]),
+#quranReader.quran-dark .quran-settings-body textarea{background:#1a2d25!important;color:#eef4ec!important;border-color:#496253!important}
+@media(max-width:390px){
+ #quranReader .quran-page.quran-opening-page{padding:14px 11px!important}
+ #quranReader .quran-page.quran-opening-page .quran-page-text{min-height:clamp(390px,calc(100dvh - 142px),700px)!important}
+ #quranReader .quran-page.quran-opening-page .quran-mushaf-flow{line-height:1.9!important;font-size:clamp(20px,var(--quran-font-size,24px),28px)!important}
+ #quranReader .quran-page.quran-opening-page .quran-surah-heading{min-width:84%!important;padding:6px 30px!important}
+ #quranReader .quran-settings-body .field.two{grid-template-columns:minmax(0,1fr)!important}
+ #quranReader .quran-settings-body .quran-tool-actions,
+ #quranReader .quran-settings-body .quran-extra-tools{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(prefers-reduced-motion:reduce){#quranReader .quran-settings-body{scroll-behavior:auto!important}}
