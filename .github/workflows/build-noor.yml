@@ -165,7 +165,7 @@ jobs:
           BADGING="$("$AAPT" dump badging "$APK" | head -n 1)"
           echo "$BADGING"
           grep -F "name='dz.noor.islamic'" <<< "$BADGING"
-          grep -F "versionCode='36'" <<< "$BADGING"
+          grep -F "versionCode='37'" <<< "$BADGING"
           grep -F "versionName='1.4.4'" <<< "$BADGING"
 
       - name: Build stable signed release APK
@@ -182,7 +182,7 @@ jobs:
           APKSIGNER="$ANDROID_HOME/build-tools/34.0.0/apksigner"
           "$APKSIGNER" verify --print-certs "$APK" | tee app/build/outputs/apk/release/signing-certificate.txt
           "$APKSIGNER" verify "$APK"
-          "$ANDROID_HOME/build-tools/34.0.0/aapt" dump badging "$APK" | grep -E "name='dz.noor.islamic'|versionCode='36'|versionName='1.4.4'"
+          "$ANDROID_HOME/build-tools/34.0.0/aapt" dump badging "$APK" | grep -E "name='dz.noor.islamic'|versionCode='37'|versionName='1.4.4'"
 
       - name: Upload NOOR debug validation APK
         uses: actions/upload-artifact@v6
