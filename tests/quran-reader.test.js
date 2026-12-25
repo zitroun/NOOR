@@ -265,3 +265,21 @@ for(const feature of [
  '.quran-settings-panel .quran-tool-actions'
 ])if(!css.includes(feature))throw new Error('Quran settings tab presentation missing: '+feature);
 console.log('Quran settings functional tabs and mobile panel contracts passed');
+
+// 1.4.9 reader polish: enforce line-grid precedence, opening-page frame and usable toolbar state.
+for(const feature of [
+ "grid-template-rows:repeat(15,minmax(1.55em,auto))!important",
+ "display:grid!important",
+ ".quran-page:not(.quran-opening-page):after",
+ ".quran-page.quran-opening-page:after",
+ ".quran-bottom-bar>button:disabled",
+ ".quran-settings-nav button[aria-selected=\"true\"]"
+])if(!css.includes(feature))throw new Error('Missing reader visual refinement: '+feature);
+for(const feature of [
+ "var barPrev=host.querySelector('#quranBarPrev')",
+ "barPrev.disabled=state.page<=1",
+ "barNext.disabled=state.page>=totalPages()",
+ "setAttribute('aria-disabled'"
+])if(!reader.includes(feature))throw new Error('Bottom navigation state contract missing: '+feature);
+console.log('1.4.9 Mushaf decoration, line-grid precedence and toolbar-state contracts passed');
+
