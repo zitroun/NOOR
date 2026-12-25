@@ -499,11 +499,49 @@
   return '<div class="quran-mushaf-flow" data-line-count="15" data-layout="'+(valid?'metadata':'flow')+'" data-font-scale="'+scale+'" data-overflow="'+(overflow?'true':'false')+'" data-page-start="'+esc(pageStart)+'" data-page-end="'+esc(pageEnd)+'" data-first-word="'+esc(firstWord)+'" data-last-word="'+esc(lastWord)+'" data-word-count="'+wordCount+'" style="font-size:'+fittedFontSize+'px">'+stream.join(' ')+'</div>';
  }
  
+ function fitMushafWordsToPage(container){
+  var text=container&&container.querySelector('.quran-page-text');
+  var flow=container&&container.querySelector('.quran-mushaf-flow');
+  if(!text||!flow||!flow.querySelectorAll)return;
+  var words=flow.querySelectorAll('.quran-word');
+  if(!words.length)return;
+  var computed=window.getComputedStyle?window.getComputedStyle(flow):null;
+  var initial=parseFloat(flow.style.fontSize)||parseFloat(computed&&computed.fontSize)||Number(state.fontSize)||25;
+  var size=Math.max(12,initial),overflow=false,lastWorst=0;
+  function measure(){
+   var rect=text.getBoundingClientRect();
+   var style=window.getComputedStyle?window.getComputedStyle(text):null;
+   var left=rect.left+(parseFloat(style&&style.paddingLeft)||0)+1;
+   var right=rect.right-(parseFloat(style&&style.paddingRight)||0)-1;
+   var available=Math.max(1,right-left),worst=0;
+   for(var i=0;i<words.length;i++){
+    var wordRect=words[i].getBoundingClientRect();
+    if(!wordRect.width)continue;
+    worst=Math.max(worst,left-wordRect.left,wordRect.right-right,0);
+   }
+   return {worst:worst,available:available};
+  }
+  for(var pass=0;pass<10;pass++){
+   var result=measure();lastWorst=result.worst;
+   if(result.worst<=0.75){overflow=false;break}
+   overflow=true;
+   if(size<=12.01)break;
+   var factor=Math.max(0.88,Math.min(0.985,1-(result.worst/result.available)*1.8));
+   var next=Math.max(12,size*factor);
+   if(next>=size-0.01)break;
+   size=next;
+   flow.style.setProperty('font-size',size.toFixed(2)+'px','important');
+  }
+  var finalResult=measure();lastWorst=finalResult.worst;overflow=lastWorst>0.75;
+  flow.setAttribute('data-viewport-fit-scale',(size/initial).toFixed(3));
+  flow.setAttribute('data-viewport-overflow',overflow?'true':'false');
+  flow.setAttribute('data-viewport-overflow-px',lastWorst.toFixed(2));
+ }
  function renderReader(){
   var rows=pageRows();if(!rows.length)return;
   var first=rows[0],last=rows[rows.length-1],container=host.querySelector('#quranPage');
    var text=renderMushafLines(rows);
-  container.innerHTML='<div class="quran-page-head"><span>الجزء '+first.juz+'</span><span>الصفحة '+state.page+'</span></div><div class="quran-page-text" style="font-size:'+state.fontSize+'px;font-family:'+(state.fontReady?editions[state.edition].fontName:'serif')+'">'+text+'</div><div class="quran-page-foot">نور · رواية '+editions[state.edition].label+'</div>';var openingPage=first.surah===1&&first.ayah===1?'fatihah':(first.surah===2&&first.ayah===1?'baqarah':'');
+  container.innerHTML='<div class="quran-page-head"><span>الجزء '+first.juz+'</span><span>الصفحة '+state.page+'</span></div><div class="quran-page-text" style="font-size:'+state.fontSize+'px;font-family:'+(state.fontReady?editions[state.edition].fontName:'serif')+'">'+text+'</div><div class="quran-page-foot">نور · رواية '+editions[state.edition].label+'</div>';fitMushafWordsToPage(container);var openingPage=first.surah===1&&first.ayah===1?'fatihah':(first.surah===2&&first.ayah===1?'baqarah':'');
   container.classList.toggle('quran-opening-page',!!openingPage);
   container.classList.toggle('quran-opening-fatiha',openingPage==='fatihah');
   container.classList.toggle('quran-opening-baqarah',openingPage==='baqarah');

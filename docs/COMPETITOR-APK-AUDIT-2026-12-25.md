@@ -59,6 +59,10 @@ This is an archive/resource and source-structure audit, not a claim that every c
 
 The settings navigation previously forced users back to the Downloads tab and disabled all other tabs until a Quran edition was downloaded. This prevented users from exploring appearance, Tajweed and audio settings first. The settings now remain selectable; the reading panel explains the download prerequisite and clears that notice once an edition is available.
 
+## Change made in 1.4.7
+
+The reader now checks the real rendered bounding boxes of indivisible Arabic words after page layout. If Android WebView's actual Arabic shaping exceeds the available text width, it reduces only that page's rendered font size and records whether the viewport still overflows. The user's saved font preference and the ordered, naturally spaced word stream remain unchanged. This is a geometry guard, not a substitute for visual verification on physical devices.
+
 ## Explicit limitations
 
 - No competitor APK was executed in an Android emulator/device during this audit.

@@ -170,6 +170,9 @@ if(!mushafFlowCss.includes('text-align:right!important')||mushafFlowCss.includes
 if(!mushafFlowCss.includes('text-align-last:auto!important')||!mushafFlowCss.includes('word-spacing:normal!important'))throw new Error('Mushaf flow must not expand inter-word spaces');
 if(!mushafFlowCss.includes('.quran-mushaf-flow .quran-word')||!mushafFlowCss.includes('display:inline!important')||!mushafFlowCss.includes('white-space:nowrap!important'))throw new Error('Quran words must remain indivisible inside one continuous flow');
 if(mushafFlowCss.includes('margin-inline:.035em')||mushafFlowCss.includes('text-align-last:justify')||mushafFlowCss.includes('justify-content:space-between'))throw new Error('Artificial word gaps or distributed page layout returned');
+if(!reader.includes('function fitMushafWordsToPage(container)')||!reader.includes('getBoundingClientRect()')||!reader.includes("flow.setAttribute('data-viewport-overflow'"))throw new Error('Rendered Mushaf words must be fitted against actual WebView geometry');
+if(!reader.includes('fitMushafWordsToPage(container);var openingPage='))throw new Error('Viewport fit must run after the page DOM is rendered');
+if(!css.includes('NOOR 1.4.7 — keep the rendered Arabic word stream inside the real viewport')||!css.includes('.quran-page-text{box-sizing:border-box!important;width:100%!important;min-width:0!important'))throw new Error('Mushaf viewport must use a bounded text content box');
 console.log('Mushaf continuous-page natural-spacing regression tests passed');
 
 for(const feature of [

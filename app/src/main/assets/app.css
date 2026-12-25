@@ -2309,3 +2309,8 @@ input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea{bo
 #quranReader .quran-settings-empty-state[hidden]{display:none!important}
 #quranReader .quran-settings-nav button{scroll-margin-inline:12px;touch-action:pan-x}
 @media(prefers-reduced-motion:reduce){#quranReader .quran-settings-nav button{transition:none!important}}
+
+
+/* NOOR 1.4.7 — keep the rendered Arabic word stream inside the real viewport. */
+#quranReader .quran-page-text{box-sizing:border-box!important;width:100%!important;min-width:0!important;overflow:visible!important}
+#quranReader .quran-mushaf-flow{box-sizing:border-box!important;width:100%!important;min-width:0!important;max-width:100%!important}
