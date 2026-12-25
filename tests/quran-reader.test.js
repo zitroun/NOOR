@@ -153,7 +153,7 @@ if(!reader.includes("['s','إحصائياتي']"))throw new Error('Quran statist
 for(const feature of ['function quranTextPoint(','function quranRichWords(','function quranSplitWords(','function renderMushafLines(','quran-mushaf-flow','quran-mushaf-line','data-first-word=','data-last-word=','data-line-count="15"'])if(!reader.includes(feature))throw new Error('Missing metadata-preserving Mushaf renderer contract: '+feature);
 if(!reader.includes('compose();')||!reader.includes('var lineHtml=lines.map(function(parts,index){')||!reader.includes('parts.join(\' \')'))throw new Error('Every page must render its measured fifteen-line layout');
 if(reader.includes('function continuousPageWords()')||reader.includes('function measureContinuousFlow()')||reader.includes('stream.join(\' \')'))throw new Error('The renderer must not discard printed line groups and reflow a continuous paragraph');
-if(!reader.includes('rows.forEach(function(x){')||!reader.includes('quranRichWords(html,x).forEach(function(word){appendPart(line,[word])'))throw new Error('Mushaf lines must preserve source ayah and word order');
+if(!reader.includes('rows.forEach(function(x){')||!reader.includes('quranRichWords(html,x).forEach(function(word){')||!reader.includes('appendPart(line,[word]);'))throw new Error('Mushaf lines must preserve source ayah and word order');
 if(!reader.includes("data-page-start=")||!reader.includes("data-page-end=")||!reader.includes("data-word-count="))throw new Error('Mushaf page endpoints and word count must be exposed');
 
 if(!reader.includes('quran-verse[data-surah=')||!reader.includes("forEach(function(v){v.classList.add('selected')})"))throw new Error('Selecting an ayah must highlight all its words');
