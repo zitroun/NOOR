@@ -15,12 +15,14 @@ quran=(ROOT/'app/src/main/assets/js/quran-reader.js').read_text(encoding='utf-8'
 worship=(ROOT/'app/src/main/assets/js/worship.js').read_text(encoding='utf-8')
 ET.fromstring(manifest)
 checks={
- 'NOOR 1.4.3 visual system is present': 'NOOR 1.4.3 — unified visual language' in (ROOT/'app/src/main/assets/app.css').read_text(encoding='utf-8'),
+ 'NOOR 1.4.3 visual system is present': 'NOOR 1.4.4 — unified visual language' in (ROOT/'app/src/main/assets/app.css').read_text(encoding='utf-8'),
  'printed Mushaf-style page has parchment frame and folio ornaments':all(x in (ROOT/'app/src/main/assets/app.css').read_text(encoding='utf-8') for x in ['#quranReader .quran-page:before','#quranReader .quran-page-head:after','#quranReader .quran-page-foot:before','Printed Mushaf-inspired reading page']),
  'Mushaf themes retain separate paper white green and night treatments':all(x in (ROOT/'app/src/main/assets/app.css').read_text(encoding='utf-8') for x in ['quran-theme-white .quran-page','quran-theme-green .quran-page','quran-theme-night .quran-page']),
  'responsive premium cards and bottom navigation are styled':all(x in (ROOT/'app/src/main/assets/app.css').read_text(encoding='utf-8') for x in ['.more-card::after','.tabs{max-width:820px','@media(max-width:380px)','@media(prefers-reduced-motion:reduce)']),
  'Mushaf page themes remain individually styled':all(x in (ROOT/'app/src/main/assets/app.css').read_text(encoding='utf-8') for x in ['.quran-theme-white .quran-page','.quran-theme-green .quran-page','.quran-theme-night .quran-page']),
 
+ 'Mushaf line layout recalculates after viewport changes':'ResizeObserver' in quran and 'orientationchange' in quran and 'lastReaderWidth' in quran,
+ 'Mushaf reflow uses bound animation scheduling':'window.requestAnimationFrame(refresh)' in quran and 'window.cancelAnimationFrame(responsiveLayoutFrame)' in quran and 'window.setTimeout(refresh,16)' in quran,
  'Quran download immediately opens selected edition':'await openEdition(e)' in quran and "quranSettings').open=false" in quran,
  'offline Hafs and Warsh Quran downloads and reading':'quran-reader.js' in html and 'id="quranReader"' in html and 'hafsData_v18.json' in quran and 'warshData_v10.json' in quran and 'hafs.18.woff2' in quran and 'warsh.10.woff2' in quran and 'indexedDB' in quran and 'noor_quran_bookmarks_v1' in quran and 'speakDisplayedAyah' in quran and 'KFGQPC' in quran,
 
@@ -57,8 +59,8 @@ checks={
  'deprecated file-origin WebView switches removed':'allowFileAccessFromFileURLs' not in main+bubble and 'allowUniversalAccessFromFileURLs' not in main+bubble,
  'assistant endpoint is validated before storage':'AssistantRules.sanitizeEndpoint(url)' in main and 'AssistantRules.isAllowedEndpoint(clean)' in main,
  'Android cleartext traffic disabled':'android:usesCleartextTraffic="false"' in manifest,
- 'version bumped independently for in-place updates':"versionCode 35" in gradle and "versionName '1.4.3'" in gradle,
- 'release artifact names match the current version':'NOOR-1.4.3-debug-validation' in workflow and 'NOOR-1.4.3-stable-signed-release' in workflow,
+ 'version bumped independently for in-place updates':"versionCode 39" in gradle and "versionName '1.4.6'" in gradle,
+ 'release artifact names match the current version':'NOOR-1.4.6-debug-validation' in workflow and 'NOOR-1.4.6-stable-signed-release' in workflow,
  'nine side icon themes with three new vector icon packs':'bubbleSideIconStyle' in main and 'setBubbleSideIconStyle' in main and 'coerceIn(0, 8)' in main and all(x in html for x in ['الطابع الإسلامي','الطبيعة الهادئة','الوضع الليلي','الخطوط الملكية','الأيقونات العصرية','الزجاج الملوّن']) and 'NoorSideIconDrawable' in bubble and all(x in bubble for x in ['"prayer"','"adhkar"','"quran"','"calendar"','"qibla"','"assistant"','"events"','"settings"']) and 'activeSideIconStyle' in bubble,
  'stable NOOR release signing reads only environment secrets':all(x in gradle for x in ["NOOR_KEYSTORE_PATH","NOOR_KEYSTORE_PASSWORD","NOOR_KEY_ALIAS","NOOR_KEY_PASSWORD","signingConfigs.noorRelease"]),
  'independent Android package':"applicationId 'dz.noor.islamic'" in gradle,

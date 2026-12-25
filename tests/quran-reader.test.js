@@ -51,11 +51,15 @@ if(!reader.includes('noor_quran_tajweed_color_recovery_v1')||!reader.includes("l
 if(!html.includes('src="js/warsh-tajweed-data.js"')||!html.includes('src="js/quran-tajweed-extra.js"'))throw new Error('Both independent annotation sources must be loaded');
 
 
-// Mushaf compositor must balance source-line spans without stretching or clipping Arabic words.
-if(!reader.includes('var lineCount=Math.max(1,Math.min(Number(count)||1,words.length))'))throw new Error('Mushaf lines must be balanced to the source line span');
-if(!reader.includes('var target=remainingWidth/remainingLines'))throw new Error('Mushaf line partition must use balanced target widths');
-if(!css.includes('quran-mushaf-line{overflow:visible!important;min-width:0!important;max-width:100%!important;line-height:1.72!important'))throw new Error('Mushaf Arabic glyphs must not be clipped by line containers');
-if(!css.includes('.quran-mushaf-line .quran-word{display:inline-block!important;max-width:100%!important;white-space:nowrap!important'))throw new Error('Quran words must remain unbroken inline units');
+// Mushaf compositor must preserve printed line spans and use natural, unexpanded Arabic word spacing.
+if(!reader.includes('for(var attempt=0;attempt<12;attempt++)')||!reader.includes('data-font-scale=')||!reader.includes('data-overflow='))throw new Error('Mushaf page must auto-fit measured Arabic lines without changing saved font preference');
+if(!reader.includes('function quranContentWidth(')||reader.includes('availableWidth*.16'))throw new Error('Mushaf line width must derive from the actual page and text gutters');
+if(!reader.includes('function quranSplitWords(words,firstLine,lastLine,lineWidths,maxWidth,ctx)'))throw new Error('Mushaf words must be balanced within source line spans');
+if(!reader.includes('lineWidths[absoluteLine-1]')||!reader.includes('var dp=Array.from({length:lineCount+1}'))throw new Error('Ayah partition must account for occupied width on every affected line');
+if(!reader.includes('function composeFlow()')||!reader.includes("data-layout=\"'+(valid?'metadata':'flow')"))throw new Error('Invalid line metadata must fall back to continuous safe line flow');
+if(!reader.includes('var requiredStart=surahStart.surah===9?2:3'))throw new Error('Surah title and basmala must not collide with the first ayah line');
+if(!css.includes('overflow:visible!important')||css.includes('clip-path:inset(-.18em 0 -.18em 0)'))throw new Error('Arabic marks must remain unclipped above and below the line');
+if(!css.includes('text-align:right!important')||!css.includes('white-space:nowrap!important'))throw new Error('Mushaf words must retain natural RTL alignment and remain indivisible');
 
 // Edition-specific page totals: navigation, resume, and khatma must follow the
 // actual downloaded text rather than assuming every edition is exactly 604 pages.
@@ -146,18 +150,112 @@ if(!reader.includes("quranDownloadAyahAudio"))throw new Error('Offline audio dow
 if(!reader.includes("function quranStatsHtml()"))throw new Error('Quran learning statistics missing');
 if(!reader.includes("['s','إحصائياتي']"))throw new Error('Quran statistics tab missing');
 
-for(const feature of ['function quranTextPoint(','function quranRichWords(','function quranSplitWords(','function renderMushafLines(','data-line-count="15"','quran-mushaf-line','quran-word'])if(!reader.includes(feature))throw new Error('Missing line-oriented Mushaf renderer contract: '+feature);
-if(!reader.includes('x.lineStart>=1&&x.lineEnd>=x.lineStart&&x.lineEnd<=15'))throw new Error('Printed line metadata must be validated before line rendering');
-if(!reader.includes('quran-verse[data-surah=')||!reader.includes("forEach(function(v){v.classList.add('selected')})"))throw new Error('Selecting an ayah spanning multiple lines must highlight all its words');
+for(const feature of ['function quranTextPoint(','function quranRichWords(','function quranSplitWords(','function renderMushafLines(','quran-mushaf-flow','data-first-word=','data-last-word=','stream.join(\' \')'])if(!reader.includes(feature))throw new Error('Missing continuous-page Mushaf renderer contract: '+feature);
+if(!reader.includes('function continuousPageWords()')||!reader.includes('function measureContinuousFlow()')||!reader.includes('var measuredWords=measureContinuousFlow()')||!reader.includes('var stream=measuredWords,firstWord=')||!reader.includes('stream.join(\' \')'))throw new Error('Every page must be composed from one measured, ordered continuous text stream');
+if(!reader.includes('rows.forEach(function(x){')||!reader.includes('quranRichWords(html,x).forEach(function(word){words.push(word)})'))throw new Error('Continuous page stream must preserve source row and word order');
+if(!reader.includes("data-page-start=")||!reader.includes("data-page-end=")||!reader.includes("data-word-count="))throw new Error('Continuous Mushaf page endpoints and word count must be exposed');
+if(!reader.includes('quran-verse[data-surah=')||!reader.includes("forEach(function(v){v.classList.add('selected')})"))throw new Error('Selecting an ayah must highlight all its words');
 
-for(const feature of ['quran-surah-heading','quran-basmala','quran-ayah-number','quran-mushaf-special','--quran-font-size'])if(!reader.includes(feature))throw new Error('Missing printed Mushaf detail: '+feature);
-if(!reader.includes('if(valid&&x.ayah===1)')||!reader.includes('if(x.surah!==9)'))throw new Error('Surah headings and basmallah must follow the printed page layout and omit basmallah for At-Tawbah');
+for(const feature of ['quran-surah-heading','quran-basmala','quran-ayah-number','--quran-font-size'])if(!reader.includes(feature))throw new Error('Missing printed Mushaf detail: '+feature);
+if(!reader.includes('if(valid&&x.ayah===1)')||!reader.includes('if(x.surah!==9&&first-1>=1)'))throw new Error('Surah headings and basmallah must follow printed page layout and omit basmallah for At-Tawbah');
 
-for(const feature of ['function quranWordWidth(','ctx.measureText(root.textContent||\'\').width','lineWidths[first-1]||0','maxWidth,ctx'])if(!reader.includes(feature))throw new Error('Missing font-measured line fitting: '+feature);
+for(const feature of ['function quranWordWidth(','ctx.measureText(root.textContent||\'\').width','lineWidths[absoluteLine-1]','maxWidth,ctx'])if(!reader.includes(feature))throw new Error('Missing font-measured Mushaf fitting: '+feature);
+for(const feature of ['function continuousPageWords()','function measureContinuousFlow()','var measuredWords=measureContinuousFlow()','quranSplitWords(words,1,15,lineWidths,maxWidth,ctx)','var stream=measuredWords'])if(!reader.includes(feature))throw new Error('Continuous Mushaf stream must be the same content used for font fitting: '+feature);
 
-const mushafLineCss=css.slice(css.lastIndexOf('/* Word-level shaping: never justify Arabic Quran words or stretch spaces. */'));
-if(!mushafLineCss.includes('text-align:center!important')||!mushafLineCss.includes('text-align-last:center!important'))throw new Error('Mushaf lines must remain centered without justification');
-if(!mushafLineCss.includes('word-spacing:0!important')||!mushafLineCss.includes('text-justify:none!important'))throw new Error('Mushaf must never stretch inter-word spaces');
-if(!mushafLineCss.includes('.quran-mushaf-line .quran-word')||!mushafLineCss.includes('display:inline-block!important')||!mushafLineCss.includes('white-space:nowrap!important'))throw new Error('Quran words must remain indivisible inline blocks');
-if(!mushafLineCss.includes('margin-inline:.035em!important'))throw new Error('Word spacing must use a controlled natural margin, not text justification');
-console.log('Mushaf word-spacing regression tests passed');
+
+const mushafFlowStart=css.lastIndexOf('/* NOOR continuous-page compositor: each page is one uninterrupted text stream. */');
+const mushafFlowEnd=css.indexOf('/* NOOR 1.4.4 — opening Mushaf pages and organized settings navigation. */',mushafFlowStart);
+const mushafFlowCss=css.slice(mushafFlowStart,mushafFlowEnd>mushafFlowStart?mushafFlowEnd:css.length);
+if(!mushafFlowCss.includes('text-align:right!important')||mushafFlowCss.includes('text-align:justify'))throw new Error('Mushaf flow must use natural RTL alignment, never full justification');
+if(!mushafFlowCss.includes('text-align-last:auto!important')||!mushafFlowCss.includes('word-spacing:normal!important'))throw new Error('Mushaf flow must not expand inter-word spaces');
+if(!mushafFlowCss.includes('.quran-mushaf-flow .quran-word')||!mushafFlowCss.includes('display:inline!important')||!mushafFlowCss.includes('white-space:nowrap!important'))throw new Error('Quran words must remain indivisible inside one continuous flow');
+if(mushafFlowCss.includes('margin-inline:.035em')||mushafFlowCss.includes('text-align-last:justify')||mushafFlowCss.includes('justify-content:space-between'))throw new Error('Artificial word gaps or distributed page layout returned');
+console.log('Mushaf continuous-page natural-spacing regression tests passed');
+
+for(const feature of [
+ "first.surah===1&&first.ayah===1?'fatihah'",
+ "first.surah===2&&first.ayah===1?'baqarah'",
+ "quran-opening-page",
+ "quran-opening-fatiha",
+ "quran-opening-baqarah",
+ "data-opening-page",
+ "data-page-number"
+])if(!reader.includes(feature))throw new Error('Opening Mushaf page mode missing: '+feature);
+for(const feature of [
+ 'id="quranSettingsTabs"',
+ 'role="tablist"',
+ 'data-quran-settings-target="quranSettingsDownload"',
+ 'data-quran-settings-target="quranSettingsRead"',
+ 'data-quran-settings-target="quranSettingsAppearance"',
+ 'switchQuranSettingsTab=function(id,notify)',
+ "button.addEventListener('click',function(){switchQuranSettingsTab(",
+ 'quranStudyPanel',
+ 'quranAudioPanel'
+])if(!reader.includes(feature))throw new Error('Mushaf settings navigation missing: '+feature);
+for(const feature of [
+ '.quran-page.quran-opening-page',
+ 'align-items:center!important',
+ 'justify-content:center!important',
+ 'quran-opening-fatiha',
+ 'quran-opening-baqarah',
+ '.quran-settings-nav',
+ '.quran-settings-nav button.is-active',
+ '#quranReader .quran-settings-body select'
+])if(!css.includes(feature))throw new Error('Opening-page or settings presentation style missing: '+feature);
+console.log('Opening pages ornamentation/centering and settings navigation tests passed');
+
+// Regression contracts: preserve the page ornament and make selected-ayah tools directly accessible.
+for(const token of [
+ 'quran-mushaf-flow{',
+ 'text-align:right!important',
+ 'quran-ayah-number',
+ 'quran-page:after',
+ 'content:"۞"',
+ 'data-qa="share"',
+ 'data-qa="study"',
+ 'data-qa="note"',
+ 'data-qa="review"'
+])if(!css.includes(token)&&!reader.includes(token))throw new Error('Missing continuous Mushaf composition or direct ayah tool: '+token);
+if(!reader.includes('else if(a===\'share\'){shareSelectedAyah()}')||!reader.includes("loadStudyEditions()")||!reader.includes("note.focus()"))throw new Error('Selected ayah actions must work directly from the context bar');
+ 
+// Useful navigation patterns from the reviewed reader: complete hizb index and local surah favorites.
+const hizbMatch=/var HIZB_STARTS=(\[[\s\S]*?\]);/.exec(reader);
+if(!hizbMatch)throw new Error('Quran hizb start index is missing');
+const hizbStarts=JSON.parse(hizbMatch[1]);
+if(hizbStarts.length!==60||hizbStarts.some(x=>!Array.isArray(x)||x.length!==2||x[0]<1||x[0]>114||x[1]<1))throw new Error('Hizb index must contain 60 valid surah/ayah starting points');
+for(const feature of ['function hizbRows()','HIZB_STARTS.map','function togglePinnedSurah(value)','function surahIndexCard(x)','noor_quran_pinned_surahs_v1','data-pin-surah','sheetTab.index===\'h\'','sheetTab.index===\'p\''])if(!reader.includes(feature))throw new Error('Missing Quran index/favorite feature: '+feature);
+for(const feature of ['.qs-surah-grid','.qs-index-row','.qs-pin.is-pinned'])if(!css.includes(feature))throw new Error('Missing Quran index/favorite styling: '+feature);
+console.log('Quran hizb index and pinned-surah navigation tests passed');
+
+
+// Quran settings must switch actual tab panels, not merely scroll to anchors.
+for(const feature of [
+ 'id="quranSettingsTabs"',
+ 'role="tablist"',
+ 'aria-controls="quranSettingsMemorization"',
+ 'function makeQuranSettingsPanel(',
+ 'function moveQuranSetting(',
+ "switchQuranSettingsTab=function(id,notify)",
+ "button.addEventListener('click',function(){switchQuranSettingsTab(",
+ "quranSettingsDownload.hidden=!isDownload",
+ "quranSettingsReadTools.hidden=isDownload",
+ "quranSettingsPanels[key].hidden=key!==id",
+ "button.setAttribute('aria-selected',active?'true':'false')",
+ "button.disabled=false",
+ "quranSettingsTab-quranSettingsRead",
+ "quranSettingsTab-quranSettingsAppearance",
+ "quranSettingsTab-quranTajweedSettings",
+ "quranSettingsTab-quranStudySettings",
+ "quranSettingsTab-quranAudioSettings",
+ "quranSettingsTab-quranSettingsMemorization"
+])if(!reader.includes(feature))throw new Error('Functional Quran settings tab contract missing: '+feature);
+if(reader.includes("body.scrollTop=Math.max(0,top)"))throw new Error('Scroll-only Quran settings navigation returned');
+for(const feature of [
+ '.quran-settings-nav button[aria-selected="true"]',
+ '.quran-settings-panel[hidden]',
+ '.quran-settings-panels #quranReadTools[hidden]',
+ '.quran-settings-panel-heading',
+ '.quran-settings-panel select',
+ '.quran-settings-panel .quran-tool-actions'
+])if(!css.includes(feature))throw new Error('Quran settings tab presentation missing: '+feature);
+console.log('Quran settings functional tabs and mobile panel contracts passed');
