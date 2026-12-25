@@ -150,17 +150,20 @@ if(!reader.includes("quranDownloadAyahAudio"))throw new Error('Offline audio dow
 if(!reader.includes("function quranStatsHtml()"))throw new Error('Quran learning statistics missing');
 if(!reader.includes("['s','إحصائياتي']"))throw new Error('Quran statistics tab missing');
 
-for(const feature of ['function quranTextPoint(','function quranRichWords(','function quranSplitWords(','function renderMushafLines(','quran-mushaf-flow','data-first-word=','data-last-word=','stream.join(\' \')'])if(!reader.includes(feature))throw new Error('Missing continuous-page Mushaf renderer contract: '+feature);
-if(!reader.includes('function continuousPageWords()')||!reader.includes('function measureContinuousFlow()')||!reader.includes('var measuredWords=measureContinuousFlow()')||!reader.includes('var stream=measuredWords,firstWord=')||!reader.includes('stream.join(\' \')'))throw new Error('Every page must be composed from one measured, ordered continuous text stream');
-if(!reader.includes('rows.forEach(function(x){')||!reader.includes('quranRichWords(html,x).forEach(function(word){words.push(word)})'))throw new Error('Continuous page stream must preserve source row and word order');
-if(!reader.includes("data-page-start=")||!reader.includes("data-page-end=")||!reader.includes("data-word-count="))throw new Error('Continuous Mushaf page endpoints and word count must be exposed');
+for(const feature of ['function quranTextPoint(','function quranRichWords(','function quranSplitWords(','function renderMushafLines(','quran-mushaf-flow','quran-mushaf-line','data-first-word=','data-last-word=','data-line-count="15"'])if(!reader.includes(feature))throw new Error('Missing metadata-preserving Mushaf renderer contract: '+feature);
+if(!reader.includes('compose();')||!reader.includes('var lineHtml=lines.map(function(parts,index){')||!reader.includes('parts.join(\' \')'))throw new Error('Every page must render its measured fifteen-line layout');
+if(reader.includes('function continuousPageWords()')||reader.includes('function measureContinuousFlow()')||reader.includes('stream.join(\' \')'))throw new Error('The renderer must not discard printed line groups and reflow a continuous paragraph');
+if(!reader.includes('rows.forEach(function(x){')||!reader.includes('quranRichWords(html,x).forEach(function(word){appendPart(line,[word])'))throw new Error('Mushaf lines must preserve source ayah and word order');
+if(!reader.includes("data-page-start=")||!reader.includes("data-page-end=")||!reader.includes("data-word-count="))throw new Error('Mushaf page endpoints and word count must be exposed');
+
 if(!reader.includes('quran-verse[data-surah=')||!reader.includes("forEach(function(v){v.classList.add('selected')})"))throw new Error('Selecting an ayah must highlight all its words');
 
 for(const feature of ['quran-surah-heading','quran-basmala','quran-ayah-number','--quran-font-size'])if(!reader.includes(feature))throw new Error('Missing printed Mushaf detail: '+feature);
 if(!reader.includes('if(valid&&x.ayah===1)')||!reader.includes('if(x.surah!==9&&first-1>=1)'))throw new Error('Surah headings and basmallah must follow printed page layout and omit basmallah for At-Tawbah');
 
 for(const feature of ['function quranWordWidth(','ctx.measureText(root.textContent||\'\').width','lineWidths[absoluteLine-1]','maxWidth,ctx'])if(!reader.includes(feature))throw new Error('Missing font-measured Mushaf fitting: '+feature);
-for(const feature of ['function continuousPageWords()','function measureContinuousFlow()','var measuredWords=measureContinuousFlow()','quranSplitWords(words,1,15,lineWidths,maxWidth,ctx)','var stream=measuredWords'])if(!reader.includes(feature))throw new Error('Continuous Mushaf stream must be the same content used for font fitting: '+feature);
+for(const feature of ['function composeFlow()','quranSplitWords(words,first,last,lineWidths,maxWidth,ctx)','var finalWidest=Math.max.apply(null,lineWidths)','lines.map(function(parts,index){'])if(!reader.includes(feature))throw new Error('Mushaf page must use measured source line groups: '+feature);
+if(!css.includes('.quran-mushaf-flow{display:grid;grid-template-rows:repeat(15')||!css.includes('.quran-mushaf-line{display:block')||!css.includes('text-align:center;white-space:nowrap'))throw new Error('Fifteen-line Mushaf layout styles are missing');
 
 
 const mushafFlowStart=css.lastIndexOf('/* NOOR continuous-page compositor: each page is one uninterrupted text stream. */');
