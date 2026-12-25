@@ -2303,3 +2303,9 @@ input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea{bo
 @media(prefers-reduced-motion:reduce){
  #quranReader .quran-settings-nav button{transition:none!important}
 }
+
+/* NOOR 1.4.6 — settings remain explorable before the optional Quran download. */
+#quranReader .quran-settings-empty-state{display:block;padding:12px 14px;border:1px dashed var(--line,#c9d4cb);border-radius:13px;background:var(--soft,#f5f7f2);color:var(--muted,#58685d);font-size:.82rem;line-height:1.75}
+#quranReader .quran-settings-empty-state[hidden]{display:none!important}
+#quranReader .quran-settings-nav button{scroll-margin-inline:12px;touch-action:pan-x}
+@media(prefers-reduced-motion:reduce){#quranReader .quran-settings-nav button{transition:none!important}}
