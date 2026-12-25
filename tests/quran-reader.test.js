@@ -152,6 +152,7 @@ if(!reader.includes("['s','إحصائياتي']"))throw new Error('Quran statist
 
 for(const feature of ['function quranTextPoint(','function quranRichWords(','function quranSplitWords(','function renderMushafLines(','quran-mushaf-flow','data-first-word=','data-last-word=','stream.join(\' \')'])if(!reader.includes(feature))throw new Error('Missing continuous-page Mushaf renderer contract: '+feature);
 if(!reader.includes('function continuousPageWords()')||!reader.includes('function measureContinuousFlow()')||!reader.includes('var measuredWords=measureContinuousFlow()')||!reader.includes('var stream=measuredWords,firstWord=')||!reader.includes('stream.join(\' \')'))throw new Error('Every page must be composed from one measured, ordered continuous text stream');
+if(!reader.includes('rows.forEach(function(x){')||!reader.includes('quranRichWords(html,x).forEach(function(word){words.push(word)})'))throw new Error('Continuous page stream must preserve source row and word order');
 if(!reader.includes("data-page-start=")||!reader.includes("data-page-end=")||!reader.includes("data-word-count="))throw new Error('Continuous Mushaf page endpoints and word count must be exposed');
 if(!reader.includes('quran-verse[data-surah=')||!reader.includes("forEach(function(v){v.classList.add('selected')})"))throw new Error('Selecting an ayah must highlight all its words');
 
