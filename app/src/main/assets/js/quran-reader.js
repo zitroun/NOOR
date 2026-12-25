@@ -467,7 +467,7 @@
   var firstWord='',lastWord='',wordCount=0;
   stream.forEach(function(part){
    var probe=document.createElement('span');probe.innerHTML=part;
-   var tokens=(probe.textContent||'').match(/\\S+/gu)||[];
+   var tokens=(probe.textContent||'').match(/\S+/gu)||[];
    tokens.forEach(function(value){if(!firstWord)firstWord=value;lastWord=value;wordCount++});
   });
   var pageStart=rows[0].surah+':'+rows[0].ayah,pageEnd=rows[rows.length-1].surah+':'+rows[rows.length-1].ayah;
