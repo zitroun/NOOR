@@ -63,6 +63,10 @@ The settings navigation previously forced users back to the Downloads tab and di
 
 The reader now checks the real rendered bounding boxes of indivisible Arabic words after page layout. If Android WebView's actual Arabic shaping exceeds the available text width, it reduces only that page's rendered font size and records whether the viewport still overflows. The user's saved font preference and the ordered, naturally spaced word stream remain unchanged. This is a geometry guard, not a substitute for visual verification on physical devices.
 
+## Change made in 1.4.8
+
+The reader shell now uses a single vertical flex layout on Android WebView: the heading remains at the top, the reading surface takes the available middle space, and the seven-action Quran toolbar remains the final bottom-row item in normal layout flow. This removes older conflicting fixed/absolute positioning overrides. The compact landscape case also has a dedicated dock height. This change is covered by a CSS contract test; device-specific visual confirmation is still required.
+
 ## Explicit limitations
 
 - No competitor APK was executed in an Android emulator/device during this audit.

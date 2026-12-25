@@ -2314,3 +2314,128 @@ input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea{bo
 /* NOOR 1.4.7 — keep the rendered Arabic word stream inside the real viewport. */
 #quranReader .quran-page-text{box-sizing:border-box!important;width:100%!important;min-width:0!important;overflow:visible!important}
 #quranReader .quran-mushaf-flow{box-sizing:border-box!important;width:100%!important;min-width:0!important;max-width:100%!important}
+
+
+/* NOOR 1.4.8 — keep the reader dock in the shell's flex flow on Android WebView. */
+#quranReader .quran-shell{
+ position:relative!important;
+ display:flex!important;
+ flex-direction:column!important;
+ justify-content:flex-start!important;
+ width:100%!important;
+ height:100vh!important;
+ height:100dvh!important;
+ min-height:0!important;
+ max-height:100dvh!important;
+ gap:0!important;
+ padding:0!important;
+ overflow:hidden!important;
+ box-sizing:border-box!important;
+}
+#quranReader .quran-topbar{
+ order:0!important;
+ position:relative!important;
+ inset:auto!important;
+ flex:0 0 auto!important;
+ width:100%!important;
+ box-sizing:border-box!important;
+}
+#quranReader .quran-settings{
+ order:1!important;
+ position:relative!important;
+ inset:auto!important;
+ flex:0 0 auto!important;
+ width:100%!important;
+ max-height:0!important;
+ margin:0!important;
+ padding:0!important;
+ border:0!important;
+ overflow:visible!important;
+}
+#quranReader .quran-settings:not([open])>summary{display:none!important}
+#quranReader .quran-settings[open]{
+ flex:0 0 auto!important;
+ max-height:min(58dvh,680px)!important;
+ overflow:auto!important;
+ border:1px solid var(--line,#ded9cc)!important;
+}
+#quranReader .quran-reading-area{
+ order:2!important;
+ position:relative!important;
+ inset:auto!important;
+ display:flex!important;
+ flex:1 1 auto!important;
+ flex-direction:column!important;
+ min-height:0!important;
+ max-height:none!important;
+ width:100%!important;
+ max-width:100%!important;
+ overflow-x:hidden!important;
+ overflow-y:auto!important;
+ padding:0 8px 8px!important;
+ margin:0!important;
+ box-sizing:border-box!important;
+}
+#quranReader .quran-page{
+ flex:1 0 auto!important;
+ width:100%!important;
+ max-width:100%!important;
+ min-width:0!important;
+ min-height:100%!important;
+ height:auto!important;
+ margin:0 auto!important;
+ box-sizing:border-box!important;
+}
+#quranReader .quran-page-text{
+ display:block!important;
+ width:100%!important;
+ max-width:100%!important;
+ min-width:0!important;
+ box-sizing:border-box!important;
+ overflow:visible!important;
+}
+#quranReader .quran-mushaf-flow{
+ width:100%!important;
+ max-width:100%!important;
+ min-width:0!important;
+ box-sizing:border-box!important;
+}
+#quranReader .quran-bottom-bar{
+ order:3!important;
+ position:relative!important;
+ inset:auto!important;
+ top:auto!important;
+ right:auto!important;
+ bottom:auto!important;
+ left:auto!important;
+ transform:none!important;
+ z-index:30!important;
+ display:flex!important;
+ flex:0 0 auto!important;
+ flex-flow:row nowrap!important;
+ align-items:stretch!important;
+ justify-content:space-between!important;
+ width:100%!important;
+ min-height:64px!important;
+ max-height:76px!important;
+ margin:0!important;
+ padding:4px max(3px,env(safe-area-inset-left,0px)) calc(4px + env(safe-area-inset-bottom,0px)) max(3px,env(safe-area-inset-right,0px))!important;
+ box-sizing:border-box!important;
+ overflow:hidden!important;
+ border-radius:18px 18px 0 0!important;
+}
+#quranReader .quran-bottom-bar>button{
+ position:relative!important;
+ flex:1 1 0!important;
+ width:auto!important;
+ min-width:0!important;
+ max-width:none!important;
+ min-height:54px!important;
+ margin:0!important;
+ padding:3px 0!important;
+}
+@media(max-height:420px) and (orientation:landscape){
+ #quranReader .quran-bottom-bar{min-height:48px!important;max-height:54px!important}
+ #quranReader .quran-bottom-bar>button{min-height:44px!important}
+ #quranReader .quran-settings[open]{max-height:64dvh!important}
+}

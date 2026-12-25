@@ -36,7 +36,7 @@ assert.ok(extra.includes('isOn:function'), 'per-rule enable/disable API must be 
 for (const selector of ['#adhTabs button.on','#adhkar .dhikr','#qibla .compass-wrap','#qibla #qstate','#calendar .cg-head','#calendar .cg-nav','#settings details.panel[open]>summary','#assistant .messages','#assistant .compose']) {
  assert.ok(css.includes(selector),'Missing inner-screen visual selector: '+selector);
 }
-assert.ok(html.includes('id="appVersion">1.4.7') && html.includes('id="appVersion2">1.4.7'),'About screen and footer must show current app version');
+assert.ok(html.includes('id="appVersion">1.4.8') && html.includes('id="appVersion2">1.4.8'),'About screen and footer must show current app version');
 
 for (const selector of ['#quranReader .quran-page:before','#quranReader .quran-page-head:after','#quranReader .quran-page-foot:before','#quranReader.quran-theme-white .quran-page','#quranReader.quran-theme-green .quran-page','#quranReader.quran-theme-night .quran-page']) {
  assert.ok(css.includes(selector),'Missing Mushaf visual selector: '+selector);
