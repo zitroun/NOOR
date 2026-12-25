@@ -2584,3 +2584,22 @@ input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea{bo
 @media(prefers-reduced-motion:reduce){
  #quranReader .quran-bottom-bar>button{transition:none!important}
 }
+
+/* Classic illuminated-paper theme: keeps the Mushaf contrast high without altering Quran text. */
+#quranReader.quran-theme-classic .quran-page{
+ background-color:#f8f0dc!important;
+ background-image:
+  radial-gradient(ellipse at 50% 0,rgba(183,146,73,.15),transparent 42%),
+  repeating-linear-gradient(0deg,rgba(111,91,50,.025) 0 1px,transparent 1px 6px)!important;
+ color:#302719!important;
+ border-color:#987844!important;
+ box-shadow:inset 0 0 0 3px rgba(255,248,226,.9),inset 0 0 0 6px rgba(151,120,66,.18),0 4px 16px rgba(64,48,24,.10)!important;
+}
+#quranReader.quran-theme-classic .quran-page:after{border-color:rgba(151,120,66,.42)!important}
+#quranReader.quran-theme-classic .quran-page-head,
+#quranReader.quran-theme-classic .quran-page-foot{color:#745d32!important;border-color:rgba(151,120,66,.38)!important}
+#quranReader.quran-theme-classic .quran-surah-heading{
+ background:linear-gradient(90deg,#f8f0dc,#efe1bd 50%,#f8f0dc)!important;
+ border-color:#987844!important;color:#624b25!important;
+}
+#quranReader.quran-theme-classic .quran-ayah-number{color:#775c2d!important;border-color:#a4864e!important}
