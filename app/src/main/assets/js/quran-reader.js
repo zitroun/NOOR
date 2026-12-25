@@ -624,6 +624,7 @@
    var node=quranSettingsReadTools.querySelector(selector);
    if(node){if(selector==='#quranNoteText'&&node.parentNode)memorizationPanel.appendChild(node.parentNode);else memorizationPanel.appendChild(node)}
   });
+  var readingEmpty=document.createElement('div');readingEmpty.className='quran-settings-empty-state';readingEmpty.setAttribute('role','status');readingEmpty.textContent='اختاري رواية من تبويب «الروايات» ونزّليها أولاً. يمكنك ضبط المظهر والصوت والتجويد الآن، وستُفعّل أدوات التنقل والقراءة بعد اكتمال التنزيل.';readingEmpty.hidden=!!state.rows.length;readingPanel.appendChild(readingEmpty);
   readingPanel.setAttribute('aria-labelledby','quranSettingsTab-quranSettingsRead');
   appearancePanel.setAttribute('aria-labelledby','quranSettingsTab-quranSettingsAppearance');
   tajweedPanel.setAttribute('aria-labelledby','quranSettingsTab-quranTajweedSettings');
@@ -639,14 +640,14 @@
 
   switchQuranSettingsTab=function(id,notify){
    var isDownload=id==='quranSettingsDownload';
-   if(!isDownload&&!state.rows.length){if(notify)toast('حمّلي رواية حفص أو ورش أولاً لتفعيل هذه الإعدادات');id='quranSettingsDownload';isDownload=true}
    quranSettingsDownload.hidden=!isDownload;
-   quranSettingsReadTools.hidden=isDownload||!state.rows.length;
+   quranSettingsReadTools.hidden=isDownload;
    Object.keys(quranSettingsPanels).forEach(function(key){quranSettingsPanels[key].hidden=key!==id});
+   if(readingEmpty)readingEmpty.hidden=!!state.rows.length;
    quranSettingsNav.querySelectorAll('[data-quran-settings-target]').forEach(function(button){
     var active=button.getAttribute('data-quran-settings-target')===id;
     button.classList.toggle('is-active',active);button.setAttribute('aria-selected',active?'true':'false');button.tabIndex=active?0:-1;
-    button.disabled=!state.rows.length&&button.getAttribute('data-quran-settings-target')!=='quranSettingsDownload';
+    button.disabled=false;
    });
    var activeButton=quranSettingsNav.querySelector('[data-quran-settings-target="'+id+'"]');
    if(activeButton&&activeButton.scrollIntoView){try{activeButton.scrollIntoView({block:'nearest',inline:'nearest'})}catch(_){}}
