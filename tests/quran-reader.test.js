@@ -282,4 +282,7 @@ for(const feature of [
  "setAttribute('aria-disabled'"
 ])if(!reader.includes(feature))throw new Error('Bottom navigation state contract missing: '+feature);
 console.log('1.4.9 Mushaf decoration, line-grid precedence and toolbar-state contracts passed');
+for(const feature of ["'classic'","quran-theme-classic","مصحف كلاسيكي مزخرف"])if(!reader.includes(feature)&&!css.includes(feature))throw new Error('Classic Mushaf theme missing: '+feature);
+console.log('Classic illuminated-paper theme contract passed');
+
 
