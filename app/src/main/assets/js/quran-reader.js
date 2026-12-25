@@ -449,54 +449,32 @@
     parts.forEach(function(part,i){appendPart(first+i-1,part)});
    });
   }
-  // The visible page is one uninterrupted RTL text stream. Measure that exact stream,
-  // not the source line metadata: otherwise the font is fitted to lines that are
-  // never actually rendered and dense pages develop overflow or oversized gaps.
-  function continuousPageWords(){
-   var words=[];
-   rows.forEach(function(x){
-    if(x.ayah===1){
-     words.push('<span class="quran-surah-heading">سورة '+esc(x.surahName||('السورة '+x.surah))+'</span>');
-     if(x.surah!==9)words.push('<span class="quran-basmala">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</span>');
-    }
-    var pure=x.text.replace(/[\\u00a0\\s]*[٠-٩۰-۹0-9]+$/u,'');
-    var html=state.tajweedEnabled?renderTajweedText(pure,x.surah,x.ayah)+esc(x.text.slice(pure.length)):esc(x.text);
-    quranRichWords(html,x).forEach(function(word){words.push(word)});
-   });
-   return words;
-  }
-  function measureContinuousFlow(){
-   var words=continuousPageWords();
-   resetLines();
-   var groups=quranSplitWords(words,1,15,lineWidths,maxWidth,ctx);
-   lineWidths=Array.from({length:15},function(){return 0});
-   groups.forEach(function(group,index){
-    lineWidths[index]=group.reduce(function(sum,word){return sum+quranWordWidth(word,ctx)},0)+Math.max(0,group.length-1)*spaceWidth;
-   });
-   return words;
-  }
+  // Render the fifteen Mushaf lines explicitly. The previous implementation
+  // calculated metadata-based line groups, then discarded them and reflowed one
+  // continuous paragraph; this caused uneven word gaps and page-to-page drift.
   compose();
-  var measuredWords=measureContinuousFlow();
-  // Fit the exact word stream without changing the saved font-size preference.
   for(var attempt=0;attempt<12;attempt++){
    var widest=Math.max.apply(null,lineWidths);
    if(widest<=maxWidth*.985||fittedFontSize<=12)break;
    fittedFontSize=Math.max(12,fittedFontSize-1);
    compose();
-   measuredWords=measureContinuousFlow();
   }
-  lastReaderWidth=page&&page.clientWidth?page.clientWidth:(reading&&reading.clientWidth)||window.innerWidth;
-  var finalWidest=Math.max.apply(null,lineWidths),overflow=finalWidest>maxWidth*1.025;
+  var finalWidest=Math.max.apply(null,lineWidths);
+  var overflow=finalWidest>maxWidth*1.025;
   var scale=(fittedFontSize/Math.max(1,Number(state.fontSize)||25)).toFixed(3);
-  var stream=measuredWords,firstWord='',lastWord='',wordCount=0;
-  stream.forEach(function(word){
-   var probe=document.createElement('span');probe.innerHTML=word;
-   var value=probe.textContent||'';
-   if(!firstWord)firstWord=value;
-   lastWord=value;wordCount++;
+  var stream=[];
+  lines.forEach(function(parts){parts.forEach(function(part){stream.push(part)})});
+  var firstWord='',lastWord='',wordCount=0;
+  stream.forEach(function(part){
+   var probe=document.createElement('span');probe.innerHTML=part;
+   var tokens=(probe.textContent||'').match(/\\S+/gu)||[];
+   tokens.forEach(function(value){if(!firstWord)firstWord=value;lastWord=value;wordCount++});
   });
   var pageStart=rows[0].surah+':'+rows[0].ayah,pageEnd=rows[rows.length-1].surah+':'+rows[rows.length-1].ayah;
-  return '<div class="quran-mushaf-flow" data-line-count="15" data-layout="'+(valid?'metadata':'flow')+'" data-font-scale="'+scale+'" data-overflow="'+(overflow?'true':'false')+'" data-page-start="'+esc(pageStart)+'" data-page-end="'+esc(pageEnd)+'" data-first-word="'+esc(firstWord)+'" data-last-word="'+esc(lastWord)+'" data-word-count="'+wordCount+'" style="font-size:'+fittedFontSize+'px">'+stream.join(' ')+'</div>';
+  var lineHtml=lines.map(function(parts,index){
+   return '<div class="quran-mushaf-line" data-line="'+(index+1)+'">'+(parts.length?parts.join(' '):'&#160;')+'</div>';
+  }).join('');
+  return '<div class="quran-mushaf-flow" data-line-count="15" data-layout="'+(valid?'metadata':'flow')+'" data-font-scale="'+scale+'" data-overflow="'+(overflow?'true':'false')+'" data-page-start="'+esc(pageStart)+'" data-page-end="'+esc(pageEnd)+'" data-first-word="'+esc(firstWord)+'" data-last-word="'+esc(lastWord)+'" data-word-count="'+wordCount+'" style="font-size:'+fittedFontSize+'px">'+lineHtml+'</div>';
  }
  
  function fitMushafWordsToPage(container){
