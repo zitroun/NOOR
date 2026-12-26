@@ -300,7 +300,7 @@ console.log('Classic illuminated-paper theme contract passed');
 // Responsiveness: reuse rendered page markup during adjacent-page navigation and cap synchronous layout probes.
 for(const feature of [
  'pageRenderCache=new Map()',
- 'var cacheKey=[state.edition,state.page,state.fontSize,state.fontReady?1:0,state.tajweedEnabled?1:0,state.tajweedPalette,cacheWidth,rows.length].join(\'|\')',
+ 'var cacheKey=[state.edition,state.page,state.fontSize,state.fontReady?1:0,state.fontMode,state.tajweedEnabled?1:0,state.tajweedPalette,cacheWidth,rows.length].join(\'|\')',
  'pageRenderCache.get(cacheKey)',
  'pageRenderCache.set(cacheKey,text)',
  'pageRenderCache.size>24',
