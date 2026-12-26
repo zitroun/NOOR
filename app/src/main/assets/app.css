@@ -2668,3 +2668,33 @@ input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea{bo
 #quranReader .qab-word-rule{display:inline-flex;align-items:center;gap:5px;padding:4px 8px;border:1px solid currentColor;border-radius:14px;font-size:.88em;background:rgba(127,127,127,.07)}
 #quranReader .qab-word-rule i{display:inline-block;width:10px;height:10px;border-radius:50%;flex:0 0 10px}
 #quranReader .qab-no-rules{font-size:.88em;opacity:.78}
+
+
+/* NOOR 1.5.0 — grouped Quran bookmarks; additive UI, independent of page composition. */
+#quranReader .quran-bookmark-groups{
+ display:grid!important;
+ gap:8px!important;
+ margin:10px 0!important;
+ padding:10px!important;
+ border:1px solid var(--line,#ded9cc)!important;
+ border-radius:12px!important;
+ background:var(--surface,rgba(127,127,127,.035))!important;
+}
+#quranReader .quran-bookmark-groups .fld{margin:0!important;min-width:0!important}
+#quranReader .quran-bookmark-groups select,
+#quranReader .quran-bookmark-groups input{
+ width:100%!important;
+ min-width:0!important;
+ box-sizing:border-box!important;
+}
+#quranReader .quran-bookmark-group-create{
+ display:grid!important;
+ grid-template-columns:minmax(0,1fr) auto!important;
+ align-items:end!important;
+ gap:8px!important;
+}
+#quranReader #quranBookmarkGroupAdd{min-height:42px!important;white-space:nowrap!important}
+@media(max-width:360px){
+ #quranReader .quran-bookmark-group-create{grid-template-columns:minmax(0,1fr)!important}
+ #quranReader #quranBookmarkGroupAdd{width:100%!important}
+}
