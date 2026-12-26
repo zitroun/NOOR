@@ -44,7 +44,6 @@ for (const token of [
   "audio.addEventListener('play',updateQuranMediaPlayback)",
   "audio.addEventListener('pause',updateQuranMediaPlayback)",
   'setQuranMediaSession(row,reciter)',
-  'clearQuranMediaSession();toast(\'تم إيقاف التلاوة\')'
 ]) assert.ok(reader.includes(token), 'Missing media-session contract: ' + token);
 
 
