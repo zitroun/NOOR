@@ -57,7 +57,7 @@ if(!reader.includes('for(var pass=0;pass<3;pass++)')||!reader.includes('data-vie
 if(!reader.includes('function quranContentWidth(')||reader.includes('availableWidth*.16'))throw new Error('Mushaf line width must derive from the actual page and text gutters');
 if(!reader.includes('function quranSplitWords(words,firstLine,lastLine,lineWidths,maxWidth,ctx)'))throw new Error('Mushaf words must be balanced within source line spans');
 if(!reader.includes('lineWidths[absoluteLine-1]')||!reader.includes('var dp=Array.from({length:lineCount+1}'))throw new Error('Ayah partition must account for occupied width on every affected line');
-if(!reader.includes('function composeFlow()')||!reader.includes("data-layout=\"'+(valid?'metadata':'flow')"))throw new Error('Invalid line metadata must fall back to continuous safe line flow');
+if(!reader.includes("data-layout=\"continuous\"")||!reader.includes("function quranRichWords(")||!reader.includes("function quranWordWidth("))throw new Error('Mushaf must use continuous word-flow composition without brittle line metadata');
 if(!reader.includes('var requiredStart=surahStart.surah===9?2:3'))throw new Error('Surah title and basmala must not collide with the first ayah line');
 if(!css.includes('overflow:visible!important')||css.includes('clip-path:inset(-.18em 0 -.18em 0)'))throw new Error('Arabic marks must remain unclipped above and below the line');
 if(!css.includes('text-align:right!important')||!css.includes('white-space:nowrap!important'))throw new Error('Mushaf words must retain natural RTL alignment and remain indivisible');
