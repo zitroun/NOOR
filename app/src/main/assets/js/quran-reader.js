@@ -115,19 +115,34 @@
   }
   return Object.keys(tajweedRuleNames).map(function(rule){return '<span class="quran-tajweed-legend-item"><i class="quran-tajweed-swatch quran-tajweed-'+rule+'"></i>'+tajweedRuleNames[rule]+'</span>'}).join('');
  }
+ function applyWarshAnnotationMap(text,surah,ayah,marks){
+  if(!warshTajweed||!warshTajweed.rules)return;
+  var verse=warshTajweed.rules[String(surah)]&&warshTajweed.rules[String(surah)][String(ayah)]||{},re=/\\s+|[^\\s]+/gu,match,wordIndex=0;
+  while((match=re.exec(text))){
+   var token=match[0];
+   if(/^\\s+$/u.test(token)||/^[٠-٩۰-۹0-9]+$/u.test(token))continue;
+   var clusters=warshClusters(token),ranges=verse[String(wordIndex)]||[],offset=match.index;
+   ranges.forEach(function(range){
+    var entry=warshLegendByCode[range[0]];if(!entry)return;
+    var first=Number(range[1]),last=Number(range[2]),cursor=0,localLetterIndex=0;
+    if(first<0){first=0;last=999}
+    clusters.forEach(function(cluster){
+     var start=offset+cursor,end=start+cluster.text.length;
+     if(cluster.letter&&localLetterIndex>=first&&localLetterIndex<=last){for(var p=start;p<end;p++)marks[p]=entry.rule}
+     if(cluster.letter)localLetterIndex++;cursor+=cluster.text.length;
+    });
+   });
+   wordIndex++;
+  }
+ }
  function renderTajweedText(text,surah,ayah){
   var marks=Object.create(null),spans=[];
   try{if(window.NOOR_TAJWEED_ENGINE&&(state.edition==='hafs'||(state.edition==='warsh'&&state.tajweedPalette==='given')))spans=window.NOOR_TAJWEED_ENGINE.tajweedSpans(text,{surahId:surah,ayahId:ayah})||[]}catch(_){}
   spans.forEach(function(span){var category=span.category;if(state.edition==='warsh'&&state.tajweedPalette==='given'){if(category==='lamShamsiyah')category='lamShamsiyyah';else if(category==='hamzatWaslSilent')category='hamzatWasl'}for(var p=span.start;p<span.end;p++)marks[p]=category});
-  if(state.edition==='warsh'&&state.tajweedPalette==='qte'&&warshTajweed&&warshTajweed.rules){
-   var verse=warshTajweed.rules[String(surah)]&&warshTajweed.rules[String(surah)][String(ayah)]||{},re=/\s+|[^\s]+/gu,match,wordIndex=0;
-   while((match=re.exec(text))){var token=match[0];if(/^\s+$/u.test(token)||/^[٠-٩۰-۹0-9]+$/u.test(token))continue;
-    var clusters=warshClusters(token),ranges=verse[String(wordIndex)]||[],offset=match.index;
-    ranges.forEach(function(range){var entry=warshLegendByCode[range[0]];if(!entry)return;var first=Number(range[1]),last=Number(range[2]),cursor=0,localLetterIndex=0;
-     clusters.forEach(function(cluster){var start=offset+cursor,end=start+cluster.text.length;if(cluster.letter&&localLetterIndex>=first&&localLetterIndex<=last){for(var p=start;p<end;p++)marks[p]=entry.rule}if(cluster.letter)localLetterIndex++;cursor+=cluster.text.length});
-    });wordIndex++;
-   }
-  }else if(state.edition==='warsh'&&state.tajweedPalette==='given'&&window.NOOR_TAJWEED_EXTRA){
+  if(state.edition==='warsh'&&(state.tajweedPalette==='qte'||state.tajweedPalette==='given')){
+   applyWarshAnnotationMap(text,surah,ayah,marks);
+  }
+  if(state.edition==='warsh'&&state.tajweedPalette==='given'&&window.NOOR_TAJWEED_EXTRA){
    window.NOOR_TAJWEED_EXTRA.apply(text,marks,warshClusters);
   }
   var out='',run='',runRule=null,offset=0;
