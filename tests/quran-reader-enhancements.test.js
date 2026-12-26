@@ -1,0 +1,28 @@
+'use strict';
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const reader = fs.readFileSync('app/src/main/assets/js/quran-reader.js', 'utf8');
+const css = fs.readFileSync('app/src/main/assets/app.css', 'utf8');
+for (const token of [
+  "var initialFontMode=readSetting('noor_quran_font_mode_v1','mushaf',['mushaf','system'])",
+  "fontMode:initialFontMode",
+  "function quranFontFamily()",
+  "if(state.fontMode==='system')return 'sans-serif'",
+  "var fontModeSelect=host.querySelector('#quranFontMode')",
+  "localStorage.setItem('noor_quran_font_mode_v1',mode)",
+  'id="quranFontMode"',
+  'خط الجهاز الواضح',
+  'state.fontMode,state.tajweedEnabled',
+  "function clearQuranAudioHighlight()",
+  "function highlightQuranAudioAyah(row)",
+  "host.querySelectorAll('.quran-audio-current')",
+  "var targetPage=Number(row.page)||state.page",
+  "if(targetPage!==state.page){state.page=targetPage;renderReader()}",
+  "word.classList.add('quran-audio-current')",
+  "highlightQuranAudioAyah(row);setQuranMediaSession(row,reciter)",
+  "clearQuranAudioHighlight();toast('تم إيقاف التلاوة')"
+]) assert.ok(reader.includes(token), 'Missing Quran enhancement contract: '+token);
+assert.ok(css.includes('.quran-word.quran-audio-current'));
+assert.ok(css.includes('.quran-theme-night .quran-page-text .quran-word.quran-audio-current'));
+for (const token of ['function quranSplitWords(','function renderMushafLines(rows)','function fitMushafWordsToPage(container)','data-first-word=','data-last-word=','data-layout="continuous"']) assert.ok(reader.includes(token), 'Mushaf compositor contract changed: '+token);
+console.log('Quran reader enhancements passed: accessible font option, audio ayah follow and layout regression guard.');
