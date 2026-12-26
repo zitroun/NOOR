@@ -762,7 +762,7 @@
   if(!pinchFrame){var update=function(){pinchFrame=0;if(pinchStart&&pinchChanged){pinchChanged=false;renderReader()}};pinchFrame=window.requestAnimationFrame?window.requestAnimationFrame(update):window.setTimeout(update,16)}
  },{passive:false});
  quranPageGesture.addEventListener('touchend',function(e){
-  if(pinchStart&&( !e.touches||e.touches.length<2)){
+  if(pinchStart&&(!e.touches||e.touches.length<2)){
    pinchStart=null;swipeStart=null;
    if(pinchFrame){if(window.cancelAnimationFrame)window.cancelAnimationFrame(pinchFrame);else window.clearTimeout(pinchFrame);pinchFrame=0}
    if(pinchChanged||state.fontSize!==pinchBaseFont){pinchChanged=false;saveQuranFontSize();renderReader()}
