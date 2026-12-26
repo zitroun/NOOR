@@ -37,7 +37,7 @@ const givenMapStart=givenWarsh.indexOf('window.NOOR_GIVEN_WARSH_TAJWEED=')+'wind
 const givenMapEnd=givenWarsh.indexOf(';',givenMapStart);
 if(givenMapEnd<0)throw new Error('Supplied Warsh annotation map must be embedded as valid JSON');
 const warshMap=JSON.parse(givenWarsh.slice(givenMapStart,givenMapEnd));
-if(JSON.stringify(qteMap.rules)===JSON.stringify(warshMap.rules)){} // Separate files and runtime objects are intentional even when the source annotations currently match.
+if(!warsh.includes('window.NOOR_WARSH_TAJWEED=')||warsh.includes('window.NOOR_GIVEN_WARSH_TAJWEED=')||!givenWarsh.includes('window.NOOR_GIVEN_WARSH_TAJWEED=')||givenWarsh.includes('window.NOOR_WARSH_TAJWEED='))throw new Error('QTE and supplied Warsh maps must expose separate global names and files');
 if(warshMap.riwayah!=='warsh'||warshMap.legend.length!==8)throw new Error('Warsh map must retain its eight distinct supplied rule codes');
 let suppliedSpans=0;
 for(const verses of Object.values(warshMap.rules))for(const words of Object.values(verses))for(const ranges of Object.values(words))for(const range of ranges){if(!warshMap.legend.some(x=>x.code===range[0])||!Number.isInteger(range[1])||!Number.isInteger(range[2])||range[2]<range[1])throw new Error('Invalid supplied Warsh letter annotation range');suppliedSpans++}
