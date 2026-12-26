@@ -635,6 +635,27 @@
    oldActions.remove();readingPanel.appendChild(readActions);appearancePanel.appendChild(appearanceActions);
   }
   var themeLabel=moveQuranSetting('#quranSettingsAppearance',appearancePanel);if(themeLabel)themeLabel.removeAttribute('id');
+  var designOptionDefaults={frame:true,opening:true,surahBanner:true,paperTexture:true,pageMeta:true};
+  var designOptions=Object.assign({},designOptionDefaults);
+  try{var savedDesign=JSON.parse(localStorage.getItem('noor_quran_design_options_v1')||'{}');Object.keys(designOptionDefaults).forEach(function(k){if(typeof savedDesign[k]==='boolean')designOptions[k]=savedDesign[k]})}catch(_){}
+  var designBox=document.createElement('section');designBox.className='quran-design-options';
+  designBox.innerHTML='<div class="quran-design-options-head"><b>اختيار عناصر التصميم</b><small>فعّلي أو أوقفي كل عنصر بصورة مستقلة، ويمكن جمع أكثر من عنصر.</small></div><div class="quran-design-option-list">'+
+   '<label class="quran-design-option"><input type="checkbox" data-design-option="frame"><span><b>إطار وزخرفة الصفحة</b><small>إطار مزدوج هادئ وزوايا زخرفية للصفحات.</small></span><i class="design-swatch frame"></i></label>'+
+   '<label class="quran-design-option"><input type="checkbox" data-design-option="opening"><span><b>زخرفة صفحات الفاتحة والبقرة</b><small>إطار افتتاحي أوسع وتوسيط خاص لصفحات البداية.</small></span><i class="design-swatch opening"></i></label>'+
+   '<label class="quran-design-option"><input type="checkbox" data-design-option="surahBanner"><span><b>لوحة عنوان السورة</b><small>شريط زخرفي لاسم السورة وبداية القراءة.</small></span><i class="design-swatch banner"></i></label>'+
+   '<label class="quran-design-option"><input type="checkbox" data-design-option="paperTexture"><span><b>ملمس الورق</b><small>خلفية ورقية دافئة بتدرّج خفيف.</small></span><i class="design-swatch paper"></i></label>'+
+   '<label class="quran-design-option"><input type="checkbox" data-design-option="pageMeta"><span><b>رأس الصفحة ورقمها</b><small>إظهار بيانات الصفحة وترويسة المصحف وتذييله.</small></span><i class="design-swatch meta"></i></label>'+
+   '</div><button type="button" class="btn soft quran-design-reset">استعادة التصميم الافتراضي</button>';
+  appearancePanel.appendChild(designBox);
+  function applyDesignOptions(){
+   ['frame','opening','surahBanner','paperTexture','pageMeta'].forEach(function(k){host.classList.toggle('quran-design-'+k,!!designOptions[k])});
+   designBox.querySelectorAll('[data-design-option]').forEach(function(input){input.checked=!!designOptions[input.dataset.designOption]});
+   try{localStorage.setItem('noor_quran_design_options_v1',JSON.stringify(designOptions))}catch(_){}
+  }
+  designBox.addEventListener('change',function(e){var input=e.target.closest('[data-design-option]');if(!input)return;designOptions[input.dataset.designOption]=input.checked;applyDesignOptions()});
+  designBox.querySelector('.quran-design-reset').addEventListener('click',function(){designOptions=Object.assign({},designOptionDefaults);applyDesignOptions();toast('تمت استعادة عناصر التصميم الافتراضية')});
+  applyDesignOptions();
+
   moveQuranSetting('#quranTajweedPanel',tajweedPanel);
   moveQuranSetting('#quranStudyPanel',tafsirPanel);
   moveQuranSetting('#quranAudioPanel',audioPanel);
