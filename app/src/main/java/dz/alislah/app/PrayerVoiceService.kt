@@ -7,6 +7,7 @@ import android.app.PendingIntent
 import android.app.Service
 import android.content.Context
 import android.content.Intent
+import android.net.Uri
 import android.content.pm.ServiceInfo
 import android.graphics.drawable.Icon
 import android.media.AudioAttributes
@@ -99,13 +100,55 @@ class PrayerVoiceService : Service() {
         val request = AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT).setAudioAttributes(attrs).build()
         focusRequest = request
         try { audio.requestAudioFocus(request) } catch (_: Exception) { }
-        val p = MediaPlayer.create(this, R.raw.adhan, attrs, AudioManager.AUDIO_SESSION_ID_GENERATE)
-        if (p == null) { endAdhan(); return }
-        player = p
-        try { p.setWakeMode(applicationContext, PowerManager.PARTIAL_WAKE_LOCK) } catch (_: Exception) { }
-        p.setOnCompletionListener { endAdhan() }
-        p.setOnErrorListener { _, _, _ -> endAdhan(); true }
-        p.start()
+
+        val customUri = getSharedPreferences("noor_native", MODE_PRIVATE).getString("customAdhanUri", null)
+        if (!customUri.isNullOrBlank() && startCustomAdhan(customUri, attrs)) return
+        playBundledAdhan(attrs)
+    }
+
+    private fun startCustomAdhan(uriString: String, attrs: AudioAttributes): Boolean {
+        val custom = MediaPlayer()
+        return try {
+            custom.setAudioAttributes(attrs)
+            try { custom.setWakeMode(applicationContext, PowerManager.PARTIAL_WAKE_LOCK) } catch (_: Exception) { }
+            custom.setOnCompletionListener { endAdhan() }
+            custom.setOnErrorListener { _, _, _ ->
+                if (!ended) {
+                    handler.removeCallbacksAndMessages(null)
+                    try { custom.release() } catch (_: Exception) { }
+                    if (player === custom) player = null
+                    playBundledAdhan(attrs)
+                }
+                true
+            }
+            custom.setOnPreparedListener { media ->
+                if (ended) {
+                    try { media.release() } catch (_: Exception) { }
+                } else {
+                    media.start()
+                    updateFloatingBubbleAdhanState(true)
+                    handler.postDelayed({ endAdhan() }, 5 * 60 * 1000L)
+                }
+            }
+            custom.setDataSource(this, Uri.parse(uriString))
+            player = custom
+            custom.prepareAsync()
+            true
+        } catch (_: Exception) {
+            try { custom.release() } catch (_: Exception) { }
+            if (player === custom) player = null
+            false
+        }
+    }
+
+    private fun playBundledAdhan(attrs: AudioAttributes) {
+        val bundled = MediaPlayer.create(this, R.raw.adhan, attrs, AudioManager.AUDIO_SESSION_ID_GENERATE)
+        if (bundled == null) { endAdhan(); return }
+        player = bundled
+        try { bundled.setWakeMode(applicationContext, PowerManager.PARTIAL_WAKE_LOCK) } catch (_: Exception) { }
+        bundled.setOnCompletionListener { endAdhan() }
+        bundled.setOnErrorListener { _, _, _ -> endAdhan(); true }
+        bundled.start()
         updateFloatingBubbleAdhanState(true)
         handler.postDelayed({ endAdhan() }, 5 * 60 * 1000L)
     }
