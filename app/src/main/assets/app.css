@@ -2658,3 +2658,6 @@ input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea{bo
 #quranReader .quran-mushaf-line{display:block!important;height:auto!important;min-height:0!important;line-height:1.85!important;text-align:right!important;text-align-last:auto!important;white-space:normal!important;overflow:visible!important;break-inside:avoid}
 #quranReader .quran-mushaf-line.quran-mushaf-special{text-align:center!important;text-align-last:center!important}
 #quranReader .quran-page-foot{margin-top:1em!important}
+
+/* A single Arabic grapheme may carry several Tajweed rules: split its glyph into equal RTL color sectors. */
+#quranReader .quran-tajweed-multi{background-repeat:no-repeat!important;background-size:100% 100%!important;background-clip:text!important;-webkit-background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important;text-decoration:none!important;font-weight:inherit!important}
