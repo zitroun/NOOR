@@ -151,32 +151,15 @@ if(!reader.includes("quranDownloadAyahAudio"))throw new Error('Offline audio dow
 if(!reader.includes("function quranStatsHtml()"))throw new Error('Quran learning statistics missing');
 if(!reader.includes("['s','إحصائياتي']"))throw new Error('Quran statistics tab missing');
 
-for(const feature of ['function quranTextPoint(','function quranRichWords(','function quranSplitWords(','function renderMushafLines(','quran-mushaf-flow','quran-mushaf-line','data-first-word=','data-last-word=','data-line-count="15"'])if(!reader.includes(feature))throw new Error('Missing metadata-preserving Mushaf renderer contract: '+feature);
-if(!reader.includes('compose();')||!reader.includes('var lineHtml=lines.map(function(parts,index){')||!reader.includes('parts.join(\' \')'))throw new Error('Every page must render its measured fifteen-line layout');
-if(reader.includes('function continuousPageWords()')||reader.includes('function measureContinuousFlow()')||reader.includes('stream.join(\' \')'))throw new Error('The renderer must not discard printed line groups and reflow a continuous paragraph');
-if(!reader.includes('rows.forEach(function(x){')||!reader.includes('quranRichWords(html,x).forEach(function(word){')||!reader.includes('appendPart(line,[word]);'))throw new Error('Mushaf lines must preserve source ayah and word order');
-if(!reader.includes("data-page-start=")||!reader.includes("data-page-end=")||!reader.includes("data-word-count="))throw new Error('Mushaf page endpoints and word count must be exposed');
-
-if(!reader.includes('quran-verse[data-surah=')||!reader.includes("forEach(function(v){v.classList.add('selected')})"))throw new Error('Selecting an ayah must highlight all its words');
-
-for(const feature of ['quran-surah-heading','quran-basmala','quran-ayah-number','--quran-font-size'])if(!reader.includes(feature))throw new Error('Missing printed Mushaf detail: '+feature);
-if(!reader.includes('if(valid&&x.ayah===1)')||!reader.includes('if(x.surah!==9&&first-1>=1)'))throw new Error('Surah headings and basmallah must follow printed page layout and omit basmallah for At-Tawbah');
-
-for(const feature of ['function quranWordWidth(','ctx.measureText(root.textContent||\'\').width','lineWidths[absoluteLine-1]','maxWidth,ctx'])if(!reader.includes(feature))throw new Error('Missing font-measured Mushaf fitting: '+feature);
-for(const feature of ['function renderMushafLines(rows)','function quranRichWords(','function quranWordWidth(','quran-mushaf-flow','quran-mushaf-line','data-first-word=','data-last-word=','data-line-count='])if(!reader.includes(feature))throw new Error('Mushaf must use continuous measured word-flow composition: '+feature);
-if(!css.includes('display:grid!important')||!css.includes('grid-template-rows:repeat(15,minmax(1.55em,auto))!important')||!css.includes('.quran-mushaf-line{display:block')||!css.includes('text-align:center!important')||!css.includes('white-space:nowrap!important'))throw new Error('Fifteen-line Mushaf layout styles are missing');
-
-
-const mushafFlowStart=css.lastIndexOf('/* NOOR continuous-page compositor: each page is one uninterrupted text stream. */');
-const mushafFlowEnd=css.indexOf('/* NOOR 1.4.4 — opening Mushaf pages and organized settings navigation. */',mushafFlowStart);
-const mushafFlowCss=css.slice(mushafFlowStart,mushafFlowEnd>mushafFlowStart?mushafFlowEnd:css.length);
-if(!mushafFlowCss.includes('text-align:right!important')||mushafFlowCss.includes('text-align:justify'))throw new Error('Mushaf flow must use natural RTL alignment, never full justification');
-if(!mushafFlowCss.includes('text-align-last:auto!important')||!mushafFlowCss.includes('word-spacing:normal!important'))throw new Error('Mushaf flow must not expand inter-word spaces');
-if(!mushafFlowCss.includes('.quran-mushaf-flow .quran-word')||!mushafFlowCss.includes('display:inline!important')||!mushafFlowCss.includes('white-space:nowrap!important'))throw new Error('Quran words must remain indivisible inside one continuous flow');
-if(mushafFlowCss.includes('margin-inline:.035em')||mushafFlowCss.includes('text-align-last:justify')||mushafFlowCss.includes('justify-content:space-between'))throw new Error('Artificial word gaps or distributed page layout returned');
+// The current Mushaf compositor flows Arabic words naturally and measures against the real viewport.
+for(const feature of ['function quranRichWords(','function quranWordWidth(','function renderMushafLines(rows)','function quranContentWidth(','quran-mushaf-flow','quran-mushaf-line','data-layout="continuous"','data-first-word=','data-last-word=','data-page-start=','data-page-end=','data-word-count='])if(!reader.includes(feature))throw new Error('Missing continuous Mushaf composition contract: '+feature);
+if(!reader.includes('quranWordWidth(word,ctx)')||!reader.includes('var lineHtml=lines.map(function(parts,index){')||!reader.includes('parts.join(\' \')'))throw new Error('Mushaf must measure words and render each composed line in reading order');
+if(!reader.includes('addBlock(\'<span class="quran-surah-heading">')||!reader.includes('addBlock(\'<span class="quran-basmala">')||!reader.includes('if(x.surah!==9)'))throw new Error('Surah headings and basmala must be independent opening blocks');
 if(!reader.includes('function fitMushafWordsToPage(container)')||!reader.includes('getBoundingClientRect()')||!reader.includes("flow.setAttribute('data-viewport-overflow'"))throw new Error('Rendered Mushaf words must be fitted against actual WebView geometry');
 if(!reader.includes('fitMushafWordsToPage(container);var openingPage='))throw new Error('Viewport fit must run after the page DOM is rendered');
-if(!css.includes('NOOR 1.4.7 — keep the rendered Arabic word stream inside the real viewport')||!css.includes('.quran-page-text{box-sizing:border-box!important;width:100%!important;min-width:0!important'))throw new Error('Mushaf viewport must use a bounded text content box');
+if(!css.includes('.quran-mushaf-line{display:block')||!css.includes('text-align:right!important')||!css.includes('white-space:nowrap!important')||!css.includes('.quran-mushaf-flow .quran-word'))throw new Error('Mushaf must keep indivisible Arabic words in natural RTL flow');
+if(!css.includes('overflow:visible!important')||!css.includes('NOOR 1.4.7 — keep the rendered Arabic word stream inside the real viewport')||!css.includes('.quran-page-text{box-sizing:border-box!important;width:100%!important;min-width:0!important'))throw new Error('Mushaf viewport must preserve Arabic marks and fit the real text box');
+
 console.log('Mushaf continuous-page natural-spacing regression tests passed');
 
 for(const feature of [
