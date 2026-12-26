@@ -19,8 +19,8 @@ android {
         applicationId 'dz.noor.islamic'
         minSdk = 26
         targetSdk = 34
-        versionCode 44
-        versionName '1.5.1'
+        versionCode 45
+        versionName '1.5.2'
     }
 
     signingConfigs {

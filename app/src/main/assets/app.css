@@ -2703,3 +2703,13 @@ input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea{bo
 /* NOOR 1.5.1: mark the verse currently being recited without changing word flow. */
 #quranReader .quran-page-text .quran-word.quran-audio-current{background-color:rgba(31,154,124,.14)!important;border-radius:.22em;box-shadow:inset 0 -2px 0 rgba(15,107,88,.72)}
 #quranReader.quran-theme-night .quran-page-text .quran-word.quran-audio-current{background-color:rgba(110,205,170,.18)!important;box-shadow:inset 0 -2px 0 rgba(110,205,170,.85)}
+
+
+/* NOOR 1.5.2: reading automation controls, independent from Mushaf word layout. */
+#quranReader .quran-auto-scroll,#quranReader .quran-sleep-timer{margin:10px 0;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--soft-2)}
+#quranReader .quran-auto-scroll-head{display:flex;flex-direction:column;gap:3px;margin-bottom:8px}
+#quranReader .quran-auto-scroll-head small,#quranReader .quran-auto-scroll>small,#quranReader .quran-sleep-timer>small{color:var(--muted)}
+#quranReader .quran-auto-scroll-controls{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end}
+#quranReader .quran-auto-scroll-controls .fld{margin:0;min-width:0}
+#quranReader .quran-sleep-timer .fld{margin:0 0 5px}
+#quranReader .quran-auto-scroll button{white-space:nowrap}
