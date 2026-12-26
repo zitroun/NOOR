@@ -286,3 +286,14 @@ for(const feature of ["'classic'","quran-theme-classic","مصحف كلاسيكي
 console.log('Classic illuminated-paper theme contract passed');
 
 
+
+// Responsiveness: reuse rendered page markup during adjacent-page navigation and cap synchronous layout probes.
+for(const feature of [
+ 'pageRenderCache=new Map()',
+ 'var cacheKey=[state.edition,state.page,state.fontSize,state.fontReady?1:0,state.tajweedEnabled?1:0,state.tajweedPalette,cacheWidth,rows.length].join(\'|\')',
+ 'pageRenderCache.get(cacheKey)',
+ 'pageRenderCache.set(cacheKey,text)',
+ 'pageRenderCache.size>24',
+ 'for(var pass=0;pass<3;pass++)'
+])if(!reader.includes(feature))throw new Error('Mushaf responsiveness optimization missing: '+feature);
+console.log('Mushaf page-render cache and bounded layout measurement tests passed');
