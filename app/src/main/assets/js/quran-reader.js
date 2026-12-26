@@ -25,9 +25,10 @@
  var sheetMode='index',sheetTab={index:'s',marks:'b'},shownPage=0,dwellTimer=null,KEY_KHATMA='noor_quran_khatma_v1';
  var HIZB_STARTS=[[1,1],[2,75],[2,141],[2,201],[2,251],[3,15],[3,91],[3,171],[4,24],[4,86],[4,147],[5,25],[5,84],[6,37],[6,112],[7,4],[7,87],[7,171],[8,41],[9,34],[9,94],[10,26],[11,6],[11,83],[12,53],[13,21],[15,1],[16,51],[17,1],[17,99],[18,74],[20,1],[21,1],[22,1],[23,1],[24,21],[25,21],[26,111],[27,58],[28,51],[29,46],[31,21],[33,31],[34,24],[36,27],[37,145],[39,31],[40,41],[41,46],[43,23],[46,1],[48,18],[51,31],[55,1],[58,1],[62,1],[67,1],[72,1],[78,1],[87,1]];
  var pinnedSurahs=[];try{var savedPins=JSON.parse(localStorage.getItem('noor_quran_pinned_surahs_v1')||'[]');if(Array.isArray(savedPins))pinnedSurahs=savedPins.map(Number).filter(function(n){return Number.isInteger(n)&&n>=1&&n<=114}).filter(function(n,i,a){return a.indexOf(n)===i})}catch(_){}
- var warshTajweed=window.NOOR_WARSH_TAJWEED||null,warshLegendByCode={};
+ var warshTajweed=window.NOOR_WARSH_TAJWEED||null,givenWarshTajweed=window.NOOR_GIVEN_WARSH_TAJWEED||null,warshLegendByCode={},givenWarshLegendByCode={};
  var warshLetterMap=window.NOOR_WARSH_LETTER_MAP||null,warshMapCountsByPage=Object.create(null);if(warshLetterMap&&Array.isArray(warshLetterMap.locations)){warshLetterMap.locations.forEach(function(loc){var first=Number(loc[0])||0,last=Number(loc[1])||first;if(first)for(var p=first;p<=last;p++)warshMapCountsByPage[p]=(warshMapCountsByPage[p]||0)+1})}
  if(warshTajweed&&Array.isArray(warshTajweed.legend)){warshTajweed.legend.forEach(function(entry){warshLegendByCode[entry.code]=entry})}
+ if(givenWarshTajweed&&Array.isArray(givenWarshTajweed.legend)){givenWarshTajweed.legend.forEach(function(entry){givenWarshLegendByCode[entry.code]=entry})}
  var DB='noor-quran-offline-v1',STORE='editions';
  var syncChannel=null,downloadOwner='noor-'+Date.now()+'-'+Math.random().toString(36).slice(2);
  try{if('BroadcastChannel' in window){syncChannel=new BroadcastChannel('noor-quran-sync-v1');syncChannel.onmessage=function(ev){receiveSync(ev.data)}}}catch(_){}
@@ -116,14 +117,16 @@
   return Object.keys(tajweedRuleNames).map(function(rule){return '<span class="quran-tajweed-legend-item"><i class="quran-tajweed-swatch quran-tajweed-'+rule+'"></i>'+tajweedRuleNames[rule]+'</span>'}).join('');
  }
  function applyWarshAnnotationMap(text,surah,ayah,marks){
-  if(!warshTajweed||!warshTajweed.rules)return;
-  var verse=warshTajweed.rules[String(surah)]&&warshTajweed.rules[String(surah)][String(ayah)]||{},re=/\s+|[^\s]+/gu,match,wordIndex=0;
+  var data=state.tajweedPalette==='given'?givenWarshTajweed:warshTajweed;
+  var legend=state.tajweedPalette==='given'?givenWarshLegendByCode:warshLegendByCode;
+  if(!data||!data.rules)return;
+  var verse=data.rules[String(surah)]&&data.rules[String(surah)][String(ayah)]||{},re=/\s+|[^\s]+/gu,match,wordIndex=0;
   while((match=re.exec(text))){
    var token=match[0];
    if(/^\s+$/u.test(token)||/^[٠-٩۰-۹0-9]+$/u.test(token))continue;
    var clusters=warshClusters(token),ranges=verse[String(wordIndex)]||[],offset=match.index;
    ranges.forEach(function(range){
-    var entry=warshLegendByCode[range[0]];if(!entry)return;
+    var entry=legend[range[0]];if(!entry)return;
     var first=Number(range[1]),last=Number(range[2]),cursor=0,localLetterIndex=0;
     if(first<0){first=0;last=999}
     clusters.forEach(function(cluster){
