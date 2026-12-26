@@ -14,8 +14,7 @@ function letters(w){const c=Array.from(w),a=[];for(let i=0;i<c.length;i++){const
 async function main(){
  const raw=fs.readFileSync(packPath,"utf8"),mark="window.NOOR_WARSH_TAJWEED=",i=raw.indexOf(mark),j=raw.lastIndexOf(";");
  if(i<0||j<=i)throw Error("Invalid Warsh annotation pack");
- const pack=JSON.parse(raw.slice(i+mark.length,j)),res=await fetch(source);
- if(!res.ok)throw Error("KFGQPC source HTTP "+res.status);
+ const pack=JSON.parse(raw.slice(i+mark.length,j));
  let rows;if(fs.existsSync(vendoredPath)){rows=JSON.parse(fs.readFileSync(vendoredPath,"utf8"));}else{const res=await fetch(source);if(!res.ok)throw Error("KFGQPC source HTTP "+res.status);rows=await res.json();}if(rows.length!==6214||pack.riwayah!=="warsh")throw Error("Unexpected Warsh source");
  const locations=[],counts={};
  for(const row of rows){const rules=pack.rules?.[String(row.sura_no)]?.[String(row.aya_no)]||{},ws=words(row.aya_text);
