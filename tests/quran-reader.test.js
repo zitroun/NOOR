@@ -29,6 +29,10 @@ if(!reader.includes("var data=state.tajweedPalette==='given'?givenWarshTajweed:w
 if(!reader.includes('function applyWarshAnnotationMap(text,surah,ayah,marks)'))throw new Error('Supplied Warsh letter-level annotations must be available to the given palette');
 if(!reader.includes("state.tajweedPalette==='qte'||state.tajweedPalette==='given'")||!reader.includes('applyWarshAnnotationMap(text,surah,ayah,marks);'))throw new Error('The supplied palette must apply its exact Warsh surah/ayah/word/letter map');
 if(reader.indexOf('applyWarshAnnotationMap(text,surah,ayah,marks);')>reader.indexOf('window.NOOR_TAJWEED_EXTRA.apply(text,marks,warshClusters);'))throw new Error('Exact supplied annotations must be applied before supplementary heuristic rules');
+// Overlapping Tajweed rules must accumulate on a single Arabic grapheme and render as equal RTL color slices.
+for(const feature of ['function addTajweedMark(marks,index,rule)','current.indexOf(rule)<0','addTajweedMark(marks,p,entry.rule)','addTajweedMark(marks,p,category)','function flushMulti(cluster,rules)','linear-gradient(to left,','data-tajweed-rules=','var step=100/rules.length','function tajweedRuleColor(rule)'])if(!reader.includes(feature))throw new Error('Multi-rule Tajweed split-color rendering missing: '+feature);
+if(!extra.includes('if(current.indexOf(cat)<0)current.push(cat)')||extra.includes('if(force||!m[p])m[p]=cat'))throw new Error('Supplementary Tajweed rules must accumulate instead of overwrite/skip existing rules');
+if(!css.includes('.quran-tajweed-multi{')||!css.includes('-webkit-background-clip:text!important'))throw new Error('Split-color Tajweed glyph styling is missing');
 const qteMapStart=warsh.indexOf('window.NOOR_WARSH_TAJWEED=')+'window.NOOR_WARSH_TAJWEED='.length;
 const qteMapEnd=warsh.indexOf(';',qteMapStart);
 if(qteMapEnd<0)throw new Error('QTE Warsh annotation map must be embedded as valid JSON');
