@@ -48,7 +48,7 @@
 
 <section class="view active" id="prayer">
   <div class="panel">
-    <div class="row"><div><h3 style="margin:0">🕌 مواقيت الصلاة</h3><div class="muted" id="prayerLocationLabel"></div></div></div>
+    <div class="row"><div><h3 style="margin:0">🕌 مواقيت الصلاة</h3><div class="muted" id="prayerLocationLabel"></div></div><button class="btn soft" id="prayerNearbyMosques" type="button">مساجد قريبة</button></div>
     <div class="next-prayer" id="prayerNext"><div><div class="muted">الصلاة القادمة</div><div class="np-name" id="prayerNextName">—</div></div><div class="np-in" id="prayerNextIn">—</div></div>
     <div class="prayer-list" id="prayerTimes"></div>
     <div class="muted" id="prayerSunrise" style="margin-top:8px;font-size:.88rem"></div>
@@ -65,6 +65,8 @@
   <div class="panel"><h3>🔔 الأذان والتنبيهات</h3>
     <div class="toggle-row"><span><strong>تفعيل الأذان وتنبيهات الصلاة</strong><small>في نسخة أندرويد يُشغَّل تسجيل الأذان وتصل التنبيهات حتى والتطبيق مغلق، ويتجدد الجدول كلما فتحتِ التطبيق. يتبع الصوت مستوى صوت المنبّه.</small></span><input id="prayerAdhanEnabled" class="switch" type="checkbox" aria-label="تفعيل الأذان وتنبيهات الصلاة"></div>
     <div class="field" style="margin-top:8px"><button class="btn soft" id="prayerAdhanTest" type="button" style="flex:1">🔊 اختبار الأذان</button><button class="btn hidden" id="prayerAdhanStop" type="button" style="flex:1">⏹ إيقاف الأذان</button></div>
+    <div class="field two"><button class="btn soft" id="prayerChooseAdhan" type="button">اختيار صوت أذان من الجهاز</button><button class="btn soft" id="prayerResetAdhan" type="button">استعادة صوت نور</button></div>
+    <small class="muted" id="prayerAdhanFileStatus">يمكنك اختيار ملف صوتي تملكين حق استخدامه؛ يبقى محفوظاً على جهازك.</small>
     <small class="muted" id="prayerNativeStatus" style="display:block;margin-bottom:6px"></small>
     <div class="field two"><label class="fld" style="margin:0"><span>تنبيه قبل الصلاة (دقائق)</span><input id="prayerBefore" type="number" inputmode="numeric" min="0" max="120" value="10"></label><label class="fld" style="margin:0"><span>تذكير بعد الأذان (دقائق)</span><input id="prayerAfter" type="number" inputmode="numeric" min="0" max="180" value="20"></label></div>
     <div class="toggle-row"><span>اسألني «هل صليتِ؟» بعد الأذان</span><input id="prayerFollowup" class="switch" type="checkbox" checked aria-label="سؤال المتابعة بعد الأذان"></div>
