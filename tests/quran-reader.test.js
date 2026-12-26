@@ -125,7 +125,7 @@ if(!css.includes('.qs-review-grades')||!css.includes('.qs-review-item'))throw ne
 // Continuous surah playback must begin at the selected ayah and stop cleanly.
 for(const feature of ['function playAudioRow(row,reciter)','function playSelectedSurah()','function stopQuranAudio()','audioMode===\'surah\'','audioQueueIndex<audioQueue.length','id="quranPlaySurah"','onclick=playSelectedSurah','onclick=stopQuranAudio'])if(!reader.includes(feature))throw new Error('Missing continuous surah playback feature: '+feature);
 if(!reader.includes("audioQueue=state.rows.filter(function(row){return row.surah===x.surah&&row.ayah>=x.ayah})"))throw new Error('Surah playback must start at the selected ayah and remain within that surah');
-if(!reader.includes("audioMode='idle';audioQueue=[];audioQueueIndex=0;if(audio){audio.pause();audio.currentTime=0}clearQuranAudioHighlight();clearQuranSleepTimer(false);toast('تم إيقاف التلاوة')"))throw new Error('Stopping audio must cancel the queue, reset its index and cancel the sleep timer');
+if(!reader.includes("audioMode='idle';audioQueue=[];audioQueueIndex=0;audioSurahRepeatRemaining=1;if(audio){audio.pause();audio.currentTime=0}clearQuranAudioHighlight();clearQuranSleepTimer(false);toast('تم إيقاف التلاوة')"))throw new Error('Stopping audio must cancel the queue, reset its index, surah repeat and sleep timer');
 if(!reader.includes("if(state.edition==='warsh'){toast('لا نشغّل تلاوة غير متحقق من مطابقتها لرواية ورش.')"))throw new Error('Surah playback must not imply unverified Warsh recitation compatibility');
 
 // Personal recitation recording: MediaRecorder + local IndexedDB, isolated per riwayah.
