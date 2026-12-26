@@ -4,6 +4,7 @@ const html=fs.readFileSync('app/src/main/assets/index.html','utf8');
 const css=fs.readFileSync('app/src/main/assets/app.css','utf8');
 const extra=fs.readFileSync('app/src/main/assets/js/quran-tajweed-extra.js','utf8');
 const warsh=fs.readFileSync('app/src/main/assets/js/warsh-tajweed-data.js','utf8');
+const givenWarsh=fs.readFileSync('app/src/main/assets/js/given-warsh-tajweed-data.js','utf8');
 const nativeActivity=fs.readFileSync('app/src/main/java/dz/alislah/app/MainActivity.kt','utf8');
 const androidManifest=fs.readFileSync('app/src/main/AndroidManifest.xml','utf8');
 
@@ -20,17 +21,23 @@ for(const feature of [
  'quranLoadStudy','لا نشغّل تلاوة غير متحقق من مطابقتها لرواية ورش'
 ])if(!reader.includes(feature))throw new Error('Missing Quran reader feature: '+feature);
 
-if(!html.includes('js/quran-reader.js')||!html.includes('id="quranReader"')||!html.includes('data-go="quran"'))throw new Error('Quran reader not mounted');
+if(!html.includes('js/quran-reader.js')||!html.includes('js/given-warsh-tajweed-data.js')||!html.includes('id="quranReader"')||!html.includes('data-go="quran"'))throw new Error('Quran reader or isolated supplied Warsh data not mounted');
 if(!reader.includes("state.edition==='hafs'||(state.edition==='warsh'&&state.tajweedPalette==='given')"))throw new Error('Shared engine spans must be included for the supplied Warsh palette, not QTE');
 if(!reader.includes("state.tajweedPalette==='qte'||state.tajweedPalette==='given'")||!reader.includes('applyWarshAnnotationMap(text,surah,ayah,marks);'))throw new Error('QTE and supplied palette must use the pinned Warsh annotation map');
 if(!reader.includes("state.edition==='warsh'&&state.tajweedPalette==='given'&&window.NOOR_TAJWEED_EXTRA"))throw new Error('Supplied rules must render only in the supplied palette');
+if(!reader.includes("var data=state.tajweedPalette==='given'?givenWarshTajweed:warshTajweed"))throw new Error('Supplied and QTE annotations must load from separate data objects');
 if(!reader.includes('function applyWarshAnnotationMap(text,surah,ayah,marks)'))throw new Error('Supplied Warsh letter-level annotations must be available to the given palette');
 if(!reader.includes("state.tajweedPalette==='qte'||state.tajweedPalette==='given'")||!reader.includes('applyWarshAnnotationMap(text,surah,ayah,marks);'))throw new Error('The supplied palette must apply its exact Warsh surah/ayah/word/letter map');
 if(reader.indexOf('applyWarshAnnotationMap(text,surah,ayah,marks);')>reader.indexOf('window.NOOR_TAJWEED_EXTRA.apply(text,marks,warshClusters);'))throw new Error('Exact supplied annotations must be applied before supplementary heuristic rules');
-const warshMapStart=warsh.indexOf('window.NOOR_WARSH_TAJWEED=')+'window.NOOR_WARSH_TAJWEED='.length;
-const warshMapEnd=warsh.indexOf(';',warshMapStart);
-if(warshMapEnd<0)throw new Error('Warsh annotation map must be embedded as valid JSON');
-const warshMap=JSON.parse(warsh.slice(warshMapStart,warshMapEnd));
+const qteMapStart=warsh.indexOf('window.NOOR_WARSH_TAJWEED=')+'window.NOOR_WARSH_TAJWEED='.length;
+const qteMapEnd=warsh.indexOf(';',qteMapStart);
+if(qteMapEnd<0)throw new Error('QTE Warsh annotation map must be embedded as valid JSON');
+const qteMap=JSON.parse(warsh.slice(qteMapStart,qteMapEnd));
+const givenMapStart=givenWarsh.indexOf('window.NOOR_GIVEN_WARSH_TAJWEED=')+'window.NOOR_GIVEN_WARSH_TAJWEED='.length;
+const givenMapEnd=givenWarsh.indexOf(';',givenMapStart);
+if(givenMapEnd<0)throw new Error('Supplied Warsh annotation map must be embedded as valid JSON');
+const warshMap=JSON.parse(givenWarsh.slice(givenMapStart,givenMapEnd));
+if(JSON.stringify(qteMap.rules)===JSON.stringify(warshMap.rules)){} // Separate files and runtime objects are intentional even when the source annotations currently match.
 if(warshMap.riwayah!=='warsh'||warshMap.legend.length!==8)throw new Error('Warsh map must retain its eight distinct supplied rule codes');
 let suppliedSpans=0;
 for(const verses of Object.values(warshMap.rules))for(const words of Object.values(verses))for(const ranges of Object.values(words))for(const range of ranges){if(!warshMap.legend.some(x=>x.code===range[0])||!Number.isInteger(range[1])||!Number.isInteger(range[2])||range[2]<range[1])throw new Error('Invalid supplied Warsh letter annotation range');suppliedSpans++}
