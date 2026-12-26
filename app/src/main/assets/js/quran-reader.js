@@ -557,8 +557,35 @@
   flow.setAttribute('data-viewport-overflow',overflow?'true':'false');
   flow.setAttribute('data-viewport-overflow-px',lastWorst.toFixed(2));
  }
- function renderReader(){
-  var rows=pageRows();if(!rows.length)return;
+ var QURAN_READING_STATS_KEY='noor_quran_daily_reading_stats_v1',QURAN_DAILY_GOAL_KEY='noor_quran_daily_goal_v1';
+ function quranDateKey(date){return date.getFullYear()+'-'+String(date.getMonth()+1).padStart(2,'0')+'-'+String(date.getDate()).padStart(2,'0')}
+ function readQuranReadingStats(){try{var value=JSON.parse(localStorage.getItem(QURAN_READING_STATS_KEY)||'{}');return value&&typeof value==='object'&&!Array.isArray(value)?value:{}}catch(_){return {}}}
+ function quranDailyGoal(){try{var value=Number(localStorage.getItem(QURAN_DAILY_GOAL_KEY));return [1,2,3,5,10,15,20].indexOf(value)>=0?value:2}catch(_){return 2}}
+ function renderQuranReadingStats(){
+  var summary=host.querySelector('#quranReadingStatsSummary'),streakLabel=host.querySelector('#quranReadingStreak'),bar=host.querySelector('#quranReadingGoalBar'),goalSelect=host.querySelector('#quranDailyPageGoal'),status=host.querySelector('#quranReadingGoalStatus');
+  if(!summary||!streakLabel||!bar||!goalSelect||!status)return;
+  var data=readQuranReadingStats(),today=new Date(),todayKey=quranDateKey(today),pages=Array.isArray(data[todayKey])?data[todayKey]:[],goal=quranDailyGoal(),done=pages.length,percent=Math.min(100,Math.round(done/goal*100));
+  var cursor=new Date(today.getFullYear(),today.getMonth(),today.getDate(),12);
+  if(!pages.length)cursor.setDate(cursor.getDate()-1);
+  var streak=0;
+  for(var i=0;i<120;i++){var key=quranDateKey(cursor),dayPages=data[key];if(!Array.isArray(dayPages)||!dayPages.length)break;streak++;cursor.setDate(cursor.getDate()-1)}
+  summary.textContent='صفحات اليوم: '+done+' من '+goal;
+  streakLabel.textContent='أيام القراءة المتتابعة: '+streak;
+  bar.style.width=percent+'%';bar.setAttribute('aria-valuenow',String(percent));
+  goalSelect.value=String(goal);
+  status.textContent=done>=goal?'أحسنتِ، حققتِ هدف القراءة اليومي.':'بقي '+Math.max(0,goal-done)+' صفحة لإكمال هدف اليوم.';
+ }
+ function recordQuranPageVisit(page){
+  var number=Number(page);if(!Number.isFinite(number)||number<1)return;
+  var data=readQuranReadingStats(),today=quranDateKey(new Date()),pages=Array.isArray(data[today])?data[today]:[];
+  if(pages.indexOf(number)<0){pages.push(number);pages.sort(function(a,b){return a-b});data[today]=pages;
+   var keys=Object.keys(data).sort();while(keys.length>120){delete data[keys.shift()]}
+   try{localStorage.setItem(QURAN_READING_STATS_KEY,JSON.stringify(data))}catch(_){toast('مساحة التخزين ممتلئة؛ تعذر حفظ إحصاءات القراءة')}
+  }
+  renderQuranReadingStats();
+ }
+function renderReader(){
+  var rows=pageRows();if(!rows.length)return;recordQuranPageVisit(state.page);
   var first=rows[0],last=rows[rows.length-1],container=host.querySelector('#quranPage');
    var cacheWidth=quranContentWidth(container,host.querySelector('.quran-reading-area'));
   var cacheKey=[state.edition,state.page,state.fontSize,state.fontReady?1:0,state.fontMode,state.tajweedEnabled?1:0,state.tajweedPalette,cacheWidth,rows.length].join('|');
@@ -669,6 +696,9 @@
   var autoScrollBox=document.createElement('section');autoScrollBox.className='quran-auto-scroll';
   autoScrollBox.innerHTML='<div class="quran-auto-scroll-head"><b>التمرير التلقائي للقراءة</b><small>حرّكي صفحة المصحف ببطء دون لمس الشاشة.</small></div><div class="quran-auto-scroll-controls"><label class="fld"><span>سرعة التمرير</span><select id="quranAutoScrollSpeed"><option value="10">بطيء جداً</option><option value="20">بطيء</option><option value="35">متوسط</option><option value="52">سريع</option></select></label><button class="btn soft" id="quranAutoScrollToggle" type="button">▶ بدء التمرير</button></div><small id="quranAutoScrollStatus" class="muted" aria-live="polite">متوقف</small>';
   readingPanel.appendChild(autoScrollBox);
+  var readingStatsBox=document.createElement('section');readingStatsBox.className='quran-reading-stats';
+  readingStatsBox.innerHTML='<div class="quran-reading-stats-head"><b>إحصاءات القراءة اليومية</b><small>تُحفظ محلياً على هذا الجهاز.</small></div><div id="quranReadingStatsSummary" class="quran-reading-stats-summary">صفحات اليوم: 0 من 2</div><div class="quran-reading-stats-track"><span id="quranReadingGoalBar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></span></div><div class="quran-reading-stats-row"><small id="quranReadingStreak">أيام القراءة المتتابعة: 0</small><label class="fld"><span>هدف الصفحات اليومي</span><select id="quranDailyPageGoal"><option value="1">صفحة واحدة</option><option value="2">صفحتان</option><option value="3">3 صفحات</option><option value="5">5 صفحات</option><option value="10">10 صفحات</option><option value="15">15 صفحة</option><option value="20">20 صفحة</option></select></label></div><small id="quranReadingGoalStatus" class="muted" aria-live="polite"></small>';
+  readingPanel.appendChild(readingStatsBox);
   var searchInput=quranSettingsReadTools.querySelector('#quranSearch');
   if(searchInput&&searchInput.parentNode)readingPanel.appendChild(searchInput.parentNode);
   moveQuranSetting('#quranSearchResults',readingPanel);
@@ -765,6 +795,7 @@
  host.querySelector('#quranAudioSpeed').onchange=function(){var speed=Number(this.value);if([0.75,1,1.25,1.5].indexOf(speed)<0)return;try{localStorage.setItem('noor_quran_audio_speed_v1',String(speed))}catch(_){}var audio=host.querySelector('#quranAudio');if(audio)audio.playbackRate=speed;toast('سرعة التلاوة: '+speed+'×')};
  var autoScrollSpeed=host.querySelector('#quranAutoScrollSpeed');if(autoScrollSpeed){try{var savedScrollSpeed=localStorage.getItem('noor_quran_autoscroll_speed_v1');if(['10','20','35','52'].indexOf(savedScrollSpeed)>=0)autoScrollSpeed.value=savedScrollSpeed}catch(_){}autoScrollSpeed.onchange=function(){if(['10','20','35','52'].indexOf(this.value)<0){this.value='20';return}try{localStorage.setItem('noor_quran_autoscroll_speed_v1',this.value)}catch(_){}}}
  var autoScrollButton=host.querySelector('#quranAutoScrollToggle');if(autoScrollButton)autoScrollButton.onclick=function(){if(autoScrollActive)stopQuranAutoScroll(true);else startQuranAutoScroll()};
+ var dailyGoalSelect=host.querySelector('#quranDailyPageGoal');if(dailyGoalSelect){dailyGoalSelect.value=String(quranDailyGoal());dailyGoalSelect.onchange=function(){var goal=Number(this.value);if([1,2,3,5,10,15,20].indexOf(goal)<0){this.value=String(quranDailyGoal());return}try{localStorage.setItem(QURAN_DAILY_GOAL_KEY,String(goal))}catch(_){}renderQuranReadingStats()}}
  var sleepTimerSelect=host.querySelector('#quranSleepTimer');if(sleepTimerSelect)sleepTimerSelect.onchange=function(){setQuranSleepTimer(this.value)};
  var pageThemeSelect=host.querySelector('#quranPageTheme');if(pageThemeSelect){pageThemeSelect.value=state.pageTheme;pageThemeSelect.onchange=function(){state.pageTheme=this.value;try{localStorage.setItem('noor_quran_page_theme_v1',state.pageTheme)}catch(_){}applyPageTheme()}}
  var fontModeSelect=host.querySelector('#quranFontMode');if(fontModeSelect){fontModeSelect.value=state.fontMode;fontModeSelect.onchange=function(){var mode=this.value;if(['mushaf','system'].indexOf(mode)<0){this.value=state.fontMode;return}state.fontMode=mode;try{localStorage.setItem('noor_quran_font_mode_v1',mode)}catch(_){}pageRenderCache.clear();renderReader();toast(mode==='mushaf'?'تم اختيار خط المصحف العثماني':'تم اختيار خط الجهاز الواضح')}}
