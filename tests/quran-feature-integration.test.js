@@ -4,6 +4,8 @@ const fs = require('node:fs');
 
 const reader = fs.readFileSync('app/src/main/assets/js/quran-reader.js', 'utf8');
 const css = fs.readFileSync('app/src/main/assets/app.css', 'utf8');
+const buildScript = fs.readFileSync('scripts/build-warsh-letter-map.js', 'utf8');
+const vendoredWarshRows = JSON.parse(fs.readFileSync('scripts/vendor/warshData_v10.json', 'utf8'));
 
 // Grouped bookmarks are additive: legacy entries without a group remain in "عام".
 for (const token of [
@@ -45,4 +47,13 @@ for (const token of [
   'clearQuranMediaSession();toast(\'تم إيقاف التلاوة\')'
 ]) assert.ok(reader.includes(token), 'Missing media-session contract: ' + token);
 
-console.log('Quran Android feature integration tests passed: grouped bookmarks, backup compatibility and guarded media controls.');
+
+assert.ok(buildScript.includes('const vendoredPath=path.join(root,"scripts/vendor/warshData_v10.json")'));
+assert.ok(buildScript.includes('if(fs.existsSync(vendoredPath))'),
+  'The Warsh index build must prefer the pinned local source and not depend on network availability.');
+assert.equal(vendoredWarshRows.length, 6214,
+  'The vendored KFGQPC Warsh source must retain all 6,214 ayahs.');
+assert.equal(vendoredWarshRows[0].sura_no, 1);
+assert.equal(vendoredWarshRows[0].aya_no, 1);
+
+console.log('Quran Android feature integration tests passed: bookmark groups, backup compatibility, guarded media controls and pinned Warsh data.');
