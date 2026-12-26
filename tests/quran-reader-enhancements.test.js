@@ -15,6 +15,8 @@ for (const token of [
   'state.fontMode,state.tajweedEnabled',
   "function startQuranAutoScroll()",
   "function autoScrollTick(now)",
+  "if(state.page<totalPages()){state.page++;renderReader()}",
+  "var sleepSelect=host.querySelector('#quranSleepTimer');if(sleepSelect)sleepSelect.value=String(minutes)",
   "navigator.wakeLock.request('screen')",
   'id="quranAutoScrollSpeed"',
   'id="quranAutoScrollToggle"',
