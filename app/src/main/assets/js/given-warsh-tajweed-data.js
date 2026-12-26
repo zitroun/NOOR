@@ -1,6 +1,7 @@
 /*
  * Supplied-file Warsh tajweed annotations, kept isolated from the QTE palette.
- * Transcribed from the user-supplied coloured Warsh Mushaf HTML reference.
+ * Snapshot of the eight-rule location map embedded in the user-supplied coloured Warsh Mushaf HTML.
+ * That HTML attributes this map to Quran Tajweed Engine; this copy is isolated at runtime from the QTE palette.
  * MIT license; attribution and license text are included in ../licenses/.
  * Quran text alignment source: KFGQPC warshData_v10.json.
  */
