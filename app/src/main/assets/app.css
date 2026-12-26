@@ -2603,3 +2603,49 @@ input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea{bo
  border-color:#987844!important;color:#624b25!important;
 }
 #quranReader.quran-theme-classic .quran-ayah-number{color:#775c2d!important;border-color:#a4864e!important}
+
+
+/* NOOR 1.4.9 — user-selectable Mushaf design elements inspired by the three audited readers. */
+#quranReader .quran-design-options{
+ display:grid!important;gap:10px!important;padding:13px!important;
+ border:1px solid var(--line,#ded9cc)!important;border-radius:16px!important;
+ background:var(--card,#fff)!important;
+}
+#quranReader .quran-design-options-head{display:grid!important;gap:4px!important}
+#quranReader .quran-design-options-head b{color:var(--brand,#315d48)!important;font-size:.95rem!important}
+#quranReader .quran-design-options-head small{color:var(--muted,#65736a)!important;font-size:.76rem!important;line-height:1.55!important}
+#quranReader .quran-design-option{
+ display:grid!important;grid-template-columns:22px minmax(0,1fr) 48px!important;
+ align-items:center!important;gap:9px!important;padding:10px!important;
+ border:1px solid var(--line,#e1ddd2)!important;border-radius:12px!important;
+ background:var(--soft,#f7f8f4)!important;cursor:pointer!important;
+}
+#quranReader .quran-design-option input{width:19px!important;height:19px!important;accent-color:var(--brand,#315d48)!important}
+#quranReader .quran-design-option span{display:grid!important;gap:3px!important}
+#quranReader .quran-design-option b{font-size:.82rem!important;color:var(--ink,#29382f)!important}
+#quranReader .quran-design-option small{font-size:.7rem!important;color:var(--muted,#68766d)!important;line-height:1.45!important}
+#quranReader .design-swatch{display:block!important;width:42px!important;height:34px!important;border-radius:7px!important;background:#f8f0dc!important}
+#quranReader .design-swatch.frame{border:4px double #987844!important;outline:1px solid #c5a96b!important;outline-offset:-6px!important}
+#quranReader .design-swatch.opening{border:5px double #987844!important;box-shadow:inset 0 0 0 3px #e4d5ae!important}
+#quranReader .design-swatch.banner{border:1px solid #987844!important;background:linear-gradient(90deg,#f8f0dc,#e8d7ae,#f8f0dc)!important}
+#quranReader .design-swatch.paper{background:linear-gradient(135deg,#f7edcf,#fff9e9,#e9d9b4)!important;border:1px solid #c6ad79!important}
+#quranReader .design-swatch.meta{border:1px solid #b8a77f!important;position:relative!important}
+#quranReader .design-swatch.meta:before,#quranReader .design-swatch.meta:after{content:""!important;position:absolute!important;left:5px!important;right:5px!important;height:1px!important;background:#a58c59!important}
+#quranReader .design-swatch.meta:before{top:6px!important}#quranReader .design-swatch.meta:after{bottom:6px!important}
+#quranReader .quran-design-options .quran-design-reset{min-height:42px!important;border-radius:11px!important}
+#quranReader:not(.quran-design-frame) .quran-page:not(.quran-opening-page){border:0!important}
+#quranReader:not(.quran-design-frame) .quran-page:not(.quran-opening-page):after{display:none!important}
+#quranReader:not(.quran-design-opening) .quran-page.quran-opening-page{border:1px solid var(--line,#d9d4c8)!important;outline:0!important;border-radius:8px!important;background-image:none!important;box-shadow:none!important}
+#quranReader:not(.quran-design-opening) .quran-page.quran-opening-page:after{display:none!important}
+#quranReader:not(.quran-design-surahBanner) .quran-surah-heading{background:var(--soft,#f5f3e9)!important;border:1px solid var(--line,#d8d0bd)!important;box-shadow:none!important;color:var(--ink,#29382f)!important}
+#quranReader:not(.quran-design-paperTexture) .quran-page{background-image:none!important;background-color:var(--card,#fff)!important}
+#quranReader:not(.quran-design-pageMeta) .quran-page-head,
+#quranReader:not(.quran-design-pageMeta) .quran-page-foot{display:none!important}
+#quranReader.quran-dark .quran-design-options{background:#14231e!important;border-color:#38574d!important}
+#quranReader.quran-dark .quran-design-option{background:#1a2d25!important;border-color:#496253!important}
+#quranReader.quran-dark .quran-design-option b{color:#eef4ec!important}
+#quranReader.quran-dark .quran-design-options-head b{color:#d7e7d8!important}
+@media(max-width:390px){
+ #quranReader .quran-design-option{grid-template-columns:22px minmax(0,1fr) 40px!important;padding:9px!important}
+ #quranReader .design-swatch{width:36px!important;height:30px!important}
+}
