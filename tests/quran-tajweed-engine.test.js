@@ -19,7 +19,7 @@ const css = fs.readFileSync(root + 'assets/app.css', 'utf8');
 assert(reader.includes('renderTajweedText(pure,x.surah,x.ayah)') && reader.includes('renderMushafLines(rows)'), 'Both riwayat must use the shared tajweed renderer inside the line-oriented page renderer');
 assert(reader.includes("state.edition==='hafs'||(state.edition==='warsh'&&state.tajweedPalette==='given')"), 'The supplied Warsh palette must include the shared tajweed-engine spans just like its HTML reference, while QTE remains isolated');
 assert(reader.includes('initialWarshQte=true') && reader.includes("noor_quran_warsh_qte_v1')!=='0'"), 'Warsh QTE annotations must be enabled by default and remain user-toggleable');
-assert(reader.includes("state.edition==='warsh'&&state.tajweedPalette==='qte'&&warshTajweed&&warshTajweed.rules"), 'QTE must use only its own pinned Warsh annotation map');
+assert(reader.includes("state.tajweedPalette==='qte'||state.tajweedPalette==='given'") && reader.includes('applyWarshAnnotationMap(text,surah,ayah,marks);'), 'QTE and supplied palettes must render their pinned Warsh letter annotations');
 assert(reader.includes("state.edition==='warsh'&&state.tajweedPalette==='given'&&window.NOOR_TAJWEED_EXTRA"), 'The supplied palette must use its own rule engine, without QTE overlays');
 assert(reader.includes("if(category==='lamShamsiyah')category='lamShamsiyyah';else if(category==='hamzatWaslSilent')category='hamzatWasl'"), 'Shared engine category names must map to the supplied Warsh palette identifiers');
 assert(reader.includes("window.NOOR_TAJWEED_EXTRA.labels[runRule]"), 'Supplied rule names must be shown for shared engine spans');
