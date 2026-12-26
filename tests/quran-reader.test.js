@@ -52,7 +52,8 @@ if(!html.includes('src="js/warsh-tajweed-data.js"')||!html.includes('src="js/qur
 
 
 // Mushaf compositor must preserve printed line spans and use natural, unexpanded Arabic word spacing.
-if(!reader.includes('for(var attempt=0;attempt<12;attempt++)')||!reader.includes('data-font-scale=')||!reader.includes('data-overflow='))throw new Error('Mushaf page must auto-fit measured Arabic lines without changing saved font preference');
+// The current compositor uses at most three bounded viewport measurements and records fit metadata without changing the saved font preference.
+if(!reader.includes('for(var pass=0;pass<3;pass++)')||!reader.includes('data-viewport-fit-scale')||!reader.includes('data-viewport-overflow='))throw new Error('Mushaf page must use bounded measured viewport fitting without changing saved font preference');
 if(!reader.includes('function quranContentWidth(')||reader.includes('availableWidth*.16'))throw new Error('Mushaf line width must derive from the actual page and text gutters');
 if(!reader.includes('function quranSplitWords(words,firstLine,lastLine,lineWidths,maxWidth,ctx)'))throw new Error('Mushaf words must be balanced within source line spans');
 if(!reader.includes('lineWidths[absoluteLine-1]')||!reader.includes('var dp=Array.from({length:lineCount+1}'))throw new Error('Ayah partition must account for occupied width on every affected line');
