@@ -326,10 +326,7 @@ for (const feature of [
   'data-design-option="pageMeta"',
   'quran-design-reset',
   'applyDesignOptions()',
-  'quran-design-frame',
-  'quran-design-opening',
-  'quran-design-surahBanner',
-  'quran-design-paperTexture',
-  'quran-design-pageMeta'
+  "host.classList.toggle('quran-design-'+k",
+  'designOptionDefaults={frame:true,opening:true,surahBanner:true,paperTexture:true,pageMeta:true}'
 ]) if (!reader.includes(feature)) throw new Error('Selectable Mushaf design option missing: '+feature);
 console.log('Selectable Mushaf design gallery and persistence contracts passed');
