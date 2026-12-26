@@ -20,7 +20,7 @@
  var initialRepeat=readSetting('noor_quran_audio_repeat_v1','1',['1','3','5','10']);
  var initialAudioSpeed=readSetting('noor_quran_audio_speed_v1','1',['0.75','1','1.25','1.5']);
  var state={edition:initialEdition,page:1,maxPage:604,fontSize:initialFontSize,dark:false,pageTheme:initialPageTheme,rows:[],fontReady:false,selectedAyah:null,tajweedEnabled:initialEdition==='warsh'?initialWarshQte:initialTajweed,tajweedPalette:initialPalette};
- var lastReaderWidth=0,responsiveLayoutFrame=0,pageRenderCache=new Map();
+ var lastReaderWidth=0,responsiveLayoutFrame=0,pageRenderCache=new Map(),pageRowsIndex=Object.create(null);
  var quranAudio=null,audioRepeatRemaining=1,audioQueue=[],audioQueueIndex=0,audioMode='idle',studyEditionsLoaded=false;
  var sheetMode='index',sheetTab={index:'s',marks:'b'},shownPage=0,dwellTimer=null,KEY_KHATMA='noor_quran_khatma_v1';
  var HIZB_STARTS=[[1,1],[2,75],[2,141],[2,201],[2,251],[3,15],[3,91],[3,171],[4,24],[4,86],[4,147],[5,25],[5,84],[6,37],[6,112],[7,4],[7,87],[7,171],[8,41],[9,34],[9,94],[10,26],[11,6],[11,83],[12,53],[13,21],[15,1],[16,51],[17,1],[17,99],[18,74],[20,1],[21,1],[22,1],[23,1],[24,21],[25,21],[26,111],[27,58],[28,51],[29,46],[31,21],[33,31],[34,24],[36,27],[37,145],[39,31],[40,41],[41,46],[43,23],[46,1],[48,18],[51,31],[55,1],[58,1],[62,1],[67,1],[72,1],[78,1],[87,1]];
@@ -155,7 +155,8 @@
   finally{button.disabled=false}
  }
  function totalPages(){return Math.max(1,Number(state.maxPage)||604)}
- function pageRows(){return state.rows.filter(function(x){return x.page===state.page})}
+ function pageRows(){return pageRowsIndex[state.page]||[]}
+ function buildPageRowsIndex(){var index=Object.create(null);state.rows.forEach(function(row){var key=Number(row.page)||1;(index[key]||(index[key]=[])).push(row)});pageRowsIndex=index;pageRenderCache.clear()}
  function saved(){try{return JSON.parse(localStorage.getItem('noor_quran_bookmarks_v1')||'{}')}catch(_){return {}}}
  function bookmarkList(edition){var value=saved()[edition];if(Array.isArray(value))return value;if(value&&value.surah&&value.ayah)return [value];return []}
  function saveBookmark(row){var all=saved(),list=bookmarkList(state.edition);var key=String(row.surah)+':'+String(row.ayah);if(!list.some(function(x){return String(x.surah)+':'+String(x.ayah)===key})){list.unshift({page:row.page,surah:row.surah,ayah:row.ayah,text:row.text,savedAt:Date.now()});list=list.slice(0,100)}all[state.edition]=list;try{localStorage.setItem('noor_quran_bookmarks_v1',JSON.stringify(all))}catch(_){toast('تعذر حفظ الموضع: مساحة التخزين ممتلئة');return}renderBookmarks();toast('تم حفظ الموضع ضمن العلامات المرجعية')}
@@ -460,7 +461,7 @@
   var cacheKey=[state.edition,state.page,state.fontSize,state.fontReady?1:0,state.tajweedEnabled?1:0,state.tajweedPalette,cacheWidth,rows.length].join('|');
   var text=pageRenderCache.get(cacheKey);
   if(!text){text=renderMushafLines(rows);pageRenderCache.set(cacheKey,text);if(pageRenderCache.size>24)pageRenderCache.delete(pageRenderCache.keys().next().value);}
-  container.innerHTML='<div class="quran-page-head"><span>الجزء '+first.juz+'</span><span>الصفحة '+state.page+'</span></div><div class="quran-page-text" style="font-size:'+state.fontSize+'px;font-family:'+(state.fontReady?editions[state.edition].fontName:'serif')+'">'+text+'</div><div class="quran-page-foot">نور · رواية '+editions[state.edition].label+'</div>';fitMushafWordsToPage(container);var openingPage=first.surah===1&&first.ayah===1?'fatihah':(first.surah===2&&first.ayah===1?'baqarah':'');
+  container.innerHTML='<div class="quran-page-head"><span>الجزء '+first.juz+'</span><span>الصفحة '+state.page+'</span></div><div class="quran-page-text" style="font-size:'+state.fontSize+'px;font-family:'+(state.fontReady?editions[state.edition].fontName:'serif')+'">'+text+'</div><div class="quran-page-foot">نور · رواية '+editions[state.edition].label+'</div>';var openingPage=first.surah===1&&first.ayah===1?'fatihah':(first.surah===2&&first.ayah===1?'baqarah':'');
   container.classList.toggle('quran-opening-page',!!openingPage);
   container.classList.toggle('quran-opening-fatiha',openingPage==='fatihah');
   container.classList.toggle('quran-opening-baqarah',openingPage==='baqarah');
@@ -488,7 +489,7 @@
  async function openEdition(e){
   if(!editions[e])return;state.edition=e;try{localStorage.setItem('noor_quran_edition_v1',e)}catch(_){}try{state.tajweedEnabled=e==='warsh'?(localStorage.getItem('noor_quran_warsh_qte_v1')!=='0'):(localStorage.getItem('noor_quran_tajweed_v1')!=='0')}catch(_){state.tajweedEnabled=true}host.querySelector('#quranEdition').value=e;host.querySelector('#quranReadTools').hidden=true;var savedEdition=await get(e);
   if(!savedEdition){progress(e,'حمّلي هذه الرواية أولًا لتفعيل القراءة دون إنترنت',0);return}
-  state.rows=savedEdition.rows;state.maxPage=Math.max.apply(null,state.rows.map(function(x){return Number(x.page)||1}));state.fontReady=await loadFont(e,savedEdition.font);
+  state.rows=savedEdition.rows;buildPageRowsIndex();state.maxPage=Math.max.apply(null,state.rows.map(function(x){return Number(x.page)||1}));state.fontReady=await loadFont(e,savedEdition.font);
   var bm=saved()[e],last=0;try{last=parseInt(localStorage.getItem('noor_quran_last_v2_'+e),10)||0}catch(_){}state.page=last>0&&last<=totalPages()?last:(bm&&bm.page&&bm.page<=totalPages()?bm.page:1);
   var max=Math.max.apply(null,state.rows.map(function(x){return x.page}));var sel=host.querySelector('#quranPageSelect');sel.innerHTML=Array.from({length:state.maxPage},function(_,i){return '<option value="'+(i+1)+'">'+(i+1)+'</option>'}).join('');
   host.querySelector('#quranSurahSelect').innerHTML=surahOptions();host.querySelector('#quranReadTools').hidden=false;if(switchQuranSettingsTab)switchQuranSettingsTab('quranSettingsRead',false);host.querySelector('#quranJuzSelect').innerHTML=Array.from({length:30},function(_,i){return '<option value=\"'+(i+1)+'\">الجزء '+(i+1)+'</option>'}).join('');renderReader();
