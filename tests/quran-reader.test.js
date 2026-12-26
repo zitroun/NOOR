@@ -313,3 +313,23 @@ for(const feature of [
  'if(pinchStart&&(!e.touches||e.touches.length<2))'
 ])if(!reader.includes(feature))throw new Error('Two-finger Mushaf zoom behavior missing: '+feature);
 console.log('Two-finger pinch zoom, persistence and swipe separation tests passed');
+
+
+// Selectable Mushaf design gallery: independent, persistent visual options.
+for (const feature of [
+  'noor_quran_design_options_v1',
+  'quran-design-options',
+  'data-design-option="frame"',
+  'data-design-option="opening"',
+  'data-design-option="surahBanner"',
+  'data-design-option="paperTexture"',
+  'data-design-option="pageMeta"',
+  'quran-design-reset',
+  'applyDesignOptions()',
+  'quran-design-frame',
+  'quran-design-opening',
+  'quran-design-surahBanner',
+  'quran-design-paperTexture',
+  'quran-design-pageMeta'
+]) if (!reader.includes(feature)) throw new Error('Selectable Mushaf design option missing: '+feature);
+console.log('Selectable Mushaf design gallery and persistence contracts passed');
