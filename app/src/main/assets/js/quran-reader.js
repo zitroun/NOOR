@@ -23,7 +23,7 @@
  var state={edition:initialEdition,page:1,maxPage:604,fontSize:initialFontSize,dark:false,pageTheme:initialPageTheme,fontMode:initialFontMode,rows:[],fontReady:false,selectedAyah:null,tajweedEnabled:initialEdition==='warsh'?initialWarshQte:initialTajweed,tajweedPalette:initialPalette};
  var lastReaderWidth=0,responsiveLayoutFrame=0,pageRenderCache=new Map(),pageRowsIndex=Object.create(null);
  var quranAudio=null,audioRepeatRemaining=1,audioQueue=[],audioQueueIndex=0,audioMode='idle',studyEditionsLoaded=false,mediaSessionAudioBound=false,mediaSessionCurrentRow=null,mediaSessionCurrentReciter='';
- var autoScrollFrame=0,autoScrollLast=0,autoScrollActive=false,autoScrollWakeLock=null,quranSleepTimeout=0,quranSleepDeadline=0;
+ var autoScrollFrame=0,autoScrollLast=0,autoScrollEndSince=0,autoScrollActive=false,autoScrollWakeLock=null,quranSleepTimeout=0,quranSleepDeadline=0;
  var sheetMode='index',sheetTab={index:'s',marks:'b'},shownPage=0,dwellTimer=null,KEY_KHATMA='noor_quran_khatma_v1';
  var HIZB_STARTS=[[1,1],[2,75],[2,141],[2,201],[2,251],[3,15],[3,91],[3,171],[4,24],[4,86],[4,147],[5,25],[5,84],[6,37],[6,112],[7,4],[7,87],[7,171],[8,41],[9,34],[9,94],[10,26],[11,6],[11,83],[12,53],[13,21],[15,1],[16,51],[17,1],[17,99],[18,74],[20,1],[21,1],[22,1],[23,1],[24,21],[25,21],[26,111],[27,58],[28,51],[29,46],[31,21],[33,31],[34,24],[36,27],[37,145],[39,31],[40,41],[41,46],[43,23],[46,1],[48,18],[51,31],[55,1],[58,1],[62,1],[67,1],[72,1],[78,1],[87,1]];
  var pinnedSurahs=[];try{var savedPins=JSON.parse(localStorage.getItem('noor_quran_pinned_surahs_v1')||'[]');if(Array.isArray(savedPins))pinnedSurahs=savedPins.map(Number).filter(function(n){return Number.isInteger(n)&&n>=1&&n<=114}).filter(function(n,i,a){return a.indexOf(n)===i})}catch(_){}
@@ -254,7 +254,7 @@
  function playSelectedAyah(){var x=state.selectedAyah;if(!x){toast('حددي آية أولاً');return}if(state.edition==='warsh'){toast('لا نشغّل تلاوة غير متحقق من مطابقتها لرواية ورش.');return}audioMode='single';audioQueue=[];audioQueueIndex=0;audioRepeatRemaining=Number(host.querySelector('#quranAudioRepeat').value)||1;playAudioRow(x,host.querySelector('#quranReciter').value)}
  function playSelectedSurah(){var x=state.selectedAyah;if(!x){toast('حددي آية من السورة أولاً');return}if(state.edition==='warsh'){toast('لا نشغّل تلاوة غير متحقق من مطابقتها لرواية ورش.');return}audioQueue=state.rows.filter(function(row){return row.surah===x.surah&&row.ayah>=x.ayah});if(!audioQueue.length){toast('لم تُحمّل آيات السورة');return}audioQueueIndex=0;audioMode='surah';audioRepeatRemaining=1;playAudioRow(audioQueue[0],host.querySelector('#quranReciter').value);toast('بدأت تلاوة '+(x.surahName||'السورة')+' من الآية '+x.ayah+' — '+audioQueue.length+' آية')}
  function stopQuranAutoScroll(notify){
-  autoScrollActive=false;autoScrollLast=0;
+  autoScrollActive=false;autoScrollLast=0;autoScrollEndSince=0;
   if(autoScrollFrame){if(window.cancelAnimationFrame)window.cancelAnimationFrame(autoScrollFrame);else window.clearTimeout(autoScrollFrame);autoScrollFrame=0}
   if(autoScrollWakeLock){try{autoScrollWakeLock.release()}catch(_){}autoScrollWakeLock=null}
   var button=host.querySelector('#quranAutoScrollToggle'),status=host.querySelector('#quranAutoScrollStatus');
@@ -269,13 +269,18 @@
   if(!autoScrollLast)autoScrollLast=now;
   var elapsed=Math.max(0,Math.min(100,now-autoScrollLast));autoScrollLast=now;
   var speed=Math.max(4,Math.min(80,Number(select&&select.value)||20));
-  area.scrollTop+=speed*elapsed/1000;
-  if(area.scrollTop+area.clientHeight>=area.scrollHeight-2){stopQuranAutoScroll(false);toast('وصلت إلى نهاية المحتوى');return}
+  if(area.scrollTop+area.clientHeight>=area.scrollHeight-2){
+   if(!autoScrollEndSince)autoScrollEndSince=now;
+   if(now-autoScrollEndSince>=1200){
+    if(state.page<totalPages()){state.page++;renderReader();var nextArea=host.querySelector('.quran-reading-area');if(nextArea)nextArea.scrollTop=0;autoScrollEndSince=0;autoScrollLast=now}
+    else{stopQuranAutoScroll(false);toast('وصلت إلى آخر صفحة في المصحف');return}
+   }
+  }else{autoScrollEndSince=0;area.scrollTop+=speed*elapsed/1000}
   autoScrollFrame=window.requestAnimationFrame?window.requestAnimationFrame(autoScrollTick):window.setTimeout(function(){autoScrollTick(Date.now())},16);
  }
  function startQuranAutoScroll(){
   var area=host.querySelector('.quran-reading-area');
-  if(!area||area.scrollHeight<=area.clientHeight+2){toast('لا يوجد محتوى إضافي للتمرير');return}
+  if(!area||!state.rows.length){toast('حمّلي المصحف أولاً لبدء التمرير');return}
   stopQuranAutoScroll(false);autoScrollActive=true;autoScrollLast=0;
   var button=host.querySelector('#quranAutoScrollToggle'),status=host.querySelector('#quranAutoScrollStatus');
   if(button)button.textContent='Ⅱ إيقاف التمرير';
@@ -295,6 +300,7 @@
   minutes=Number(minutes)||0;
   if(!minutes){toast('تم إلغاء مؤقت إيقاف التلاوة');return}
   minutes=Math.max(1,Math.min(180,minutes));quranSleepDeadline=Date.now()+minutes*60000;
+  var sleepSelect=host.querySelector('#quranSleepTimer');if(sleepSelect)sleepSelect.value=String(minutes);
   var status=host.querySelector('#quranSleepStatus');
   if(status)status.textContent='سيُوقف الصوت بعد '+minutes+' دقيقة';
   quranSleepTimeout=window.setTimeout(function(){
