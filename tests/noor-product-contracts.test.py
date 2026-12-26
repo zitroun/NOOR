@@ -13,6 +13,8 @@ reminders=(ROOT/'app/src/main/java/dz/alislah/app/ReminderStore.kt').read_text(e
 adhkar=(ROOT/'app/src/main/assets/js/adhkar.js').read_text(encoding='utf-8')
 quran=(ROOT/'app/src/main/assets/js/quran-reader.js').read_text(encoding='utf-8')
 worship=(ROOT/'app/src/main/assets/js/worship.js').read_text(encoding='utf-8')
+prayerJs=(ROOT/'app/src/main/assets/js/prayer.js').read_text(encoding='utf-8')
+prayerService=(ROOT/'app/src/main/java/dz/alislah/app/PrayerVoiceService.kt').read_text(encoding='utf-8')
 ET.fromstring(manifest)
 checks={
  'NOOR 1.4.3 visual system is present': 'NOOR 1.4.4 — unified visual language' in (ROOT/'app/src/main/assets/app.css').read_text(encoding='utf-8'),
@@ -84,6 +86,9 @@ checks={
  'Ramadan notice distinguishes Fajr as fast start':'بداية الصوم' in (ROOT/'app/src/main/assets/js/ramadan.js').read_text(encoding='utf-8'),
  'legacy voice routes removed':'return Command(Type.OPEN_TAB, "tasks")' not in router and 'return Command(Type.OPEN_TAB, "family")' not in router,
  'prayer reminder receiver retained':'TaskReminderReceiver' in manifest,
+ 'user-selected Adhan audio is available through Android document picker':'prayerChooseAdhan' in html and 'AndroidUsage.chooseAdhanAudio' in prayerJs and 'Intent.ACTION_OPEN_DOCUMENT' in main and 'type = \"audio/*\"' in main and 'takePersistableUriPermission' in main and 'customAdhanUri' in main,
+ 'custom Adhan playback falls back to bundled NOOR recording':'startCustomAdhan' in prayerService and 'prepareAsync()' in prayerService and 'playBundledAdhan(attrs)' in prayerService and 'MediaPlayer.create(this, R.raw.adhan' in prayerService,
+ 'nearby mosque lookup opens maps without adding location permission':'prayerNearbyMosques' in html and 'openNearbyMosques' in main and 'google.com/maps/search/?api=1&query=mosque+near+me' in main and 'ACCESS_FINE_LOCATION' not in manifest and 'ACCESS_COARSE_LOCATION' not in manifest,
  'daily reminders survive reboot':'scheduleDaily' in reminders and 'rescheduleAll' in reminders and 'ReminderStore.rescheduleAll(context)' in (ROOT/'app/src/main/java/dz/alislah/app/BackgroundEventsReceiver.kt').read_text(encoding='utf-8'),
  'adhkar daily reminders wired':'scheduleDailyReminder' in adhkar and 'noor-adhkar-' in adhkar,
  'Quran daily wird reminder wired':'scheduleDailyReminder' in worship and 'noor-quran-wird' in worship,
