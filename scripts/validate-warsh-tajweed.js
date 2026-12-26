@@ -4,13 +4,16 @@ const path = require("node:path");
 
 async function main() {
 const root = path.resolve(__dirname, "..");
-const dataPath = path.join(root, "app/src/main/assets/js/warsh-tajweed-data.js");
-const source = fs.readFileSync(dataPath, "utf8");
-const assignment = "window.NOOR_WARSH_TAJWEED=";
-const start = source.indexOf(assignment);
-const end = source.lastIndexOf(";");
-assert(start >= 0 && end > start, "Warsh tajweed data wrapper is invalid");
-const pack = JSON.parse(source.slice(start + assignment.length, end));
+function readPack(relativePath, assignment) {
+  const source = fs.readFileSync(path.join(root, relativePath), "utf8");
+  const start = source.indexOf(assignment);
+  const end = source.lastIndexOf(";");
+  assert(start >= 0 && end > start, `Warsh tajweed data wrapper is invalid: ${relativePath}`);
+  return JSON.parse(source.slice(start + assignment.length, end));
+}
+const pack = readPack("app/src/main/assets/js/warsh-tajweed-data.js", "window.NOOR_WARSH_TAJWEED=");
+const givenPack = readPack("app/src/main/assets/js/given-warsh-tajweed-data.js", "window.NOOR_GIVEN_WARSH_TAJWEED=");
+assert.deepEqual(givenPack, pack, "The isolated supplied-file snapshot must preserve the exact eight-rule map embedded in the supplied HTML reference.");
 
 const sources = {
   kfgqpc: "https://raw.githubusercontent.com/thetruetruth/quran-data-kfgqpc/281dbbe8eed1370daa5a023b6cd81655cbfd6473/warsh/data/warshData_v10.json",
