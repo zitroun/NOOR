@@ -2649,3 +2649,12 @@ input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea{bo
  #quranReader .quran-design-option{grid-template-columns:22px minmax(0,1fr) 40px!important;padding:9px!important}
  #quranReader .design-swatch{width:36px!important;height:30px!important}
 }
+
+
+/* Continuous Mushaf page: content determines page height; never pad to a fixed line count. */
+#quranReader .quran-page{height:auto!important;min-height:0!important;overflow:visible!important}
+#quranReader .quran-page-text{height:auto!important;min-height:0!important;overflow:visible!important;flex:0 0 auto!important}
+#quranReader .quran-mushaf-flow{height:auto!important;min-height:0!important}
+#quranReader .quran-mushaf-line{display:block!important;height:auto!important;min-height:0!important;line-height:1.85!important;text-align:right!important;text-align-last:auto!important;white-space:normal!important;overflow:visible!important;break-inside:avoid}
+#quranReader .quran-mushaf-line.quran-mushaf-special{text-align:center!important;text-align-last:center!important}
+#quranReader .quran-page-foot{margin-top:1em!important}
