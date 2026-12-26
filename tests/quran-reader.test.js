@@ -297,3 +297,19 @@ for(const feature of [
  'for(var pass=0;pass<3;pass++)'
 ])if(!reader.includes(feature))throw new Error('Mushaf responsiveness optimization missing: '+feature);
 console.log('Mushaf page-render cache and bounded layout measurement tests passed');
+
+// Two-finger pinch zoom must update and persist the Mushaf font size without triggering page swipes.
+for(const feature of [
+ 'function touchDistance(touches)',
+ 'touches.length===2',
+ "addEventListener('touchmove'",
+ 'e.preventDefault()',
+ 'pinchBaseFont*ratio',
+ 'Math.max(18,Math.min(42',
+ 'saveQuranFontSize()',
+ "localStorage.setItem('noor_quran_font_size_v1'",
+ "addEventListener('touchcancel'",
+ 'if(pinchStart&&pinchChanged)',
+ 'if(pinchStart&&(!e.touches||e.touches.length<2))'
+])if(!reader.includes(feature))throw new Error('Two-finger Mushaf zoom behavior missing: '+feature);
+console.log('Two-finger pinch zoom, persistence and swipe separation tests passed');
