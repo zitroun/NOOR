@@ -28,7 +28,7 @@ for (const token of [
   "if(targetPage!==state.page){state.page=targetPage;renderReader()}",
   "word.classList.add('quran-audio-current')",
   "highlightQuranAudioAyah(row);setQuranMediaSession(row,reciter)",
-  "clearQuranAudioHighlight();toast('تم إيقاف التلاوة')"
+  "clearQuranAudioHighlight();clearQuranSleepTimer(false);toast('تم إيقاف التلاوة')"
 ]) assert.ok(reader.includes(token), 'Missing Quran enhancement contract: '+token);
 assert.ok(css.includes('.quran-word.quran-audio-current'));
 assert.ok(css.includes('.quran-theme-night .quran-page-text .quran-word.quran-audio-current'));
