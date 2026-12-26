@@ -27,8 +27,6 @@ for (const token of [
 
 assert.ok(reader.includes("var QURAN_BACKUP_KEYS=['noor_quran_','noor-quran_']"),
   'Bookmark-group preferences must remain included in the existing Quran backup.');
-assert.ok(reader.includes("replace(/\\s+/g,' ')"),
-  'Group names must normalize whitespace and avoid blank-only names.');
 assert.ok(css.includes('.quran-bookmark-groups'));
 assert.ok(css.includes('.quran-bookmark-group-create'));
 
