@@ -27,9 +27,10 @@ if(!reader.includes("state.edition==='warsh'&&state.tajweedPalette==='given'&&wi
 if(!reader.includes('function applyWarshAnnotationMap(text,surah,ayah,marks)'))throw new Error('Supplied Warsh letter-level annotations must be available to the given palette');
 if(!reader.includes("state.tajweedPalette==='qte'||state.tajweedPalette==='given'")||!reader.includes('applyWarshAnnotationMap(text,surah,ayah,marks);'))throw new Error('The supplied palette must apply its exact Warsh surah/ayah/word/letter map');
 if(reader.indexOf('applyWarshAnnotationMap(text,surah,ayah,marks);')>reader.indexOf('window.NOOR_TAJWEED_EXTRA.apply(text,marks,warshClusters);'))throw new Error('Exact supplied annotations must be applied before supplementary heuristic rules');
-const warshMatch=warsh.match(/window\\.NOOR_WARSH_TAJWEED=(\\{[\\s\\S]*\\});/);
-if(!warshMatch)throw new Error('Warsh annotation map must be embedded as valid JSON');
-const warshMap=JSON.parse(warshMatch[1]);
+const warshMapStart=warsh.indexOf('window.NOOR_WARSH_TAJWEED=')+'window.NOOR_WARSH_TAJWEED='.length;
+const warshMapEnd=warsh.indexOf(';',warshMapStart);
+if(warshMapEnd<0)throw new Error('Warsh annotation map must be embedded as valid JSON');
+const warshMap=JSON.parse(warsh.slice(warshMapStart,warshMapEnd));
 if(warshMap.riwayah!=='warsh'||warshMap.legend.length!==8)throw new Error('Warsh map must retain its eight distinct supplied rule codes');
 let suppliedSpans=0;
 for(const verses of Object.values(warshMap.rules))for(const words of Object.values(verses))for(const ranges of Object.values(words))for(const range of ranges){if(!warshMap.legend.some(x=>x.code===range[0])||!Number.isInteger(range[1])||!Number.isInteger(range[2])||range[2]<range[1])throw new Error('Invalid supplied Warsh letter annotation range');suppliedSpans++}
