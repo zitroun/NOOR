@@ -6,6 +6,7 @@ const fs=require("node:fs"),path=require("node:path");
 const root=path.resolve(__dirname,"..");
 const packPath=path.join(root,"app/src/main/assets/js/warsh-tajweed-data.js");
 const outPath=path.join(root,"app/src/main/assets/js/warsh-letter-map.js");
+const vendoredPath=path.join(root,"scripts/vendor/warshData_v10.json");
 const source="https://raw.githubusercontent.com/thetruetruth/quran-data-kfgqpc/281dbbe8eed1370daa5a023b6cd81655cbfd6473/warsh/data/warshData_v10.json";
 const meta={m:["khilaf_harf","الحرف المخالف لحفص","--warsh-khilaf"],b:["idgham","الإدغام","--warsh-idgham"],r:["taqlil","التقليل","--warsh-taqlil"],c:["madd_badal","مد البدل","--warsh-badal"],g:["raa_muraqqaqah","الراء المرققة","--warsh-raa"],l:["lam_mughallazah","اللامات المغلظة","--warsh-lam"],y:["madd_leen","مد اللين","--warsh-leen"],o:["silah_meem","صلة ميم الجمع","--warsh-meem"]};
 function words(t){return String(t).replace(/[\s\u00a0]+[٠-٩۰-۹0-9]+$/u,"").trim().split(/\s+/u).filter(Boolean)}
@@ -15,7 +16,7 @@ async function main(){
  if(i<0||j<=i)throw Error("Invalid Warsh annotation pack");
  const pack=JSON.parse(raw.slice(i+mark.length,j)),res=await fetch(source);
  if(!res.ok)throw Error("KFGQPC source HTTP "+res.status);
- const rows=await res.json();if(rows.length!==6214||pack.riwayah!=="warsh")throw Error("Unexpected Warsh source");
+ let rows;if(fs.existsSync(vendoredPath)){rows=JSON.parse(fs.readFileSync(vendoredPath,"utf8"));}else{const res=await fetch(source);if(!res.ok)throw Error("KFGQPC source HTTP "+res.status);rows=await res.json();}if(rows.length!==6214||pack.riwayah!=="warsh")throw Error("Unexpected Warsh source");
  const locations=[],counts={};
  for(const row of rows){const rules=pack.rules?.[String(row.sura_no)]?.[String(row.aya_no)]||{},ws=words(row.aya_text);
   for(const [wk,spans] of Object.entries(rules)){const wi=Number(wk),word=ws[wi];if(!Number.isInteger(wi)||!word)throw Error("Word alignment "+row.sura_no+":"+row.aya_no+":"+wk);const ls=letters(word);
