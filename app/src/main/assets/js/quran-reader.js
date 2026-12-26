@@ -117,10 +117,10 @@
  }
  function applyWarshAnnotationMap(text,surah,ayah,marks){
   if(!warshTajweed||!warshTajweed.rules)return;
-  var verse=warshTajweed.rules[String(surah)]&&warshTajweed.rules[String(surah)][String(ayah)]||{},re=/\\s+|[^\\s]+/gu,match,wordIndex=0;
+  var verse=warshTajweed.rules[String(surah)]&&warshTajweed.rules[String(surah)][String(ayah)]||{},re=/\s+|[^\s]+/gu,match,wordIndex=0;
   while((match=re.exec(text))){
    var token=match[0];
-   if(/^\\s+$/u.test(token)||/^[٠-٩۰-۹0-9]+$/u.test(token))continue;
+   if(/^\s+$/u.test(token)||/^[٠-٩۰-۹0-9]+$/u.test(token))continue;
    var clusters=warshClusters(token),ranges=verse[String(wordIndex)]||[],offset=match.index;
    ranges.forEach(function(range){
     var entry=warshLegendByCode[range[0]];if(!entry)return;
