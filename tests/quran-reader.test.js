@@ -24,6 +24,17 @@ if(!html.includes('js/quran-reader.js')||!html.includes('id="quranReader"')||!ht
 if(!reader.includes("state.edition==='hafs'||(state.edition==='warsh'&&state.tajweedPalette==='given')"))throw new Error('Shared engine spans must be included for the supplied Warsh palette, not QTE');
 if(!reader.includes("state.edition==='warsh'&&state.tajweedPalette==='qte'&&warshTajweed&&warshTajweed.rules"))throw new Error('QTE must render only its pinned Warsh annotations');
 if(!reader.includes("state.edition==='warsh'&&state.tajweedPalette==='given'&&window.NOOR_TAJWEED_EXTRA"))throw new Error('Supplied rules must render only in the supplied palette');
+if(!reader.includes('function applyWarshAnnotationMap(text,surah,ayah,marks)'))throw new Error('Supplied Warsh letter-level annotations must be available to the given palette');
+if(!reader.includes("state.tajweedPalette==='qte'||state.tajweedPalette==='given'")||!reader.includes('applyWarshAnnotationMap(text,surah,ayah,marks);'))throw new Error('The supplied palette must apply its exact Warsh surah/ayah/word/letter map');
+if(reader.indexOf('applyWarshAnnotationMap(text,surah,ayah,marks);')>reader.indexOf('window.NOOR_TAJWEED_EXTRA.apply(text,marks,warshClusters);'))throw new Error('Exact supplied annotations must be applied before supplementary heuristic rules');
+const warshMatch=warsh.match(/window\\.NOOR_WARSH_TAJWEED=(\\{[\\s\\S]*\\});/);
+if(!warshMatch)throw new Error('Warsh annotation map must be embedded as valid JSON');
+const warshMap=JSON.parse(warshMatch[1]);
+if(warshMap.riwayah!=='warsh'||warshMap.legend.length!==8)throw new Error('Warsh map must retain its eight distinct supplied rule codes');
+let suppliedSpans=0;
+for(const verses of Object.values(warshMap.rules))for(const words of Object.values(verses))for(const ranges of Object.values(words))for(const range of ranges){if(!warshMap.legend.some(x=>x.code===range[0])||!Number.isInteger(range[1])||!Number.isInteger(range[2])||range[2]<range[1])throw new Error('Invalid supplied Warsh letter annotation range');suppliedSpans++}
+if(suppliedSpans!==14139)throw new Error('Supplied Warsh map coverage changed unexpectedly: '+suppliedSpans);
+
 if(!reader.includes("return window.NOOR_TAJWEED_EXTRA.legendHtml('warsh')"))throw new Error('Supplied palette must show its own rule key');
 if(!reader.includes('warshTajweed.legend.map'))throw new Error('QTE must show its own eight-rule key');
 if(!reader.includes("['qte','given','dar'].indexOf(savedPalette)>=0"))throw new Error('Palette persistence must accept the three distinct Warsh display modes');
