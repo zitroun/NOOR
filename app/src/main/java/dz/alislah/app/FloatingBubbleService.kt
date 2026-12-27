@@ -2690,7 +2690,9 @@ private class NoorSideIconDrawable(private val command: String, private val pack
             .put("accessibility", AccessibilityChecks.isEnabled(this@FloatingBubbleService))
             .put("status", if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) "فقاعات النظام تتطلب Android 11 أو أحدث؛ الفقاعة المخصصة تعمل." else "يمكنك التبديل بين الفقاعة المخصصة وفقاعات Android الرسمية.")
             .toString()
-        @JavascriptInterface fun getBubbleIconSelectionsJson(): String = prefs().getString("bubbleIconSelectionsJson", "{}") ?: "{}"\n        @JavascriptInterface fun setBubbleIconSelectionsJson(json: String) { if (json.length <= 12000) { try { org.json.JSONObject(json); prefs().edit().putString("bubbleIconSelectionsJson", json).apply(); handler.post { refreshBubbleIndicator() } } catch (_: Exception) { } } }\n        @JavascriptInterface fun setMainBubbleColor(color: String) {
+        @JavascriptInterface fun getBubbleIconSelectionsJson(): String = prefs().getString("bubbleIconSelectionsJson", "{}") ?: "{}"
+        @JavascriptInterface fun setBubbleIconSelectionsJson(json: String) { if (json.length <= 12000) { try { org.json.JSONObject(json); prefs().edit().putString("bubbleIconSelectionsJson", json).apply(); handler.post { refreshBubbleIndicator() } } catch (_: Exception) { } } }
+        @JavascriptInterface fun setMainBubbleColor(color: String) {
             val clean = color.trim()
             if (clean.matches(Regex("#[0-9a-fA-F]{6}"))) {
                 prefs().edit().putString("mainBubbleColor", clean.uppercase(java.util.Locale.ROOT)).apply()
