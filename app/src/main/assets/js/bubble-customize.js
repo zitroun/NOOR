@@ -77,7 +77,8 @@
   function renderIconGallery(){var host=$('bubbleIconGroups');if(!host)return;var groups=iconPack===1?ICON_GROUPS_1:ICON_GROUPS_2;host.innerHTML='';groups.forEach(function(g){var row=document.createElement('div');row.className='bubble-icon-group';var title=document.createElement('strong');title.textContent=g.name;row.appendChild(title);var opts=document.createElement('div');opts.className='bubble-icon-options';for(var n=0;n<5;n++){var b=document.createElement('button');b.type='button';b.className='bubble-icon-option';b.dataset.pack=String(iconPack);b.dataset.group=g.id;b.dataset.option=String(n+1);var icon=document.createElement('span');icon.className='atlas-icon';icon.style.backgroundPosition=(n*25)+'% '+(g.row/(groups.length-1||1)*100)+'%';var ck=document.createElement('span');ck.className='chosen';ck.textContent='✓';var num=document.createElement('em');num.textContent=String(n+1);b.appendChild(ck);b.appendChild(icon);b.appendChild(num);if(iconSelections[g.id]===n+1)b.classList.add('selected');opts.appendChild(b);}row.appendChild(opts);host.appendChild(row);});}
   function loadIconSelections(){var saved=readJson('getBubbleIconSelectionsJson');if(saved&&typeof saved==='object')iconSelections=saved;try{iconSelections=Object.assign({},JSON.parse(localStorage.getItem('noorBubbleIconSelections')||'{}'),iconSelections);}catch(_){}renderIconGallery();}
   function saveIconSelections(){try{localStorage.setItem('noorBubbleIconSelections',JSON.stringify(iconSelections));}catch(_){}call('setBubbleIconSelectionsJson',JSON.stringify(iconSelections));var e=$('bubbleIconStatus');if(e)e.textContent='تم حفظ اختيار الأيقونة.';}
-\n  function bind() {
+
+  function bind() {
     ['bubbleScale', 'bubbleAlpha'].forEach(function (id) {
       var el = $(id); if (el) el.addEventListener('input', outputs);
     });
@@ -99,6 +100,7 @@
     document.addEventListener('alislah:tab', function (event) {
       if (event.detail === 'bubbleCustomize') load();
     });
+    loadIconSelections();
     load();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind, { once: true });
