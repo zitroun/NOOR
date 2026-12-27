@@ -803,46 +803,6 @@ class FloatingBubbleService : Service() {
         }
     }
 
-    private fun bringMiniWindowToFront(key: String) {
-        val item = miniWindows[key] ?: return
-        try {
-            windowManager.removeView(item.root)
-            windowManager.addView(item.root, item.params)
-            // Keep the LinkedHashMap order identical to the visible front-to-back order.
-            miniWindows.remove(key)
-            miniWindows[key] = item
-            // The anchor remains the topmost touch target, independent of window order.
-            bubble?.let { main -> params?.let { mainLp -> windowManager.removeView(main); windowManager.addView(main, mainLp) } }
-            persistMiniWindowState()
-        } catch (_: Exception) { }
-    }
-
-    private fun sendMiniWindowToBack(key: String) {
-        val item = miniWindows[key] ?: return
-        val ordered = miniWindows.values.toList()
-        try {
-            ordered.forEach { try { windowManager.removeView(it.root) } catch (_: Exception) { } }
-            val sequence = listOf(item) + ordered.filter { it.id != key }
-            sequence.forEach { windowManager.addView(it.root, it.params) }
-            miniWindows.clear()
-            sequence.forEach { miniWindows[it.id] = it }
-            bubble?.let { main -> params?.let { mainLp -> windowManager.removeView(main); windowManager.addView(main, mainLp) } }
-            persistMiniWindowState()
-        } catch (_: Exception) { }
-    }
-
-    private fun closeMiniWindow(key: String) {
-        val item = miniWindows.remove(key) ?: return
-        try { windowManager.removeView(item.root) } catch (_: Exception) { }
-        persistMiniWindowState()
-    }
-
-    private fun closeAllMiniWindows(clearSaved: Boolean = true) {
-        miniWindows.values.toList().forEach { item -> try { windowManager.removeView(item.root) } catch (_: Exception) { } }
-        miniWindows.clear()
-        if (clearSaved) prefs().edit().putString("miniWindowsOpen", "[]").apply()
-    }
-
     /** A separate, temporary mute bubble appears beside the main bubble only while adhan is playing. */
     private fun showAdhanMuteBubble() {
         if (!adhanPlaying || bubble == null) return
