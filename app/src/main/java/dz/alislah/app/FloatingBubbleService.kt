@@ -2886,6 +2886,33 @@ private class NoorSideIconDrawable(private val command: String, private val pack
                 })
             }
             when (command) {
+                "plan" -> {
+                    title.text = "نور · المهام والخطة"
+                    addTool("إضافة مهمة", "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('tasks');document.getElementById('taskText')?.focus()")
+                    addTool("عرض المهام", "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('tasks')")
+                }
+                "miniDashboard" -> {
+                    title.text = "نور · لوحة اليوم"
+                    addTool("الصلاة", "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('prayer')")
+                    addTool("الأذكار", "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('adhkar')")
+                    addTool("القرآن", "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('worship')")
+                }
+                "family" -> {
+                    title.text = "نور · الأسرة"
+                    addTool("فتح الأسرة", "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('family')")
+                }
+                "habits" -> {
+                    title.text = "نور · العادات"
+                    addTool("عرض العادات", "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('habits')")
+                }
+                "behavior" -> {
+                    title.text = "نور · تحليل السلوك"
+                    addTool("عرض التحليل", "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('behavior')")
+                }
+                "testcenter" -> {
+                    title.text = "نور · مركز الاختبارات"
+                    addTool("فتح المركز", "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('testcenter')")
+                }
                 "prayer" -> {
                     title.text = "نور · الصلاة والأذان"
                     addTool("مواقيت الصلاة", "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('prayer')")
@@ -3249,18 +3276,18 @@ private class NoorSideIconDrawable(private val command: String, private val pack
     private fun overlayTargetFor(command: String): String = when (command) {
         "settings", "eye" -> "settings"
         "bubbleCustomize" -> "bubbleCustomize"
-        "behavior" -> "assistant"
-        "plan" -> "prayer"
-        "miniDashboard" -> "prayer"
-        "testcenter" -> "content"
-        "family" -> "bubbleAction"
+        "behavior" -> "behavior"
+        "plan" -> "tasks"
+        "miniDashboard" -> "dashboard"
+        "testcenter" -> "testcenter"
+        "family" -> "family"
         "prayer" -> "prayer"
         "adhkar" -> "adhkar"
         "quran" -> "quran"
         "worship" -> "worship"
         "calendar" -> "calendar"
         "qibla" -> "qibla"
-        "habits" -> "prayer"
+        "habits" -> "habits"
         "voice", "question", "followup", "ask" -> "assistant"
         "content" -> "content"
         "closeWindows" -> "bubbleAction"
@@ -3269,19 +3296,20 @@ private class NoorSideIconDrawable(private val command: String, private val pack
 
     private fun selectOverlaySection(command: String) {
         val js = when(command) {
-            "testcenter" -> "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('content');"
+            "testcenter" -> "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('testcenter');"
             "settings" -> "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('settings');else document.querySelector('[data-tab=\"settings\"]')?.click();"
             "bubbleCustomize" -> "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('bubbleCustomize');"
-            "behavior" -> "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('assistant');"
-            "plan", "miniDashboard" -> "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('prayer');"
-            "family" -> "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('bubbleAction');var t=document.getElementById('bubbleActionTitle');var p=document.getElementById('bubbleActionText');if(t)t.textContent='خدمات الأسرة';if(p)p.textContent='هذه الخدمة غير مفعّلة في نسخة نور الإسلامية الحالية.';"
+            "behavior" -> "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('behavior');"
+            "plan" -> "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('tasks');"
+            "miniDashboard" -> "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('dashboard');"
+            "family" -> "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('family');"
             "prayer" -> "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('prayer');"
             "adhkar" -> "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('adhkar');"
             "quran" -> "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('quran');"
             "worship" -> "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('worship');"
             "calendar" -> "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('calendar');"
             "qibla" -> "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('qibla');"
-            "habits" -> "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('prayer');"
+            "habits" -> "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('habits');"
             "eye" -> "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('settings');else document.querySelector('[data-tab=\"settings\"]')?.click();setTimeout(()=>document.getElementById('eyeBreakEnabled')?.scrollIntoView({block:'center'}),180);"
             "voice" -> "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('assistant');else document.querySelector('[data-tab=\"assistant\"]')?.click();setTimeout(()=>document.getElementById('alislahVoiceGender')?.scrollIntoView({block:'center'}),180);"
             "question", "followup" -> "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('assistant');if(window.__alislahShowFollowupQuestion)window.__alislahShowFollowupQuestion('ما أكثر شيء يشغل وقتك الآن؟');var q=document.getElementById('chatText');if(q)q.focus();"
