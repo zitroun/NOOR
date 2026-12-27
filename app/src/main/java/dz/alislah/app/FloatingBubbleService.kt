@@ -649,7 +649,7 @@ class FloatingBubbleService : Service() {
                 var downX=0f; var downY=0f; var originX=0; var originY=0
                 override fun onTouch(v:View,event:MotionEvent):Boolean {
                     when(event.actionMasked) {
-                        MotionEvent.ACTION_DOWN -> { downX=event.rawX; downY=event.rawY; originX=lp.x; originY=lp.y; bringMiniWindowToFront(key); return true }
+                        MotionEvent.ACTION_DOWN -> { downX=event.rawX; downY=event.rawY; originX=lp.x; originY=lp.y; return true }
                         MotionEvent.ACTION_MOVE -> if(!item.pinned) {
                             lp.x=(originX+event.rawX-downX).toInt().coerceIn(0,(resources.displayMetrics.widthPixels-lp.width).coerceAtLeast(0))
                             lp.y=(originY+event.rawY-downY).toInt().coerceIn(0,(resources.displayMetrics.heightPixels-lp.height).coerceAtLeast(0))
@@ -666,7 +666,7 @@ class FloatingBubbleService : Service() {
                 var downX=0f; var downY=0f; var originW=0; var originH=0
                 override fun onTouch(v:View,event:MotionEvent):Boolean {
                     when(event.actionMasked) {
-                        MotionEvent.ACTION_DOWN -> { downX=event.rawX; downY=event.rawY; originW=lp.width; originH=lp.height; bringMiniWindowToFront(key); return true }
+                        MotionEvent.ACTION_DOWN -> { downX=event.rawX; downY=event.rawY; originW=lp.width; originH=lp.height; return true }
                         MotionEvent.ACTION_MOVE -> {
                             if(!item.minimized) {
                                 lp.width=(originW+event.rawX-downX).toInt().coerceIn(minW,maxW)
