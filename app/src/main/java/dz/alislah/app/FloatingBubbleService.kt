@@ -1279,7 +1279,9 @@ private class NoorSideIconDrawable(private val command: String, private val pack
         when(command) {
             "prayer" -> { poly(17f,80f,17f,48f,50f,20f,83f,48f,83f,80f); line(10f,84f,90f,84f); circle(50f,13f,5f,a) }
             "adhkar" -> { listOf(50f to 16f,68f to 24f,79f to 43f,74f to 63f,57f to 78f,37f to 76f,21f to 60f,22f to 40f,34f to 24f).forEach { circle(it.first,it.second,5f) }; line(50f,10f,50f,5f) }
-            "quran","worship" -> { poly(12f,27f,42f,20f,50f,29f,58f,20f,88f,27f,88f,79f,58f,71f,50f,80f,42f,71f,12f,79f,12f,27f); line(50f,29f,50f,80f); line(22f,41f,40f,37f); line(60f,37f,78f,41f) }
+            "quran" -> { poly(12f,27f,42f,20f,50f,29f,58f,20f,88f,27f,88f,79f,58f,71f,50f,80f,42f,71f,12f,79f,12f,27f); line(50f,29f,50f,80f); line(22f,41f,40f,37f); line(60f,37f,78f,41f) }
+            "wird" -> { c.drawArc(18f,18f,82f,82f,205f,305f,false,p); poly(28f,42f,44f,38f,50f,44f,56f,38f,72f,42f,72f,68f,56f,65f,50f,71f,44f,65f,28f,68f,28f,42f); line(50f,44f,50f,71f); line(36f,49f,45f,47f); line(55f,47f,64f,49f); line(62f,76f,69f,83f); line(69f,83f,83f,68f) }
+            "customize" -> { line(18f,30f,82f,30f); line(18f,50f,82f,50f); line(18f,70f,82f,70f); circle(38f,30f,7f); circle(65f,50f,7f); circle(30f,70f,7f); line(76f,12f,76f,22f); line(71f,17f,81f,17f) }
             "calendar" -> { poly(17f,25f,83f,25f,83f,82f,17f,82f,17f,25f); line(17f,42f,83f,42f); line(34f,14f,34f,31f); line(66f,14f,66f,31f); circle(35f,57f,4f,a); circle(51f,57f,4f,a); circle(67f,57f,4f,a) }
             "qibla" -> { circle(50f,50f,37f); poly(50f,10f,62f,52f,50f,43f,38f,52f,50f,10f); circle(50f,55f,5f,a) }
             "assistant","ask" -> { poly(50f,8f,59f,39f,90f,50f,59f,61f,50f,92f,41f,61f,10f,50f,41f,39f,50f,8f); circle(79f,19f,4f,a); circle(21f,79f,3f,a) }
@@ -1406,13 +1408,13 @@ private class NoorSideIconDrawable(private val command: String, private val pack
             BubbleAction("prayer.png", "الصلاة والأذان", "prayer", Color.rgb(16,130,100)),
             BubbleAction("adhkar.png", "الأذكار", "adhkar", Color.rgb(42,145,119)),
             BubbleAction("quran.png", "المصحف الشريف", "quran", Color.rgb(32,117,91)),
-            BubbleAction("quran.png", "الورد والختمة", "worship", Color.rgb(43,132,101)),
+            BubbleAction("wird.png", "الورد والختمة", "worship", Color.rgb(43,132,101)),
             BubbleAction("calendar.png", "التقويم الهجري", "calendar", Color.rgb(150,112,43)),
             BubbleAction("qibla.png", "اتجاه القبلة", "qibla", Color.rgb(48,119,151)),
             BubbleAction("assistant.png", "المساعد الإسلامي", "ask", Color.rgb(23,107,91)),
             BubbleAction("events.png", "إسلاميات ومناسبات", "content", Color.rgb(128,91,46)),
             BubbleAction("settings.png", "إعدادات نور", "settings", Color.rgb(82,98,105)),
-            BubbleAction("settings.png", "تخصيص الفقاعات", "bubbleCustomize", Color.rgb(54,132,116)),
+            BubbleAction("customize.png", "تخصيص الفقاعات", "bubbleCustomize", Color.rgb(54,132,116)),
             BubbleAction("close.png", "إغلاق النوافذ", "closeWindows", Color.rgb(190,55,55))
         )
         val usage = try {
