@@ -340,3 +340,16 @@ for (const feature of [
   'designOptionDefaults={frame:true,opening:true,surahBanner:true,paperTexture:true,pageMeta:true}'
 ]) if (!reader.includes(feature)) throw new Error('Selectable Mushaf design option missing: '+feature);
 console.log('Selectable Mushaf design gallery and persistence contracts passed');
+
+// Current full-screen reader bars: status-area metadata, visible Tajweed palette and quick actions.
+for(const feature of [
+ 'quranTopSurah','quranTopMeta','quranTopProgress','quranPhoneTajweed',
+ 'quranBarAutoScroll','quranBarTafsir','ألوان التجويد الأساسية',
+ 'الحزب ','النصف الثاني','علامة محفوظة','tajweedLegendHtml()'
+])if(!reader.includes(feature))throw new Error('Missing full-screen Mushaf bar feature: '+feature);
+for(const feature of [
+ '.quran-top-meta','.quran-top-progress','.quran-phone-tajweed',
+ 'quran-tajweed-legend-item','quran-tajweed-swatch'
+])if(!css.includes(feature))throw new Error('Missing Mushaf bar styling: '+feature);
+if(!reader.includes("host.querySelector('#quranBarAutoScroll').onclick")||!reader.includes("host.querySelector('#quranBarTafsir').onclick"))throw new Error('Quick toolbar actions are not wired');
+console.log('Full-screen Mushaf status metadata, Tajweed palette and quick toolbar contracts passed');
