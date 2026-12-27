@@ -1463,32 +1463,11 @@ private class NoorSideIconDrawable(private val command: String, private val pack
                 8 -> Color.rgb(255, 178, 74)
                 else -> Color.WHITE
             }
-            val selectedIcon = try { org.json.JSONObject(prefs().getString("bubbleIconChoicesJson", "{}") ?: "{}").optInt(a.command, -1).takeIf { it in 0..9 } ?: -1 } catch (_: Exception) { -1 }
-            val selectedGlyphs = mapOf(
-                "prayer" to listOf("🕌","📿","🧎","🕋","⏰","🔔","🌙","☀️","🕰️","✨"),
-                "quran" to listOf("📗","📖","📘","📚","🕋","🌿","✨","🪶","🔖","🟩"),
-                "adhkar" to listOf("📿","🤲","☪️","🌙","📜","🌿","💚","✨","🕌","🪷"),
-                "calendar" to listOf("🗓️","📅","🌙","⭐","✅","🕰️","📆","🎯","🕌","🌟"),
-                "qibla" to listOf("🧭","🕋","📍","🗺️","🌍","📌","🌐","🕌","⭐","🧭"),
-                "worship" to listOf("📖","📋","🔄","📚","🎯","🏅","🌿","✅","🕋","📗"),
-                "ask" to listOf("🤖","💬","🧠","🎧","🗣️","✨","📚","💡","🕌","🌟"),
-                "content" to listOf("🌙","🏮","🕌","⭐","🎁","📜","☪️","🌟","🕯️","🌿"),
-                "settings" to listOf("⚙️","🛠️","🎚️","🔧","🧩","🔩","🎛️","🖌️","🔒","⚙️"),
-                "bubbleCustomize" to listOf("🎚️","🎨","🧩","🫧","⚙️","🖌️","🔘","🛠️","🌈","✨"),
-                "closeWindows" to listOf("✖️","🚪","⬅️","🔚","⏹️","❎","🛑","↩️","🔻","➖")
-            )
             val b: View = if (a.command == "prayer") {
                 PrayerOrbitBubbleView(this, activeSideIconStyle).apply {
                     prayerOrbitBubbleView = this
                     val next = Snapshot.nextPrayer(this@FloatingBubbleService)
                     updateCountdown(next?.first, next?.second, System.currentTimeMillis())
-                }
-            } else if (selectedIcon >= 0) {
-                TextView(this).apply {
-                    text = selectedGlyphs[a.command]?.getOrNull(selectedIcon) ?: "☪️"
-                    gravity = Gravity.CENTER
-                    textSize = 28f
-                    includeFontPadding = false
                 }
             } else {
                 ImageView(this).apply {
