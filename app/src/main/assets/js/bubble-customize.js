@@ -4,20 +4,6 @@
   var $ = function (id) { return document.getElementById(id); };
   var bridge = window.AndroidUsage;
   var DEFAULT_COLOR = '#176B5B';
-  var ICON_GROUPS = [
-    ['prayer','الصلاة والمواقيت',['🕌','📿','🧎','🕋','⏰','🔔','🌙','☀️','🕰️','✨']],
-    ['quran','المصحف الشريف',['📗','📖','📘','📚','🕋','🌿','✨','🪶','🔖','🟩']],
-    ['adhkar','الأذكار والأدعية',['📿','🤲','☪️','🌙','📜','🌿','💚','✨','🕌','🪷']],
-    ['calendar','التقويم',['🗓️','📅','🌙','⭐','✅','🕰️','📆','🎯','🕌','🌟']],
-    ['qibla','القبلة والاتجاهات',['🧭','🕋','📍','🗺️','🌍','📌','🌐','🕌','⭐','🧭']],
-    ['worship','الورد والختمة',['📖','📋','🔄','📚','🎯','🏅','🌿','✅','🕋','📗']],
-    ['ask','المساعد الإسلامي',['🤖','💬','🧠','🎧','🗣️','✨','📚','💡','🕌','🌟']],
-    ['content','إسلاميات ومناسبات',['🌙','🏮','🕌','⭐','🎁','📜','☪️','🌟','🕯️','🌿']],
-    ['settings','الإعدادات',['⚙️','🛠️','🎚️','🔧','🧩','🔩','🎛️','🖌️','🔒','⚙️']],
-    ['bubbleCustomize','تخصيص الفقاعات',['🎚️','🎨','🧩','🫧','⚙️','🖌️','🔘','🛠️','🌈','✨']],
-    ['closeWindows','إغلاق النوافذ',['✖️','🚪','⬅️','🔚','⏹️','❎','🛑','↩️','🔻','➖']]
-  ];
-  var iconChoices = {};
   function readJson(method) {
     try {
       if (!bridge || typeof bridge[method] !== 'function') return {};
@@ -43,7 +29,6 @@
     var behavior = readJson('getBubbleBehaviorJson');
     if ($('bubbleMainColor')) $('bubbleMainColor').value = /^#[0-9a-f]{6}$/i.test(extra.mainBubbleColor || '') ? extra.mainBubbleColor : DEFAULT_COLOR;
     if ($('bubbleSideIconStyle')) $('bubbleSideIconStyle').value = String(Number(extra.sideIconStyle) || 0);
-    iconChoices = readJson('getBubbleIconChoicesJson'); renderIconGroups();
     if ($('bubbleScale')) $('bubbleScale').value = Number(extra.scalePercent) || 100;
     if ($('bubbleAlpha')) $('bubbleAlpha').value = Number(extra.alphaPercent) || 100;
     if ($('bubbleFree')) $('bubbleFree').checked = !!extra.freeMove;
@@ -67,7 +52,6 @@
     if (!bridge) { status('تعذر الاتصال بإعدادات Android. افتحي الصفحة من تطبيق نور.', false); return; }
     call('setMainBubbleColor', $('bubbleMainColor') ? $('bubbleMainColor').value : DEFAULT_COLOR);
     call('setBubbleSideIconStyle', Number($('bubbleSideIconStyle') ? $('bubbleSideIconStyle').value : 0));
-    call('setBubbleIconChoicesJson', JSON.stringify(iconChoices));
     call('setBubbleAppearance',
       Number($('bubbleScale') && $('bubbleScale').value) || 100,
       Number($('bubbleAlpha') && $('bubbleAlpha').value) || 100,
@@ -88,29 +72,6 @@
     else if (modeResult === 'unsupported') status('فقاعات Android الرسمية غير مدعومة على هذا الإصدار؛ اختاري الفقاعة المخصصة.', false);
     else if (modeResult === 'needs-settings') status('أكملي إعداد فقاعات Android من نافذة الإعدادات التي فُتحت.', false);
     else status('تم حفظ تخصيص الفقاعة وتطبيق الإعدادات على الهاتف.', false);
-  }
-  function renderIconGroups() {
-    var host = $('bubbleIconGroups'); if (!host) return;
-    host.innerHTML = '';
-    ICON_GROUPS.forEach(function (group) {
-      var section=document.createElement('section'); section.className='bubble-icon-group';
-      var title=document.createElement('h4'); title.textContent=group[1]; section.appendChild(title);
-      var grid=document.createElement('div'); grid.className='bubble-icon-options';
-      group[2].forEach(function(glyph,index){
-        var button=document.createElement('button'); button.type='button'; button.className='bubble-icon-option';
-        button.setAttribute('aria-pressed',String(Number(iconChoices[group[0]])===index));
-        button.innerHTML='<span class="bubble-icon-glyph"></span><small>'+(index+1)+'</small><span class="bubble-icon-check">✓</span>';
-        button.querySelector('.bubble-icon-glyph').textContent=glyph;
-        if(Number(iconChoices[group[0]])===index)button.classList.add('selected');
-        button.addEventListener('click',function(){
-          iconChoices[group[0]]=index;
-          Array.prototype.forEach.call(grid.children,function(item,n){item.classList.toggle('selected',n===index);item.setAttribute('aria-pressed',String(n===index));});
-          var note=$('bubbleIconStatus');if(note)note.textContent='تم اختيار الشكل '+(index+1)+' لـ '+group[1]+'. اضغط حفظ لتطبيقه.';
-        });
-        grid.appendChild(button);
-      });
-      section.appendChild(grid);host.appendChild(section);
-    });
   }
   function bind() {
     ['bubbleScale', 'bubbleAlpha'].forEach(function (id) {
