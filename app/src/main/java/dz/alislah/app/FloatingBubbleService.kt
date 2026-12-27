@@ -2954,8 +2954,12 @@ private class NoorSideIconDrawable(private val command: String, private val pack
                     panel.addView(createOverlayTools(command, resources.displayMetrics.density,
                         (panel.getChildAt(0) as? LinearLayout)?.getChildAt(0) as? TextView ?: TextView(this)), 1)
                 }
-                val target = overlayTargetFor(command)
-                runOverlayJs("window.__alislahOverlayTarget='$target';if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('$target');else document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id==='$target'));if('$command'==='bubbleCustomize')setTimeout(function(){document.getElementById('bubbleCustomizationPanel')?.scrollIntoView({block:'start'});},160)")
+                val web = assistantWebView
+                val targetJs = org.json.JSONObject.quote(target)
+                val switchScript = "(function(){var t=$targetJs;window.__alislahOverlayTarget=t;if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab(t);else document.querySelectorAll('.view').forEach(function(x){x.classList.toggle('active',x.id===t)});if(t==='bubbleCustomize')document.getElementById('bubbleCustomizationPanel')?.scrollIntoView({block:'start'});return true;})()"
+                root?.visibility = View.INVISIBLE
+                if (web != null && overlayPageReady) web.evaluateJavascript(switchScript) { root?.visibility = View.VISIBLE }
+                else { runOverlayJs(switchScript); root?.visibility = View.VISIBLE }
                 handler.removeCallbacks(pollReply)
                 if (target == "assistant" && command != "question") handler.postDelayed(pollReply, 700L)
             }
@@ -2976,6 +2980,7 @@ private class NoorSideIconDrawable(private val command: String, private val pack
         val density = resources.displayMetrics.density
         val screenWidth = resources.displayMetrics.widthPixels
         val screenHeight = resources.displayMetrics.heightPixels
+        val target = overlayTargetFor(command)
         val quranFullscreen = command == "quran"
         val panelWidth = if (quranFullscreen) screenWidth else (screenWidth - 82 * density).toInt().coerceAtLeast((245 * density).toInt())
         val panelHeight = if (quranFullscreen) screenHeight else (screenHeight * 0.72f).toInt().coerceAtMost((screenHeight - 28 * density).toInt()).coerceAtLeast((360 * density).toInt())
@@ -3078,14 +3083,15 @@ private class NoorSideIconDrawable(private val command: String, private val pack
                 override fun onPageFinished(view: WebView?, url: String?) {
                     super.onPageFinished(view, url)
                     val script = """(function(){
-                      // Set the requested destination before the WebView's first visible frame.
-                      window.__alislahOverlayTarget='${target}';
+                      // Resolve the selected page before the overlay becomes visible.
+                      const target = ${org.json.JSONObject.quote("$target")};
+                      window.__alislahOverlayTarget=target;
                       document.querySelector('header.top')?.style.setProperty('display','none','important');
                       document.querySelector('.hero')?.style.setProperty('display','none','important');
                       document.querySelector('.stats')?.style.setProperty('display','none','important');
                       document.querySelector('.tabs')?.style.setProperty('display','none','important');
-                      const target = window.__alislahOverlayTarget || 'assistant';
-                      document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===target));
+                      if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab(target);
+                      else document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===target));
                       document.querySelectorAll('#alislahFloat,#alislahCheckin,.footer,#nativeOverlayControls').forEach(x=>x.style.display='none');
                       const app=document.querySelector('.app'); if(app){app.style.cssText='padding:0;margin:0;max-width:none;width:100%;';}
                       const chat=document.querySelector('#assistant .chat'); if(chat){chat.style.cssText='min-height:0;height:auto;padding:5px;margin:0;';}
@@ -3202,7 +3208,6 @@ private class NoorSideIconDrawable(private val command: String, private val pack
             assistantPanel = root
             savePanelGeometry()
             activeOverlayCommand = command
-            val target = overlayTargetFor(command)
             web.loadUrl("file:///android_asset/index.html?noorOverlay=1")
             web.postVisualStateCallback(0L, object : WebView.VisualStateCallback() {
                 override fun onComplete(requestId: Long) {
@@ -3247,7 +3252,7 @@ private class NoorSideIconDrawable(private val command: String, private val pack
         "behavior" -> "assistant"
         "plan" -> "prayer"
         "miniDashboard" -> "prayer"
-        "testcenter" -> "testcenter"
+        "testcenter" -> "content"
         "family" -> "bubbleAction"
         "prayer" -> "prayer"
         "adhkar" -> "adhkar"
@@ -3264,7 +3269,7 @@ private class NoorSideIconDrawable(private val command: String, private val pack
 
     private fun selectOverlaySection(command: String) {
         val js = when(command) {
-            "testcenter" -> "window.ALI?.tab?.('testcenter');"
+            "testcenter" -> "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('content');"
             "settings" -> "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('settings');else document.querySelector('[data-tab=\"settings\"]')?.click();"
             "bubbleCustomize" -> "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('bubbleCustomize');"
             "behavior" -> "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('assistant');"
