@@ -2965,8 +2965,8 @@ private class NoorSideIconDrawable(private val command: String, private val pack
         if (command == "ask" || command == "plan") setBubbleState("waiting")
         else setBubbleState("idle")
         lastSpokenReply = ""
+        val target = overlayTargetFor(command)
         if (assistantPanel != null) {
-            assistantPanel?.visibility = View.VISIBLE
             if (activeOverlayCommand != command) {
                 activeOverlayCommand = command
                 // Keep the same WebView alive: switching side bubbles changes the view in-place,
@@ -2989,6 +2989,8 @@ private class NoorSideIconDrawable(private val command: String, private val pack
                 else { runOverlayJs(switchScript); root?.visibility = View.VISIBLE }
                 handler.removeCallbacks(pollReply)
                 if (target == "assistant" && command != "question") handler.postDelayed(pollReply, 700L)
+            } else {
+                (assistantPanel as? LinearLayout)?.visibility = View.VISIBLE
             }
             if (command != "ask") { assistantListening = false; stopAssistantRecognizer() }
             if (command == "question" || command == "followup") { autoListenAfterSpeech = true; speak("ما أكثر شيء يشغل وقتك الآن؟") }
@@ -3007,7 +3009,6 @@ private class NoorSideIconDrawable(private val command: String, private val pack
         val density = resources.displayMetrics.density
         val screenWidth = resources.displayMetrics.widthPixels
         val screenHeight = resources.displayMetrics.heightPixels
-        val target = overlayTargetFor(command)
         val quranFullscreen = command == "quran"
         val panelWidth = if (quranFullscreen) screenWidth else (screenWidth - 82 * density).toInt().coerceAtLeast((245 * density).toInt())
         val panelHeight = if (quranFullscreen) screenHeight else (screenHeight * 0.72f).toInt().coerceAtMost((screenHeight - 28 * density).toInt()).coerceAtLeast((360 * density).toInt())
