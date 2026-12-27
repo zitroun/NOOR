@@ -1390,6 +1390,24 @@ class MainActivity : Activity() {
             prefs.edit().putInt("bubbleSideIconStyle", style.coerceIn(0, 8)).apply()
             try { val i = Intent(this@MainActivity, FloatingBubbleService::class.java).apply { action = FloatingBubbleService.ACTION_REFRESH_BUBBLE_CONFIG }; if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) startForegroundService(i) else startService(i) } catch (_: Exception) { }
         }
+        @JavascriptInterface fun getBubbleIconChoicesJson(): String =
+            prefs.getString("bubbleIconChoicesJson", "{}") ?: "{}"
+        @JavascriptInterface fun setBubbleIconChoicesJson(json: String) {
+            val clean = try {
+                val source = org.json.JSONObject(json)
+                val allowed = setOf("prayer","quran","adhkar","calendar","qibla","worship","ask","content","settings","bubbleCustomize","closeWindows")
+                val safe = org.json.JSONObject()
+                val keys = source.keys()
+                while (keys.hasNext()) {
+                    val key = keys.next()
+                    val value = source.optInt(key, -1)
+                    if (key in allowed && value in 0..9) safe.put(key, value)
+                }
+                safe.toString()
+            } catch (_: Exception) { "{}" }
+            prefs.edit().putString("bubbleIconChoicesJson", clean).apply()
+            try { val i = Intent(this@MainActivity, FloatingBubbleService::class.java).apply { action = FloatingBubbleService.ACTION_REFRESH_BUBBLE_CONFIG }; if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) startForegroundService(i) else startService(i) } catch (_: Exception) { }
+        }
         @JavascriptInterface fun setBubbleAppearance(scalePercent: Int, alphaPercent: Int, freeMove: Boolean) {
             prefs.edit().putInt("bubbleScalePercent", scalePercent.coerceIn(80, 140))
                 .putInt("bubbleAlphaPercent", alphaPercent.coerceIn(50, 100))
