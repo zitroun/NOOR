@@ -2719,7 +2719,23 @@ private class NoorSideIconDrawable(private val command: String, private val pack
             .put("status", if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) "فقاعات النظام تتطلب Android 11 أو أحدث؛ الفقاعة المخصصة تعمل." else "يمكنك التبديل بين الفقاعة المخصصة وفقاعات Android الرسمية.")
             .toString()
         @JavascriptInterface fun getBubbleIconSelectionsJson(): String = prefs().getString("bubbleIconSelectionsJson", "{}") ?: "{}"
-        @JavascriptInterface fun setBubbleIconSelectionsJson(json: String) { if (json.length <= 12000) { try { org.json.JSONObject(json); prefs().edit().putString("bubbleIconSelectionsJson", json).apply(); handler.post { refreshBubbleIndicator() } } catch (_: Exception) { } } }
+        @JavascriptInterface fun setBubbleIconSelectionsJson(json: String): String {
+            if (json.length > 12000) return "too-large"
+            return try {
+                val parsed = org.json.JSONObject(json)
+                val keys = parsed.keys()
+                while (keys.hasNext()) {
+                    val key = keys.next()
+                    if (!key.matches(Regex("p[12]-[0-9]{1,2}"))) return "invalid-key"
+                    val max = if (key.startsWith("p1-")) 12 else 24
+                    val index = key.substringAfter('-').toIntOrNull() ?: return "invalid-key"
+                    if (index !in 1..max || parsed.optInt(key, 0) !in 1..5) return "invalid-choice"
+                }
+                prefs().edit().putString("bubbleIconSelectionsJson", parsed.toString()).apply()
+                handler.post { hideQuickMenu(); refreshBubbleIndicator() }
+                "saved"
+            } catch (_: Exception) { "invalid-json" }
+        }
         @JavascriptInterface fun setMainBubbleColor(color: String) {
             val clean = color.trim()
             if (clean.matches(Regex("#[0-9a-fA-F]{6}"))) {
