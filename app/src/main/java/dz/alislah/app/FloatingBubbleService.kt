@@ -90,12 +90,18 @@ class FloatingBubbleService : Service() {
         val command: String,
         val root: LinearLayout,
         val params: WindowManager.LayoutParams,
-        val body: TextView,
+        val web: WebView,
+        val footer: LinearLayout,
         var expanded: Boolean,
-        var pinned: Boolean
+        var pinned: Boolean,
+        var minimized: Boolean,
+        var pageReady: Boolean = false
     )
     private val miniWindows = LinkedHashMap<String, MiniOverlayWindow>()
     private var miniWindowsRestored = false
+    private var activeMiniAssistantWebView: WebView? = null
+    private var activeMiniAssistantWindowKey: String? = null
+    private var activeMiniAssistantReady = false
     private var tts: TextToSpeech? = null
     private var assistantRecognizer: SpeechRecognizer? = null
     private var quickAsk: QuickAsk? = null
@@ -389,6 +395,7 @@ class FloatingBubbleService : Service() {
         "qibla" -> "اتجاه القبلة"
         "habits" -> "خدمات نور"
         "voice" -> "صوت المساعد"
+        "ask" -> "المساعد الإسلامي"
         "eye" -> "راحة العين"
         "question" -> "سؤال متابعة"
         "content" -> "إسلاميات ومناسبات"
@@ -397,218 +404,374 @@ class FloatingBubbleService : Service() {
         else -> "المساعد الذكي"
     }
 
-    /** A compact independent preview window for each side bubble; it can be expanded,
-     * moved, pinned, reordered, previewed, or opened as a full interactive section. */
+    /** Opens a complete NOOR service page in its own resizable Android overlay window. */
     private fun openMiniWindow(command: String) {
+        if (command == "closeWindows") { hideAssistantOverlay(); closeAllMiniWindows(); return }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M && !Settings.canDrawOverlays(this)) { launchMainApp(); return }
         if (bubble == null) showBubble()
         if (bubble == null) { launchMainApp(); return }
         val key = command.take(32)
-        miniWindows[key]?.let { existing ->
-            existing.root.visibility = View.VISIBLE
-            bringMiniWindowToFront(key)
-            return
-        }
-        if (miniWindows.size >= 6) {
-            android.widget.Toast.makeText(this, "يمكن فتح ست نوافذ عائمة في الوقت نفسه. أغلقي نافذة أولًا.", android.widget.Toast.LENGTH_SHORT).show()
+        miniWindows[key]?.let { it.root.visibility = View.VISIBLE; bringMiniWindowToFront(key); return }
+        if (miniWindows.size >= 4) {
+            android.widget.Toast.makeText(this,"يمكن إبقاء أربع نوافذ خدمية مفتوحة معًا حفاظًا على سرعة الهاتف. أغلق نافذة غير مستخدمة أولًا.",android.widget.Toast.LENGTH_LONG).show()
             return
         }
         val d = resources.displayMetrics.density
-        val width = (270*d).toInt().coerceAtMost((resources.displayMetrics.widthPixels-16*d).toInt())
+        val screenW = resources.displayMetrics.widthPixels.coerceAtLeast(1)
+        val screenH = resources.displayMetrics.heightPixels.coerceAtLeast(1)
+        val maxW = (screenW-12*d).toInt().coerceAtLeast(1)
+        val maxH = (screenH-24*d).toInt().coerceAtLeast(1)
+        val minW = (210*d).toInt().coerceAtMost(maxW)
+        val minH = (148*d).toInt().coerceAtMost(maxH)
+        val quranWindow = command == "quran"
+        val defaultWidth = (if(quranWindow) screenW*.97f else screenW*.88f).toInt().coerceIn(minW,maxW)
+        val defaultHeight = (if(quranWindow) screenH*.96f else screenH*.82f).toInt().coerceIn(minH,maxH)
+
         val root = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            setPadding((10*d).toInt(), (8*d).toInt(), (10*d).toInt(), (9*d).toInt())
-            background = android.graphics.drawable.GradientDrawable().apply {
-                setColor(Color.WHITE)
-                cornerRadius = 16*d
-                setStroke((1.2f*d).toInt().coerceAtLeast(1), Color.rgb(190,219,207))
+            orientation=LinearLayout.VERTICAL
+            setPadding(0,0,0,0)
+            background=android.graphics.drawable.GradientDrawable().apply {
+                setColor(Color.WHITE); cornerRadius=17*d
+                setStroke((1*d).toInt().coerceAtLeast(1),Color.rgb(190,219,207))
             }
-            elevation = 28*d
-            setOnTouchListener { _, event ->
-                if (event.actionMasked == MotionEvent.ACTION_OUTSIDE) {
-                    val window = miniWindows[key]
-                    if (window != null && !window.pinned) closeMiniWindow(key)
+            elevation=30*d; clipToOutline=true; isFocusable=true; isFocusableInTouchMode=true
+            setOnTouchListener { _,event ->
+                if(event.actionMasked==MotionEvent.ACTION_OUTSIDE) {
+                    val item=miniWindows[key]
+                    if(item!=null && !item.pinned) closeMiniWindow(key)
                     true
                 } else false
             }
         }
-        val header = LinearLayout(this).apply {
-            orientation = LinearLayout.HORIZONTAL
-            gravity = Gravity.CENTER_VERTICAL
+        val header=LinearLayout(this).apply {
+            orientation=LinearLayout.HORIZONTAL; gravity=Gravity.CENTER_VERTICAL
+            setPadding((5*d).toInt(),0,(3*d).toInt(),0)
             setBackgroundColor(Color.rgb(23,107,91))
-            setPadding((6*d).toInt(), (3*d).toInt(), (4*d).toInt(), (3*d).toInt())
         }
-        val title = TextView(this).apply {
-            text = "نور · ${miniWindowTitle(command)}"
-            textSize = 13f
-            typeface = Typeface.DEFAULT_BOLD
-            setTextColor(Color.WHITE)
-            gravity = Gravity.CENTER_VERTICAL
-            layoutParams = LinearLayout.LayoutParams(0, (38*d).toInt(), 1f)
+        val title=TextView(this).apply {
+            text="نور · "+miniWindowTitle(command); textSize=13f
+            typeface=Typeface.DEFAULT_BOLD; setTextColor(Color.WHITE)
+            gravity=Gravity.CENTER_VERTICAL; maxLines=1
+            ellipsize=android.text.TextUtils.TruncateAt.END
+            contentDescription="اسحب من هنا لتحريك نافذة "+miniWindowTitle(command)
+            layoutParams=LinearLayout.LayoutParams(0,(42*d).toInt(),1f)
         }
-        val body = TextView(this).apply {
-            text = miniWindowSummary(command)
-            textSize = 13f
-            setTextColor(Color.rgb(38,55,48))
-            setPadding((5*d).toInt(), (10*d).toInt(), (5*d).toInt(), (8*d).toInt())
-            maxLines = 3
-            ellipsize = android.text.TextUtils.TruncateAt.END
-        }
-        val footer = LinearLayout(this).apply {
-            orientation = LinearLayout.HORIZONTAL
-            gravity = Gravity.CENTER
-        }
-        fun miniButton(label: String, color: Int, action: () -> Unit): TextView = TextView(this).apply {
-            text = label
-            textSize = 11f
-            gravity = Gravity.CENTER
-            setTextColor(Color.WHITE)
-            setPadding((7*d).toInt(), (7*d).toInt(), (7*d).toInt(), (7*d).toInt())
-            background = android.graphics.drawable.GradientDrawable().apply { cornerRadius = 9*d; setColor(color) }
-            setOnClickListener { action() }
-        }
-        lateinit var lp: WindowManager.LayoutParams
-        val expand = miniButton("توسيع", Color.rgb(76,107,95)) {
-            val item = miniWindows[key] ?: return@miniButton
-            item.expanded = !item.expanded
-            item.body.maxLines = if (item.expanded) 12 else 3
-            item.body.text = miniWindowSummary(command)
-            lp.height = if (item.expanded) (250*d).toInt() else (190*d).toInt()
-            (header.getChildAt(1) as? TextView)?.text = expandLabelPlaceholder(item.expanded)
-            try { windowManager.updateViewLayout(root, lp) } catch (_: Exception) { }
-            persistMiniWindowState()
-        }
-        val moveFront = miniButton("↑", Color.rgb(78,94,105)) { bringMiniWindowToFront(key) }
-        val moveBack = miniButton("↓", Color.rgb(78,94,105)) { sendMiniWindowToBack(key) }
-        val open = miniButton("فتح كامل", Color.rgb(23,107,91)) {
-            showAssistantOverlay(command)
-        }
-        val refresh = miniButton("تحديث", Color.rgb(76,107,95)) {
-            miniWindows[key]?.body?.text = miniWindowSummary(command)
-        }
-        val resize = miniButton("↘", Color.rgb(78,94,105)) { }
-        footer.addView(refresh, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f).apply { marginEnd = (4*d).toInt() })
-        footer.addView(open, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f).apply { marginStart = (4*d).toInt(); marginEnd = (4*d).toInt() })
-        footer.addView(resize, LinearLayout.LayoutParams((40*d).toInt(), ViewGroup.LayoutParams.WRAP_CONTENT))
-        val pin = miniButton("📍", Color.rgb(67,91,105)) {
-            val item = miniWindows[key] ?: return@miniButton
-            item.pinned = !item.pinned
-            (header.getChildAt(4) as? TextView)?.text = if (item.pinned) "📌" else "📍"
-            (header.getChildAt(4) as? TextView)?.contentDescription = if (item.pinned) "إلغاء تثبيت النافذة" else "تثبيت النافذة"
-            persistMiniWindowState()
-        }
-        val close = miniButton("×", Color.rgb(168,54,49)) { closeMiniWindow(key) }
-        header.addView(title)
-        header.addView(expand, LinearLayout.LayoutParams((49*d).toInt(), (38*d).toInt()))
-        header.addView(moveFront, LinearLayout.LayoutParams((28*d).toInt(), (38*d).toInt()))
-        header.addView(moveBack, LinearLayout.LayoutParams((28*d).toInt(), (38*d).toInt()))
-        header.addView(pin, LinearLayout.LayoutParams((38*d).toInt(), (38*d).toInt()))
-        header.addView(close, LinearLayout.LayoutParams((34*d).toInt(), (38*d).toInt()))
-        root.addView(header)
-        root.addView(body, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f))
-        root.addView(footer)
+        fun miniButton(label:String,description:String,color:Int=Color.rgb(43,91,79),action:()->Unit):TextView =
+            TextView(this).apply {
+                text=label; textSize=17f; gravity=Gravity.CENTER; setTextColor(Color.WHITE)
+                contentDescription=description
+                background=android.graphics.drawable.GradientDrawable().apply { cornerRadius=8*d; setColor(color) }
+                layoutParams=LinearLayout.LayoutParams((32*d).toInt(),(34*d).toInt()).apply { marginStart=(2*d).toInt() }
+                setOnClickListener { action() }
+            }
 
-        val type = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY else @Suppress("DEPRECATION") WindowManager.LayoutParams.TYPE_PHONE
-        val screenW = resources.displayMetrics.widthPixels
-        val screenH = resources.displayMetrics.heightPixels
-        val index = miniWindows.size
-        val savedWidth = prefs().getInt("miniWindow_${key}_w", width).coerceIn((210*d).toInt(), (screenW-16*d).toInt().coerceAtLeast((210*d).toInt()))
-        val savedHeight = prefs().getInt("miniWindow_${key}_h", (190*d).toInt()).coerceIn((145*d).toInt(), (screenH-50*d).toInt().coerceAtLeast((145*d).toInt()))
-        lp = WindowManager.LayoutParams(savedWidth, savedHeight, type,
+        lateinit var lp:WindowManager.LayoutParams
+        val web=WebView(this).apply {
+            setBackgroundColor(Color.WHITE)
+            isVerticalScrollBarEnabled=true; isHorizontalScrollBarEnabled=false
+            overScrollMode=View.OVER_SCROLL_IF_CONTENT_SCROLLS
+            settings.javaScriptEnabled=true; settings.domStorageEnabled=true; settings.databaseEnabled=true
+            settings.safeBrowsingEnabled=true
+            settings.mixedContentMode=android.webkit.WebSettings.MIXED_CONTENT_NEVER_ALLOW
+            settings.mediaPlaybackRequiresUserGesture=false
+            settings.allowFileAccess=false; settings.allowContentAccess=false
+            addJavascriptInterface(OverlayNativeBridge(this) { closeMiniWindow(key) },"AndroidUsage")
+            addJavascriptInterface(object {
+                @JavascriptInterface fun getAppDataJson():String=prefs().getString("noor_app_data","{}") ?: "{}"
+                @JavascriptInterface fun getEyeBreakContentCache():String=prefs().getString("eyeBreakContentCache","{}") ?: "{}"
+                @JavascriptInterface fun saveAppDataJson(json:String) {
+                    if(json.length<=2_000_000) { prefs().edit().putString("noor_app_data",json).apply(); handler.post { refreshBubbleIndicator() } }
+                }
+                @JavascriptInterface fun setBubbleState(state:String) { handler.post { this@FloatingBubbleService.setBubbleState(state) } }
+                @JavascriptInterface fun saveEyeBreakContentCache(json:String) {
+                    if(json.length<=1_000_000) prefs().edit().putString("eyeBreakContentCache",json).apply()
+                }
+            },"NOORStore")
+            webChromeClient=object:WebChromeClient() {
+                override fun onPermissionRequest(request:PermissionRequest) {
+                    val hasAudio=checkSelfPermission(Manifest.permission.RECORD_AUDIO)==PackageManager.PERMISSION_GRANTED
+                    if(hasAudio && request.resources.contains(PermissionRequest.RESOURCE_AUDIO_CAPTURE))
+                        request.grant(arrayOf(PermissionRequest.RESOURCE_AUDIO_CAPTURE))
+                    else request.deny()
+                }
+            }
+            webViewClient=object:WebViewClient() {
+                override fun onPageFinished(view:WebView?,url:String?) {
+                    super.onPageFinished(view,url)
+                    val target=overlayTargetFor(command)
+                    val script="""
+                        (function(){
+                          var target=__NOOR_TARGET__;
+                          window.__alislahOverlayTarget=target;
+                          document.querySelectorAll('header.top,.hero,.stats,.tabs,.top-actions,.footer,#alislahFloat,#alislahCheckin,#nativeOverlayControls').forEach(function(el){el.style.setProperty('display','none','important');});
+                          var app=document.querySelector('.app');
+                          if(app)app.style.cssText='width:100%;max-width:none;height:100%;min-height:0;margin:0;padding:0;overflow:hidden;';
+                          document.documentElement.style.cssText='height:100%;width:100%;overflow:hidden;';
+                          document.body.style.cssText='height:100%;width:100%;margin:0;padding:0;background:#f3f7f5;overflow:hidden;';
+                          if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab(target);
+                          else document.querySelectorAll('.view').forEach(function(x){x.classList.toggle('active',x.id===target);});
+                          var panel=document.getElementById(target);
+                          if(panel){panel.style.setProperty('display','block','important');panel.style.setProperty('height','100%','important');panel.style.setProperty('min-height','0','important');panel.style.setProperty('max-height','100%','important');panel.style.setProperty('overflow-y','auto','important');panel.style.setProperty('overflow-x','hidden','important');panel.style.setProperty('margin','0','important');panel.style.setProperty('padding','7px','important');panel.style.setProperty('box-sizing','border-box','important');}
+                          if(target==='quran'){
+                            var q=document.getElementById('quran'),r=document.getElementById('quranReader');
+                            if(q){q.style.setProperty('height','100%','important');q.style.setProperty('min-height','0','important');q.style.setProperty('padding','0','important');q.style.setProperty('overflow','hidden','important');}
+                            if(r){r.style.setProperty('height','100%','important');r.style.setProperty('min-height','0','important');r.style.setProperty('width','100%','important');r.style.setProperty('overflow','hidden','important');}
+                            if(app){app.style.setProperty('height','100%','important');app.style.setProperty('min-height','0','important');}
+                          }
+                          var chat=document.querySelector('#assistant .chat');if(chat){chat.style.setProperty('min-height','0','important');chat.style.setProperty('height','auto','important');}
+                          var messages=document.getElementById('messages');if(messages){messages.style.setProperty('max-height','none','important');messages.style.setProperty('min-height','50px','important');}
+                          return true;
+                        })();
+                    """.trimIndent().replace("__NOOR_TARGET__",org.json.JSONObject.quote(target))
+                    val loaded=view ?: return
+                    loaded.evaluateJavascript(script) {
+                        handler.post {
+                            val item=miniWindows[key]
+                            if(item!=null) {
+                                item.pageReady=true
+                                root.visibility=View.VISIBLE
+                                if(command=="ask" || command=="voice") {
+                                    activeMiniAssistantWebView=loaded
+                                    activeMiniAssistantWindowKey=key
+                                    activeMiniAssistantReady=true
+                                }
+                                if(item.minimized) {
+                                    loaded.visibility=View.GONE
+                                    item.footer.visibility=View.GONE
+                                    lp.height=(46*d).toInt()
+                                }
+                                try { windowManager.updateViewLayout(root,lp) } catch (_:Exception) {}
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        val footer=LinearLayout(this).apply {
+            orientation=LinearLayout.HORIZONTAL; gravity=Gravity.CENTER_VERTICAL
+            setPadding((7*d).toInt(),(3*d).toInt(),(7*d).toInt(),(3*d).toInt())
+            setBackgroundColor(Color.rgb(239,246,242))
+        }
+        val refresh=miniButton("⟳","تحديث الصفحة",Color.rgb(76,107,95)) { web.reload() }
+        val inApp=miniButton("↗","فتح هذه الصفحة في التطبيق الكامل",Color.rgb(23,107,91)) {
+            val intent=Intent(this,MainActivity::class.java).apply {
+                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+                putExtra("openTab",overlayTargetFor(command))
+            }
+            try { startActivity(intent) } catch (_:Exception) {}
+        }
+        val resize=TextView(this).apply {
+            text="⋰"; textSize=22f; gravity=Gravity.CENTER; setTextColor(Color.rgb(65,105,91))
+            contentDescription="اسحب لتغيير حجم النافذة"
+            layoutParams=LinearLayout.LayoutParams((42*d).toInt(),(31*d).toInt())
+        }
+        footer.addView(refresh,LinearLayout.LayoutParams((42*d).toInt(),(31*d).toInt()))
+        footer.addView(inApp,LinearLayout.LayoutParams((42*d).toInt(),(31*d).toInt()))
+        footer.addView(View(this),LinearLayout.LayoutParams(0,1,1f))
+        footer.addView(resize)
+
+        val expand=miniButton("□","توسيع النافذة",Color.rgb(57,105,91)) {
+            val item=miniWindows[key] ?: return@miniButton
+            if(item.minimized) {
+                item.minimized=false; item.web.visibility=View.VISIBLE; item.footer.visibility=View.VISIBLE
+                lp.height=prefs().getInt("miniWindow_"+key+"_restore_h",defaultHeight).coerceIn(minH,maxH)
+            }
+            if(!item.expanded) {
+                prefs().edit().putInt("miniWindow_"+key+"_normal_w",lp.width).putInt("miniWindow_"+key+"_normal_h",lp.height).apply()
+                lp.width=maxW; lp.height=maxH; item.expanded=true
+            } else {
+                lp.width=prefs().getInt("miniWindow_"+key+"_normal_w",defaultWidth).coerceIn(minW,maxW)
+                lp.height=prefs().getInt("miniWindow_"+key+"_normal_h",defaultHeight).coerceIn(minH,maxH)
+                item.expanded=false
+            }
+            try { windowManager.updateViewLayout(root,lp) } catch (_:Exception) {}
+            persistMiniWindowState()
+        }
+        val toFront=miniButton("↑","إحضار النافذة إلى الأمام") { bringMiniWindowToFront(key) }
+        val toBack=miniButton("↓","إرسال النافذة إلى الخلف") { sendMiniWindowToBack(key) }
+        val pin=miniButton(if(prefs().getBoolean("miniWindow_"+key+"_pinned",false)) "●" else "○","تثبيت النافذة") {
+            val item=miniWindows[key] ?: return@miniButton
+            item.pinned=!item.pinned
+            (header.getChildAt(header.childCount-2) as? TextView)?.let {
+                it.contentDescription=if(item.pinned) "إلغاء تثبيت النافذة" else "تثبيت النافذة"
+                it.text=if(item.pinned) "●" else "○"
+            }
+            persistMiniWindowState()
+        }
+        val minimize=miniButton("—","تصغير النافذة") {
+            val item=miniWindows[key] ?: return@miniButton
+            if(!item.minimized) {
+                prefs().edit().putInt("miniWindow_"+key+"_restore_h",lp.height).apply()
+                item.minimized=true; item.web.visibility=View.GONE; item.footer.visibility=View.GONE
+                lp.height=(46*d).toInt()
+            } else {
+                item.minimized=false; item.web.visibility=View.VISIBLE; item.footer.visibility=View.VISIBLE
+                lp.height=prefs().getInt("miniWindow_"+key+"_restore_h",defaultHeight).coerceIn(minH,maxH)
+            }
+            try { windowManager.updateViewLayout(root,lp) } catch (_:Exception) {}
+            persistMiniWindowState()
+        }
+        val close=miniButton("×","إغلاق النافذة",Color.rgb(168,54,49)) { closeMiniWindow(key) }
+        header.addView(title); header.addView(expand); header.addView(toFront); header.addView(toBack)
+        header.addView(pin); header.addView(minimize); header.addView(close)
+        root.addView(header)
+        root.addView(web,LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,0,1f))
+        root.addView(footer,LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,ViewGroup.LayoutParams.WRAP_CONTENT))
+
+        val type=if(Build.VERSION.SDK_INT>=Build.VERSION_CODES.O) WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY else @Suppress("DEPRECATION") WindowManager.LayoutParams.TYPE_PHONE
+        val index=miniWindows.size
+        val savedWidth=prefs().getInt("miniWindow_"+key+"_w",defaultWidth).coerceIn(minW,maxW)
+        val savedHeight=prefs().getInt("miniWindow_"+key+"_h",defaultHeight).coerceIn(minH,maxH)
+        val startX=prefs().getInt("miniWindow_"+key+"_x",-1)
+        val startY=prefs().getInt("miniWindow_"+key+"_y",-1)
+        val anchor=params
+        lp=WindowManager.LayoutParams(savedWidth,savedHeight,type,
             WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL or WindowManager.LayoutParams.FLAG_WATCH_OUTSIDE_TOUCH or WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN,
             PixelFormat.TRANSLUCENT).apply {
-            gravity = Gravity.TOP or Gravity.START
-            val savedX = prefs().getInt("miniWindow_${key}_x", -1)
-            val savedY = prefs().getInt("miniWindow_${key}_y", -1)
-            x = if (savedX >= 0) savedX.coerceIn(0,(screenW-savedWidth).coerceAtLeast(0)) else (screenW-savedWidth-(12*d).toInt()).coerceAtLeast(0)
-            y = if (savedY >= 0) savedY.coerceIn(0,(screenH-(170*d).toInt()).coerceAtLeast(0)) else ((90*d).toInt()+(index*(24*d).toInt())).coerceAtMost((screenH-(170*d).toInt()).coerceAtLeast(0))
+            gravity=Gravity.TOP or Gravity.START
+            x=if(startX>=0) startX.coerceIn(0,(screenW-savedWidth).coerceAtLeast(0))
+              else ((anchor?.x ?: (screenW-savedWidth)/2)+(index*12*d).toInt()).coerceIn(0,(screenW-savedWidth).coerceAtLeast(0))
+            y=if(startY>=0) startY.coerceIn(0,(screenH-savedHeight).coerceAtLeast(0))
+              else ((anchor?.y ?: (screenH-savedHeight)/3)+(70*d).toInt()+(index*12*d).toInt()).coerceIn(0,(screenH-savedHeight).coerceAtLeast(0))
+            softInputMode=WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE
         }
-        val savedExpanded = prefs().getBoolean("miniWindow_${key}_expanded", false)
-        val savedPinned = prefs().getBoolean("miniWindow_${key}_pinned", false)
-        body.maxLines = if (savedExpanded) 12 else 3
-        val window = MiniOverlayWindow(key, command, root, lp, body, savedExpanded, savedPinned)
-        expand.text = expandLabelPlaceholder(savedExpanded)
-        pin.text = if (savedPinned) "📌" else "📍"
+        val item=MiniOverlayWindow(
+            key,command,root,lp,web,footer,
+            prefs().getBoolean("miniWindow_"+key+"_expanded",false),
+            prefs().getBoolean("miniWindow_"+key+"_pinned",false),
+            prefs().getBoolean("miniWindow_"+key+"_minimized",false),false
+        )
         try {
-            windowManager.addView(root, lp)
-            miniWindows[key] = window
-            resize.setOnTouchListener(object : View.OnTouchListener {
-                var downX = 0f; var downY = 0f; var startW = 0; var startH = 0
-                override fun onTouch(v: View, event: MotionEvent): Boolean {
-                    when (event.actionMasked) {
-                        MotionEvent.ACTION_DOWN -> { downX=event.rawX; downY=event.rawY; startW=lp.width; startH=if(lp.height>0)lp.height else root.height; return true }
-                        MotionEvent.ACTION_MOVE -> {
-                            lp.width=(startW+event.rawX-downX).toInt().coerceIn((210*d).toInt(),(resources.displayMetrics.widthPixels-16*d).toInt().coerceAtLeast((210*d).toInt()))
-                            lp.height=(startH+event.rawY-downY).toInt().coerceIn((145*d).toInt(),(resources.displayMetrics.heightPixels-50*d).toInt().coerceAtLeast((145*d).toInt()))
-                            try { windowManager.updateViewLayout(root,lp) } catch (_: Exception) { }
+            root.visibility=View.INVISIBLE
+            windowManager.addView(root,lp)
+            miniWindows[key]=item
+            title.setOnTouchListener(object:View.OnTouchListener {
+                var downX=0f; var downY=0f; var originX=0; var originY=0
+                override fun onTouch(v:View,event:MotionEvent):Boolean {
+                    when(event.actionMasked) {
+                        MotionEvent.ACTION_DOWN -> { downX=event.rawX; downY=event.rawY; originX=lp.x; originY=lp.y; bringMiniWindowToFront(key); return true }
+                        MotionEvent.ACTION_MOVE -> if(!item.pinned) {
+                            lp.x=(originX+event.rawX-downX).toInt().coerceIn(0,(resources.displayMetrics.widthPixels-lp.width).coerceAtLeast(0))
+                            lp.y=(originY+event.rawY-downY).toInt().coerceIn(0,(resources.displayMetrics.heightPixels-lp.height).coerceAtLeast(0))
+                            try { windowManager.updateViewLayout(root,lp) } catch (_:Exception) {}
                             return true
-                        }
-                        MotionEvent.ACTION_UP -> {
-                            prefs().edit().putInt("miniWindow_${key}_w",lp.width).putInt("miniWindow_${key}_h",lp.height).apply()
-                            persistMiniWindowState(); return true
-                        }
+                        } else return true
+                        MotionEvent.ACTION_UP -> { persistMiniWindowState(); return true }
                         MotionEvent.ACTION_CANCEL -> return true
                     }
                     return false
                 }
             })
-            title.setOnTouchListener(object : View.OnTouchListener {
-                var downX = 0f; var downY = 0f; var startX = 0; var startY = 0
-                override fun onTouch(v: View, event: MotionEvent): Boolean {
-                    when (event.actionMasked) {
-                        MotionEvent.ACTION_DOWN -> { downX=event.rawX; downY=event.rawY; startX=lp.x; startY=lp.y; return true }
+            resize.setOnTouchListener(object:View.OnTouchListener {
+                var downX=0f; var downY=0f; var originW=0; var originH=0
+                override fun onTouch(v:View,event:MotionEvent):Boolean {
+                    when(event.actionMasked) {
+                        MotionEvent.ACTION_DOWN -> { downX=event.rawX; downY=event.rawY; originW=lp.width; originH=lp.height; bringMiniWindowToFront(key); return true }
                         MotionEvent.ACTION_MOVE -> {
-                            lp.x=(startX+event.rawX-downX).toInt().coerceIn(0,(resources.displayMetrics.widthPixels-lp.width).coerceAtLeast(0))
-                            lp.y=(startY+event.rawY-downY).toInt().coerceIn(0,(resources.displayMetrics.heightPixels-(100*d).toInt()).coerceAtLeast(0))
-                            try { windowManager.updateViewLayout(root,lp) } catch (_: Exception) { }
+                            if(!item.minimized) {
+                                lp.width=(originW+event.rawX-downX).toInt().coerceIn(minW,maxW)
+                                lp.height=(originH+event.rawY-downY).toInt().coerceIn(minH,maxH)
+                                lp.x=lp.x.coerceIn(0,(resources.displayMetrics.widthPixels-lp.width).coerceAtLeast(0))
+                                lp.y=lp.y.coerceIn(0,(resources.displayMetrics.heightPixels-lp.height).coerceAtLeast(0))
+                                try { windowManager.updateViewLayout(root,lp) } catch (_:Exception) {}
+                            }
                             return true
                         }
-                        MotionEvent.ACTION_UP -> { prefs().edit().putInt("miniWindow_${key}_x",lp.x).putInt("miniWindow_${key}_y",lp.y).apply(); persistMiniWindowState(); return true }
+                        MotionEvent.ACTION_UP -> { persistMiniWindowState(); return true }
                         MotionEvent.ACTION_CANCEL -> return true
                     }
                     return false
                 }
             })
+            if(item.minimized) { item.web.visibility=View.GONE; item.footer.visibility=View.GONE; lp.height=(46*d).toInt() }
+            web.loadUrl("file:///android_asset/index.html?noorOverlay=1")
             persistMiniWindowState()
-        } catch (_: Exception) {
+            if(command=="ask" || command=="voice") {
+                activeMiniAssistantWebView=web; activeMiniAssistantWindowKey=key; activeMiniAssistantReady=false
+            }
+        } catch (_:Exception) {
             miniWindows.remove(key)
+            try { windowManager.removeView(root) } catch (_:Exception) {}
+            try { web.destroy() } catch (_:Exception) {}
             persistMiniWindowState()
-            launchMainApp()
+            android.widget.Toast.makeText(this,"تعذر إنشاء النافذة العائمة. تحقق من إذن الظهور فوق التطبيقات.",android.widget.Toast.LENGTH_LONG).show()
         }
     }
 
     private fun persistMiniWindowState() {
-        val state = org.json.JSONArray()
+        val state=org.json.JSONArray()
         miniWindows.values.forEach { item ->
-            state.put(org.json.JSONObject()
-                .put("command", item.command)
-                .put("expanded", item.expanded)
-                .put("pinned", item.pinned)
-                .put("x", item.params.x)
-                .put("y", item.params.y)
-                .put("width", item.params.width)
-                .put("height", item.params.height))
-            prefs().edit()
-                .putBoolean("miniWindow_${item.id}_expanded", item.expanded)
-                .putBoolean("miniWindow_${item.id}_pinned", item.pinned)
-                .putInt("miniWindow_${item.id}_w", item.params.width)
-                .putInt("miniWindow_${item.id}_h", item.params.height)
-                .putInt("miniWindow_${item.id}_x", item.params.x)
-                .putInt("miniWindow_${item.id}_y", item.params.y).apply()
+            state.put(org.json.JSONObject().put("command",item.command).put("expanded",item.expanded).put("pinned",item.pinned)
+                .put("minimized",item.minimized).put("x",item.params.x).put("y",item.params.y)
+                .put("width",item.params.width).put("height",item.params.height))
+            prefs().edit().putBoolean("miniWindow_"+item.id+"_expanded",item.expanded)
+                .putBoolean("miniWindow_"+item.id+"_pinned",item.pinned).putBoolean("miniWindow_"+item.id+"_minimized",item.minimized)
+                .putInt("miniWindow_"+item.id+"_w",item.params.width).putInt("miniWindow_"+item.id+"_h",item.params.height)
+                .putInt("miniWindow_"+item.id+"_x",item.params.x).putInt("miniWindow_"+item.id+"_y",item.params.y).apply()
         }
-        prefs().edit().putString("miniWindowsOpen", state.toString()).apply()
+        prefs().edit().putString("miniWindowsOpen",state.toString()).apply()
     }
 
     private fun restoreMiniWindows() {
-        if (miniWindowsRestored || !prefs().getBoolean("overlayEnabled", false)) return
-        miniWindowsRestored = true
-        val saved = try { org.json.JSONArray(prefs().getString("miniWindowsOpen", "[]") ?: "[]") } catch (_: Exception) { org.json.JSONArray() }
-        for (i in 0 until minOf(saved.length(), 6)) {
-            val command = saved.optJSONObject(i)?.optString("command", "")?.take(32).orEmpty()
-            if (command.isNotBlank()) openMiniWindow(command)
+        if(miniWindowsRestored || !prefs().getBoolean("overlayEnabled",false)) return
+        miniWindowsRestored=true
+        val saved=try { org.json.JSONArray(prefs().getString("miniWindowsOpen","[]") ?: "[]") } catch (_:Exception) { org.json.JSONArray() }
+        for(i in 0 until minOf(saved.length(),4)) {
+            val command=saved.optJSONObject(i)?.optString("command","")?.take(32).orEmpty()
+            if(command.isNotBlank()) openMiniWindow(command)
         }
     }
 
-    private fun expandLabelPlaceholder(expanded: Boolean): String = if (expanded) "طي" else "توسيع"
+    private fun bringMiniWindowToFront(key:String) {
+        val item=miniWindows[key] ?: return
+        try {
+            windowManager.removeView(item.root); windowManager.addView(item.root,item.params)
+            miniWindows.remove(key); miniWindows[key]=item
+            if(item.command=="ask" || item.command=="voice") {
+                activeMiniAssistantWebView=item.web; activeMiniAssistantWindowKey=key; activeMiniAssistantReady=item.pageReady
+            }
+            bubble?.let { main -> params?.let { mainLp -> windowManager.removeView(main); windowManager.addView(main,mainLp) } }
+            persistMiniWindowState()
+        } catch (_:Exception) {}
+    }
+
+    private fun sendMiniWindowToBack(key:String) {
+        val item=miniWindows[key] ?: return
+        val ordered=miniWindows.values.toList()
+        try {
+            ordered.forEach { try { windowManager.removeView(it.root) } catch (_:Exception) {} }
+            val sequence=listOf(item)+ordered.filter { it.id!=key }
+            sequence.forEach { windowManager.addView(it.root,it.params) }
+            miniWindows.clear(); sequence.forEach { miniWindows[it.id]=it }
+            if(activeMiniAssistantWindowKey==key) {
+                val next=sequence.lastOrNull { it.command=="ask" || it.command=="voice" }
+                activeMiniAssistantWebView=next?.web; activeMiniAssistantWindowKey=next?.id; activeMiniAssistantReady=next?.pageReady ?: false
+            }
+            bubble?.let { main -> params?.let { mainLp -> windowManager.removeView(main); windowManager.addView(main,mainLp) } }
+            persistMiniWindowState()
+        } catch (_:Exception) {}
+    }
+
+    private fun closeMiniWindow(key:String) {
+        val item=miniWindows.remove(key) ?: return
+        if(activeMiniAssistantWindowKey==key) {
+            assistantListening=false; stopAssistantRecognizer()
+            activeMiniAssistantWebView=null; activeMiniAssistantWindowKey=null; activeMiniAssistantReady=false
+            setBubbleState("idle")
+        }
+        try { windowManager.removeView(item.root) } catch (_:Exception) {}
+        try { item.web.stopLoading(); item.web.loadUrl("about:blank"); item.web.removeJavascriptInterface("AndroidUsage"); item.web.removeJavascriptInterface("NOORStore"); item.web.destroy() } catch (_:Exception) {}
+        persistMiniWindowState()
+    }
+
+    private fun closeAllMiniWindows(clearSaved:Boolean=true) {
+        miniWindows.values.toList().forEach { item ->
+            try { windowManager.removeView(item.root) } catch (_:Exception) {}
+            try { item.web.stopLoading(); item.web.loadUrl("about:blank"); item.web.removeJavascriptInterface("AndroidUsage"); item.web.removeJavascriptInterface("NOORStore"); item.web.destroy() } catch (_:Exception) {}
+        }
+        miniWindows.clear(); activeMiniAssistantWebView=null; activeMiniAssistantWindowKey=null; activeMiniAssistantReady=false
+        if(clearSaved) prefs().edit().putString("miniWindowsOpen","[]").apply()
+    }
 
     private fun miniWindowSummary(command: String): String {
         val data = try { org.json.JSONObject(prefs().getString("noor_app_data", "{}") ?: "{}") } catch (_: Exception) { org.json.JSONObject() }
@@ -1509,8 +1672,8 @@ private class NoorSideIconDrawable(private val command: String, private val pack
                 hideQuickMenu()
                 when (a.command) {
                     "closeWindows" -> { hideQuickMenu(); hideAssistantOverlay(); hideReminderViews(); closeAllMiniWindows() }
-                    "ask" -> showQuickAsk()
-                    else -> showAssistantOverlay(a.command)
+                    "ask" -> openMiniWindow("ask")
+                    else -> openMiniWindow(a.command)
                 }
             }
             buttons.add(b); menu.addView(b, FrameLayout.LayoutParams(item,item))
@@ -2434,8 +2597,16 @@ private class NoorSideIconDrawable(private val command: String, private val pack
     }
 
     private fun runOverlayJs(script: String) {
-        val web = assistantWebView ?: return
-        if (overlayPageReady) web.evaluateJavascript(script, null) else pendingOverlayScripts.addLast(script)
+        val miniWeb = activeMiniAssistantWebView
+        val web = miniWeb ?: assistantWebView ?: return
+        val ready = if (miniWeb != null) activeMiniAssistantReady else overlayPageReady
+        if (ready) web.evaluateJavascript(script,null)
+        else if (web === assistantWebView) pendingOverlayScripts.addLast(script)
+    }
+
+    private fun runOverlayJsFor(preferred: WebView?, script: String) {
+        val web = preferred ?: activeMiniAssistantWebView ?: assistantWebView ?: return
+        handler.post { try { web.evaluateJavascript(script,null) } catch (_:Exception) {} }
     }
 
     private fun bubbleBehaviorJson(): String = org.json.JSONObject()
@@ -2479,7 +2650,10 @@ private class NoorSideIconDrawable(private val command: String, private val pack
         } catch (_: Exception) { org.json.JSONObject().put("ok",false).put("message","تعذر تغيير وضع عدم الإزعاج").toString() }
     }
 
-    inner class OverlayNativeBridge {
+    inner class OverlayNativeBridge(
+        private val bridgeWebView: WebView? = null,
+        private val closeAction: (() -> Unit)? = null
+    ) {
         @JavascriptInterface fun getAppDataJson(): String = prefs().getString("noor_app_data", "{}") ?: "{}"
         @JavascriptInterface fun saveAppDataJson(json: String) { if (json.length <= 2_000_000) { prefs().edit().putString("noor_app_data", json).apply(); refreshBubbleIndicator() } }
         @JavascriptInterface fun setBubbleState(state: String) { handler.post { this@FloatingBubbleService.setBubbleState(state) } }
@@ -2487,7 +2661,7 @@ private class NoorSideIconDrawable(private val command: String, private val pack
         @JavascriptInterface fun saveEyeBreakContentCache(json: String) { if (json.length <= 1_000_000) prefs().edit().putString("eyeBreakContentCache", json).apply() }
         @JavascriptInterface fun getUsageStatsJson(): String = readOverlayUsageJson()
         @JavascriptInterface fun isBubbleOverlay(): Boolean = true
-        @JavascriptInterface fun closeQuranReader() { handler.post { hideAssistantOverlay() } }
+        @JavascriptInterface fun closeQuranReader() { handler.post { closeAction?.invoke() ?: hideAssistantOverlay() } }
         @JavascriptInterface fun getAudioControlMode(): String = prefs().getString("audioControlMode", "current") ?: "current"
         @JavascriptInterface fun setAudioControlMode(mode: String) { prefs().edit().putString("audioControlMode", if (mode == "unified") "unified" else "current").apply(); handler.post { applyAssistantAudioAttributes() } }
         @JavascriptInterface fun setAssistantVoice(gender: String) { prefs().edit().putString("assistantVoiceGender", if (gender == "male") "male" else "female").apply(); handler.post { configureAssistantVoice() } }
@@ -2501,7 +2675,7 @@ private class NoorSideIconDrawable(private val command: String, private val pack
                     (clean.count { it in "ًٌٍَُِّْٰ" } >= 5 && clean.length >= 24)
                 val sentToPack = OptionalVoicePackBridge.speak(this@FloatingBubbleService, clean)
                 val status = if (sentToPack) "تم إرسال النص إلى حزمة الصوت العصبي الاختيارية" else "حزمة الصوت العصبي غير مثبتة؛ سيُستخدم الصوت القديم"
-                runOverlayJs("window.dispatchEvent(new CustomEvent('alislah:neural-voice',{detail:{ok:$sentToPack,detail:" + org.json.JSONObject.quote(status) + "}}));")
+                runOverlayJsFor(bridgeWebView,"window.dispatchEvent(new CustomEvent('alislah:neural-voice',{detail:{ok:$sentToPack,detail:" + org.json.JSONObject.quote(status) + "}}));")
                 if (!sentToPack) {
                     speakWithAndroidTts(clean.replace("﴿", "، ").replace("﴾", "، ").replace("ۖ", "، ").replace("ۗ", "، "), quranLike)
                 }
@@ -2666,9 +2840,10 @@ private class NoorSideIconDrawable(private val command: String, private val pack
     }
 
     private fun startAssistantListening() {
-        if (assistantPanel == null || assistantWebView == null) return
-        if (!overlayPageReady) {
-            handler.postDelayed({ if (assistantPanel != null && !assistantListening) startAssistantListening() }, 250L)
+        if (assistantWebView == null && activeMiniAssistantWebView == null) return
+        val ready = if (activeMiniAssistantWebView != null) activeMiniAssistantReady else overlayPageReady
+        if (!ready) {
+            handler.postDelayed({ if ((assistantWebView != null || activeMiniAssistantWebView != null) && !assistantListening) startAssistantListening() },250L)
             return
         }
         if (assistantListening) {
@@ -3429,6 +3604,14 @@ private class NoorSideIconDrawable(private val command: String, private val pack
         syncAssistantStopBubble()
         if (wasMenuVisible) showQuickMenu(lp)
         if (quickAsk?.isShowing == true) quickAsk?.place(quickAskRect())
+        miniWindows.values.forEach { item ->
+            item.params.width=item.params.width.coerceAtMost((newW-12*d).toInt().coerceAtLeast(1))
+            item.params.height=item.params.height.coerceAtMost((newH-24*d).toInt().coerceAtLeast(1))
+            item.params.x=item.params.x.coerceIn(0,(newW-item.params.width).coerceAtLeast(0))
+            item.params.y=item.params.y.coerceIn(0,(newH-item.params.height).coerceAtLeast(0))
+            try { windowManager.updateViewLayout(item.root,item.params) } catch (_:Exception) {}
+            item.web.requestLayout()
+        }
         if (openCommand != null) {
             val panel = assistantPanel
             val panelLp = panel?.layoutParams as? WindowManager.LayoutParams
@@ -3465,6 +3648,7 @@ private class NoorSideIconDrawable(private val command: String, private val pack
         hideAssistantStopBubble()
         stopAssistantListening()
         hideAssistantOverlay()
+        closeAllMiniWindows(clearSaved = false)
         quickAsk?.hide()
         quickAsk = null
         stopQuickAskVoice()
