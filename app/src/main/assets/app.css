@@ -3117,3 +3117,11 @@ input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea{bo
 @media(max-width:380px){
  #quranReader .quran-phone-tajweed .quran-tajweed-legend-item{font-size:6.7px!important;padding-inline:3px!important}
 }
+
+
+/* Warsh legend: uniform compact chips in two scrollable rows; Hafs keeps its accepted layout. */
+#quranReader .quran-phone-tajweed-warsh{grid-auto-flow:column!important;grid-template-rows:repeat(2,minmax(16px,1fr))!important;grid-auto-columns:112px!important;align-items:center!important;align-content:center!important;justify-content:start!important;gap:3px 5px!important;padding:3px 7px calc(13px + env(safe-area-inset-bottom,0px))!important;overflow-x:auto!important;overflow-y:hidden!important}
+#quranReader .quran-phone-tajweed-warsh .quran-tajweed-legend-item{display:flex!important;min-width:0!important;width:100%!important;max-width:112px!important;height:17px!important;min-height:17px!important;max-height:17px!important;box-sizing:border-box!important;align-items:center!important;gap:4px!important;padding:1px 4px!important;overflow:hidden!important;white-space:nowrap!important;text-overflow:ellipsis!important;font-size:8px!important;line-height:1!important}
+#quranReader .quran-phone-tajweed-warsh .quran-tajweed-legend-item{direction:rtl!important}
+#quranReader .quran-phone-tajweed-warsh .quran-tajweed-legend-item .quran-tajweed-swatch{flex:0 0 7px!important;width:7px!important;height:7px!important;min-width:7px!important}
+@media(max-width:380px){#quranReader .quran-phone-tajweed-warsh{grid-auto-columns:100px!important;gap:2px 4px!important}#quranReader .quran-phone-tajweed-warsh .quran-tajweed-legend-item{max-width:100px!important;font-size:7.5px!important}}
