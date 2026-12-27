@@ -1468,12 +1468,7 @@ private class NoorSideIconDrawable(private val command: String, private val pack
             val cellH = sheet.height / rows
             if (cellW <= 0 || cellH <= 0 || row >= rows) continue
             val crop = try { Bitmap.createBitmap(sheet, (option - 1) * cellW, row * cellH, cellW, cellH) } catch (_: Exception) { continue }
-            if (tintColor == null) return crop
-            val output = Bitmap.createBitmap(crop.width, crop.height, Bitmap.Config.ARGB_8888)
-            val canvas = android.graphics.Canvas(output)
-            val paint = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply { colorFilter = android.graphics.PorterDuffColorFilter(tintColor, android.graphics.PorterDuff.Mode.SRC_IN) }
-            canvas.drawBitmap(crop, 0f, 0f, paint)
-            return output
+            return crop
         }
         return loadBubbleIcon(fallbackFile, tintColor)
     }
