@@ -81,7 +81,8 @@
     ['bubbleScale', 'bubbleAlpha'].forEach(function (id) {
       var el = $(id); if (el) el.addEventListener('input', outputs);
     });
-    var gallery=$('bubbleIconGroups');if(gallery)gallery.addEventListener('click',function(e){var b=e.target.closest('.bubble-icon-option');if(!b)return;iconSelections[b.dataset.group]=Number(b.dataset.option);renderIconGallery();saveIconSelections();});document.querySelectorAll('[data-icon-pack]').forEach(function(b){b.addEventListener('click',function(){iconPack=Number(b.dataset.iconPack);document.querySelectorAll('[data-icon-pack]').forEach(function(x){x.classList.toggle('active',x===b);});renderIconGallery();});});\n    var saveButton = $('bubbleConfigSave');
+    var gallery=$('bubbleIconGroups');if(gallery)gallery.addEventListener('click',function(e){var b=e.target.closest('.bubble-icon-option');if(!b)return;iconSelections[b.dataset.group]=Number(b.dataset.option);renderIconGallery();saveIconSelections();});document.querySelectorAll('[data-icon-pack]').forEach(function(b){b.addEventListener('click',function(){iconPack=Number(b.dataset.iconPack);document.querySelectorAll('[data-icon-pack]').forEach(function(x){x.classList.toggle('active',x===b);});renderIconGallery();});});
+    var saveButton = $('bubbleConfigSave');
     if (saveButton) saveButton.addEventListener('click', save);
     var resetButton = $('bubbleMainColorReset');
     if (resetButton) resetButton.addEventListener('click', function () {
