@@ -3364,7 +3364,7 @@ private class NoorSideIconDrawable(private val command: String, private val pack
         val savedHeight = if (quranFullscreen) screenHeight else prefs().getInt("overlayPanelHeight", panelHeight).coerceIn(minPanelHeight, maxPanelHeight)
         val savedXRatio = prefs().getFloat("overlayPanelXRatio", -1f)
         val savedYRatio = prefs().getFloat("overlayPanelYRatio", -1f)
-        val fullscreenWindowFlags = if (quranFullscreen) (WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS or WindowManager.LayoutParams.FLAG_FULLSCREEN or WindowManager.LayoutParams.FLAG_LAYOUT_HIDE_NAVIGATION or WindowManager.LayoutParams.FLAG_LAYOUT_STABLE) else 0
+        val fullscreenWindowFlags = (if (quranFullscreen) WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS else 0) or (if (quranFullscreen) (WindowManager.LayoutParams.FLAG_FULLSCREEN or WindowManager.LayoutParams.FLAG_LAYOUT_HIDE_NAVIGATION or WindowManager.LayoutParams.FLAG_LAYOUT_STABLE) else 0)
         val lp = WindowManager.LayoutParams(savedWidth, savedHeight, type, WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL or WindowManager.LayoutParams.FLAG_WATCH_OUTSIDE_TOUCH or WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN or fullscreenWindowFlags, PixelFormat.TRANSLUCENT).apply {
             gravity = Gravity.TOP or Gravity.START
             if (quranFullscreen && Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
