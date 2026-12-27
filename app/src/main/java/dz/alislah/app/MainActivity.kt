@@ -1351,6 +1351,27 @@ class MainActivity : Activity() {
                 .put("bootRestoreTestRequestedAt", prefs.getLong("bootRestoreTestRequestedAt", 0L))
                 .toString()
         }
+        @JavascriptInterface fun getBubbleIconSelectionsJson(): String = prefs.getString("bubbleIconSelectionsJson", "{}") ?: "{}"
+        @JavascriptInterface fun setBubbleIconSelectionsJson(json: String): String {
+            if (json.length > 12000) return "too-large"
+            return try {
+                val parsed = org.json.JSONObject(json)
+                val keys = parsed.keys()
+                while (keys.hasNext()) {
+                    val key = keys.next()
+                    if (!key.matches(Regex("p[12]-[0-9]{1,2}"))) return "invalid-key"
+                    val max = if (key.startsWith("p1-")) 12 else 24
+                    val index = key.substringAfter('-').toIntOrNull() ?: return "invalid-key"
+                    if (index !in 1..max || parsed.optInt(key, 0) !in 1..5) return "invalid-choice"
+                }
+                prefs.edit().putString("bubbleIconSelectionsJson", parsed.toString()).apply()
+                try {
+                    val intent = Intent(this@MainActivity, FloatingBubbleService::class.java).apply { action = FloatingBubbleService.ACTION_REFRESH_BUBBLE_CONFIG }
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) startForegroundService(intent) else startService(intent)
+                } catch (_: Exception) { }
+                "saved"
+            } catch (_: Exception) { "invalid-json" }
+        }
         @JavascriptInterface fun getBubbleBehaviorJson(): String = bubbleBehaviorJson()
         @JavascriptInterface fun setBubbleBehavior(singleTap: String, doubleTap: String, longPress: String, radius: Int, rotate: Boolean) {
             saveBubbleBehavior(singleTap, doubleTap, longPress, radius, rotate)
