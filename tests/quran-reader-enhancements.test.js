@@ -42,4 +42,15 @@ assert.ok(css.includes('.quran-theme-night .quran-page-text .quran-word.quran-au
 assert.ok(css.includes('.quran-auto-scroll'));
 assert.ok(css.includes('.quran-sleep-timer'));
 for (const token of ['function quranSplitWords(','function renderMushafLines(rows)','function quranContentWidth(page,reading)','data-first-word=','data-last-word=','data-layout="continuous"']) assert.ok(reader.includes(token), 'Mushaf compositor contract changed: '+token);
+for (const token of [
+  'function tajweedWordLetters(word)',
+  'function tajweedRulesOnElement(el)',
+  'function tajweedRuleInfo(rule)',
+  'var tajweedRuleExplanations=',
+  'qab-letter-rule',
+  'qab-word-colored',
+  'qab-rule-explanation',
+  'data-tajweed-rule'
+]) assert.ok(reader.includes(token), 'Missing per-letter Tajweed inspector feature: '+token);
+for (const token of ['.qab-letters{','.qab-letter{','.qab-letter-rule{','.qab-rule-explanation{']) assert.ok(css.includes(token), 'Missing per-letter Tajweed inspector style: '+token);
 console.log('Quran reader enhancements passed: accessible font option, audio ayah follow and layout regression guard.');
