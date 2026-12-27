@@ -3175,12 +3175,15 @@ private class NoorSideIconDrawable(private val command: String, private val pack
             return
         }
         val density = resources.displayMetrics.density
-        val screenWidth = resources.displayMetrics.widthPixels
-        val screenHeight = resources.displayMetrics.heightPixels
         val quranFullscreen = command == "quran"
+        val realDisplayMetrics = android.util.DisplayMetrics()
+        if (quranFullscreen) (getSystemService(WINDOW_SERVICE) as WindowManager).defaultDisplay.getRealMetrics(realDisplayMetrics)
+        val screenWidth = if (quranFullscreen) realDisplayMetrics.widthPixels else resources.displayMetrics.widthPixels
+        val screenHeight = if (quranFullscreen) realDisplayMetrics.heightPixels else resources.displayMetrics.heightPixels
         val panelWidth = if (quranFullscreen) screenWidth else (screenWidth - 82 * density).toInt().coerceAtLeast((245 * density).toInt())
         val panelHeight = if (quranFullscreen) screenHeight else (screenHeight * 0.72f).toInt().coerceAtMost((screenHeight - 28 * density).toInt()).coerceAtLeast((360 * density).toInt())
         val root = LinearLayout(this).apply {
+            if (quranFullscreen) systemUiVisibility = View.SYSTEM_UI_FLAG_FULLSCREEN or View.SYSTEM_UI_FLAG_HIDE_NAVIGATION or View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY or View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN or View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION or View.SYSTEM_UI_FLAG_LAYOUT_STABLE
             orientation = LinearLayout.VERTICAL
             setBackgroundColor(Color.WHITE)
             elevation = if (quranFullscreen) 0f else 18 * density
@@ -3345,8 +3348,10 @@ private class NoorSideIconDrawable(private val command: String, private val pack
         val savedHeight = if (quranFullscreen) screenHeight else prefs().getInt("overlayPanelHeight", panelHeight).coerceIn(minPanelHeight, maxPanelHeight)
         val savedXRatio = prefs().getFloat("overlayPanelXRatio", -1f)
         val savedYRatio = prefs().getFloat("overlayPanelYRatio", -1f)
-        val lp = WindowManager.LayoutParams(savedWidth, savedHeight, type, WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL or WindowManager.LayoutParams.FLAG_WATCH_OUTSIDE_TOUCH or WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN or (if (quranFullscreen) WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS else 0), PixelFormat.TRANSLUCENT).apply {
+        val fullscreenWindowFlags = if (quranFullscreen) (WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS or WindowManager.LayoutParams.FLAG_FULLSCREEN or WindowManager.LayoutParams.FLAG_LAYOUT_HIDE_NAVIGATION or WindowManager.LayoutParams.FLAG_LAYOUT_STABLE) else 0
+        val lp = WindowManager.LayoutParams(savedWidth, savedHeight, type, WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL or WindowManager.LayoutParams.FLAG_WATCH_OUTSIDE_TOUCH or WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN or fullscreenWindowFlags, PixelFormat.TRANSLUCENT).apply {
             gravity = Gravity.TOP or Gravity.START
+            if (quranFullscreen && Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
             x = if (quranFullscreen) 0 else if (savedXRatio in 0f..1f) (savedXRatio*screenWidth).toInt().coerceIn(0, (screenWidth-savedWidth).coerceAtLeast(0)) else (anchor?.x ?: 10).coerceIn(0, (screenWidth-savedWidth).coerceAtLeast(0))
             y = if (quranFullscreen) 0 else if (savedYRatio in 0f..1f) (savedYRatio*screenHeight).toInt().coerceIn(0, (screenHeight-savedHeight).coerceAtLeast(0)) else ((anchor?.y ?: (screenHeight/3)) + (70*density).toInt()).coerceIn(0, (screenHeight-savedHeight).coerceAtLeast(0))
             softInputMode = WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE
