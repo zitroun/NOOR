@@ -3078,6 +3078,8 @@ private class NoorSideIconDrawable(private val command: String, private val pack
                 override fun onPageFinished(view: WebView?, url: String?) {
                     super.onPageFinished(view, url)
                     val script = """(function(){
+                      // Set the requested destination before the WebView's first visible frame.
+                      window.__alislahOverlayTarget='${target}';
                       document.querySelector('header.top')?.style.setProperty('display','none','important');
                       document.querySelector('.hero')?.style.setProperty('display','none','important');
                       document.querySelector('.stats')?.style.setProperty('display','none','important');
@@ -3105,7 +3107,9 @@ private class NoorSideIconDrawable(private val command: String, private val pack
                     })();"""
                     val loadedView = view ?: return
                     loadedView.evaluateJavascript(script) {
+                        // Reveal only after the selected destination has been applied.
                         overlayPageReady = true
+                        root.visibility = View.VISIBLE
                         loadedView.evaluateJavascript("(function(){var x=document.querySelector('#messages .bubble.assistant:last-child');return x?(x.innerText||x.textContent||''):''})()") { rawReply ->
                             lastSpokenReply = try { org.json.JSONTokener(rawReply ?: "").nextValue() as? String ?: "" } catch (_: Exception) { "" }
                         }
@@ -3191,6 +3195,8 @@ private class NoorSideIconDrawable(private val command: String, private val pack
                 else -> false
             }
         }
+        // Keep the overlay hidden until its requested section is ready.
+        root.visibility = View.INVISIBLE
         try {
             windowManager.addView(root, lp)
             assistantPanel = root
