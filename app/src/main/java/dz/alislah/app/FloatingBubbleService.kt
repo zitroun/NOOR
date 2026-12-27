@@ -1441,6 +1441,42 @@ private class NoorSideIconDrawable(private val command: String, private val pack
         }
     }
 
+    /** Resolve a saved gallery choice to its original sprite-sheet cell. Missing sheets safely fall back to the built-in icon. */
+    private fun loadSelectedBubbleIcon(command: String, fallbackFile: String, tintColor: Int? = null): Bitmap {
+        val groups = when (command) {
+            "prayer" -> listOf(2 to 0, 1 to 0, 1 to 11)
+            "quran" -> listOf(2 to 1, 1 to 1, 1 to 7)
+            "qibla" -> listOf(2 to 2, 1 to 4)
+            "adhkar" -> listOf(2 to 3, 1 to 2)
+            "content" -> listOf(2 to 4)
+            "calendar" -> listOf(2 to 5, 1 to 3)
+            "worship" -> listOf(2 to 7, 1 to 8)
+            "ask" -> listOf(2 to 15)
+            "bubbleCustomize" -> listOf(2 to 18, 1 to 6)
+            "settings" -> listOf(2 to 21, 1 to 5)
+            else -> emptyList()
+        }
+        val saved = try { org.json.JSONObject(prefs().getString("bubbleIconSelectionsJson", "{}") ?: "{}") } catch (_: Exception) { org.json.JSONObject() }
+        for ((pack, row) in groups) {
+            val groupId = if (pack == 1) "p1-" + (row + 1) else "p2-" + (row + 1)
+            val option = saved.optInt(groupId, 0).coerceIn(0, 5)
+            if (option == 0) continue
+            val file = if (pack == 1) "bubble_icons/icon-pack-1.webp" else "bubble_icons/icon-pack-2.webp"
+            val sheet = try { assets.open(file).use { BitmapFactory.decodeStream(it) } } catch (_: Exception) { null } ?: continue
+            val rows = if (pack == 1) 12 else 24
+            val cellW = sheet.width / 5
+            val cellH = sheet.height / rows
+            if (cellW <= 0 || cellH <= 0 || row >= rows) continue
+            val crop = try { Bitmap.createBitmap(sheet, (option - 1) * cellW, row * cellH, cellW, cellH) } catch (_: Exception) { continue }
+            if (tintColor == null) return crop
+            val output = Bitmap.createBitmap(crop.width, crop.height, Bitmap.Config.ARGB_8888)
+            val canvas = android.graphics.Canvas(output)
+            val paint = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply { colorFilter = android.graphics.PorterDuffColorFilter(tintColor, android.graphics.PorterDuff.Mode.SRC_IN) }
+            canvas.drawBitmap(crop, 0f, 0f, paint)
+            return output
+        }
+        return loadBubbleIcon(fallbackFile, tintColor)
+    }
     /** Live prayer timer and shrinking ring inside the prayer orbit bubble. */
     private inner class PrayerOrbitBubbleView(context: android.content.Context, iconStyle: Int = 0) : TextView(context) {
         private val density = resources.displayMetrics.density
@@ -1466,7 +1502,7 @@ private class NoorSideIconDrawable(private val command: String, private val pack
             setPadding((2*density).toInt(), (2*density).toInt(), (2*density).toInt(), (2*density).toInt())
             setLineSpacing(0f, 0.92f)
             val prayerDrawable: android.graphics.drawable.Drawable = if (iconStyle >= 6) NoorSideIconDrawable("prayer", iconStyle)
-                else BitmapDrawable(resources, Bitmap.createScaledBitmap(loadBubbleIcon("prayer.png", prayerTint), (22*density).toInt(), (22*density).toInt(), true))
+                else BitmapDrawable(resources, Bitmap.createScaledBitmap(loadSelectedBubbleIcon("prayer", "prayer.png", prayerTint), (22*density).toInt(), (22*density).toInt(), true))
             prayerDrawable.setBounds(0, 0, (22*density).toInt(), (22*density).toInt())
             setCompoundDrawables(null, prayerDrawable, null, null)
             compoundDrawablePadding = (1*density).toInt()
@@ -1600,10 +1636,7 @@ private class NoorSideIconDrawable(private val command: String, private val pack
                     scaleType = ImageView.ScaleType.FIT_CENTER
                     val inset = (if (activeSideIconStyle == 2) 13 else 11)*d
                     setPadding(inset.toInt(), inset.toInt(), inset.toInt(), inset.toInt())
-                    if (activeSideIconStyle >= 6) {
-                        val key = a.iconFile.substringAfterLast('/').substringBeforeLast('.')
-                        setImageDrawable(NoorSideIconDrawable(key, activeSideIconStyle))
-                    } else setImageBitmap(loadBubbleIcon(a.iconFile, themeIconTint))
+                    setImageBitmap(loadSelectedBubbleIcon(a.command, a.iconFile, themeIconTint))
                 }
             }
             b.contentDescription = a.label
