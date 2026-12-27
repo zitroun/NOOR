@@ -1477,7 +1477,7 @@ private class NoorSideIconDrawable(private val command: String, private val pack
                 "bubbleCustomize" to listOf("🎚️","🎨","🧩","🫧","⚙️","🖌️","🔘","🛠️","🌈","✨"),
                 "closeWindows" to listOf("✖️","🚪","⬅️","🔚","⏹️","❎","🛑","↩️","🔻","➖")
             )
-            val b: View = if (a.command == "prayer" && selectedIcon < 0) {
+            val b: View = if (a.command == "prayer") {
                 PrayerOrbitBubbleView(this, activeSideIconStyle).apply {
                     prayerOrbitBubbleView = this
                     val next = Snapshot.nextPrayer(this@FloatingBubbleService)
