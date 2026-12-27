@@ -383,7 +383,12 @@ class MainActivity : Activity() {
         }
         val tab = currentIntent.getStringExtra("openTab")
         if (tab != null) {
-            val allowed = setOf("tasks", "habits", "prayer", "family", "more", "assistant", "settings", "adhkar", "calendar", "qibla", "worship", "report", "focustimer")
+            // Keep native intents aligned with every real NOOR view in index.html.
+            val allowed = setOf(
+                "tasks", "habits", "prayer", "family", "assistant", "behavior", "settings",
+                "bubbleCustomize", "more", "content", "zakat", "bubbleAction", "dashboard",
+                "quran", "adhkar", "qibla", "worship", "calendar", "report", "focustimer", "testcenter"
+            )
             if (tab in allowed) webView.evaluateJavascript("window.ALI && ALI.tab(" + JSONObject.quote(tab) + ");", null)
             currentIntent.removeExtra("openTab")
         }
