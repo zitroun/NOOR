@@ -529,7 +529,7 @@ class FloatingBubbleService : Service() {
                             val item=miniWindows[key]
                             if(item!=null) {
                                 item.pageReady=true
-                                root.visibility=View.VISIBLE
+                                title.text = "نور · " + miniWindowTitle(command)
                                 if(command=="ask" || command=="voice") {
                                     activeMiniAssistantWebView=loaded
                                     activeMiniAssistantWindowKey=key
@@ -642,7 +642,10 @@ class FloatingBubbleService : Service() {
             prefs().getBoolean("miniWindow_"+key+"_minimized",false),false
         )
         try {
-            root.visibility=View.INVISIBLE
+            // Show the native window shell on the first frame; do not keep the
+            // entire window invisible while the full NOOR WebView boots.
+            title.text = "نور · " + miniWindowTitle(command) + " · جارٍ الفتح"
+            root.visibility=View.VISIBLE
             windowManager.addView(root,lp)
             miniWindows[key]=item
             title.setOnTouchListener(object:View.OnTouchListener {
