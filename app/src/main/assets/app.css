@@ -2949,3 +2949,117 @@ input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea{bo
   #quranReader .quran-top-meta>span{padding-inline:2px!important;font-size:8px!important}
   #quranReader .quran-bottom-bar>button small{font-size:7px!important}
 }
+
+
+/* NOOR 1.5.4 — compact reader chrome; maximize the Mushaf page. */
+#quranReader .quran-shell{
+  grid-template-rows:auto minmax(0,1fr) 44px calc(46px + env(safe-area-inset-bottom,0px))!important;
+  height:100vh!important;min-height:100vh!important;max-height:100vh!important;
+}
+@supports(height:100dvh){
+  #quranReader .quran-shell{height:100dvh!important;min-height:100dvh!important;max-height:100dvh!important}
+}
+#quranReader .quran-topbar{
+  grid-row:1!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  grid-template-rows:auto auto 2px!important;
+  gap:2px!important;
+  padding:calc(3px + env(safe-area-inset-top,0px)) 7px 3px!important;
+  border-radius:0 0 8px 8px!important;
+  box-shadow:none!important;
+}
+#quranReader .quran-top-heading{
+  grid-template-columns:minmax(0,1fr) auto 28px!important;
+  gap:4px!important;min-height:25px!important;
+}
+#quranReader .quran-top-identity{gap:0!important}
+#quranReader .quran-top-identity>b{
+  font-size:12px!important;line-height:1.15!important;font-weight:800!important
+}
+#quranReader .quran-top-identity>small{
+  font-size:8px!important;line-height:1.1!important
+}
+#quranReader .quran-page-chip{
+  min-width:45px!important;max-width:62px!important;min-height:24px!important;
+  padding:2px 4px!important;border-radius:6px!important;font-size:8px!important;line-height:1.15!important
+}
+#quranReader .quran-close{width:27px!important;height:27px!important;min-width:27px!important;font-size:18px!important}
+#quranReader .quran-top-meta{
+  display:flex!important;align-items:center!important;justify-content:flex-start!important;
+  flex-wrap:nowrap!important;gap:7px!important;min-height:12px!important;max-height:13px!important;
+  overflow:hidden!important;white-space:nowrap!important
+}
+#quranReader .quran-top-meta>span{
+  display:inline!important;flex:0 0 auto!important;min-height:0!important;max-width:42%!important;
+  padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;
+  font-size:8px!important;line-height:1.15!important;font-weight:650!important;
+  white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important
+}
+#quranReader .quran-top-meta>#quranMetaMarks{max-width:48%!important}
+#quranReader .quran-top-progress{
+  grid-row:3!important;height:2px!important;min-height:2px!important;margin:0!important;border-radius:4px!important
+}
+#quranReader .quran-top-progress>span{min-height:2px!important}
+#quranReader .quran-reading-area{
+  grid-row:2!important;min-height:0!important;padding:0!important;overflow-x:hidden!important;overflow-y:auto!important
+}
+#quranReader .quran-page{
+  min-height:100%!important;padding:4px 7px 2px!important
+}
+#quranReader .quran-page-head,#quranReader .quran-page-foot{
+  padding:2px!important;font-size:9px!important;line-height:1.15!important
+}
+#quranReader .quran-page-text{
+  padding:clamp(5px,1.1vh,10px) 2px!important
+}
+#quranReader .quran-bottom-bar{
+  grid-row:3!important;height:44px!important;min-height:44px!important;max-height:44px!important;
+  padding:1px 3px!important;gap:1px!important;border-radius:0!important;box-shadow:none!important
+}
+#quranReader .quran-bottom-bar>button{
+  min-height:0!important;height:100%!important;padding:1px 0!important;gap:0!important;
+  font-size:15px!important;border-radius:5px!important
+}
+#quranReader .quran-bottom-bar>button small{
+  font-size:7px!important;line-height:1.05!important;font-weight:600!important
+}
+#quranReader .quran-phone-tajweed{
+  grid-row:4!important;
+  display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;
+  align-items:center!important;justify-content:flex-start!important;gap:5px!important;
+  height:calc(46px + env(safe-area-inset-bottom,0px))!important;
+  min-height:calc(46px + env(safe-area-inset-bottom,0px))!important;
+  max-height:calc(46px + env(safe-area-inset-bottom,0px))!important;
+  padding:3px 6px calc(18px + env(safe-area-inset-bottom,0px))!important;
+  overflow-x:auto!important;overflow-y:hidden!important;white-space:nowrap!important;
+  background:var(--card)!important;border-top:1px solid var(--line)!important;
+  box-shadow:none!important;scrollbar-width:none!important
+}
+#quranReader .quran-phone-tajweed .quran-tajweed-legend-item{
+  flex:0 0 auto!important;min-height:19px!important;max-height:19px!important;
+  gap:3px!important;padding:1px 4px!important;border-radius:5px!important;
+  font-size:8px!important;line-height:1!important
+}
+#quranReader .quran-phone-tajweed .quran-tajweed-swatch{
+  width:8px!important;height:8px!important;min-width:8px!important;flex:0 0 8px!important
+}
+#quranReader .quran-settings{
+  bottom:calc(90px + env(safe-area-inset-bottom,0px))!important
+}
+#quranReader .quran-ayah-bar{
+  bottom:calc(90px + env(safe-area-inset-bottom,0px))!important;
+  max-height:min(68vh,600px)!important
+}
+@supports(height:100dvh){
+  #quranReader .quran-ayah-bar{max-height:min(68dvh,600px)!important}
+}
+@media(max-width:380px){
+  #quranReader .quran-topbar{padding-inline:5px!important}
+  #quranReader .quran-top-heading{grid-template-columns:minmax(0,1fr) auto 26px!important;gap:3px!important}
+  #quranReader .quran-top-identity>b{font-size:11px!important}
+  #quranReader .quran-page-chip{min-width:41px!important;max-width:54px!important;font-size:7px!important}
+  #quranReader .quran-top-meta{gap:5px!important}
+  #quranReader .quran-top-meta>span{font-size:7px!important}
+  #quranReader .quran-bottom-bar>button small{font-size:6.5px!important}
+  #quranReader .quran-phone-tajweed .quran-tajweed-legend-item{font-size:7px!important}
+}
