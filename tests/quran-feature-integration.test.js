@@ -58,7 +58,7 @@ assert.equal(vendoredWarshRows[0].aya_no, 1);
 // Warsh provided-file palette must remain compact and responsive inside narrow reader/overlay widths.
 for (const token of [
   '.quran-palette-given .quran-tajweed-legend-items',
-  'grid-template-columns:repeat(auto-fit,minmax(min(100%,132px),1fr))',
+  'grid-template-columns:repeat(auto-fit,minmax(132px,1fr))',
   'max-height:min(30vh,220px)',
   '.quran-palette-given .qtj-grid',
   '.quran-palette-given .qtj-presets'

@@ -3131,7 +3131,7 @@ input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea{bo
 #quranReader.quran-palette-given .quran-tajweed-legend-items,
 #quranReader .quran-phone-tajweed-warsh{
   display:grid!important;
-  grid-template-columns:repeat(auto-fit,minmax(132px,1fr))!important;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,132px),1fr))!important;
   align-items:center;
   gap:5px 8px!important;
   width:100%;
@@ -3140,8 +3140,7 @@ input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea{bo
   box-sizing:border-box;
 }
 #quranReader.quran-palette-given .quran-tajweed-legend-items{
-  max-height:220px;
-  max-height:30vh;
+  max-height:min(30vh,220px);
   overflow-y:auto;
   overscroll-behavior:contain;
   padding:7px 3px!important;
@@ -3190,7 +3189,7 @@ input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea{bo
 }
 #quranReader.quran-palette-given .qtj-grid{
   display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(132px,1fr));
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,132px),1fr));
   gap:5px 8px;
   width:100%;
 }
