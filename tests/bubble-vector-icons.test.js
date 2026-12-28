@@ -11,8 +11,15 @@ assert(!fs.existsSync(path.join(root,'app/src/main/assets/bubble_icons/icon-pack
 assert(js.includes('window.NOOR_BUBBLE_VECTORS = VECTOR_ICON_PATHS'),'Vector paths must be exposed to the WebView');
 assert(js.includes('function iconVariantFrame(choice)'),'Gallery must provide five distinct vector silhouettes');
 for(const shape of ['M50 5 C25 5','M50 4 L96 50','M24 5 H76','M50 4 C61 17']) assert(js.includes(shape),'Missing distinct icon silhouette: '+shape);
-assert(js.includes('translate(15 15) scale(.70)'),'Non-default variants must resize the glyph to make room for their silhouette');
+assert(js.includes('function iconVariantTransform(choice)'),'Every icon choice must use its own glyph transform');
+assert(js.includes('function iconVariantAccent(choice)'),'Each non-default choice must alter the actual glyph with an internal accent');
+assert(js.includes("(iconAliases[b.dataset.group]||[b.dataset.group]).forEach(function(key){delete iconSelections[key]})"),'Selecting either gallery pack must clear stale aliases so the chosen pack controls the native bubble');
+assert(js.includes('setBubbleIconColor',0),'Gallery must send independent icon color changes to Android');
 assert(renderer.includes('val frameData = when (variant)'),'Native overlay must render the same shape variants as the gallery');
+assert(renderer.includes('val accentData = when (variant)'),'Native renderer must alter the icon glyph, not only its surrounding frame');
+assert(service.includes('if (selectedKey == null) return loadBubbleIcon(fallbackFile, tintColor)'),'Legacy icon artwork must remain visible until the user explicitly chooses a new icon');
+assert(service.includes('if (reopenOrbit && anchor != null) showQuickMenu(anchor)'),'Changing a selection must refresh the open icon orbit immediately');
+assert(html.includes('id="bubbleIconColorChoices"'),'The icon picker must expose visible independent color choices');
 assert(html.includes('رسومات متجهية'),'Gallery should identify vector artwork');
 const groups=Array.from(js.matchAll(/"icon":"([a-z-]+)"/g),m=>m[1]);
 assert(groups.length===36,'Both gallery groups must preserve all 36 category options');
