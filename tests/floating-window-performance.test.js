@@ -42,6 +42,9 @@ assert.match(source, /ACTION_REFRESH_BUBBLE_CONFIG ->[\s\S]*?prewarmMiniOverlayW
 assert.match(source, /private val prewarmMiniOverlayRunnable = Runnable/);
 assert.match(source, /serviceDestroying = true[\s\S]*?handler\.removeCallbacks\(prewarmMiniOverlayRunnable\)/);
 
+// Reattached pages pull newer app data from the shared native NOOR store.
+assert.ok(source.includes('cached.web.evaluateJavascript("window.__alislahSync&&window.__alislahSync();", null)'));
+
 // A detached cached page must not burn CPU in background timers and must resume when reopened.
 assert.match(source, /cached\.web\.onResume\(\)/);
 assert.match(source, /item\.web\.onPause\(\)/);
