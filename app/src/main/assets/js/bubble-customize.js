@@ -29,6 +29,7 @@
     var behavior = readJson('getBubbleBehaviorJson');
     if ($('bubbleMainColor')) $('bubbleMainColor').value = /^#[0-9a-f]{6}$/i.test(extra.mainBubbleColor || '') ? extra.mainBubbleColor : DEFAULT_COLOR;
     if ($('bubbleIconColor')) $('bubbleIconColor').value = /^#[0-9a-f]{6}$/i.test(extra.bubbleIconColor || '') ? extra.bubbleIconColor : DEFAULT_COLOR;
+    if ($('bubbleIconColorChoices')) $('bubbleIconColorChoices').querySelectorAll('[data-icon-color]').forEach(function(b){b.classList.toggle('active',String(b.dataset.iconColor).toLowerCase()===String(extra.bubbleIconColor||DEFAULT_COLOR).toLowerCase())});
     if ($('bubbleSideIconStyle')) $('bubbleSideIconStyle').value = String(Number(extra.sideIconStyle) || 0);
     if ($('bubbleScale')) $('bubbleScale').value = Number(extra.scalePercent) || 100;
     if ($('bubbleAlpha')) $('bubbleAlpha').value = Number(extra.alphaPercent) || 100;
