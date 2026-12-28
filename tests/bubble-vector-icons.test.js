@@ -9,6 +9,10 @@ const renderer=fs.readFileSync(path.join(root,'app/src/main/java/dz/alislah/app/
 assert(!js.includes('icon-pack-1.webp')&&!js.includes('icon-pack-2.webp')&&!html.includes('icon-pack-1.webp')&&!html.includes('icon-pack-2.webp')&&!service.includes('icon-pack-1.webp')&&!service.includes('icon-pack-2.webp'),'Old sprite sheets must not be referenced');
 assert(!fs.existsSync(path.join(root,'app/src/main/assets/bubble_icons/icon-pack-1.webp'))&&!fs.existsSync(path.join(root,'app/src/main/assets/bubble_icons/icon-pack-2.webp')),'Old low-resolution sprite sheets must be removed from the APK assets');
 assert(js.includes('window.NOOR_BUBBLE_VECTORS = VECTOR_ICON_PATHS'),'Vector paths must be exposed to the WebView');
+assert(js.includes('function iconVariantFrame(choice)'),'Gallery must provide five distinct vector silhouettes');
+for(const shape of ['M50 5 C25 5','M50 4 L96 50','M24 5 H76','M50 4 C61 17']) assert(js.includes(shape),'Missing distinct icon silhouette: '+shape);
+assert(js.includes('translate(15 15) scale(.70)'),'Non-default variants must resize the glyph to make room for their silhouette');
+assert(kt.includes('val frameData = when (variant)'),'Native overlay must render the same shape variants as the gallery');
 assert(html.includes('رسومات متجهية'),'Gallery should identify vector artwork');
 const groups=Array.from(js.matchAll(/"icon":"([a-z-]+)"/g),m=>m[1]);
 assert(groups.length===36,'Both gallery groups must preserve all 36 category options');
