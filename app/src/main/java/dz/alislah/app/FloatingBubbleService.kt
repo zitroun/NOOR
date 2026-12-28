@@ -1441,35 +1441,44 @@ private class NoorSideIconDrawable(private val command: String, private val pack
         }
     }
 
-    /** Resolve a saved gallery choice to its original sprite-sheet cell. Missing sheets safely fall back to the built-in icon. */
+    /** Resolve saved category IDs to crisp, native-rendered vector artwork. */
     private fun loadSelectedBubbleIcon(command: String, fallbackFile: String, tintColor: Int? = null): Bitmap {
         val groups = when (command) {
-            "prayer" -> listOf(2 to 1, 1 to 0, 1 to 11)
-            "quran" -> listOf(2 to 0, 1 to 1, 1 to 7)
-            "qibla" -> listOf(2 to 3, 1 to 4)
-            "adhkar" -> listOf(2 to 2, 1 to 2)
-            "content" -> listOf(2 to 5)
-            "calendar" -> listOf(2 to 4, 1 to 3)
-            "worship" -> listOf(2 to 6, 1 to 8)
-            "ask" -> listOf(2 to 14)
-            "bubbleCustomize" -> listOf(2 to 19, 1 to 6)
-            "settings" -> listOf(2 to 20, 1 to 5)
+            "prayer" -> listOf("p2-1", "p1-1", "p1-12")
+            "quran" -> listOf("p2-2", "p1-2", "p1-8")
+            "qibla" -> listOf("p2-3", "p1-5")
+            "adhkar" -> listOf("p2-4", "p1-3")
+            "content", "events" -> listOf("p2-5")
+            "calendar" -> listOf("p2-6", "p1-4")
+            "khatma" -> listOf("p2-7")
+            "wird", "worship" -> listOf("p2-8", "p2-7", "p1-9")
+            "bookmark" -> listOf("p2-9")
+            "search" -> listOf("p2-10")
+            "favorite", "favorites" -> listOf("p2-11")
+            "notes" -> listOf("p2-12")
+            "tasks" -> listOf("p2-13")
+            "family" -> listOf("p2-14")
+            "analytics" -> listOf("p2-15")
+            "ask", "assistant" -> listOf("p2-16")
+            "downloads", "download" -> listOf("p2-17")
+            "audio", "recitation" -> listOf("p2-18", "p1-9")
+            "bubbleCustomize" -> listOf("p2-19", "p1-7")
+            "themes" -> listOf("p2-20", "p1-11")
+            "backup" -> listOf("p2-21")
+            "settings" -> listOf("p2-22", "p1-6")
+            "more" -> listOf("p2-23", "p1-7")
+            "about" -> listOf("p2-24")
+            "tafsir" -> listOf("p1-10")
             else -> emptyList()
         }
-        val saved = try { org.json.JSONObject(prefs().getString("bubbleIconSelectionsJson", "{}") ?: "{}") } catch (_: Exception) { org.json.JSONObject() }
-        for ((pack, row) in groups) {
-            val groupId = if (pack == 1) "p1-" + (row + 1) else "p2-" + (row + 1)
-            val option = saved.optInt(groupId, 0).coerceIn(0, 5)
-            if (option == 0) continue
-            val file = if (pack == 1) "bubble_icons/icon-pack-1.webp" else "bubble_icons/icon-pack-2.webp"
-            val sheet = try { assets.open(file).use { BitmapFactory.decodeStream(it) } } catch (_: Exception) { null } ?: continue
-            val rows = if (pack == 1) 12 else 24
-            val cellW = sheet.width / 5
-            val cellH = sheet.height / rows
-            if (cellW <= 0 || cellH <= 0 || row >= rows) continue
-            val crop = try { Bitmap.createBitmap(sheet, (option - 1) * cellW, row * cellH, cellW, cellH) } catch (_: Exception) { continue }
-            return crop
-        }
+        val saved = try {
+            org.json.JSONObject(prefs().getString("bubbleIconSelectionsJson", "{}") ?: "{}")
+        } catch (_: Exception) { org.json.JSONObject() }
+        val selectedKey = groups.firstOrNull { saved.optInt(it, 0) in 1..5 }
+        val iconKey = selectedKey ?: groups.firstOrNull()
+        val option = if (selectedKey != null) saved.optInt(selectedKey, 1) else 1
+        val iconName = iconKey?.let { BubbleVectorIcons.assetNameFor(it) }
+        if (iconName != null) BubbleVectorIcons.render(this, iconName, option, tintColor)?.let { return it }
         return loadBubbleIcon(fallbackFile, tintColor)
     }
     /** Live prayer timer and shrinking ring inside the prayer orbit bubble. */
