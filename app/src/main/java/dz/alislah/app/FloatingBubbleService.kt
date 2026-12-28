@@ -98,6 +98,14 @@ class FloatingBubbleService : Service() {
         var pageReady: Boolean = false
     )
     private val miniWindows = LinkedHashMap<String, MiniOverlayWindow>()
+    // One warm WebView is prepared while the floating bubble is idle. The most recently
+    // closed, fully loaded window is retained so reopening the same service is immediate.
+    private var prewarmedMiniWebView: WebView? = null
+    private var prewarmedMiniWebViewReady = false
+    private var prewarmedMiniWebViewLoading = false
+    private var prewarmedMiniWebViewFailed = false
+    private var prewarmedMiniWindowKey: String? = null
+    private var cachedMiniWindow: MiniOverlayWindow? = null
     private var miniWindowsRestored = false
     private var activeMiniAssistantWebView: WebView? = null
     private var activeMiniAssistantWindowKey: String? = null
@@ -258,7 +266,11 @@ class FloatingBubbleService : Service() {
         // Background speech/playback actions may use this service while the bubble is disabled.
         // Restore the overlay only when the user explicitly enabled it.
         if (prefs().getBoolean("overlayEnabled", false) &&
-            (Build.VERSION.SDK_INT < Build.VERSION_CODES.M || Settings.canDrawOverlays(this))) showBubble()
+            (Build.VERSION.SDK_INT < Build.VERSION_CODES.M || Settings.canDrawOverlays(this))) {
+            showBubble()
+            // Initialize the same NOOR page engine before the first tap, not during it.
+            handler.postDelayed({ prewarmMiniOverlayWebView() }, 450L)
+        }
         handler.removeCallbacks(fullscreenCheck)
         handler.postDelayed(fullscreenCheck, 1200L)
     }
@@ -382,6 +394,136 @@ class FloatingBubbleService : Service() {
         prayerOrbitBubbleView = null
     }
 
+    /**
+     * Builds the same full NOOR page engine used by the main application. A single instance
+     * is warmed while idle and handed to the first floating window, avoiding cold startup
+     * work on the user's tap.
+     */
+    private fun createMiniOverlayWebView(closeAction: () -> Unit): WebView {
+        return WebView(this).apply {
+            setBackgroundColor(Color.rgb(243, 247, 245))
+            isVerticalScrollBarEnabled = true
+            isHorizontalScrollBarEnabled = false
+            overScrollMode = View.OVER_SCROLL_IF_CONTENT_SCROLLS
+            settings.javaScriptEnabled = true
+            settings.domStorageEnabled = true
+            settings.databaseEnabled = true
+            settings.safeBrowsingEnabled = true
+            settings.mixedContentMode = android.webkit.WebSettings.MIXED_CONTENT_NEVER_ALLOW
+            settings.mediaPlaybackRequiresUserGesture = false
+            settings.allowFileAccess = false
+            settings.allowContentAccess = false
+            addJavascriptInterface(OverlayNativeBridge(this, closeAction), "AndroidUsage")
+            addJavascriptInterface(object {
+                @JavascriptInterface fun getAppDataJson(): String =
+                    prefs().getString("noor_app_data", "{}") ?: "{}"
+                @JavascriptInterface fun getEyeBreakContentCache(): String =
+                    prefs().getString("eyeBreakContentCache", "{}") ?: "{}"
+                @JavascriptInterface fun saveAppDataJson(json: String) {
+                    if (json.length <= 2_000_000) {
+                        prefs().edit().putString("noor_app_data", json).apply()
+                        handler.post { refreshBubbleIndicator() }
+                    }
+                }
+                @JavascriptInterface fun setBubbleState(state: String) {
+                    handler.post { this@FloatingBubbleService.setBubbleState(state) }
+                }
+                @JavascriptInterface fun saveEyeBreakContentCache(json: String) {
+                    if (json.length <= 1_000_000) {
+                        prefs().edit().putString("eyeBreakContentCache", json).apply()
+                    }
+                }
+            }, "NOORStore")
+            webChromeClient = object : WebChromeClient() {
+                override fun onPermissionRequest(request: PermissionRequest) {
+                    val hasAudio = checkSelfPermission(Manifest.permission.RECORD_AUDIO) ==
+                        PackageManager.PERMISSION_GRANTED
+                    if (hasAudio && request.resources.contains(PermissionRequest.RESOURCE_AUDIO_CAPTURE)) {
+                        request.grant(arrayOf(PermissionRequest.RESOURCE_AUDIO_CAPTURE))
+                    } else {
+                        request.deny()
+                    }
+                }
+            }
+        }
+    }
+
+    /** Preload the real app shell while the floating bubble is idle. */
+    private fun prewarmMiniOverlayWebView() {
+        if (prewarmedMiniWebView != null || miniWindows.isNotEmpty() || cachedMiniWindow != null) return
+        if (!prefs().getBoolean("overlayEnabled", false)) return
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M && !Settings.canDrawOverlays(this)) return
+
+        val web = try {
+            createMiniOverlayWebView {
+                prewarmedMiniWindowKey?.let { key -> closeMiniWindow(key) }
+            }
+        } catch (_: Exception) {
+            return
+        }
+        prewarmedMiniWebView = web
+        prewarmedMiniWebViewReady = false
+        prewarmedMiniWebViewFailed = false
+        prewarmedMiniWebViewLoading = true
+        web.webViewClient = object : WebViewClient() {
+            override fun onPageFinished(view: WebView?, url: String?) {
+                super.onPageFinished(view, url)
+                if (view === prewarmedMiniWebView) {
+                    prewarmedMiniWebViewReady = true
+                    prewarmedMiniWebViewLoading = false
+                    prewarmedMiniWebViewFailed = false
+                }
+            }
+
+            override fun onReceivedError(
+                view: WebView?,
+                request: android.webkit.WebResourceRequest?,
+                error: android.webkit.WebResourceError?
+            ) {
+                super.onReceivedError(view, request, error)
+                if (view === prewarmedMiniWebView && request?.isForMainFrame != false) {
+                    prewarmedMiniWebViewLoading = false
+                    prewarmedMiniWebViewFailed = true
+                }
+            }
+        }
+        try {
+            web.loadUrl("file:///android_asset/index.html?noorOverlay=1")
+        } catch (_: Exception) {
+            prewarmedMiniWebViewLoading = false
+            prewarmedMiniWebViewFailed = true
+        }
+    }
+
+    private fun destroyMiniOverlayWebView(web: WebView) {
+        try { web.stopLoading() } catch (_: Exception) { }
+        try { web.loadUrl("about:blank") } catch (_: Exception) { }
+        try { web.removeJavascriptInterface("AndroidUsage") } catch (_: Exception) { }
+        try { web.removeJavascriptInterface("NOORStore") } catch (_: Exception) { }
+        try { web.destroy() } catch (_: Exception) { }
+    }
+
+    private fun destroyMiniOverlayWindow(item: MiniOverlayWindow) {
+        try { windowManager.removeView(item.root) } catch (_: Exception) { }
+        destroyMiniOverlayWebView(item.web)
+        if (prewarmedMiniWindowKey == item.id) prewarmedMiniWindowKey = null
+    }
+
+    private fun destroyCachedMiniWindow() {
+        val cached = cachedMiniWindow ?: return
+        cachedMiniWindow = null
+        destroyMiniOverlayWindow(cached)
+    }
+
+    private fun destroyPrewarmedMiniOverlayWebView() {
+        val web = prewarmedMiniWebView ?: return
+        prewarmedMiniWebView = null
+        prewarmedMiniWebViewReady = false
+        prewarmedMiniWebViewLoading = false
+        prewarmedMiniWebViewFailed = false
+        destroyMiniOverlayWebView(web)
+    }
+
     private fun miniWindowTitle(command: String): String = when (command) {
         "plan" -> "المهام والخطة"
         "behavior" -> "تحليل العادات"
@@ -412,6 +554,29 @@ class FloatingBubbleService : Service() {
         if (bubble == null) { launchMainApp(); return }
         val key = command.take(32)
         miniWindows[key]?.let { it.root.visibility = View.VISIBLE; bringMiniWindowToFront(key); return }
+        cachedMiniWindow?.let { cached ->
+            if (cached.id == key) {
+                cachedMiniWindow = null
+                try {
+                    cached.root.visibility = View.VISIBLE
+                    windowManager.addView(cached.root, cached.params)
+                    miniWindows[key] = cached
+                    if (cached.command == "ask" || cached.command == "voice") {
+                        activeMiniAssistantWebView = cached.web
+                        activeMiniAssistantWindowKey = key
+                        activeMiniAssistantReady = cached.pageReady
+                    }
+                    bringMiniWindowToFront(key)
+                    persistMiniWindowState()
+                    return
+                } catch (_: Exception) {
+                    destroyMiniOverlayWindow(cached)
+                }
+            } else {
+                // Keep at most one detached WebView alive to avoid memory pressure on Android 8.1.
+                destroyCachedMiniWindow()
+            }
+        }
         if (miniWindows.size >= 4) {
             android.widget.Toast.makeText(this,"يمكن إبقاء أربع نوافذ خدمية مفتوحة معًا حفاظًا على سرعة الهاتف. أغلق نافذة غير مستخدمة أولًا.",android.widget.Toast.LENGTH_LONG).show()
             return
@@ -466,87 +631,88 @@ class FloatingBubbleService : Service() {
             }
 
         lateinit var lp:WindowManager.LayoutParams
-        val web=WebView(this).apply {
-            setBackgroundColor(Color.WHITE)
-            isVerticalScrollBarEnabled=true; isHorizontalScrollBarEnabled=false
-            overScrollMode=View.OVER_SCROLL_IF_CONTENT_SCROLLS
-            settings.javaScriptEnabled=true; settings.domStorageEnabled=true; settings.databaseEnabled=true
-            settings.safeBrowsingEnabled=true
-            settings.mixedContentMode=android.webkit.WebSettings.MIXED_CONTENT_NEVER_ALLOW
-            settings.mediaPlaybackRequiresUserGesture=false
-            settings.allowFileAccess=false; settings.allowContentAccess=false
-            addJavascriptInterface(OverlayNativeBridge(this) { closeMiniWindow(key) },"AndroidUsage")
-            addJavascriptInterface(object {
-                @JavascriptInterface fun getAppDataJson():String=prefs().getString("noor_app_data","{}") ?: "{}"
-                @JavascriptInterface fun getEyeBreakContentCache():String=prefs().getString("eyeBreakContentCache","{}") ?: "{}"
-                @JavascriptInterface fun saveAppDataJson(json:String) {
-                    if(json.length<=2_000_000) { prefs().edit().putString("noor_app_data",json).apply(); handler.post { refreshBubbleIndicator() } }
-                }
-                @JavascriptInterface fun setBubbleState(state:String) { handler.post { this@FloatingBubbleService.setBubbleState(state) } }
-                @JavascriptInterface fun saveEyeBreakContentCache(json:String) {
-                    if(json.length<=1_000_000) prefs().edit().putString("eyeBreakContentCache",json).apply()
-                }
-            },"NOORStore")
-            webChromeClient=object:WebChromeClient() {
-                override fun onPermissionRequest(request:PermissionRequest) {
-                    val hasAudio=checkSelfPermission(Manifest.permission.RECORD_AUDIO)==PackageManager.PERMISSION_GRANTED
-                    if(hasAudio && request.resources.contains(PermissionRequest.RESOURCE_AUDIO_CAPTURE))
-                        request.grant(arrayOf(PermissionRequest.RESOURCE_AUDIO_CAPTURE))
-                    else request.deny()
+        val warmWeb = prewarmedMiniWebView
+        val warmWasReady = prewarmedMiniWebViewReady
+        val warmWasLoading = prewarmedMiniWebViewLoading
+        val warmHadFailed = prewarmedMiniWebViewFailed
+        val web = if (warmWeb != null) {
+            prewarmedMiniWebView = null
+            prewarmedMiniWebViewReady = false
+            prewarmedMiniWebViewLoading = false
+            prewarmedMiniWebViewFailed = false
+            prewarmedMiniWindowKey = key
+            warmWeb
+        } else {
+            createMiniOverlayWebView { closeMiniWindow(key) }
+        }
+
+        val miniPageClient = object : WebViewClient() {
+            override fun onPageFinished(view: WebView?, url: String?) {
+                super.onPageFinished(view, url)
+                val target = overlayTargetFor(command)
+                val script = """
+                    (function(){
+                      var target=__NOOR_TARGET__;
+                      window.__alislahOverlayTarget=target;
+                      document.querySelectorAll('header.top,.hero,.stats,.tabs,.top-actions,.footer,#alislahFloat,#alislahCheckin,#nativeOverlayControls').forEach(function(el){el.style.setProperty('display','none','important');});
+                      var app=document.querySelector('.app');
+                      if(app)app.style.cssText='width:100%;max-width:none;height:100%;min-height:0;margin:0;padding:0;overflow:hidden;';
+                      document.documentElement.style.cssText='height:100%;width:100%;overflow:hidden;';
+                      document.body.style.cssText='height:100%;width:100%;margin:0;padding:0;background:#f3f7f5;overflow:hidden;';
+                      if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab(target);
+                      else document.querySelectorAll('.view').forEach(function(x){x.classList.toggle('active',x.id===target);});
+                      var panel=document.getElementById(target);
+                      if(panel){panel.style.setProperty('display','block','important');panel.style.setProperty('height','100%','important');panel.style.setProperty('min-height','0','important');panel.style.setProperty('max-height','100%','important');panel.style.setProperty('overflow-y','auto','important');panel.style.setProperty('overflow-x','hidden','important');panel.style.setProperty('margin','0','important');panel.style.setProperty('padding','7px','important');panel.style.setProperty('box-sizing','border-box','important');}
+                      if(target==='quran'){
+                        var q=document.getElementById('quran'),r=document.getElementById('quranReader');
+                        if(q){q.style.setProperty('height','100%','important');q.style.setProperty('min-height','0','important');q.style.setProperty('padding','0','important');q.style.setProperty('overflow','hidden','important');}
+                        if(r){r.style.setProperty('height','100%','important');r.style.setProperty('min-height','0','important');r.style.setProperty('width','100%','important');r.style.setProperty('overflow','hidden','important');}
+                        if(app){app.style.setProperty('height','100%','important');app.style.setProperty('min-height','0','important');}
+                      }
+                      var chat=document.querySelector('#assistant .chat');if(chat){chat.style.setProperty('min-height','0','important');chat.style.setProperty('height','auto','important');}
+                      var messages=document.getElementById('messages');if(messages){messages.style.setProperty('max-height','none','important');messages.style.setProperty('min-height','50px','important');}
+                      return true;
+                    })();
+                """.trimIndent().replace("__NOOR_TARGET__", org.json.JSONObject.quote(target))
+                val loaded = view ?: return
+                loaded.evaluateJavascript(script) {
+                    handler.post {
+                        val item = miniWindows[key]
+                        if (item != null) {
+                            item.pageReady = true
+                            title.text = "نور · " + miniWindowTitle(command)
+                            if (command == "ask" || command == "voice") {
+                                activeMiniAssistantWebView = loaded
+                                activeMiniAssistantWindowKey = key
+                                activeMiniAssistantReady = true
+                            }
+                            if (item.minimized) {
+                                loaded.visibility = View.GONE
+                                item.footer.visibility = View.GONE
+                                lp.height = (46 * d).toInt()
+                            }
+                            try { windowManager.updateViewLayout(root, lp) } catch (_: Exception) { }
+                        }
+                    }
                 }
             }
-            webViewClient=object:WebViewClient() {
-                override fun onPageFinished(view:WebView?,url:String?) {
-                    super.onPageFinished(view,url)
-                    val target=overlayTargetFor(command)
-                    val script="""
-                        (function(){
-                          var target=__NOOR_TARGET__;
-                          window.__alislahOverlayTarget=target;
-                          document.querySelectorAll('header.top,.hero,.stats,.tabs,.top-actions,.footer,#alislahFloat,#alislahCheckin,#nativeOverlayControls').forEach(function(el){el.style.setProperty('display','none','important');});
-                          var app=document.querySelector('.app');
-                          if(app)app.style.cssText='width:100%;max-width:none;height:100%;min-height:0;margin:0;padding:0;overflow:hidden;';
-                          document.documentElement.style.cssText='height:100%;width:100%;overflow:hidden;';
-                          document.body.style.cssText='height:100%;width:100%;margin:0;padding:0;background:#f3f7f5;overflow:hidden;';
-                          if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab(target);
-                          else document.querySelectorAll('.view').forEach(function(x){x.classList.toggle('active',x.id===target);});
-                          var panel=document.getElementById(target);
-                          if(panel){panel.style.setProperty('display','block','important');panel.style.setProperty('height','100%','important');panel.style.setProperty('min-height','0','important');panel.style.setProperty('max-height','100%','important');panel.style.setProperty('overflow-y','auto','important');panel.style.setProperty('overflow-x','hidden','important');panel.style.setProperty('margin','0','important');panel.style.setProperty('padding','7px','important');panel.style.setProperty('box-sizing','border-box','important');}
-                          if(target==='quran'){
-                            var q=document.getElementById('quran'),r=document.getElementById('quranReader');
-                            if(q){q.style.setProperty('height','100%','important');q.style.setProperty('min-height','0','important');q.style.setProperty('padding','0','important');q.style.setProperty('overflow','hidden','important');}
-                            if(r){r.style.setProperty('height','100%','important');r.style.setProperty('min-height','0','important');r.style.setProperty('width','100%','important');r.style.setProperty('overflow','hidden','important');}
-                            if(app){app.style.setProperty('height','100%','important');app.style.setProperty('min-height','0','important');}
-                          }
-                          var chat=document.querySelector('#assistant .chat');if(chat){chat.style.setProperty('min-height','0','important');chat.style.setProperty('height','auto','important');}
-                          var messages=document.getElementById('messages');if(messages){messages.style.setProperty('max-height','none','important');messages.style.setProperty('min-height','50px','important');}
-                          return true;
-                        })();
-                    """.trimIndent().replace("__NOOR_TARGET__",org.json.JSONObject.quote(target))
-                    val loaded=view ?: return
-                    loaded.evaluateJavascript(script) {
-                        handler.post {
-                            val item=miniWindows[key]
-                            if(item!=null) {
-                                item.pageReady=true
-                                title.text = "نور · " + miniWindowTitle(command)
-                                if(command=="ask" || command=="voice") {
-                                    activeMiniAssistantWebView=loaded
-                                    activeMiniAssistantWindowKey=key
-                                    activeMiniAssistantReady=true
-                                }
-                                if(item.minimized) {
-                                    loaded.visibility=View.GONE
-                                    item.footer.visibility=View.GONE
-                                    lp.height=(46*d).toInt()
-                                }
-                                try { windowManager.updateViewLayout(root,lp) } catch (_:Exception) {}
-                            }
+
+            override fun onReceivedError(
+                view: WebView?,
+                request: android.webkit.WebResourceRequest?,
+                error: android.webkit.WebResourceError?
+            ) {
+                super.onReceivedError(view, request, error)
+                if (request?.isForMainFrame != false) {
+                    handler.post {
+                        if (miniWindows.containsKey(key)) {
+                            title.text = "نور · تعذر تحميل الصفحة"
                         }
                     }
                 }
             }
         }
+        web.webViewClient = miniPageClient
         val footer=LinearLayout(this).apply {
             orientation=LinearLayout.HORIZONTAL; gravity=Gravity.CENTER_VERTICAL
             setPadding((7*d).toInt(),(3*d).toInt(),(7*d).toInt(),(3*d).toInt())
@@ -687,7 +853,11 @@ class FloatingBubbleService : Service() {
                 }
             })
             if(item.minimized) { item.web.visibility=View.GONE; item.footer.visibility=View.GONE; lp.height=(46*d).toInt() }
-            web.loadUrl("file:///android_asset/index.html?noorOverlay=1")
+            when {
+                warmWeb != null && warmWasReady -> miniPageClient.onPageFinished(web, "file:///android_asset/index.html?noorOverlay=1")
+                warmWeb != null && warmWasLoading && !warmHadFailed -> Unit // the in-flight preload will call onPageFinished
+                else -> web.loadUrl("file:///android_asset/index.html?noorOverlay=1")
+            }
             persistMiniWindowState()
             if(command=="ask" || command=="voice") {
                 activeMiniAssistantWebView=web; activeMiniAssistantWindowKey=key; activeMiniAssistantReady=false
@@ -763,16 +933,24 @@ class FloatingBubbleService : Service() {
             setBubbleState("idle")
         }
         try { windowManager.removeView(item.root) } catch (_:Exception) {}
-        try { item.web.stopLoading(); item.web.loadUrl("about:blank"); item.web.removeJavascriptInterface("AndroidUsage"); item.web.removeJavascriptInterface("NOORStore"); item.web.destroy() } catch (_:Exception) {}
+        if (item.pageReady) {
+            // Retain only one detached, fully initialized window. Reopening this exact page
+            // restores its live DOM, scroll position and in-page state without a reload.
+            destroyCachedMiniWindow()
+            item.root.visibility = View.GONE
+            cachedMiniWindow = item
+        } else {
+            destroyMiniOverlayWindow(item)
+        }
         persistMiniWindowState()
     }
 
     private fun closeAllMiniWindows(clearSaved:Boolean=true) {
-        miniWindows.values.toList().forEach { item ->
-            try { windowManager.removeView(item.root) } catch (_:Exception) {}
-            try { item.web.stopLoading(); item.web.loadUrl("about:blank"); item.web.removeJavascriptInterface("AndroidUsage"); item.web.removeJavascriptInterface("NOORStore"); item.web.destroy() } catch (_:Exception) {}
-        }
-        miniWindows.clear(); activeMiniAssistantWebView=null; activeMiniAssistantWindowKey=null; activeMiniAssistantReady=false
+        miniWindows.values.toList().forEach { item -> destroyMiniOverlayWindow(item) }
+        miniWindows.clear()
+        destroyCachedMiniWindow()
+        destroyPrewarmedMiniOverlayWebView()
+        activeMiniAssistantWebView=null; activeMiniAssistantWindowKey=null; activeMiniAssistantReady=false
         if(clearSaved) prefs().edit().putString("miniWindowsOpen","[]").apply()
     }
 
