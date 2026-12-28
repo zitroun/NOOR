@@ -52,116 +52,34 @@ internal object BubbleVectorIcons {
         val variant = option.coerceIn(1, 5)
         val bitmap = Bitmap.createBitmap(144, 144, Bitmap.Config.ARGB_8888)
         val canvas = Canvas(bitmap)
-        val rect = RectF(5f, 5f, 139f, 139f)
-        val background = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            style = Paint.Style.FILL
-            setShadowLayer(4f, 0f, 2f, Color.argb(36, 0, 0, 0))
-        }
-        val border = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE; strokeWidth = 2f }
-        val foreground = when (variant) {
-            1 -> Color.rgb(23, 107, 91)
-            2 -> Color.WHITE
-            3 -> Color.rgb(145, 105, 38)
-            4 -> Color.rgb(37, 105, 119)
-            else -> Color.rgb(239, 211, 139)
-        }
-        when (variant) {
-            1 -> {
-                background.color = Color.rgb(234, 245, 239)
-                canvas.drawRoundRect(rect, 30f, 30f, background)
-                border.color = Color.rgb(194, 222, 209)
-                canvas.drawRoundRect(rect, 30f, 30f, border)
-            }
-            2 -> {
-                background.color = Color.rgb(23, 107, 91)
-                canvas.drawCircle(72f, 72f, 67f, background)
-                border.color = Color.rgb(13, 82, 68)
-                canvas.drawCircle(72f, 72f, 66f, border)
-            }
-            3 -> {
-                background.color = Color.rgb(255, 245, 222)
-                canvas.drawRoundRect(rect, 38f, 38f, background)
-                border.color = Color.rgb(231, 211, 165)
-                canvas.drawRoundRect(rect, 38f, 38f, border)
-            }
-            4 -> {
-                background.color = Color.rgb(228, 242, 245)
-                canvas.drawRoundRect(rect, 19f, 19f, background)
-                border.color = Color.rgb(190, 221, 226)
-                canvas.drawRoundRect(rect, 19f, 19f, border)
-            }
-            else -> {
-                background.shader = LinearGradient(5f, 5f, 139f, 139f, Color.rgb(24, 66, 57), Color.rgb(12, 37, 39), Shader.TileMode.CLAMP)
-                canvas.drawRoundRect(rect, 31f, 31f, background)
-                background.shader = null
-                border.color = Color.rgb(174, 145, 84)
-                canvas.drawRoundRect(rect, 31f, 31f, border)
-            }
-        }
-        background.clearShadowLayer()
+        // Five different treatments of the service glyph itself; no outer frame.
         val pathPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             style = Paint.Style.STROKE
-            color = tintColor ?: foreground
-            strokeWidth = 5.4f
-            strokeCap = Paint.Cap.ROUND
-            strokeJoin = Paint.Join.ROUND
+            color = tintColor ?: Color.rgb(23, 107, 91)
+            strokeCap = if (variant == 4) Paint.Cap.SQUARE else Paint.Cap.ROUND
+            strokeJoin = if (variant == 4) Paint.Join.BEVEL else Paint.Join.ROUND
+            strokeWidth = when (variant) { 1 -> 5.2f; 2 -> 9.2f; 3 -> 3.1f; 4 -> 5.4f; else -> 4.4f }
+            if (variant == 4) pathEffect = android.graphics.DashPathEffect(floatArrayOf(7f, 4f), 0f)
         }
-        // The selected number changes the actual vector silhouette as well as its palette.
+        val parsed = paths.map { parsePath(it) }.filter { !it.isEmpty }
+        if (variant == 3 || variant == 5) {
+            val underPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                style = Paint.Style.STROKE
+                color = if (variant == 3) Color.rgb(168, 168, 168) else Color.rgb(213, 182, 108)
+                strokeWidth = if (variant == 3) 2.2f else 3.2f
+                strokeCap = Paint.Cap.ROUND
+                strokeJoin = Paint.Join.ROUND
+            }
+            canvas.save()
+            canvas.translate(if (variant == 3) 0f else 2f, if (variant == 3) 4f else 2f)
+            parsed.forEach { canvas.drawPath(it, underPaint) }
+            canvas.restore()
+        }
         canvas.save()
-        when (variant) {
-            1 -> canvas.translate(22f, 22f)
-            2 -> { canvas.translate(24f, 24f); canvas.scale(0.68f, 0.68f) }
-            3 -> { canvas.translate(72f, 72f); canvas.rotate(45f); canvas.scale(0.70f, 0.70f); canvas.translate(-50f, -50f) }
-            4 -> { canvas.translate(72f, 72f); canvas.scale(-0.70f, 0.70f); canvas.translate(-50f, -50f) }
-            else -> { canvas.translate(72f, 72f); canvas.skew(0.12f, 0f); canvas.scale(0.68f, 0.68f); canvas.translate(-50f, -50f) }
-        }
-        paths.forEach { data ->
-            val path = parsePath(data)
-            if (!path.isEmpty) canvas.drawPath(path, pathPaint)
-        }
+        if (variant == 3) canvas.translate(0f, -2f)
+        if (variant == 5) canvas.translate(0f, -1f)
+        parsed.forEach { canvas.drawPath(it, pathPaint) }
         canvas.restore()
-        val accentData = when (variant) {
-            2 -> "M72 14 L75 22 L83 25 L75 28 L72 36 L69 28 L61 25 L69 22 Z"
-            3 -> "M50 65 L59 74 L50 83 L41 74 Z"
-            4 -> "M18 50 H29 M71 50 H82 M50 18 V29"
-            5 -> "M70 18 C61 18 55 25 55 34 C55 43 62 49 71 48 C66 54 58 58 49 58 C36 58 26 48 26 35 C26 22 36 12 49 12 C57 12 65 14 70 18 Z"
-            else -> null
-        }
-        if (accentData != null) {
-            val accentPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-                style = Paint.Style.STROKE
-                color = tintColor ?: foreground
-                strokeWidth = 4.2f
-                strokeCap = Paint.Cap.ROUND
-                strokeJoin = Paint.Join.ROUND
-            }
-            val accent = parsePath(accentData)
-            canvas.save()
-            canvas.translate(22f, 22f)
-            if (!accent.isEmpty) canvas.drawPath(accent, accentPaint)
-            canvas.restore()
-        }
-        val frameData = when (variant) {
-            2 -> "M50 5 C25 5 5 25 5 50 C5 75 25 95 50 95 C75 95 95 75 95 50 C95 25 75 5 50 5 Z"
-            3 -> "M50 4 L96 50 L50 96 L4 50 Z"
-            4 -> "M24 5 H76 L95 50 L76 95 H24 L5 50 Z"
-            5 -> "M50 4 C61 17 75 15 84 25 C83 39 96 44 96 50 C96 61 83 67 84 78 C75 86 61 84 50 96 C39 84 25 86 16 78 C17 67 4 61 4 50 C4 44 17 39 16 25 C25 15 39 17 50 4 Z"
-            else -> null
-        }
-        if (frameData != null) {
-            val framePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-                style = Paint.Style.STROKE
-                color = tintColor?.takeIf { variant == 1 } ?: foreground
-                strokeWidth = 4.2f
-                strokeCap = Paint.Cap.ROUND
-                strokeJoin = Paint.Join.ROUND
-            }
-            canvas.save()
-            canvas.translate(22f, 22f)
-            val frame = parsePath(frameData)
-            if (!frame.isEmpty) canvas.drawPath(frame, framePaint)
-            canvas.restore()
-        }
         return bitmap
     }
 
