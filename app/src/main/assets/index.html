@@ -203,8 +203,43 @@
   <div class="panel" id="bubbleCustomizationPanel">
     <h3>🫧 تخصيص الفقاعة ووضع القيادة</h3>
     <div class="field" style="margin-top:8px"><label class="fld" style="margin:0"><span>نمط أيقونات الفقاعات الجانبية</span><select id="bubbleSideIconStyle" aria-label="نمط أيقونات الفقاعات الجانبية"><option value="0">الكلاسيكي — الألوان الأصلية</option><option value="1">الطابع الإسلامي — أخضر وزخارف ذهبية</option><option value="2">الطبيعة الهادئة — أخضر فاتح وأيقونات نباتية اللون</option><option value="3">الوضع الليلي — كحلي وتوهج سماوي</option><option value="4">الألوان المتدرجة — فقاعات متدرجة زاهية</option><option value="5">الفخامة الذهبية — أسود وذهبي</option><option value="6">الخطوط الملكية — رسومات خطية جديدة</option><option value="7">الأيقونات العصرية — رموز هندسية ممتلئة</option><option value="8">الزجاج الملوّن — أيقونات ثنائية اللون</option></select></label><small class="muted">اختر من 9 تيمات؛ آخر ثلاثة تغيّر رسومات الرموز نفسها، وليس ألوانها فقط. تبقى التيمات الستة السابقة محفوظة.</small></div>
-<div class="bubble-icon-gallery" id="bubbleIconGallery"><h4>معرض أيقونات الفقاعات — المجموعتان</h4><p class="muted">اختر رسماً واحداً لكل فقاعة. خمس رسومات من كل مجموعة.</p><div class="bubble-icon-pack-tabs"><button type="button" class="active" data-icon-pack="2">المجموعة الثانية · 24 فئة</button><button type="button" data-icon-pack="1">المجموعة الأولى · 12 فئة</button></div><div id="bubbleIconGroups" class="bubble-icon-groups"></div><p id="bubbleIconStatus" class="muted" aria-live="polite">تُحفظ الاختيارات على الهاتف.</p></div><style>
-.bubble-icon-gallery{margin:14px 0;padding:12px;border:1px solid var(--line,#d8e5df);border-radius:16px;background:var(--surface,#fff)}.bubble-icon-gallery h4{margin:0 0 6px}.bubble-icon-pack-tabs{display:flex;gap:8px;margin:10px 0;flex-wrap:wrap}.bubble-icon-pack-tabs button{border:1px solid #b8d2c7;border-radius:20px;padding:8px 12px;background:#f4faf7;color:#155d4d}.bubble-icon-pack-tabs button.active{background:#176b5b;color:#fff}.bubble-icon-group{padding:10px 0;border-top:1px solid #e4eee9}.bubble-icon-group strong{display:block;margin-bottom:8px}.bubble-icon-options{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}.bubble-icon-option{min-width:0;position:relative;border:2px solid transparent;border-radius:12px;padding:4px;background:#f1f6ff}.bubble-icon-option.selected{border-color:#15966b;background:#e8f8ef}.bubble-icon-option .atlas-icon{display:block;width:100%;aspect-ratio:1;background-repeat:no-repeat;background-size:500% 2400%}.bubble-icon-option[data-pack="1"] .atlas-icon{background-image:url('bubble_icons/icon-pack-1.webp');background-size:500% 1200%}.bubble-icon-option[data-pack="2"] .atlas-icon{background-image:url('bubble_icons/icon-pack-2.webp');background-size:500% 2400%}.bubble-icon-option em{font-style:normal;font-size:11px;display:block;text-align:center}.bubble-icon-option .chosen{position:absolute;top:1px;right:2px;background:#078b57;color:white;border-radius:50%;width:19px;height:19px;display:none;font-size:13px;text-align:center}.bubble-icon-option.selected .chosen{display:block}@media(max-width:390px){.bubble-icon-options{gap:4px}.bubble-icon-option{padding:2px;border-radius:8px}}</style>    <div class="field two" style="margin-top:8px"><label class="fld" style="margin:0"><span>لون الفقاعة الرئيسية</span><input id="bubbleMainColor" type="color" value="#176b5b" aria-label="لون الفقاعة الرئيسية"></label><button class="btn soft" id="bubbleMainColorReset" type="button">إعادة اللون الافتراضي</button></div>
+<div class="bubble-icon-gallery" id="bubbleIconGallery">
+   <h4>معرض الأيقونات المرسومة — رسومات متجهية</h4>
+   <p class="muted">رسومات مستقلة عالية الوضوح، لا تعتمد على قصّ الصور. اختر تصميمًا من خمسة لكل فقاعة.</p>
+   <div class="bubble-icon-pack-tabs">
+     <button type="button" class="active" data-icon-pack="2">المجموعة الثانية · 24 فئة</button>
+     <button type="button" data-icon-pack="1">المجموعة الأولى · 12 فئة</button>
+   </div>
+   <div id="bubbleIconGroups" class="bubble-icon-groups"></div>
+   <p id="bubbleIconStatus" class="muted" aria-live="polite">تُحفظ الاختيارات على الهاتف وتُطبّق على الفقاعات.</p>
+ </div>
+ <style>
+ .bubble-icon-gallery{margin:14px 0;padding:12px;border:1px solid var(--line,#d8e5df);border-radius:16px;background:var(--surface,#fff)}
+ .bubble-icon-gallery h4{margin:0 0 6px}
+ .bubble-icon-pack-tabs{display:flex;gap:8px;margin:10px 0;flex-wrap:wrap}
+ .bubble-icon-pack-tabs button{border:1px solid #b8d2c7;border-radius:20px;padding:8px 12px;background:#f4faf7;color:#155d4d}
+ .bubble-icon-pack-tabs button.active{background:#176b5b;color:#fff}
+ .bubble-icon-group{padding:10px 0;border-top:1px solid #e4eee9}
+ .bubble-icon-group strong{display:block;margin-bottom:8px}
+ .bubble-icon-options{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+ .bubble-icon-option{min-width:0;position:relative;border:2px solid transparent;border-radius:13px;padding:4px;background:#eaf4ef;overflow:hidden}
+ .bubble-icon-option.selected{border-color:#15966b;box-shadow:0 0 0 2px rgba(21,150,107,.14);background:#e1f4e9}
+ .bubble-icon-option .atlas-icon-vector{display:block;width:100%;aspect-ratio:1}
+ .bubble-icon-option .atlas-icon-vector svg{display:block;width:100%;height:100%;overflow:visible}
+ .bubble-icon-option[data-option="2"]{background:#176b5b}
+ .bubble-icon-option[data-option="2"] svg{filter:brightness(0) invert(1)}
+ .bubble-icon-option[data-option="3"]{background:#fff3d9}
+ .bubble-icon-option[data-option="3"] svg{filter:sepia(.62) saturate(1.35) hue-rotate(350deg)}
+ .bubble-icon-option[data-option="4"]{background:#e5f2f5}
+ .bubble-icon-option[data-option="4"] svg{filter:hue-rotate(125deg) saturate(.9)}
+ .bubble-icon-option[data-option="5"]{background:#173b34}
+ .bubble-icon-option[data-option="5"] svg{filter:brightness(0) saturate(100%) invert(82%) sepia(28%) saturate(700%) hue-rotate(4deg) brightness(102%) contrast(92%)}
+ .bubble-icon-option em{font-style:normal;font-size:11px;display:block;text-align:center;line-height:1.2;color:var(--text,#17483e)}
+ .bubble-icon-option[data-option="2"] em,.bubble-icon-option[data-option="5"] em{color:#fff}
+ .bubble-icon-option .chosen{position:absolute;top:1px;right:2px;z-index:2;background:#078b57;color:white;border-radius:50%;width:19px;height:19px;display:none;font-size:13px;text-align:center;line-height:19px}
+ .bubble-icon-option.selected .chosen{display:block}
+ @media(max-width:390px){.bubble-icon-options{gap:4px}.bubble-icon-option{padding:2px;border-radius:9px}}
+ </style>    <div class="field two" style="margin-top:8px"><label class="fld" style="margin:0"><span>لون الفقاعة الرئيسية</span><input id="bubbleMainColor" type="color" value="#176b5b" aria-label="لون الفقاعة الرئيسية"></label><button class="btn soft" id="bubbleMainColorReset" type="button">إعادة اللون الافتراضي</button></div>
 <label class="fld"><span>حجم الفقاعة: <output id="bubbleScaleValue">100%</output></span><input id="bubbleScale" type="range" min="80" max="140" step="5" value="100" aria-label="حجم الفقاعة"></label>
 <label class="fld"><span>شفافية الفقاعة: <output id="bubbleAlphaValue">100%</output></span><input id="bubbleAlpha" type="range" min="50" max="100" step="5" value="100" aria-label="شفافية الفقاعة"></label>
 <div class="toggle-row"><span><strong>تحريك حر</strong><small>اترك الفقاعة في أي موضع بعد سحبها بدل التصاقها بأقرب حافة.</small></span><input id="bubbleFree" type="checkbox" class="switch" aria-label="تحريك حر للفقاعة"></div>
