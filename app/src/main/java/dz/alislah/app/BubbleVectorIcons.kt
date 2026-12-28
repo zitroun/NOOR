@@ -108,17 +108,36 @@ internal object BubbleVectorIcons {
         }
         // The selected number changes the actual vector silhouette as well as its palette.
         canvas.save()
-        if (variant > 1) {
-            canvas.translate(22f + 15f * 1.0f, 22f + 15f * 1.0f)
-            canvas.scale(0.70f, 0.70f)
-        } else {
-            canvas.translate(22f, 22f)
+        when (variant) {
+            1 -> canvas.translate(22f, 22f)
+            2 -> { canvas.translate(24f, 24f); canvas.scale(0.68f, 0.68f) }
+            3 -> { canvas.translate(72f, 72f); canvas.rotate(45f); canvas.scale(0.70f, 0.70f); canvas.translate(-50f, -50f) }
+            4 -> { canvas.translate(72f, 72f); canvas.scale(-0.70f, 0.70f); canvas.translate(-50f, -50f) }
+            else -> { canvas.translate(72f, 72f); canvas.skew(0.12f, 0f); canvas.scale(0.68f, 0.68f); canvas.translate(-50f, -50f) }
         }
         paths.forEach { data ->
             val path = parsePath(data)
             if (!path.isEmpty) canvas.drawPath(path, pathPaint)
         }
         canvas.restore()
+        val accentData = when (variant) {
+            2 -> "M72 14 L75 22 L83 25 L75 28 L72 36 L69 28 L61 25 L69 22 Z"
+            3 -> "M50 65 L59 74 L50 83 L41 74 Z"
+            4 -> "M18 50 H29 M71 50 H82 M50 18 V29"
+            5 -> "M70 18 C61 18 55 25 55 34 C55 43 62 49 71 48 C66 54 58 58 49 58 C36 58 26 48 26 35 C26 22 36 12 49 12 C57 12 65 14 70 18 Z"
+            else -> null
+        }
+        if (accentData != null) {
+            val accentPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                style = Paint.Style.STROKE
+                color = tintColor ?: foreground
+                strokeWidth = 4.2f
+                strokeCap = Paint.Cap.ROUND
+                strokeJoin = Paint.Join.ROUND
+            }
+            val accent = parsePath(accentData)
+            if (!accent.isEmpty) canvas.drawPath(accent, accentPaint)
+        }
         val frameData = when (variant) {
             2 -> "M50 5 C25 5 5 25 5 50 C5 75 25 95 50 95 C75 95 95 75 95 50 C95 25 75 5 50 5 Z"
             3 -> "M50 4 L96 50 L50 96 L4 50 Z"
