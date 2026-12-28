@@ -55,8 +55,8 @@ if(!reader.includes('warshTajweed.legend.map'))throw new Error('QTE must show it
 if(!reader.includes("['qte','given','dar'].indexOf(savedPalette)>=0"))throw new Error('Palette persistence must accept the three distinct Warsh display modes');
 if(!reader.includes("if(['qte','given','dar'].indexOf(v)<0)return;"))throw new Error('UI must expose QTE, supplied and Dar reference modes');
 if(!reader.includes('value="dar"')||reader.includes('darAlMaarifahKeyHtml()'))throw new Error('Dar reference mode must be explicitly selectable without invented letter mappings');
-if(!reader.includes("state.tajweedPalette==='dar'?'دار المعرفة — مفتاح مرجعي'"))throw new Error('Legend heading must identify the Dar reference key');
-if(!reader.includes("state.tajweedPalette==='dar'?'مفتاح مرجعي — دون تلوين موضعي'"))throw new Error('Dar reference mode must not claim verse coloring');
+if(!reader.includes("state.tajweedPalette==='dar'?'ألوان دار المعرفة — مواضع ورش المتاحة'"))throw new Error('Dar palette legend heading must identify the active colour mode');
+if(reader.includes("state.tajweedPalette==='dar'?'مفتاح مرجعي — دون تلوين موضعي'")||reader.includes('tajweedToggle.disabled=darReference'))throw new Error('Dar palette must actively colour the available Warsh annotations');
 
 const paletteMatch=/var C=(\[[\s\S]*?\]);\s*var G=/.exec(extra);
 if(!paletteMatch)throw new Error('Supplied palette table cannot be parsed');
@@ -150,7 +150,7 @@ for(const token of [
 ])if(!reader.includes(token))throw new Error('Missing active Dar al-Ma\'arifah palette contract: '+token);
 if(reader.includes('tajweedToggle.disabled=darReference')||reader.includes('مفتاح مرجعي — دون تلوين موضعي'))throw new Error('Dar palette must no longer be disabled as a reference-only key');
 
-if(!reader.includes("مفتاح الألوان المطبوع في مرجع دار المعرفة")||!reader.includes("#8e0f4d")||!reader.includes("#e5198a")||!reader.includes("#f28c1c")||!reader.includes("#e0a800")||!reader.includes("#0b6aa2")||!reader.includes("#19b0f0")||!reader.includes("#0b9f55")||!reader.includes("#7d8494"))throw new Error('Dar key provenance or exact eight source colors are missing');
+if(!reader.includes("الألوان مستمدة من مفتاح دار المعرفة")||!css.includes("#8e0f4d")||!css.includes("#e5198a")||!css.includes("#f28c1c")||!css.includes("#e0a800")||!css.includes("#0b6aa2")||!css.includes("#0b9f55")||!css.includes("#7d8494"))throw new Error('Dar palette colour mapping or provenance is missing');
 // Teacher/learner assignments are local, schema-validated, and exchanged manually.
 for(const token of ['noor_quran_classroom_v1',"schema:'noor.quran.classroom.v1'",'function classroomCreateAssignment()','function classroomImport()','function classroomExport()','function classroomUpdate(id,action)','data-quran-classroom-action="complete"','data-quran-classroom-action="review"','id="quranClassroomMode"','id="quranClassroomCreate"','id="quranClassroomImport"','id="quranClassroomExport"','تم استيراد التكليفات وتحديث التقدم'])if(!reader.includes(token))throw new Error('Teacher/learner Quran assignment contract missing: '+token);
 if(!css.includes('.quran-classroom-panel')||!css.includes('.quran-classroom-item'))throw new Error('Teacher/learner assignment styling is missing');
