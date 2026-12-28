@@ -179,6 +179,8 @@ class FloatingBubbleService : Service() {
     private var reminderActionBar: LinearLayout? = null
     @Volatile private var bubbleState: String = "idle"
     private val handler = Handler(Looper.getMainLooper())
+    @Volatile private var serviceDestroying = false
+    private val prewarmMiniOverlayRunnable = Runnable { if (!serviceDestroying) prewarmMiniOverlayWebView() }
     private var prayerOrbitBubbleView: PrayerOrbitBubbleView? = null
     private val prayerCountdownTicker = object : Runnable {
         override fun run() {
@@ -269,7 +271,7 @@ class FloatingBubbleService : Service() {
             (Build.VERSION.SDK_INT < Build.VERSION_CODES.M || Settings.canDrawOverlays(this))) {
             showBubble()
             // Initialize the same NOOR page engine before the first tap, not during it.
-            handler.postDelayed({ prewarmMiniOverlayWebView() }, 450L)
+            scheduleMiniOverlayPrewarm()
         }
         handler.removeCallbacks(fullscreenCheck)
         handler.postDelayed(fullscreenCheck, 1200L)
@@ -311,7 +313,7 @@ class FloatingBubbleService : Service() {
                     if (bubble == null) showBubble() else refreshBubbleAppearance()
                     // The overlay may have been enabled after this service was already running.
                     // Warm the app shell on that path as well, not only from onCreate().
-                    handler.postDelayed({ prewarmMiniOverlayWebView() }, 450L)
+                    scheduleMiniOverlayPrewarm()
                 }
                 updateLivePrayerCountdown()
             }
@@ -319,7 +321,7 @@ class FloatingBubbleService : Service() {
                 if (prefs().getBoolean("overlayEnabled", false) &&
                     (Build.VERSION.SDK_INT < Build.VERSION_CODES.M || Settings.canDrawOverlays(this))) {
                     if (bubble == null) showBubble()
-                    handler.postDelayed({ prewarmMiniOverlayWebView() }, 450L)
+                    scheduleMiniOverlayPrewarm()
                     handler.postDelayed({
                         if (bubble == null && prefs().getBoolean("overlayEnabled", false)) showBubble()
                         val result = if (bubble != null) "bubble_shown" else "bubble_not_visible"
@@ -452,8 +454,15 @@ class FloatingBubbleService : Service() {
         }
     }
 
+    private fun scheduleMiniOverlayPrewarm() {
+        if (serviceDestroying) return
+        handler.removeCallbacks(prewarmMiniOverlayRunnable)
+        handler.postDelayed(prewarmMiniOverlayRunnable, 450L)
+    }
+
     /** Preload the real app shell while the floating bubble is idle. */
     private fun prewarmMiniOverlayWebView() {
+        if (serviceDestroying) return
         if (prewarmedMiniWebView != null || miniWindows.isNotEmpty() || cachedMiniWindow != null) return
         if (!prefs().getBoolean("overlayEnabled", false)) return
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M && !Settings.canDrawOverlays(this)) return
@@ -3849,6 +3858,8 @@ private class NoorSideIconDrawable(private val command: String, private val pack
     }
 
     override fun onDestroy() {
+        serviceDestroying = true
+        handler.removeCallbacks(prewarmMiniOverlayRunnable)
         handler.removeCallbacks(prayerCountdownTicker)
         handler.removeCallbacks(reshowBubble)
         handler.removeCallbacks(fullscreenCheck)
