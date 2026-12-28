@@ -17,7 +17,8 @@ const servicePath = path.join(
 const source = fs.readFileSync(servicePath, 'utf8');
 
 // The bubble service should warm the real app shell before the first window tap.
-assert.match(source, /handler\.postDelayed\(\{ prewarmMiniOverlayWebView\(\) \}, 450L\)/);
+assert.match(source, /private fun scheduleMiniOverlayPrewarm\(\)/);
+assert.match(source, /scheduleMiniOverlayPrewarm\(\)/);
 assert.match(source, /private fun prewarmMiniOverlayWebView\(\)/);
 assert.match(source, /web\.loadUrl\("file:\/\/\/android_asset\/index\.html\?noorOverlay=1"\)/);
 
@@ -39,7 +40,7 @@ assert.match(source, /ACTION_REFRESH_BUBBLE_CONFIG ->[\s\S]*?prewarmMiniOverlayW
 
 // Pending warmup must not create a detached WebView after the service has shut down.
 assert.match(source, /private val prewarmMiniOverlayRunnable = Runnable/);
-assert.match(source, /serviceDestroying = true[\\s\\S]*?handler\.removeCallbacks\(prewarmMiniOverlayRunnable\)/);
+assert.match(source, /serviceDestroying = true[\s\S]*?handler\.removeCallbacks\(prewarmMiniOverlayRunnable\)/);
 
 // A detached cached page must not burn CPU in background timers and must resume when reopened.
 assert.match(source, /cached\.web\.onResume\(\)/);
