@@ -139,7 +139,17 @@ if(!androidManifest.includes('android.permission.RECORD_AUDIO'))throw new Error(
 for(const token of ['override fun onPermissionRequest(request: PermissionRequest)','PermissionRequest.RESOURCE_AUDIO_CAPTURE','pendingWebPermission = request','requestPermissions(arrayOf(Manifest.permission.RECORD_AUDIO), AUDIO_PERMISSION_REQUEST)','request.grant(arrayOf(PermissionRequest.RESOURCE_AUDIO_CAPTURE))','request.deny()'])if(!nativeActivity.includes(token))throw new Error('Android WebView microphone permission bridge missing: '+token);
 
 // Dar al-Ma'arifah is exposed as a clearly reference-only Warsh key, never as fabricated letter coloring.
-for(const token of ["['qte','given','dar'].indexOf(savedPalette)>=0","<option value=\"dar\">دار المعرفة — مفتاح الألوان المرجعي</option>","state.tajweedPalette==='dar'","مفتاح مرجعي فقط؛ لن تُلوّن آية","مد 6 حركات لازماً","مد مشبع 4 أو 5 حركات","مد 2 أو 4 أو 6 جوازاً","مد حركتان","تفخيم","قلقلة","إخفاء، ومواقع الغنة (حركتان)","إدغام، وما لا يلفظ","if(v==='dar'&&state.edition!=='warsh')","tajweedToggle.disabled=darReference"])if(!reader.includes(token))throw new Error('Missing Dar al-Ma\'arifah reference-key contract: '+token);
+for(const token of [
+ "['qte','given','dar'].indexOf(savedPalette)>=0",
+ "<option value=\\"dar\\">دار المعرفة — تلوين مواضع ورش</option>",
+ "state.tajweedPalette==='dar'",
+ "تُعرض مواضع ورش المتاحة بألوان مرجع دار المعرفة",
+ "الألوان مستمدة من مفتاح دار المعرفة",
+ "if(v==='dar'&&state.edition!=='warsh')",
+ "state.tajweedPalette==='qte'||state.tajweedPalette==='given'||state.tajweedPalette==='dar'"
+])if(!reader.includes(token))throw new Error('Missing active Dar al-Ma\'arifah palette contract: '+token);
+if(reader.includes('tajweedToggle.disabled=darReference')||reader.includes('مفتاح مرجعي — دون تلوين موضعي'))throw new Error('Dar palette must no longer be disabled as a reference-only key');
+
 if(!reader.includes("مفتاح الألوان المطبوع في مرجع دار المعرفة")||!reader.includes("#8e0f4d")||!reader.includes("#e5198a")||!reader.includes("#f28c1c")||!reader.includes("#e0a800")||!reader.includes("#0b6aa2")||!reader.includes("#19b0f0")||!reader.includes("#0b9f55")||!reader.includes("#7d8494"))throw new Error('Dar key provenance or exact eight source colors are missing');
 // Teacher/learner assignments are local, schema-validated, and exchanged manually.
 for(const token of ['noor_quran_classroom_v1',"schema:'noor.quran.classroom.v1'",'function classroomCreateAssignment()','function classroomImport()','function classroomExport()','function classroomUpdate(id,action)','data-quran-classroom-action="complete"','data-quran-classroom-action="review"','id="quranClassroomMode"','id="quranClassroomCreate"','id="quranClassroomImport"','id="quranClassroomExport"','تم استيراد التكليفات وتحديث التقدم'])if(!reader.includes(token))throw new Error('Teacher/learner Quran assignment contract missing: '+token);
