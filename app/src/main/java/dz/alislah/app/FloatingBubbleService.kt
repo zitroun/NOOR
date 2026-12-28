@@ -1674,7 +1674,8 @@ private class NoorSideIconDrawable(private val command: String, private val pack
         val iconKey = selectedKey ?: groups.firstOrNull()
         val option = if (selectedKey != null) saved.optInt(selectedKey, 1) else 1
         val iconName = iconKey?.let { BubbleVectorIcons.assetNameFor(it) }
-        if (iconName != null) BubbleVectorIcons.render(this, iconName, option, tintColor)?.let { return it }
+        val selectedIconTint = try { Color.parseColor(prefs().getString("bubbleIconColor", "#176B5B")) } catch (_: Exception) { tintColor }
+        if (iconName != null) BubbleVectorIcons.render(this, iconName, option, selectedIconTint ?: tintColor)?.let { return it }
         return loadBubbleIcon(fallbackFile, tintColor)
     }
     /** Live prayer timer and shrinking ring inside the prayer orbit bubble. */
@@ -2923,6 +2924,7 @@ private class NoorSideIconDrawable(private val command: String, private val pack
         @JavascriptInterface fun getBubbleExtrasJson(): String = org.json.JSONObject()
             .put("mode", prefs().getString("bubbleMode", "custom"))
             .put("mainBubbleColor", prefs().getString("mainBubbleColor", "#176B5B"))
+            .put("bubbleIconColor", prefs().getString("bubbleIconColor", "#176B5B"))
             .put("scalePercent", prefs().getInt("bubbleScalePercent", 100).coerceIn(80, 140))
             .put("alphaPercent", prefs().getInt("bubbleAlphaPercent", 100).coerceIn(50, 100))
             .put("freeMove", prefs().getBoolean("bubbleFreeMove", false))
@@ -2948,6 +2950,13 @@ private class NoorSideIconDrawable(private val command: String, private val pack
                 handler.post { refreshSavedBubbleIcons() }
                 "saved"
             } catch (_: Exception) { "invalid-json" }
+        }
+        @JavascriptInterface fun setBubbleIconColor(color: String) {
+            val clean = color.trim()
+            if (clean.matches(Regex("#[0-9a-fA-F]{6}"))) {
+                prefs().edit().putString("bubbleIconColor", clean.uppercase(java.util.Locale.ROOT)).apply()
+                handler.post { refreshSavedBubbleIcons() }
+            }
         }
         @JavascriptInterface fun setMainBubbleColor(color: String) {
             val clean = color.trim()
