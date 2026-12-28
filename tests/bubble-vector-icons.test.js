@@ -9,7 +9,7 @@ const renderer=fs.readFileSync(path.join(root,'app/src/main/java/dz/alislah/app/
 assert(!js.includes('icon-pack-1.webp')&&!js.includes('icon-pack-2.webp')&&!html.includes('icon-pack-1.webp')&&!html.includes('icon-pack-2.webp')&&!service.includes('icon-pack-1.webp')&&!service.includes('icon-pack-2.webp'),'Old sprite sheets must not be referenced');
 assert(js.includes('window.NOOR_BUBBLE_VECTORS = VECTOR_ICON_PATHS'),'Vector paths must be exposed to the WebView');
 assert(html.includes('رسومات متجهية'),'Gallery should identify vector artwork');
-const groups=Array.from(js.matchAll(/icon:"([a-z-]+)"/g),m=>m[1]);
+const groups=Array.from(js.matchAll(/"icon":"([a-z-]+)"/g),m=>m[1]);
 assert(groups.length===36,'Both gallery groups must preserve all 36 category options');
 const map=js.slice(js.indexOf('var VECTOR_ICON_PATHS'),js.indexOf('window.NOOR_BUBBLE_VECTORS'));
 for(const name of new Set(groups)) assert(map.includes(JSON.stringify(name)+':'),'Missing vector path data for '+name);
