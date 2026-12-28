@@ -156,8 +156,9 @@
         var svg=document.createElementNS('http://www.w3.org/2000/svg','svg'); svg.setAttribute('viewBox','0 0 100 100'); svg.setAttribute('aria-hidden','true');
         var glyph=document.createElementNS('http://www.w3.org/2000/svg','g');
         if(choice>1) glyph.setAttribute('transform',iconVariantTransform(choice));
-        iconVariantPaths(g.icon,choice).forEach(function(d){var p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',d);p.setAttribute('fill','none');p.setAttribute('stroke',($('bubbleIconColor')&&$('bubbleIconColor').value)||'#176B5B');p.setAttribute('stroke-width','5.5');p.setAttribute('stroke-linecap','round');p.setAttribute('stroke-linejoin','round');glyph.appendChild(p);});
+        (VECTOR_ICON_PATHS[g.icon]||[]).forEach(function(d){var p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',d);p.setAttribute('fill','none');p.setAttribute('stroke',($('bubbleIconColor')&&$('bubbleIconColor').value)||'#176B5B');p.setAttribute('stroke-width','5.5');p.setAttribute('stroke-linecap','round');p.setAttribute('stroke-linejoin','round');glyph.appendChild(p);});
         svg.appendChild(glyph);
+        iconVariantAccent(choice).forEach(function(d){var p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',d);p.setAttribute('fill','none');p.setAttribute('stroke',($('bubbleIconColor')&&$('bubbleIconColor').value)||'#176B5B');p.setAttribute('stroke-width','4.2');p.setAttribute('stroke-linecap','round');p.setAttribute('stroke-linejoin','round');svg.appendChild(p);});
         iconVariantFrame(choice).forEach(function(d){var p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',d);p.setAttribute('fill','none');p.setAttribute('stroke',($('bubbleIconColor')&&$('bubbleIconColor').value)||'#176B5B');p.setAttribute('stroke-width','4.2');p.setAttribute('stroke-linecap','round');p.setAttribute('stroke-linejoin','round');svg.appendChild(p);});
         holder.appendChild(svg);
         var ck=document.createElement('span'); ck.className='chosen'; ck.textContent='✓';
