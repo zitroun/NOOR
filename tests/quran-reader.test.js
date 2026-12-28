@@ -108,7 +108,7 @@ if(!androidManifest.includes('android.permission.RECORD_AUDIO'))throw new Error(
 for(const token of ['override fun onPermissionRequest(request: PermissionRequest)','PermissionRequest.RESOURCE_AUDIO_CAPTURE','pendingWebPermission = request','requestPermissions(arrayOf(Manifest.permission.RECORD_AUDIO), AUDIO_PERMISSION_REQUEST)','request.grant(arrayOf(PermissionRequest.RESOURCE_AUDIO_CAPTURE))','request.deny()'])if(!nativeActivity.includes(token))throw new Error('Android WebView microphone permission bridge missing: '+token);
 
 // Dar al-Ma'arifah uses the publisher's 28-rule catalogue as a reference-only key until all letter locations are verified.
-const darCatalog = fs.readFileSync(path.join(root, "app/src/main/assets/js/dar-almaarifah-warsh-catalog.js"), "utf8");
+const darCatalog = fs.readFileSync("app/src/main/assets/js/dar-almaarifah-warsh-catalog.js", "utf8");
 for(const token of ["['qte','given','dar'].indexOf(savedPalette)>=0","<option value=\"dar\">دار المعرفة — مفتاح الألوان المرجعي</option>","state.tajweedPalette==='dar'","فهرس دار المعرفة يضم 28 حكماً وألوانها الرسمية","tajweedToggle.disabled=darReference","darCatalog.rules.map"])if(!reader.includes(token))throw new Error("Missing Dar Al-Ma'arifah reference-key contract: "+token);
 for(const token of ["wheel01","wheel28","مد العارض للسكون","مد البدل","#A60B58","#DE0275","#E68713","#E0AE0A","#0A9A39","#9F9F9F","#006990","#05AADB"])if(!darCatalog.includes(token))throw new Error("Missing Dar Al-Ma'arifah catalogue token: "+token);
 if(html.indexOf("js/dar-almaarifah-warsh-catalog.js")>html.indexOf("js/quran-reader.js"))throw new Error("Dar Al-Ma'arifah catalogue must load before Quran reader");
