@@ -58,11 +58,17 @@ assert.equal(vendoredWarshRows[0].aya_no, 1);
 // Warsh provided-file palette must remain compact and responsive inside narrow reader/overlay widths.
 for (const token of [
   '.quran-palette-given .quran-tajweed-legend-items',
-  'grid-template-columns:repeat(auto-fit,minmax(132px,1fr))',
-  'max-height:220px;\n  max-height:30vh;',
+  'grid-template-columns:repeat(3,minmax(0,1fr))!important',
+  'max-height:66px!important',
   '.quran-palette-given .qtj-grid',
   '.quran-palette-given .qtj-presets'
 ]) assert.ok(css.includes(token), 'Missing compact supplied Warsh palette layout: ' + token);
+assert.ok(reader.includes("state.tajweedPalette==='qte'||state.tajweedPalette==='given'||state.tajweedPalette==='dar'"),
+  'Dar palette must render the available Warsh location annotations instead of showing only a legend.');
+assert.ok(reader.includes("if(state.tajweedPalette==='dar'){") && reader.includes('warshTajweed&&warshTajweed.legend'),
+  'Dar palette legend must correspond to the eight Warsh annotation categories actually painted.');
+assert.ok(reader.includes("base.indexOf('شيئا')>=0") && reader.includes("base.replace(/شيئا/g,'شئا')"),
+  'Quran search must match the KFGQPC spelling variant شيئا/شئا.');
 const nativeBubble = fs.readFileSync('app/src/main/java/dz/alislah/app/FloatingBubbleService.kt', 'utf8');
 assert.ok(nativeBubble.includes("document.dispatchEvent(new CustomEvent('alislah:tab',{detail:'quran'}))"),
   'Opening the Quran bubble must notify the reader to load its saved edition and page.');
