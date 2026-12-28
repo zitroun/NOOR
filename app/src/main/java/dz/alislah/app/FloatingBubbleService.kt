@@ -562,6 +562,7 @@ class FloatingBubbleService : Service() {
             if (cached.id == key) {
                 cachedMiniWindow = null
                 try {
+                    cached.web.onResume()
                     cached.root.visibility = View.VISIBLE
                     windowManager.addView(cached.root, cached.params)
                     miniWindows[key] = cached
@@ -941,6 +942,8 @@ class FloatingBubbleService : Service() {
             // Retain only one detached, fully initialized window. Reopening this exact page
             // restores its live DOM, scroll position and in-page state without a reload.
             destroyCachedMiniWindow()
+            // Pause timers while detached, but keep the loaded page and its state in memory.
+            item.web.onPause()
             item.root.visibility = View.GONE
             cachedMiniWindow = item
         } else {
