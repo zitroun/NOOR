@@ -3125,3 +3125,104 @@ input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea{bo
 #quranReader .quran-phone-tajweed-warsh .quran-tajweed-legend-item{direction:rtl!important}
 #quranReader .quran-phone-tajweed-warsh .quran-tajweed-legend-item .quran-tajweed-swatch{flex:0 0 7px!important;width:7px!important;height:7px!important;min-width:7px!important}
 @media(max-width:380px){#quranReader .quran-phone-tajweed-warsh{grid-auto-columns:100px!important;gap:2px 4px!important}#quranReader .quran-phone-tajweed-warsh .quran-tajweed-legend-item{max-width:100px!important;font-size:7.5px!important}}
+
+
+/* NOOR 1.5.5 — compact, responsive Warsh "provided file" Tajweed legend. */
+#quranReader.quran-palette-given .quran-tajweed-legend-items,
+#quranReader .quran-phone-tajweed-warsh{
+  display:grid!important;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,132px),1fr))!important;
+  align-items:center;
+  gap:5px 8px!important;
+  width:100%;
+  max-width:100%;
+  min-width:0;
+  box-sizing:border-box;
+}
+#quranReader.quran-palette-given .quran-tajweed-legend-items{
+  max-height:min(30vh,220px);
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  padding:7px 3px!important;
+  scrollbar-width:thin;
+}
+#quranReader.quran-palette-given .quran-tajweed-legend-item,
+#quranReader .quran-phone-tajweed-warsh .quran-tajweed-legend-item{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  min-width:0;
+  width:100%;
+  margin:0;
+  padding:5px 7px;
+  box-sizing:border-box;
+  border:1px solid var(--line);
+  border-radius:8px;
+  background:var(--soft-2);
+  font-size:clamp(.66rem,2.4vw,.76rem);
+  line-height:1.35;
+}
+#quranReader.quran-palette-given .quran-tajweed-legend-item{
+  white-space:normal;
+  overflow-wrap:anywhere;
+}
+#quranReader.quran-palette-given .quran-tajweed-legend-item .quran-tajweed-swatch,
+#quranReader .quran-phone-tajweed-warsh .quran-tajweed-legend-item .quran-tajweed-swatch{
+  flex:0 0 10px;
+  width:10px;
+  height:10px;
+  border-radius:3px;
+  box-shadow:0 0 0 1px rgba(0,0,0,.08);
+}
+#quranReader.quran-palette-given .qtj-presets{
+  display:flex;
+  flex-wrap:wrap;
+  gap:5px;
+  margin:2px 0 8px;
+}
+#quranReader.quran-palette-given .qtj-presets button{
+  flex:1 1 auto;
+  min-width:0;
+  min-height:32px;
+  padding:5px 8px;
+  font-size:.72rem;
+}
+#quranReader.quran-palette-given .qtj-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,132px),1fr));
+  gap:5px 8px;
+  width:100%;
+}
+#quranReader.quran-palette-given .qtj-grid .qtj-chip{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  min-width:0;
+  width:100%;
+  min-height:34px;
+  padding:5px 7px;
+  border-radius:8px;
+  font-size:clamp(.66rem,2.4vw,.76rem);
+  line-height:1.35;
+  text-align:start;
+  white-space:normal;
+}
+#quranReader.quran-palette-given .qtj-grid .qtj-chip i{
+  flex:0 0 10px;
+  width:10px;
+  height:10px;
+  border-radius:3px;
+}
+@media(max-width:360px){
+  #quranReader.quran-palette-given .quran-tajweed-legend-items,
+  #quranReader .quran-phone-tajweed-warsh,
+  #quranReader.quran-palette-given .qtj-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:4px!important;
+  }
+  #quranReader.quran-palette-given .quran-tajweed-legend-item,
+  #quranReader.quran-palette-given .qtj-grid .qtj-chip{
+    padding:4px 5px;
+    font-size:.64rem;
+  }
+}

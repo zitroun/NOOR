@@ -684,6 +684,8 @@ class FloatingBubbleService : Service() {
                         if(q){q.style.setProperty('height','100%','important');q.style.setProperty('min-height','0','important');q.style.setProperty('padding','0','important');q.style.setProperty('overflow','hidden','important');}
                         if(r){r.style.setProperty('height','100%','important');r.style.setProperty('min-height','0','important');r.style.setProperty('width','100%','important');r.style.setProperty('overflow','hidden','important');}
                         if(app){app.style.setProperty('height','100%','important');app.style.setProperty('min-height','0','important');}
+                        // The native mini-window selects the view directly; notify the Quran reader so it loads the saved edition/page.
+                        document.dispatchEvent(new CustomEvent('alislah:tab',{detail:'quran'}));
                       }
                       var chat=document.querySelector('#assistant .chat');if(chat){chat.style.setProperty('min-height','0','important');chat.style.setProperty('height','auto','important');}
                       var messages=document.getElementById('messages');if(messages){messages.style.setProperty('max-height','none','important');messages.style.setProperty('min-height','50px','important');}

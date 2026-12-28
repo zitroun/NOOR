@@ -55,4 +55,15 @@ assert.equal(vendoredWarshRows.length, 6214,
 assert.equal(vendoredWarshRows[0].sura_no, 1);
 assert.equal(vendoredWarshRows[0].aya_no, 1);
 
+// Warsh provided-file palette must remain compact and responsive inside narrow reader/overlay widths.
+for (const token of [
+  '.quran-palette-given .quran-tajweed-legend-items',
+  'grid-template-columns:repeat(auto-fit,minmax(min(100%,132px),1fr))',
+  'max-height:min(30vh,220px)',
+  '.quran-palette-given .qtj-grid',
+  '.quran-palette-given .qtj-presets'
+]) assert.ok(css.includes(token), 'Missing compact supplied Warsh palette layout: ' + token);
+const nativeBubble = fs.readFileSync('app/src/main/java/dz/alislah/app/FloatingBubbleService.kt', 'utf8');
+assert.ok(nativeBubble.includes("document.dispatchEvent(new CustomEvent('alislah:tab',{detail:'quran'}))"),
+  'Opening the Quran bubble must notify the reader to load its saved edition and page.');
 console.log('Quran Android feature integration tests passed: bookmark groups, backup compatibility, guarded media controls and pinned Warsh data.');
