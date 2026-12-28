@@ -9,10 +9,14 @@ const renderer=fs.readFileSync(path.join(root,'app/src/main/java/dz/alislah/app/
 assert(!js.includes('icon-pack-1.webp')&&!js.includes('icon-pack-2.webp')&&!html.includes('icon-pack-1.webp')&&!html.includes('icon-pack-2.webp')&&!service.includes('icon-pack-1.webp')&&!service.includes('icon-pack-2.webp'),'Old sprite sheets must not be referenced');
 assert(!fs.existsSync(path.join(root,'app/src/main/assets/bubble_icons/icon-pack-1.webp'))&&!fs.existsSync(path.join(root,'app/src/main/assets/bubble_icons/icon-pack-2.webp')),'Old low-resolution sprite sheets must be removed from the APK assets');
 assert(js.includes('window.NOOR_BUBBLE_VECTORS = VECTOR_ICON_PATHS'),'Vector paths must be exposed to the WebView');
-assert(js.includes('function iconVariantFrame(choice)'),'Gallery must provide five distinct vector silhouettes');
-for(const shape of ['M50 5 C25 5','M50 4 L96 50','M24 5 H76','M50 4 C61 17']) assert(js.includes(shape),'Missing distinct icon silhouette: '+shape);
-assert(js.includes('translate(15 15) scale(.70)'),'Non-default variants must resize the glyph to make room for their silhouette');
-assert(renderer.includes('val frameData = when (variant)'),'Native overlay must render the same shape variants as the gallery');
+assert(js.includes('function applyGalleryIconStyle(glyph, choice, color)'),'Gallery must render distinct glyph artwork styles');
+assert(js.includes("choice===1?'5.2':choice===2?'9.2':choice===3?'3.1':choice===4?'5.4':'4.4'"),'Each choice must materially change the service glyph stroke design');
+assert(js.includes("p.setAttribute('stroke-dasharray','7 4')"),'Segmented design must alter the glyph itself');
+assert(js.includes('under=glyph.cloneNode(true)'),'Layered designs must add an actual second glyph layer');
+assert(renderer.includes('val pathPaint = Paint'),'Native overlay must style the glyph itself');
+assert(renderer.includes('DashPathEffect(floatArrayOf(7f, 4f)'),'Native segmented design must match the gallery');
+assert(!renderer.includes('val frameData = when (variant)'),'Native variants must not be outer frames');
+assert(!js.includes('translate(15 15) scale(.70)'),'Variants must not only shrink the glyph into a frame');
 assert(html.includes('رسومات متجهية'),'Gallery should identify vector artwork');
 const groups=Array.from(js.matchAll(/"icon":"([a-z-]+)"/g),m=>m[1]);
 assert(groups.length===36,'Both gallery groups must preserve all 36 category options');
