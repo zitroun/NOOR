@@ -37,6 +37,10 @@ assert.match(source, /private fun destroyCachedMiniWindow\(\)/);
 assert.match(source, /The overlay may have been enabled after this service was already running/);
 assert.match(source, /ACTION_REFRESH_BUBBLE_CONFIG ->[\\s\\S]*?prewarmMiniOverlayWebView\\(\\)/);
 
+// A detached cached page must not burn CPU in background timers and must resume when reopened.
+assert.match(source, /cached\.web\.onResume\(\)/);
+assert.match(source, /item\.web\.onPause\(\)/);
+
 // Keep the cache bounded and release all WebViews when the overlay service is torn down.
 assert.match(source, /private fun closeAllMiniWindows\(clearSaved:Boolean=true\)[\s\S]*?destroyCachedMiniWindow\(\)[\s\S]*?destroyPrewarmedMiniOverlayWebView\(\)/);
 
