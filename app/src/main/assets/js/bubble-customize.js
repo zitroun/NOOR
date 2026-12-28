@@ -28,6 +28,7 @@
     var extra = readJson('getBubbleExtrasJson');
     var behavior = readJson('getBubbleBehaviorJson');
     if ($('bubbleMainColor')) $('bubbleMainColor').value = /^#[0-9a-f]{6}$/i.test(extra.mainBubbleColor || '') ? extra.mainBubbleColor : DEFAULT_COLOR;
+    if ($('bubbleIconColor')) $('bubbleIconColor').value = /^#[0-9a-f]{6}$/i.test(extra.bubbleIconColor || '') ? extra.bubbleIconColor : DEFAULT_COLOR;
     if ($('bubbleSideIconStyle')) $('bubbleSideIconStyle').value = String(Number(extra.sideIconStyle) || 0);
     if ($('bubbleScale')) $('bubbleScale').value = Number(extra.scalePercent) || 100;
     if ($('bubbleAlpha')) $('bubbleAlpha').value = Number(extra.alphaPercent) || 100;
@@ -51,6 +52,7 @@
   function save() {
     if (!bridge) { status('تعذر الاتصال بإعدادات Android. افتحي الصفحة من تطبيق نور.', false); return; }
     call('setMainBubbleColor', $('bubbleMainColor') ? $('bubbleMainColor').value : DEFAULT_COLOR);
+    call('setBubbleIconColor', $('bubbleIconColor') ? $('bubbleIconColor').value : DEFAULT_COLOR);
     call('setBubbleSideIconStyle', Number($('bubbleSideIconStyle') ? $('bubbleSideIconStyle').value : 0));
     call('setBubbleAppearance',
       Number($('bubbleScale') && $('bubbleScale').value) || 100,
@@ -134,7 +136,7 @@
         var svg=document.createElementNS('http://www.w3.org/2000/svg','svg'); svg.setAttribute('viewBox','0 0 100 100'); svg.setAttribute('aria-hidden','true');
         var glyph=document.createElementNS('http://www.w3.org/2000/svg','g');
         if(choice>1) glyph.setAttribute('transform','translate(15 15) scale(.70)');
-        (VECTOR_ICON_PATHS[g.icon]||[]).forEach(function(d){var p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',d);p.setAttribute('fill','none');p.setAttribute('stroke','#176B5B');p.setAttribute('stroke-width','5.5');p.setAttribute('stroke-linecap','round');p.setAttribute('stroke-linejoin','round');glyph.appendChild(p);});
+        (VECTOR_ICON_PATHS[g.icon]||[]).forEach(function(d){var p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',d);p.setAttribute('fill','none');p.setAttribute('stroke',($('bubbleIconColor')&&$('bubbleIconColor').value)||'#176B5B');p.setAttribute('stroke-width','5.5');p.setAttribute('stroke-linecap','round');p.setAttribute('stroke-linejoin','round');glyph.appendChild(p);});
         svg.appendChild(glyph);
         iconVariantFrame(choice).forEach(function(d){var p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',d);p.setAttribute('fill','none');p.setAttribute('stroke','#176B5B');p.setAttribute('stroke-width','4.2');p.setAttribute('stroke-linecap','round');p.setAttribute('stroke-linejoin','round');svg.appendChild(p);});
         holder.appendChild(svg);
@@ -164,6 +166,7 @@
     ['bubbleScale', 'bubbleAlpha'].forEach(function (id) {
       var el = $(id); if (el) el.addEventListener('input', outputs);
     });
+    var iconColor=$('bubbleIconColor');if(iconColor)iconColor.addEventListener('input',renderIconGallery);
     var gallery=$('bubbleIconGroups');if(gallery)gallery.addEventListener('click',function(e){var b=e.target.closest('.bubble-icon-option');if(!b)return;iconSelections[b.dataset.group]=Number(b.dataset.option);renderIconGallery();saveIconSelections();});document.querySelectorAll('[data-icon-pack]').forEach(function(b){b.addEventListener('click',function(){iconPack=Number(b.dataset.iconPack);document.querySelectorAll('[data-icon-pack]').forEach(function(x){x.classList.toggle('active',x===b);});renderIconGallery();});});
     var saveButton = $('bubbleConfigSave');
     if (saveButton) saveButton.addEventListener('click', save);
