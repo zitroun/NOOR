@@ -180,6 +180,20 @@
       if(window.AndroidUsage&&typeof AndroidUsage.playAdhanTest==='function'){try{AndroidUsage.playAdhanTest()}catch(e){say('تعذر تشغيل الأذان')}return}
       say('اختبار الأذان متاح في نسخة أندرويد فقط.');
     };
+    var chooseAdhan=$('#prayerChooseAdhan'),resetAdhan=$('#prayerResetAdhan'),nearbyMosques=$('#prayerNearbyMosques');
+    if(chooseAdhan)chooseAdhan.onclick=function(){
+      if(window.AndroidUsage&&typeof AndroidUsage.chooseAdhanAudio==='function'){try{AndroidUsage.chooseAdhanAudio()}catch(e){say('تعذر فتح اختيار الصوت')}return}
+      say('اختيار صوت أذان من الجهاز متاح في تطبيق أندرويد.');
+    };
+    if(resetAdhan)resetAdhan.onclick=function(){
+      if(window.AndroidUsage&&typeof AndroidUsage.resetAdhanAudio==='function'){try{AndroidUsage.resetAdhanAudio()}catch(e){say('تعذر استعادة الصوت')}return}
+      say('استعادة الصوت الافتراضي متاحة في تطبيق أندرويد.');
+    };
+    if(nearbyMosques)nearbyMosques.onclick=function(){
+      var url='https://www.google.com/maps/search/?api=1&query=mosque+near+me';
+      if(window.AndroidUsage&&typeof AndroidUsage.openNearbyMosques==='function'){try{AndroidUsage.openNearbyMosques()}catch(e){say('تعذر فتح الخرائط')}return}
+      try{window.open(url,'_blank','noopener')}catch(e){say('تعذر فتح الخرائط')}
+    };
     var stop=$('#prayerAdhanStop');
     if(hasNative()){stop.classList.remove('hidden');stop.onclick=function(){try{AndroidUsage.stopAdhan()}catch(e){}}}
     else setStatus('في المتصفح يظهر تنبيه نصي عند دخول الوقت أثناء فتح الصفحة فقط.');

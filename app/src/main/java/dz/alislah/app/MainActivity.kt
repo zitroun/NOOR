@@ -92,6 +92,7 @@ class MainActivity : Activity() {
     private val FILE_CHOOSER_REQUEST = 7803
     private val BACKUP_SAVE_REQUEST = 7804
     private val CALENDAR_SAVE_REQUEST = 7807
+    private val ADHAN_AUDIO_REQUEST = 7808
     private val LOCK_REQUEST = 7805
     private lateinit var cover: LinearLayout
     private var locked = false
@@ -247,6 +248,8 @@ class MainActivity : Activity() {
     }
 
     override fun onDestroy() {
+        try { pendingWebPermission?.deny() } catch (_: Exception) { }
+        pendingWebPermission = null
         try { recognizer?.destroy() } catch (_: Exception) { }
         recognizer = null
         try { voiceTaskRecognizer?.destroy() } catch (_: Exception) { }
@@ -320,6 +323,7 @@ class MainActivity : Activity() {
             quranPreviousSystemUiVisibility = window.decorView.systemUiVisibility
             quranPreviousStatusBarColor = window.statusBarColor
             quranPreviousNavigationBarColor = window.navigationBarColor
+            window.navigationBarColor = Color.TRANSPARENT
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
                 window.setDecorFitsSystemWindows(false)
                 window.insetsController?.let { controller ->
@@ -331,7 +335,8 @@ class MainActivity : Activity() {
                 window.decorView.systemUiVisibility = (
                     View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY or View.SYSTEM_UI_FLAG_FULLSCREEN or
                     View.SYSTEM_UI_FLAG_HIDE_NAVIGATION or View.SYSTEM_UI_FLAG_LAYOUT_STABLE or
-                    View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN or View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
+                    View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN or View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION or
+                    View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR
                 )
             }
         } else {
@@ -378,7 +383,12 @@ class MainActivity : Activity() {
         }
         val tab = currentIntent.getStringExtra("openTab")
         if (tab != null) {
-            val allowed = setOf("tasks", "habits", "prayer", "family", "more", "assistant", "settings", "adhkar", "calendar", "qibla", "worship", "report", "focustimer")
+            // Keep native intents aligned with every real NOOR view in index.html.
+            val allowed = setOf(
+                "tasks", "habits", "prayer", "family", "assistant", "behavior", "settings",
+                "bubbleCustomize", "more", "content", "zakat", "bubbleAction", "dashboard",
+                "quran", "adhkar", "qibla", "worship", "calendar", "report", "focustimer", "testcenter"
+            )
             if (tab in allowed) webView.evaluateJavascript("window.ALI && ALI.tab(" + JSONObject.quote(tab) + ");", null)
             currentIntent.removeExtra("openTab")
         }
@@ -876,6 +886,17 @@ class MainActivity : Activity() {
                     jsToast(if (ok) "تم حفظ ملف التقويم" else "تعذر حفظ ملف التقويم")
                 }
             }
+            ADHAN_AUDIO_REQUEST -> {
+                val uri = data?.data
+                if (resultCode == RESULT_OK && uri != null) {
+                    val ok = try {
+                        contentResolver.takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                        prefs.edit().putString("customAdhanUri", uri.toString()).apply()
+                        true
+                    } catch (_: Exception) { false }
+                    jsToast(if (ok) "تم اختيار صوت الأذان من جهازك" else "تعذر حفظ صلاحية ملف الصوت؛ اختاري ملفاً آخر")
+                }
+            }
         }
     }
 
@@ -1234,6 +1255,30 @@ class MainActivity : Activity() {
         @JavascriptInterface fun setAssistantVoiceMode(mode: String) { prefs.edit().putString("voiceMode", if (mode == "text" || mode == "voice" || mode == "both") mode else "both").apply() }
         @JavascriptInterface fun testAssistantVoice() { runOnUiThread { if (prefs.getString("assistantVoiceEngine", "old") == "neural") speakWithMixerTts("مرحبًا بك في الإصلاح. أنا مساعدك العربي الجديد، وأعمل محليًا دون اتصال بالإنترنت.") else { val i = Intent(this@MainActivity, FloatingBubbleService::class.java).apply { action = FloatingBubbleService.ACTION_SPEAK_TEST }; if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) startForegroundService(i) else startService(i) } } }
         @JavascriptInterface fun playAdhanTest() { runOnUiThread { PrayerScheduler.playAdhan(this@MainActivity, "اختبار") } }
+        @JavascriptInterface fun chooseAdhanAudio() {
+            runOnUiThread {
+                val picker = Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
+                    addCategory(Intent.CATEGORY_OPENABLE)
+                    type = "audio/*"
+                    addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION)
+                }
+                try { startActivityForResult(picker, ADHAN_AUDIO_REQUEST) }
+                catch (_: Exception) { jsToast("تعذر فتح اختيار الملفات") }
+            }
+        }
+        @JavascriptInterface fun resetAdhanAudio() {
+            runOnUiThread {
+                prefs.edit().remove("customAdhanUri").apply()
+                jsToast("تمت استعادة صوت الأذان الافتراضي في نور")
+            }
+        }
+        @JavascriptInterface fun openNearbyMosques() {
+            runOnUiThread {
+                val maps = Uri.parse("https://www.google.com/maps/search/?api=1&query=mosque+near+me")
+                try { startActivity(Intent(Intent.ACTION_VIEW, maps)) }
+                catch (_: Exception) { jsToast("تعذر فتح الخرائط") }
+            }
+        }
         @JavascriptInterface fun stopAdhan() {
             runOnUiThread {
                 PrayerVoiceService.stopPlayback(this@MainActivity)
@@ -1306,6 +1351,27 @@ class MainActivity : Activity() {
                 .put("bootRestoreTestRequestedAt", prefs.getLong("bootRestoreTestRequestedAt", 0L))
                 .toString()
         }
+        @JavascriptInterface fun getBubbleIconSelectionsJson(): String = prefs.getString("bubbleIconSelectionsJson", "{}") ?: "{}"
+        @JavascriptInterface fun setBubbleIconSelectionsJson(json: String): String {
+            if (json.length > 12000) return "too-large"
+            return try {
+                val parsed = org.json.JSONObject(json)
+                val keys = parsed.keys()
+                while (keys.hasNext()) {
+                    val key = keys.next()
+                    if (!key.matches(Regex("p[12]-[0-9]{1,2}"))) return "invalid-key"
+                    val max = if (key.startsWith("p1-")) 12 else 24
+                    val index = key.substringAfter('-').toIntOrNull() ?: return "invalid-key"
+                    if (index !in 1..max || parsed.optInt(key, 0) !in 1..5) return "invalid-choice"
+                }
+                prefs.edit().putString("bubbleIconSelectionsJson", parsed.toString()).apply()
+                try {
+                    val intent = Intent(this@MainActivity, FloatingBubbleService::class.java).apply { action = FloatingBubbleService.ACTION_REFRESH_BUBBLE_CONFIG }
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) startForegroundService(intent) else startService(intent)
+                } catch (_: Exception) { }
+                "saved"
+            } catch (_: Exception) { "invalid-json" }
+        }
         @JavascriptInterface fun getBubbleBehaviorJson(): String = bubbleBehaviorJson()
         @JavascriptInterface fun setBubbleBehavior(singleTap: String, doubleTap: String, longPress: String, radius: Int, rotate: Boolean) {
             saveBubbleBehavior(singleTap, doubleTap, longPress, radius, rotate)
@@ -1320,6 +1386,16 @@ class MainActivity : Activity() {
                 try {
                     val i = Intent(this@MainActivity, FloatingBubbleService::class.java).apply { action = FloatingBubbleService.ACTION_REFRESH_BUBBLE_CONFIG }
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) startForegroundService(i) else startService(i)
+                } catch (_: Exception) { }
+            }
+        }
+        @JavascriptInterface fun setBubbleIconColor(color: String) {
+            val clean = color.trim()
+            if (clean.matches(Regex("#[0-9a-fA-F]{6}"))) {
+                prefs.edit().putString("bubbleIconColor", clean.uppercase(java.util.Locale.ROOT)).apply()
+                try {
+                    val intent = Intent(this@MainActivity, FloatingBubbleService::class.java).apply { action = FloatingBubbleService.ACTION_REFRESH_BUBBLE_CONFIG }
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) startForegroundService(intent) else startService(intent)
                 } catch (_: Exception) { }
             }
         }
