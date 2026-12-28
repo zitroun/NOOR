@@ -154,6 +154,9 @@
  var tajweedColorCache=Object.create(null);
  function tajweedRuleColor(rule){var key=[state.tajweedPalette,state.dark?1:0,state.pageTheme,rule].join('|');if(tajweedColorCache[key])return tajweedColorCache[key];var parent=document.createElement('span'),probe=document.createElement('span');parent.className='quran-page-text';parent.style.cssText='position:absolute;visibility:hidden;pointer-events:none;left:-10000px;top:-10000px';probe.className='quran-tajweed quran-tajweed-'+rule;parent.appendChild(probe);host.appendChild(parent);var color='#222';try{color=window.getComputedStyle(probe).color||color}catch(_){}parent.remove();tajweedColorCache[key]=color;return color}
  function renderTajweedText(text,surah,ayah){
+  // Apply Warsh display compatibility before calculating tajweed offsets.
+  // The caller continues to pass the untouched source verse to the shared renderer.
+  if(state.edition==='warsh')text=fixWarshKfgqpcDisplay(text);
   var marks=Object.create(null),spans=[];
   try{if(window.NOOR_TAJWEED_ENGINE&&(state.edition==='hafs'||(state.edition==='warsh'&&state.tajweedPalette==='given')))spans=window.NOOR_TAJWEED_ENGINE.tajweedSpans(text,{surahId:surah,ayahId:ayah})||[]}catch(_){}
   spans.forEach(function(span){var category=span.category;if(state.edition==='warsh'&&state.tajweedPalette==='given'){if(category==='lamShamsiyah')category='lamShamsiyyah';else if(category==='hamzatWaslSilent')category='hamzatWasl'}for(var p=span.start;p<span.end;p++)addTajweedMark(marks,p,category)});
@@ -513,7 +516,7 @@
    }
    var pure=x.text.replace(/[\\u00a0\\s]*[٠-٩۰-۹0-9]+$/u,'');
    var displayText=state.edition==='warsh'?fixWarshKfgqpcDisplay(pure):pure;
-   var html=(state.tajweedEnabled?renderTajweedText(displayText,x.surah,x.ayah):esc(displayText))+esc(x.text.slice(pure.length));
+   var html=(state.tajweedEnabled?renderTajweedText(pure,x.surah,x.ayah):esc(displayText))+esc(x.text.slice(pure.length));
    quranRichWords(html,x).forEach(function(word){
     var width=quranWordWidth(word,ctx),gap=current.length?ctx.measureText(' ').width:0;
     if(current.length&&currentWidth+gap+width>maxWidth){flush();gap=0}
