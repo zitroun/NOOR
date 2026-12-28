@@ -48,7 +48,7 @@
 
 <section class="view active" id="prayer">
   <div class="panel">
-    <div class="row"><div><h3 style="margin:0">🕌 مواقيت الصلاة</h3><div class="muted" id="prayerLocationLabel"></div></div></div>
+    <div class="row"><div><h3 style="margin:0">🕌 مواقيت الصلاة</h3><div class="muted" id="prayerLocationLabel"></div></div><button class="btn soft" id="prayerNearbyMosques" type="button">مساجد قريبة</button></div>
     <div class="next-prayer" id="prayerNext"><div><div class="muted">الصلاة القادمة</div><div class="np-name" id="prayerNextName">—</div></div><div class="np-in" id="prayerNextIn">—</div></div>
     <div class="prayer-list" id="prayerTimes"></div>
     <div class="muted" id="prayerSunrise" style="margin-top:8px;font-size:.88rem"></div>
@@ -65,6 +65,8 @@
   <div class="panel"><h3>🔔 الأذان والتنبيهات</h3>
     <div class="toggle-row"><span><strong>تفعيل الأذان وتنبيهات الصلاة</strong><small>في نسخة أندرويد يُشغَّل تسجيل الأذان وتصل التنبيهات حتى والتطبيق مغلق، ويتجدد الجدول كلما فتحتِ التطبيق. يتبع الصوت مستوى صوت المنبّه.</small></span><input id="prayerAdhanEnabled" class="switch" type="checkbox" aria-label="تفعيل الأذان وتنبيهات الصلاة"></div>
     <div class="field" style="margin-top:8px"><button class="btn soft" id="prayerAdhanTest" type="button" style="flex:1">🔊 اختبار الأذان</button><button class="btn hidden" id="prayerAdhanStop" type="button" style="flex:1">⏹ إيقاف الأذان</button></div>
+    <div class="field two"><button class="btn soft" id="prayerChooseAdhan" type="button">اختيار صوت أذان من الجهاز</button><button class="btn soft" id="prayerResetAdhan" type="button">استعادة صوت نور</button></div>
+    <small class="muted" id="prayerAdhanFileStatus">يمكنك اختيار ملف صوتي تملكين حق استخدامه؛ يبقى محفوظاً على جهازك.</small>
     <small class="muted" id="prayerNativeStatus" style="display:block;margin-bottom:6px"></small>
     <div class="field two"><label class="fld" style="margin:0"><span>تنبيه قبل الصلاة (دقائق)</span><input id="prayerBefore" type="number" inputmode="numeric" min="0" max="120" value="10"></label><label class="fld" style="margin:0"><span>تذكير بعد الأذان (دقائق)</span><input id="prayerAfter" type="number" inputmode="numeric" min="0" max="180" value="20"></label></div>
     <div class="toggle-row"><span>اسألني «هل صليتِ؟» بعد الأذان</span><input id="prayerFollowup" class="switch" type="checkbox" checked aria-label="سؤال المتابعة بعد الأذان"></div>
@@ -192,7 +194,7 @@
     <div class="field"><button class="btn" id="clearChat" type="button" style="flex:1">مسح المحادثة</button><button class="btn danger" id="reset" type="button" style="flex:1">مسح كل البيانات</button></div>
   </details>
   <details class="panel fold"><summary>ℹ️ حول نور</summary>
-    <div class="about"><div class="logo" aria-hidden="true">🌿</div><div><strong>نور</strong><div class="muted">الإصدار <span id="appVersion">1.1.2</span></div></div></div>
+    <div class="about"><div class="logo" aria-hidden="true">🌿</div><div><strong>نور</strong><div class="muted">الإصدار <span id="appVersion">1.4.8</span></div></div></div>
     <p class="muted">بياناتك محلية على جهازك. لا يُرسل شيء للإنترنت إلا عندما تسألين المساعد أو تفعّلين المشاركة بنفسك، ويمكنك إيقافها في أي وقت. المعلومات الواردة ليست بديلًا عن استشارة مختص.</p>
   </details>
 </section>
@@ -201,7 +203,44 @@
   <div class="panel" id="bubbleCustomizationPanel">
     <h3>🫧 تخصيص الفقاعة ووضع القيادة</h3>
     <div class="field" style="margin-top:8px"><label class="fld" style="margin:0"><span>نمط أيقونات الفقاعات الجانبية</span><select id="bubbleSideIconStyle" aria-label="نمط أيقونات الفقاعات الجانبية"><option value="0">الكلاسيكي — الألوان الأصلية</option><option value="1">الطابع الإسلامي — أخضر وزخارف ذهبية</option><option value="2">الطبيعة الهادئة — أخضر فاتح وأيقونات نباتية اللون</option><option value="3">الوضع الليلي — كحلي وتوهج سماوي</option><option value="4">الألوان المتدرجة — فقاعات متدرجة زاهية</option><option value="5">الفخامة الذهبية — أسود وذهبي</option><option value="6">الخطوط الملكية — رسومات خطية جديدة</option><option value="7">الأيقونات العصرية — رموز هندسية ممتلئة</option><option value="8">الزجاج الملوّن — أيقونات ثنائية اللون</option></select></label><small class="muted">اختر من 9 تيمات؛ آخر ثلاثة تغيّر رسومات الرموز نفسها، وليس ألوانها فقط. تبقى التيمات الستة السابقة محفوظة.</small></div>
-    <div class="field two" style="margin-top:8px"><label class="fld" style="margin:0"><span>لون الفقاعة الرئيسية</span><input id="bubbleMainColor" type="color" value="#176b5b" aria-label="لون الفقاعة الرئيسية"></label><button class="btn soft" id="bubbleMainColorReset" type="button">إعادة اللون الافتراضي</button></div>
+<div class="bubble-icon-gallery" id="bubbleIconGallery">
+   <h4>معرض الأيقونات المرسومة — رسومات متجهية</h4>
+   <label class="fld" style="display:flex;align-items:center;gap:10px;margin:8px 0"><span>لون رسومات الأيقونات (مستقل عن الشكل)</span><input id="bubbleIconColor" type="color" value="#176B5B" aria-label="لون رسومات الأيقونات"></label>
+   <p class="muted">رسومات أصلية مرسومة داخل نور، واضحة عند التكبير ولا تعتمد على الصورتين القديمتين. اختر تصميمًا لكل فقاعة.</p>
+   <div class="bubble-icon-pack-tabs">
+     <button type="button" class="active" data-icon-pack="2">المجموعة الثانية · 24 فئة</button>
+     <button type="button" data-icon-pack="1">المجموعة الأولى · 12 فئة</button>
+   </div>
+   <div id="bubbleIconGroups" class="bubble-icon-groups"></div>
+   <p id="bubbleIconStatus" class="muted" aria-live="polite">تُحفظ الاختيارات على الهاتف وتُطبّق على الفقاعات.</p>
+ </div>
+ <style>
+ .bubble-icon-gallery{margin:14px 0;padding:12px;border:1px solid var(--line,#d8e5df);border-radius:16px;background:var(--surface,#fff)}
+ .bubble-icon-gallery h4{margin:0 0 6px}
+ .bubble-icon-pack-tabs{display:flex;gap:8px;margin:10px 0;flex-wrap:wrap}
+ .bubble-icon-pack-tabs button{border:1px solid #b8d2c7;border-radius:20px;padding:8px 12px;background:#f4faf7;color:#155d4d}
+ .bubble-icon-pack-tabs button.active{background:#176b5b;color:#fff}
+ .bubble-icon-group{padding:10px 0;border-top:1px solid #e4eee9}
+ .bubble-icon-group strong{display:block;margin-bottom:8px}
+ .bubble-icon-options{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+ .bubble-icon-option{min-width:0;position:relative;border:2px solid transparent;border-radius:13px;padding:4px;background:#eaf4ef;overflow:hidden}
+ .bubble-icon-option.selected{border-color:#15966b;box-shadow:0 0 0 2px rgba(21,150,107,.14);background:#e1f4e9}
+ .bubble-icon-option .atlas-icon-vector{display:block;width:100%;aspect-ratio:1}
+ .bubble-icon-option .atlas-icon-vector svg{display:block;width:100%;height:100%;overflow:visible}
+ .bubble-icon-option[data-option="2"]{background:#eaf4ef}
+ .bubble-icon-option[data-option="2"] svg{filter:none}
+ .bubble-icon-option[data-option="3"]{background:#eaf4ef}
+ .bubble-icon-option[data-option="3"] svg{filter:none}
+ .bubble-icon-option[data-option="4"]{background:#eaf4ef}
+ .bubble-icon-option[data-option="4"] svg{filter:none}
+ .bubble-icon-option[data-option="5"]{background:#eaf4ef}
+ .bubble-icon-option[data-option="5"] svg{filter:none}
+ .bubble-icon-option em{font-style:normal;font-size:11px;display:block;text-align:center;line-height:1.2;color:var(--text,#17483e)}
+ .bubble-icon-option em{color:var(--text,#17483e)}
+ .bubble-icon-option .chosen{position:absolute;top:1px;right:2px;z-index:2;background:#078b57;color:white;border-radius:50%;width:19px;height:19px;display:none;font-size:13px;text-align:center;line-height:19px}
+ .bubble-icon-option.selected .chosen{display:block}
+ @media(max-width:390px){.bubble-icon-options{gap:4px}.bubble-icon-option{padding:2px;border-radius:9px}}
+ </style>    <div class="field two" style="margin-top:8px"><label class="fld" style="margin:0"><span>لون الفقاعة الرئيسية</span><input id="bubbleMainColor" type="color" value="#176b5b" aria-label="لون الفقاعة الرئيسية"></label><button class="btn soft" id="bubbleMainColorReset" type="button">إعادة اللون الافتراضي</button></div>
 <label class="fld"><span>حجم الفقاعة: <output id="bubbleScaleValue">100%</output></span><input id="bubbleScale" type="range" min="80" max="140" step="5" value="100" aria-label="حجم الفقاعة"></label>
 <label class="fld"><span>شفافية الفقاعة: <output id="bubbleAlphaValue">100%</output></span><input id="bubbleAlpha" type="range" min="50" max="100" step="5" value="100" aria-label="شفافية الفقاعة"></label>
 <div class="toggle-row"><span><strong>تحريك حر</strong><small>اترك الفقاعة في أي موضع بعد سحبها بدل التصاقها بأقرب حافة.</small></span><input id="bubbleFree" type="checkbox" class="switch" aria-label="تحريك حر للفقاعة"></div>
@@ -293,7 +332,7 @@
 </section>
 
 
-<div class="footer">نور NOOR · الإصدار <span id="appVersion2">1.1.2</span> · بياناتك المحلية تبقى على جهازك</div>
+<div class="footer">نور NOOR · الإصدار <span id="appVersion2">1.4.8</span> · بياناتك المحلية تبقى على جهازك</div>
 </div>
 
 <nav class="tabs" aria-label="التنقل الإسلامي الرئيسي">
@@ -368,17 +407,18 @@
 <script src="js/main.js"></script>
 <script src="js/test-center.js"></script>
 <script src="js/prayer-data.js"></script>
-<script src="js/prayer.js"></script>
+<script src="js/prayer.js"></script><script src="js/prayer-progress.js"></script>
 <script src="js/eye.js"></script>
 <script src="js/content-data.js"></script>
 <script src="js/content.js"></script>
 <script src="js/family-data.js"></script>
 <script src="js/family.js"></script>
 <script src="js/adhkar-data.js"></script>
-<script src="js/adhkar.js"></script>
+<script src="js/adhkar.js"></script><script src="js/adhkar-counter.js"></script>
 <script src="js/qibla.js"></script>
-<script src="js/worship.js"></script>
-<script src="js/warsh-tajweed-data.js"></script><script src="js/warsh-letter-map.js"></script><script src="js/quran-tajweed-engine.js"></script><script src="js/quran-reader.js"></script>
+<script src="js/worship.js"></script><script src="js/calendar-grid.js"></script>
+<script src="js/warsh-tajweed-data.js"></script>
+<script src="js/given-warsh-tajweed-data.js"></script><script src="js/warsh-letter-map.js"></script><script src="js/quran-tajweed-engine.js"></script><script src="js/quran-tajweed-extra.js"></script><script src="js/quran-reader.js"></script>
 <script src="js/report.js"></script>
 <script src="js/focus.js"></script>
 <script src="js/tools.js"></script>

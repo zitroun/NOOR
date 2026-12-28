@@ -1,5 +1,355 @@
-const fs=require('fs');const p='app/src/main/assets/js/quran-reader.js';const s=fs.readFileSync(p,'utf8');const html=fs.readFileSync('app/src/main/assets/index.html','utf8');for(const x of ['await openEdition(e)','quran-settings','quranPage','quranEditionLabel','hafsData_v18.json','warshData_v10.json','hafs.18.woff2','warsh.10.woff2','indexedDB','noor_quran_bookmarks_v1','quranPageSelect','quranSearch','speakDisplayedAyah','quran-bottom-bar','quranBarIndex','quranBarBookmark','quranBarSearch','quranBarSettings','quranPageTheme','applyPageTheme','noor_quran_page_theme_v1'])if(!s.includes(x))throw new Error('Missing Quran reader feature: '+x);if(!s.includes("state.edition==='hafs'&&window.NOOR_TAJWEED_ENGINE"))throw new Error('Unverified generic heuristic rules must not be painted over Warsh text');if(!s.includes("'علامات QTE — مصدر مستقل عن دار المعرفة'"))throw new Error('Warsh QTE layer must be labelled as an independent source');if(!s.includes('initialWarshQte=false')||!s.includes("noor_quran_warsh_qte_v1')==='1'"))throw new Error('Independent Warsh QTE annotations must default off and require explicit opt-in');if(!s.includes('darAlMaarifahKeyHtml()')||!s.includes('دليل دار المعرفة — تفريغ جدول ورش الموجود في مكتبة المستخدم'))throw new Error('Warsh printed publisher key reference is missing');for(const label of ['أحكام النون الساكنة والتنوين','أحكام الميم الساكنة','النون والميم المشددتان','المتجانسان، المتقاربان، المتماثلان','تفخيم الراء، ترقيق الراء','الأزرق الفاتح: القلقلة'])if(!s.includes(label))throw new Error('Missing Dar al-Maarifah chart rule group: '+label);if(!s.includes("state.edition==='hafs'?Object.keys(tajweedRuleNames)"))throw new Error('Hafs heuristic legend must not be shown as Warsh legend');const css=fs.readFileSync('app/src/main/assets/app.css','utf8');for(const [name,color] of [['--warsh-khilaf','#d94c9b'],['--warsh-idgham','#264b8f'],['--warsh-taqlil','#d83c3c'],['--warsh-badal','#22a9c7'],['--warsh-raa','#27945b'],['--warsh-lam','#2878bd'],['--warsh-leen','#9caf32'],['--warsh-meem','#e58a24']])if(!css.includes(name+':'+color))throw new Error('Missing QTE Warsh palette token: '+name);for(const feature of ['function bookmarkList(','function saveAyahNote(','function shareSelectedAyah(','quranBookmarksList','quranNoteText','quranShareAyah'])if(!s.includes(feature))throw new Error('Missing Quran productivity feature: '+feature);if(!html.includes('js/quran-reader.js')||!html.includes('id="quranReader"')||!html.includes('data-go="quran"'))throw new Error('Quran reader not mounted');for(const feature of ['function loadStudyEditions(','function loadAyahStudy(','function playSelectedAyah(','function toggleMemorize(','quranAudioRepeat','quranTafsirSelect','quranTranslationSelect','quranMemorizeToggle','لا نشغّل تلاوة غير متحقق من مطابقتها لرواية ورش','quranLoadStudy'])if(!s.includes(feature))throw new Error('Missing Quran study/audio/memorization feature: '+feature);
-for(const feature of ['maxPage:604','data-line-start=','data-line-end=','state.page>=state.maxPage','state.page<state.maxPage'])if(!s.includes(feature))throw new Error('Missing page-layout/navigation contract: '+feature);
-if(s.includes("localStorage.getItem('noor_quran_warsh_qte_v1')!=='0'"))throw new Error('Warsh QTE must remain opt-in when no saved preference exists');
-for(const rule of ['text-align:center','overflow-wrap:normal','word-break:normal','hyphens:none','font-kerning:normal'])if(!css.includes(rule))throw new Error('Missing Quran typography safeguard: '+rule);
-console.log('Quran reader contracts passed');
+const fs=require('fs');
+const reader=fs.readFileSync('app/src/main/assets/js/quran-reader.js','utf8');
+const html=fs.readFileSync('app/src/main/assets/index.html','utf8');
+const css=fs.readFileSync('app/src/main/assets/app.css','utf8');
+const extra=fs.readFileSync('app/src/main/assets/js/quran-tajweed-extra.js','utf8');
+const warsh=fs.readFileSync('app/src/main/assets/js/warsh-tajweed-data.js','utf8');
+const givenWarsh=fs.readFileSync('app/src/main/assets/js/given-warsh-tajweed-data.js','utf8');
+const nativeActivity=fs.readFileSync('app/src/main/java/dz/alislah/app/MainActivity.kt','utf8');
+const androidManifest=fs.readFileSync('app/src/main/AndroidManifest.xml','utf8');
+
+for(const feature of [
+ 'await openEdition(e)','quran-settings','quranPage','quranEditionLabel',
+ 'hafsData_v18.json','warshData_v10.json','hafs.18.woff2','warsh.10.woff2',
+ 'indexedDB','noor_quran_bookmarks_v1','quranPageSelect','quranSearch',
+ 'quran-bottom-bar','quranBarIndex','quranBarBookmark','quranBarSearch',
+ 'quranBarSettings','quranPageTheme','applyPageTheme','noor_quran_page_theme_v1',
+ 'function bookmarkList(','function saveAyahNote(','function shareSelectedAyah(',
+ 'quranBookmarksList','quranNoteText','quranShareAyah','function loadStudyEditions(',
+ 'function loadAyahStudy(','function playSelectedAyah(','function toggleMemorize(',
+ 'quranAudioRepeat','quranTafsirSelect','quranTranslationSelect','quranMemorizeToggle',
+ 'quranLoadStudy','لا نشغّل تلاوة غير متحقق من مطابقتها لرواية ورش'
+])if(!reader.includes(feature))throw new Error('Missing Quran reader feature: '+feature);
+
+if(!html.includes('js/quran-reader.js')||!html.includes('js/given-warsh-tajweed-data.js')||!html.includes('id="quranReader"')||!html.includes('data-go="quran"'))throw new Error('Quran reader or isolated supplied Warsh data not mounted');
+if(!reader.includes("state.edition==='hafs'||(state.edition==='warsh'&&state.tajweedPalette==='given')"))throw new Error('Shared engine spans must be included for the supplied Warsh palette, not QTE');
+if(!reader.includes("state.tajweedPalette==='qte'||state.tajweedPalette==='given'")||!reader.includes('applyWarshAnnotationMap(text,surah,ayah,marks);'))throw new Error('QTE and supplied palette must use the pinned Warsh annotation map');
+if(!reader.includes("state.edition==='warsh'&&state.tajweedPalette==='given'&&window.NOOR_TAJWEED_EXTRA"))throw new Error('Supplied rules must render only in the supplied palette');
+if(!reader.includes("var data=state.tajweedPalette==='given'?givenWarshTajweed:warshTajweed"))throw new Error('Supplied and QTE annotations must load from separate data objects');
+if(!reader.includes('function applyWarshAnnotationMap(text,surah,ayah,marks)'))throw new Error('Supplied Warsh letter-level annotations must be available to the given palette');
+if(!reader.includes("state.tajweedPalette==='qte'||state.tajweedPalette==='given'")||!reader.includes('applyWarshAnnotationMap(text,surah,ayah,marks);'))throw new Error('The supplied palette must apply its exact Warsh surah/ayah/word/letter map');
+if(reader.indexOf('applyWarshAnnotationMap(text,surah,ayah,marks);')>reader.indexOf('window.NOOR_TAJWEED_EXTRA.apply(text,marks,warshClusters);'))throw new Error('Exact supplied annotations must be applied before supplementary heuristic rules');
+// Tapping a Quran word must show every grapheme with its actual Tajweed color and rule.
+for(const feature of ['function tajweedWordLetters(word)','function tajweedRulesOnElement(el)','function tajweedRuleInfo(rule)','function showWordTajweedBar(x,word)','qab-letters','qab-word-colored','qab-rule-explanation','data-tajweed-rule','if(word)showWordTajweedBar(x,word)'])if(!reader.includes(feature))throw new Error('Per-letter word-tap Tajweed inspector is missing: '+feature);
+if(!css.includes('.qab-letters{')||!css.includes('.qab-letter{')||!css.includes('.qab-word-rules{')||!css.includes('.qab-rule-explanation{'))throw new Error('Per-letter Tajweed inspector styling is missing');
+// Overlapping Tajweed rules must accumulate on a single Arabic grapheme and render as equal RTL color slices.
+for(const feature of ['function addTajweedMark(marks,index,rule)','current.indexOf(rule)<0','addTajweedMark(marks,p,entry.rule)','addTajweedMark(marks,p,category)','function flushMulti(cluster,rules)','linear-gradient(to left,','data-tajweed-rules=','step=100/rules.length','function tajweedRuleColor(rule)'])if(!reader.includes(feature))throw new Error('Multi-rule Tajweed split-color rendering missing: '+feature);
+if(!extra.includes('if(current.indexOf(cat)<0)current.push(cat)')||extra.includes('if(force||!m[p])m[p]=cat'))throw new Error('Supplementary Tajweed rules must accumulate instead of overwrite/skip existing rules');
+if(!css.includes('.quran-tajweed-multi{')||!css.includes('-webkit-background-clip:text!important'))throw new Error('Split-color Tajweed glyph styling is missing');
+const qteMapStart=warsh.indexOf('window.NOOR_WARSH_TAJWEED=')+'window.NOOR_WARSH_TAJWEED='.length;
+const qteMapEnd=warsh.indexOf(';',qteMapStart);
+if(qteMapEnd<0)throw new Error('QTE Warsh annotation map must be embedded as valid JSON');
+const qteMap=JSON.parse(warsh.slice(qteMapStart,qteMapEnd));
+const givenMapStart=givenWarsh.indexOf('window.NOOR_GIVEN_WARSH_TAJWEED=')+'window.NOOR_GIVEN_WARSH_TAJWEED='.length;
+const givenMapEnd=givenWarsh.indexOf(';',givenMapStart);
+if(givenMapEnd<0)throw new Error('Supplied Warsh annotation map must be embedded as valid JSON');
+const warshMap=JSON.parse(givenWarsh.slice(givenMapStart,givenMapEnd));
+if(!warsh.includes('window.NOOR_WARSH_TAJWEED=')||warsh.includes('window.NOOR_GIVEN_WARSH_TAJWEED=')||!givenWarsh.includes('window.NOOR_GIVEN_WARSH_TAJWEED=')||givenWarsh.includes('window.NOOR_WARSH_TAJWEED='))throw new Error('QTE and supplied Warsh maps must expose separate global names and files');
+if(warshMap.riwayah!=='warsh'||warshMap.legend.length!==8)throw new Error('Warsh map must retain its eight distinct supplied rule codes');
+let suppliedSpans=0;
+for(const verses of Object.values(warshMap.rules))for(const words of Object.values(verses))for(const ranges of Object.values(words))for(const range of ranges){if(!warshMap.legend.some(x=>x.code===range[0])||!Number.isInteger(range[1])||!Number.isInteger(range[2])||range[2]<range[1])throw new Error('Invalid supplied Warsh letter annotation range');suppliedSpans++}
+if(suppliedSpans!==14139)throw new Error('Supplied Warsh map coverage changed unexpectedly: '+suppliedSpans);
+
+if(!reader.includes("return window.NOOR_TAJWEED_EXTRA.legendHtml('warsh')"))throw new Error('Supplied palette must show its own rule key');
+if(!reader.includes('warshTajweed.legend.map'))throw new Error('QTE must show its own eight-rule key');
+if(!reader.includes("['qte','given','dar'].indexOf(savedPalette)>=0"))throw new Error('Palette persistence must accept the three distinct Warsh display modes');
+if(!reader.includes("if(['qte','given','dar'].indexOf(v)<0)return;"))throw new Error('UI must expose QTE, supplied and Dar reference modes');
+if(!reader.includes('value="dar"')||reader.includes('darAlMaarifahKeyHtml()'))throw new Error('Dar reference mode must be explicitly selectable without invented letter mappings');
+if(!reader.includes("state.tajweedPalette==='dar'?'دار المعرفة — مفتاح مرجعي'"))throw new Error('Legend heading must identify the Dar reference key');
+if(!reader.includes("state.tajweedPalette==='dar'?'مفتاح مرجعي — دون تلوين موضعي'"))throw new Error('Dar reference mode must not claim verse coloring');
+
+const paletteMatch=/var C=(\[[\s\S]*?\]);\s*var G=/.exec(extra);
+if(!paletteMatch)throw new Error('Supplied palette table cannot be parsed');
+const palette=Function('return '+paletteMatch[1])();
+if(palette.length!==33)throw new Error('Expected all 33 supplied palette rules');
+const ruleIds=new Set(palette.map(x=>x[0]));
+for(const id of ['maddNatural','madd_leen','maddNecessary','idghamGhunnah','ikhfaaLight','ikhfaaHeavy','iqlaab','tafkhim','lam_mughallazah','qalqalah','raa_muraqqaqah','izhar','idghamMutamathilayn','maddIwad','madd_badal','idghamBilaGhunnah','idgham','lamShamsiyyah','lamShamsiyah','alifTafriq','droppedLetter','idghamMutajanisayn','idghamMutaqaribayn','hamzatWasl','hamzatWaslSilent','khilaf_harf','taqlil'])if(!ruleIds.has(id))throw new Error('Missing supplied rule: '+id);
+if(!extra.includes("R+='#quranReader.quran-palette-given .quran-tajweed.quran-tajweed-'"))throw new Error('Supplied palette CSS must be scoped to its own selection');
+if(!extra.includes("if(!allowed||!ON[cat])return"))throw new Error('Supplied Warsh rules must respect edition-specific rule availability');
+if(!extra.includes("L+='--k-'+c[0]+':'+c[4]+';'")||!extra.includes("D+='--k-'+c[0]+':'+c[5]+';'"))throw new Error('Supplied palette light/dark colors are not generated from its own table');
+if(!reader.includes("window.NOOR_TAJWEED_EXTRA.colorVar(runRule)"))throw new Error('Supplied colors must bind to the selected rule variable');
+if(!css.includes('--warsh-khilaf:#d94c9b')||!css.includes('--warsh-idgham:#264b8f')||!css.includes('--warsh-taqlil:#d83c3c')||!css.includes('--warsh-badal:#22a9c7'))throw new Error('QTE palette colors are missing');
+if(!warsh.includes('Source: Quran Tajweed Engine,')||!warsh.includes('Quran-Tajweed-Engine'))throw new Error('QTE provenance must remain independent');
+
+if(!reader.includes('<details class="quran-tajweed-legend" open>'))throw new Error('Tajweed key must be visible by default');
+if(!reader.includes("host.classList.add('quran-palette-'+state.tajweedPalette)"))throw new Error('Selected palette must be applied to the reader root');
+if(!reader.includes('noor_quran_tajweed_color_recovery_v1')||!reader.includes("localStorage.setItem('noor_quran_warsh_qte_v1','1')"))throw new Error('Existing installs must recover enabled Tajweed display');
+if(!html.includes('src="js/warsh-tajweed-data.js"')||!html.includes('src="js/quran-tajweed-extra.js"'))throw new Error('Both independent annotation sources must be loaded');
+
+
+// Mushaf compositor must preserve printed line spans and use natural, unexpanded Arabic word spacing.
+// The current compositor uses at most three bounded viewport measurements and records fit metadata without changing the saved font preference.
+if(!reader.includes('for(var pass=0;pass<3;pass++)')||!reader.includes('data-viewport-fit-scale')||!reader.includes("setAttribute('data-viewport-overflow'"))throw new Error('Mushaf page must use bounded measured viewport fitting without changing saved font preference');
+if(!reader.includes('function quranContentWidth(')||reader.includes('availableWidth*.16'))throw new Error('Mushaf line width must derive from the actual page and text gutters');
+if(!reader.includes('function quranSplitWords(words,firstLine,lastLine,lineWidths,maxWidth,ctx)'))throw new Error('Mushaf words must be balanced within source line spans');
+if(!reader.includes('lineWidths[absoluteLine-1]')||!reader.includes('var dp=Array.from({length:lineCount+1}'))throw new Error('Ayah partition must account for occupied width on every affected line');
+if(!reader.includes("data-layout=\"continuous\"")||!reader.includes("function quranRichWords(")||!reader.includes("function quranWordWidth("))throw new Error('Mushaf must use continuous word-flow composition without brittle line metadata');
+if(!reader.includes("addBlock('<span class=\"quran-surah-heading\">")||!reader.includes("addBlock('<span class=\"quran-basmala\">")||!reader.includes('if(x.surah!==9)'))throw new Error('Surah title and basmala must be composed as independent opening blocks');
+if(!css.includes('overflow:visible!important')||css.includes('clip-path:inset(-.18em 0 -.18em 0)'))throw new Error('Arabic marks must remain unclipped above and below the line');
+if(!css.includes('text-align:right!important')||!css.includes('white-space:nowrap!important'))throw new Error('Mushaf words must retain natural RTL alignment and remain indivisible');
+
+// Edition-specific page totals: navigation, resume, and khatma must follow the
+// actual downloaded text rather than assuming every edition is exactly 604 pages.
+if(!reader.includes('function totalPages(){return Math.max(1,Number(state.maxPage)||604)}'))throw new Error('Reader must expose a safe page-count helper');
+if(!reader.includes('state.maxPage=Math.max.apply(null,state.rows.map(function(x){return Number(x.page)||1}))'))throw new Error('Reader must derive page count from downloaded edition rows');
+if(reader.includes('if(state.page<604)')||reader.includes('if(dx<0&&state.page<604)')||reader.includes('state.page>=604'))throw new Error('Reader navigation still hard-codes a 604-page limit');
+if(!reader.includes('Math.ceil(totalPages()/n)'))throw new Error('Khatma daily page target must follow edition page count');
+if(!reader.includes('state.page/totalPages()*100'))throw new Error('Reader must expose current page progress');
+if(!css.includes('--quran-page-progress')||!css.includes('.quran-page-chip:after'))throw new Error('Immersive reader progress indicator is missing');
+
+
+// Khatma progress is edition-specific; migrate a legacy single-edition record
+// once, then keep Hafs and Warsh reading plans separate.
+if(!reader.includes("function khatmaStorageKey(){return KEY_KHATMA+'_'+state.edition}"))throw new Error('Khatma storage must be isolated by selected riwayah');
+if(!reader.includes("localStorage.setItem(key,JSON.stringify(legacy));localStorage.removeItem(KEY_KHATMA)"))throw new Error('Legacy khatma progress must migrate without being duplicated between editions');
+if(!reader.includes("localStorage.removeItem(khatmaStorageKey())"))throw new Error('Reset must clear only the selected edition khatma');
+
+// Reading preferences persist across app restarts without accepting unsupported values.
+for(const key of ['noor_quran_font_size_v1','noor_quran_reciter_v1','noor_quran_audio_repeat_v1'])if(!reader.includes(key))throw new Error('Missing persisted reader preference: '+key);
+if(!reader.includes("var initialFontSize=Number(readSetting('noor_quran_font_size_v1','25'"))throw new Error('Font size must restore a validated saved value');
+if(!reader.includes("var initialReciter=readSetting('noor_quran_reciter_v1','ar.alafasy'"))throw new Error('Reciter must restore only from the supported reciter list');
+if(!reader.includes("var initialRepeat=readSetting('noor_quran_audio_repeat_v1','1'"))throw new Error('Repeat count must restore only from supported values');
+if(!reader.includes("localStorage.setItem('noor_quran_font_size_v1',String(state.fontSize))"))throw new Error('Font size controls must save changes');
+if(!reader.includes("localStorage.setItem('noor_quran_reciter_v1',this.value)"))throw new Error('Reciter selection must save changes');
+if(!reader.includes("localStorage.setItem('noor_quran_audio_repeat_v1',this.value)"))throw new Error('Repeat selection must save changes');
+
+// Spaced memorization review: independent by edition, due-date queue and four recall grades.
+for(const feature of ['noor_quran_review_v1','function reviewList(edition)','function scheduleReview(row)','function dueReviews(edition)','function gradeReview(key,grade)','function reviewHtml()','data-qa="review"','data-rgo=','data-rg=','data-grade="again"','data-grade="hard"','data-grade="good"','data-grade="easy"'])if(!reader.includes(feature))throw new Error('Missing spaced review feature: '+feature);
+if(!reader.includes("all[state.edition]=list"))throw new Error('Review records must be stored separately for Hafs and Warsh');
+if(!reader.includes("entry.nextReview=localDay(interval)"))throw new Error('Review grades must schedule the next review date');
+if(!reader.includes("tabsHtml([['b','العلامات'],['k','الختمة'],['r','المراجعة'],['s','إحصائياتي']]"))throw new Error('Marks, khatma, review and statistics must be accessible from the marks sheet');
+if(!reader.includes("function localDay(offset)"))throw new Error('Review scheduler must use local calendar dates');
+if(!reader.includes("interval=reps===0?1:reps===1?3:Math.max(1,Math.round(interval*ease))"))throw new Error('Successful recall must use increasing spaced intervals');
+if(!reader.includes("all[state.edition]=list;try{localStorage.setItem('noor_quran_review_v1'"))throw new Error('Review progress must persist independently for each edition');
+if(!css.includes('.qs-review-grades')||!css.includes('.qs-review-item'))throw new Error('Review queue controls need responsive styling');
+// Continuous surah playback must begin at the selected ayah and stop cleanly.
+for(const feature of ['function playAudioRow(row,reciter)','function playSelectedSurah()','function stopQuranAudio()','audioMode===\'surah\'','audioQueueIndex<audioQueue.length','id="quranPlaySurah"','onclick=playSelectedSurah','onclick=stopQuranAudio'])if(!reader.includes(feature))throw new Error('Missing continuous surah playback feature: '+feature);
+if(!reader.includes("audioQueue=state.rows.filter(function(row){return row.surah===x.surah&&row.ayah>=x.ayah})"))throw new Error('Surah playback must start at the selected ayah and remain within that surah');
+if(!reader.includes("audioMode='idle';audioQueue=[];audioQueueIndex=0;audioSurahRepeatRemaining=1;if(audio){audio.pause();audio.currentTime=0}clearQuranAudioHighlight();clearQuranSleepTimer(false);toast('تم إيقاف التلاوة')"))throw new Error('Stopping audio must cancel the queue, reset its index, surah repeat and sleep timer');
+if(!reader.includes("if(state.edition==='warsh'){toast('لا نشغّل تلاوة غير متحقق من مطابقتها لرواية ورش.')"))throw new Error('Surah playback must not imply unverified Warsh recitation compatibility');
+
+// Personal recitation recording: MediaRecorder + local IndexedDB, isolated per riwayah.
+for(const feature of ['noor-quran-recordings-v1','function recordingDb()','function recordingKey(row){return state.edition+\':\'+row.surah+\':\'+row.ayah}','function startAyahRecording()','function stopAyahRecording()','function playAyahRecording()','function deleteAyahRecording()','id="quranRecordStart"','id="quranRecordStop"','id="quranRecordPlay"','id="quranRecordDelete"','id="quranOwnRecordingAudio"','getUserMedia({audio:true})','new MediaRecorder(stream','new Blob(chunks'])if(!reader.includes(feature))throw new Error('Missing local recitation recording contract: '+feature);
+if(!reader.includes('لا تقيس صحة التجويد أو تطابق النطق آلياً'))throw new Error('Recording UI must not claim automated Tajweed assessment');
+if(!css.includes('.quran-recording-panel'))throw new Error('Recording panel styles are missing');
+for(const token of ['noor-quran-study-cache-v1','function studyCacheKey(edition,kind,identifier,row)','function readStudyCache(key)','function saveStudyCache(key,value)','function fetchStudyContent(kind,identifier,row,edition)','item.cached=true','نسخة محفوظة على الجهاز — تعمل دون اتصال',"localStorage.setItem('noor_quran_translation_v1'","localStorage.setItem('noor_quran_tafsir_v1'","restoreStudyChoice(translation,'noor_quran_translation_v1'","restoreStudyChoice(tafsir,'noor_quran_tafsir_v1'"])if(!reader.includes(token))throw new Error('Offline tafsir/translation cache contract missing: '+token);
+
+for(const token of ['recordingStarting=false','recordingSaving=true','recordingSaving=false','var chunks=[],edition=state.edition,key=edition+','recorder.mimeType||\'audio/webm\'','if(recordingMedia===recorder)recordingMedia=null','stream.getTracks().forEach(function(t){t.stop()})'])if(!reader.includes(token))throw new Error('Recording race-safety contract missing: '+token);
+if(!androidManifest.includes('android.permission.RECORD_AUDIO'))throw new Error('Android manifest must request the microphone permission for Quran recitation');
+for(const token of ['override fun onPermissionRequest(request: PermissionRequest)','PermissionRequest.RESOURCE_AUDIO_CAPTURE','pendingWebPermission = request','requestPermissions(arrayOf(Manifest.permission.RECORD_AUDIO), AUDIO_PERMISSION_REQUEST)','request.grant(arrayOf(PermissionRequest.RESOURCE_AUDIO_CAPTURE))','request.deny()'])if(!nativeActivity.includes(token))throw new Error('Android WebView microphone permission bridge missing: '+token);
+
+// Dar al-Ma'arifah is exposed as a clearly reference-only Warsh key, never as fabricated letter coloring.
+for(const token of ["['qte','given','dar'].indexOf(savedPalette)>=0","<option value=\"dar\">دار المعرفة — مفتاح الألوان المرجعي</option>","state.tajweedPalette==='dar'","مفتاح مرجعي فقط؛ لن تُلوّن آية","مد 6 حركات لازماً","مد مشبع 4 أو 5 حركات","مد 2 أو 4 أو 6 جوازاً","مد حركتان","تفخيم","قلقلة","إخفاء، ومواقع الغنة (حركتان)","إدغام، وما لا يلفظ","if(v==='dar'&&state.edition!=='warsh')","tajweedToggle.disabled=darReference"])if(!reader.includes(token))throw new Error('Missing Dar al-Ma\'arifah reference-key contract: '+token);
+if(!reader.includes("مفتاح الألوان المطبوع في مرجع دار المعرفة")||!reader.includes("#8e0f4d")||!reader.includes("#e5198a")||!reader.includes("#f28c1c")||!reader.includes("#e0a800")||!reader.includes("#0b6aa2")||!reader.includes("#19b0f0")||!reader.includes("#0b9f55")||!reader.includes("#7d8494"))throw new Error('Dar key provenance or exact eight source colors are missing');
+// Teacher/learner assignments are local, schema-validated, and exchanged manually.
+for(const token of ['noor_quran_classroom_v1',"schema:'noor.quran.classroom.v1'",'function classroomCreateAssignment()','function classroomImport()','function classroomExport()','function classroomUpdate(id,action)','data-quran-classroom-action="complete"','data-quran-classroom-action="review"','id="quranClassroomMode"','id="quranClassroomCreate"','id="quranClassroomImport"','id="quranClassroomExport"','تم استيراد التكليفات وتحديث التقدم'])if(!reader.includes(token))throw new Error('Teacher/learner Quran assignment contract missing: '+token);
+if(!css.includes('.quran-classroom-panel')||!css.includes('.quran-classroom-item'))throw new Error('Teacher/learner assignment styling is missing');
+for(const token of ['Object.create(null)','raw.length>200000','payload.assignments.length>500','Number(a.ayah)<=286'])if(!reader.includes(token))throw new Error('Classroom import safety limit missing: '+token);
+
+console.log('Quran reader feature contracts passed');
+console.log('QTE and supplied palette source-separation regression tests passed');
+console.log('All 33 supplied color definitions and independent light/dark palette tokens passed');
+
+// Audio playback speed is user-selectable, validated, persisted and applied to each queued ayah.
+if(!reader.includes("noor_quran_audio_speed_v1"))throw new Error('Audio speed preference must persist');
+if(!reader.includes("id=\"quranAudioSpeed\""))throw new Error('Audio speed selector is missing');
+if(!reader.includes("audio.playbackRate=Number(host.querySelector('#quranAudioSpeed').value)||1"))throw new Error('Playback speed must apply to each audio row');
+if(!reader.includes("[0.75,1,1.25,1.5].indexOf(speed)<0"))throw new Error('Audio speed must reject unsupported values');
+
+if(!reader.includes("format:'noor-quran-backup'"))throw new Error('Quran backup format missing');
+if(!reader.includes("function exportQuranBackup()"))throw new Error('Quran backup export missing');
+if(!reader.includes("function importQuranBackup(file)"))throw new Error('Quran backup restore missing');
+if(!reader.includes('function validateBackupItems(items,limit,restoreBlob)'))throw new Error('Backup records must be validated before restore');
+if(!reader.includes('Decode every embedded audio blob before changing any existing data.'))throw new Error('Backup restore must stage audio decoding before changing existing data');
+if(!reader.includes('await writeAllStore(REC_DB,REC_STORE,preparedRecordings,false)'))throw new Error('Validated recordings must be committed only after staging');
+if(!reader.includes('data.local[keys[i]]'))throw new Error('Backup restore must preserve validated local values without coercion');
+if(!reader.includes("url.length>21*1024*1024"))throw new Error('Embedded audio must have a strict per-item size limit');
+
+if(!reader.includes("noor-quran-recordings-v1")||!reader.includes("noor-quran-study-cache-v1"))throw new Error('Quran backup must include recording and study stores');
+if(!reader.includes("quranBackupExport")||!reader.includes("quranBackupImport"))throw new Error('Quran backup controls missing');
+
+if(!reader.includes("function downloadSelectedAyahAudio()"))throw new Error('Offline audio download missing');
+if(!reader.includes("function getCachedAudio(key)"))throw new Error('Offline audio cache lookup missing');
+if(!reader.includes("noor-quran-audio-cache-v1"))throw new Error('Offline audio database missing');
+if(!reader.includes("getCachedAudio(audioCacheKey(row,reciter))"))throw new Error('Audio playback must prefer offline cache');
+if(!reader.includes("quranDownloadAyahAudio"))throw new Error('Offline audio download control missing');
+
+if(!reader.includes("function quranStatsHtml()"))throw new Error('Quran learning statistics missing');
+if(!reader.includes("['s','إحصائياتي']"))throw new Error('Quran statistics tab missing');
+
+// The current Mushaf compositor flows Arabic words naturally and measures against the real viewport.
+for(const feature of ['function quranRichWords(','function quranWordWidth(','function renderMushafLines(rows)','function quranContentWidth(','quran-mushaf-flow','quran-mushaf-line','data-layout="continuous"','data-first-word=','data-last-word=','data-page-start=','data-page-end=','data-word-count='])if(!reader.includes(feature))throw new Error('Missing continuous Mushaf composition contract: '+feature);
+if(!reader.includes('quranWordWidth(word,ctx)')||!reader.includes('var lineHtml=lines.map(function(parts,index){')||!reader.includes('parts.join(\' \')'))throw new Error('Mushaf must measure words and render each composed line in reading order');
+if(!reader.includes('addBlock(\'<span class="quran-surah-heading">')||!reader.includes('addBlock(\'<span class="quran-basmala">')||!reader.includes('if(x.surah!==9)'))throw new Error('Surah headings and basmala must be independent opening blocks');
+if(!reader.includes('function fitMushafWordsToPage(container)')||!reader.includes('getBoundingClientRect()')||!reader.includes("flow.setAttribute('data-viewport-overflow'"))throw new Error('Rendered Mushaf words must be fitted against actual WebView geometry');
+if(!reader.includes("container.innerHTML='<div class=\"quran-page-head\"")||!reader.includes("container.classList.toggle('quran-opening-page'")||reader.includes('fitMushafWordsToPage(container);'))throw new Error('Continuous-flow renderer must mount the composed page directly without the removed per-word viewport fitting pass');
+if(!css.includes('.quran-mushaf-line{display:block')||!css.includes('text-align:right!important')||!css.includes('white-space:nowrap!important')||!css.includes('.quran-mushaf-flow .quran-word'))throw new Error('Mushaf must keep indivisible Arabic words in natural RTL flow');
+if(!css.includes('overflow:visible!important')||!css.includes('NOOR 1.4.7 — keep the rendered Arabic word stream inside the real viewport')||!css.includes('.quran-page-text{box-sizing:border-box!important;width:100%!important;min-width:0!important'))throw new Error('Mushaf viewport must preserve Arabic marks and fit the real text box');
+
+console.log('Mushaf continuous-page natural-spacing regression tests passed');
+
+for(const feature of [
+ "first.surah===1&&first.ayah===1?'fatihah'",
+ "first.surah===2&&first.ayah===1?'baqarah'",
+ "quran-opening-page",
+ "quran-opening-fatiha",
+ "quran-opening-baqarah",
+ "data-opening-page",
+ "data-page-number"
+])if(!reader.includes(feature))throw new Error('Opening Mushaf page mode missing: '+feature);
+for(const feature of [
+ 'id="quranSettingsTabs"',
+ 'role="tablist"',
+ 'data-quran-settings-target="quranSettingsDownload"',
+ 'data-quran-settings-target="quranSettingsRead"',
+ 'data-quran-settings-target="quranSettingsAppearance"',
+ 'switchQuranSettingsTab=function(id,notify)',
+ "button.addEventListener('click',function(){switchQuranSettingsTab(",
+ 'quranStudyPanel',
+ 'quranAudioPanel'
+])if(!reader.includes(feature))throw new Error('Mushaf settings navigation missing: '+feature);
+for(const feature of [
+ '.quran-page.quran-opening-page',
+ 'align-items:center!important',
+ 'justify-content:center!important',
+ 'quran-opening-fatiha',
+ 'quran-opening-baqarah',
+ '.quran-settings-nav',
+ '.quran-settings-nav button.is-active',
+ '#quranReader .quran-settings-body select'
+])if(!css.includes(feature))throw new Error('Opening-page or settings presentation style missing: '+feature);
+console.log('Opening pages ornamentation/centering and settings navigation tests passed');
+
+// Regression contracts: preserve the page ornament and make selected-ayah tools directly accessible.
+for(const token of [
+ 'quran-mushaf-flow{',
+ 'text-align:right!important',
+ 'quran-ayah-number',
+ 'quran-page:after',
+ 'content:"۞"',
+ 'data-qa="share"',
+ 'data-qa="study"',
+ 'data-qa="note"',
+ 'data-qa="review"'
+])if(!css.includes(token)&&!reader.includes(token))throw new Error('Missing continuous Mushaf composition or direct ayah tool: '+token);
+if(!reader.includes('else if(a===\'share\'){shareSelectedAyah()}')||!reader.includes("loadStudyEditions()")||!reader.includes("note.focus()"))throw new Error('Selected ayah actions must work directly from the context bar');
+ 
+// Useful navigation patterns from the reviewed reader: complete hizb index and local surah favorites.
+const hizbMatch=/var HIZB_STARTS=(\[[\s\S]*?\]);/.exec(reader);
+if(!hizbMatch)throw new Error('Quran hizb start index is missing');
+const hizbStarts=JSON.parse(hizbMatch[1]);
+if(hizbStarts.length!==60||hizbStarts.some(x=>!Array.isArray(x)||x.length!==2||x[0]<1||x[0]>114||x[1]<1))throw new Error('Hizb index must contain 60 valid surah/ayah starting points');
+for(const feature of ['function hizbRows()','HIZB_STARTS.map','function togglePinnedSurah(value)','function surahIndexCard(x)','noor_quran_pinned_surahs_v1','data-pin-surah','sheetTab.index===\'h\'','sheetTab.index===\'p\''])if(!reader.includes(feature))throw new Error('Missing Quran index/favorite feature: '+feature);
+for(const feature of ['.qs-surah-grid','.qs-index-row','.qs-pin.is-pinned'])if(!css.includes(feature))throw new Error('Missing Quran index/favorite styling: '+feature);
+console.log('Quran hizb index and pinned-surah navigation tests passed');
+
+
+// Quran settings must switch actual tab panels, not merely scroll to anchors.
+for(const feature of [
+ 'id="quranSettingsTabs"',
+ 'role="tablist"',
+ 'aria-controls="quranSettingsMemorization"',
+ 'function makeQuranSettingsPanel(',
+ 'function moveQuranSetting(',
+ "switchQuranSettingsTab=function(id,notify)",
+ "button.addEventListener('click',function(){switchQuranSettingsTab(",
+ "quranSettingsDownload.hidden=!isDownload",
+ "quranSettingsReadTools.hidden=isDownload",
+ "quranSettingsPanels[key].hidden=key!==id",
+ "button.setAttribute('aria-selected',active?'true':'false')",
+ "button.disabled=false",
+ "quranSettingsTab-quranSettingsRead",
+ "quranSettingsTab-quranSettingsAppearance",
+ "quranSettingsTab-quranTajweedSettings",
+ "quranSettingsTab-quranStudySettings",
+ "quranSettingsTab-quranAudioSettings",
+ "quranSettingsTab-quranSettingsMemorization"
+])if(!reader.includes(feature))throw new Error('Functional Quran settings tab contract missing: '+feature);
+if(reader.includes("body.scrollTop=Math.max(0,top)"))throw new Error('Scroll-only Quran settings navigation returned');
+for(const feature of [
+ '.quran-settings-nav button[aria-selected="true"]',
+ '.quran-settings-panel[hidden]',
+ '.quran-settings-panels #quranReadTools[hidden]',
+ '.quran-settings-panel-heading',
+ '.quran-settings-panel select',
+ '.quran-settings-panel .quran-tool-actions'
+])if(!css.includes(feature))throw new Error('Quran settings tab presentation missing: '+feature);
+console.log('Quran settings functional tabs and mobile panel contracts passed');
+
+// 1.4.9 reader polish: enforce line-grid precedence, opening-page frame and usable toolbar state.
+for(const feature of [
+ "grid-template-rows:repeat(15,minmax(1.55em,auto))!important",
+ "display:grid!important",
+ ".quran-page:not(.quran-opening-page):after",
+ ".quran-page.quran-opening-page:after",
+ ".quran-bottom-bar>button:disabled",
+ ".quran-settings-nav button[aria-selected=\"true\"]"
+])if(!css.includes(feature))throw new Error('Missing reader visual refinement: '+feature);
+for(const feature of [
+ "var barPrev=host.querySelector('#quranBarPrev')",
+ "barPrev.disabled=state.page<=1",
+ "barNext.disabled=state.page>=totalPages()",
+ "setAttribute('aria-disabled'"
+])if(!reader.includes(feature))throw new Error('Bottom navigation state contract missing: '+feature);
+console.log('1.4.9 Mushaf decoration, line-grid precedence and toolbar-state contracts passed');
+for(const feature of ["'classic'","quran-theme-classic","مصحف كلاسيكي مزخرف"])if(!reader.includes(feature)&&!css.includes(feature))throw new Error('Classic Mushaf theme missing: '+feature);
+console.log('Classic illuminated-paper theme contract passed');
+
+
+
+// Responsiveness: reuse rendered page markup during adjacent-page navigation and cap synchronous layout probes.
+for(const feature of [
+ 'pageRenderCache=new Map()',
+ 'var cacheKey=[state.edition,state.page,state.fontSize,state.fontReady?1:0,state.fontMode,state.tajweedEnabled?1:0,state.tajweedPalette,cacheWidth,rows.length].join(\'|\')',
+ 'pageRenderCache.get(cacheKey)',
+ 'pageRenderCache.set(cacheKey,text)',
+ 'pageRenderCache.size>24',
+ 'for(var pass=0;pass<3;pass++)'
+])if(!reader.includes(feature))throw new Error('Mushaf responsiveness optimization missing: '+feature);
+console.log('Mushaf page-render cache and bounded layout measurement tests passed');
+
+// Two-finger pinch zoom must update and persist the Mushaf font size without triggering page swipes.
+for(const feature of [
+ 'function touchDistance(touches)',
+ 'touches.length===2',
+ "addEventListener('touchmove'",
+ 'e.preventDefault()',
+ 'pinchBaseFont*ratio',
+ 'Math.max(18,Math.min(42',
+ 'saveQuranFontSize()',
+ "localStorage.setItem('noor_quran_font_size_v1'",
+ "addEventListener('touchcancel'",
+ 'if(pinchStart&&pinchChanged)',
+ 'if(pinchStart&&(!e.touches||e.touches.length<2))'
+])if(!reader.includes(feature))throw new Error('Two-finger Mushaf zoom behavior missing: '+feature);
+console.log('Two-finger pinch zoom, persistence and swipe separation tests passed');
+
+
+// Selectable Mushaf design gallery: independent, persistent visual options.
+for (const feature of [
+  'noor_quran_design_options_v1',
+  'quran-design-options',
+  'data-design-option="frame"',
+  'data-design-option="opening"',
+  'data-design-option="surahBanner"',
+  'data-design-option="paperTexture"',
+  'data-design-option="pageMeta"',
+  'quran-design-reset',
+  'applyDesignOptions()',
+  "host.classList.toggle('quran-design-'+k",
+  'designOptionDefaults={frame:true,opening:true,surahBanner:true,paperTexture:true,pageMeta:true}'
+]) if (!reader.includes(feature)) throw new Error('Selectable Mushaf design option missing: '+feature);
+console.log('Selectable Mushaf design gallery and persistence contracts passed');
+
+// Current full-screen reader bars: status-area metadata, visible Tajweed palette and quick actions.
+for(const feature of [
+ 'quranTopSurah','quranTopMeta','quranTopProgress','quranPhoneTajweed',
+ 'quranBarAutoScroll','quranBarTafsir','ألوان التجويد الأساسية',
+ 'الحزب ','النصف الثاني','علامة محفوظة','tajweedLegendHtml()'
+])if(!reader.includes(feature))throw new Error('Missing full-screen Mushaf bar feature: '+feature);
+for(const feature of [
+ '.quran-top-meta','.quran-top-progress','.quran-phone-tajweed',
+ 'quran-tajweed-legend-item','quran-tajweed-swatch'
+])if(!css.includes(feature))throw new Error('Missing Mushaf bar styling: '+feature);
+if(!reader.includes("host.querySelector('#quranBarAutoScroll').onclick")||!reader.includes("host.querySelector('#quranBarTafsir').onclick"))throw new Error('Quick toolbar actions are not wired');
+console.log('Full-screen Mushaf status metadata, Tajweed palette and quick toolbar contracts passed');

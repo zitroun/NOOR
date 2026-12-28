@@ -16,10 +16,14 @@ for (const span of spans) {
 const reader = fs.readFileSync(root + 'assets/js/quran-reader.js', 'utf8');
 const html = fs.readFileSync(root + 'assets/index.html', 'utf8');
 const css = fs.readFileSync(root + 'assets/app.css', 'utf8');
-assert(reader.includes('renderTajweedText(pureText,x.surah,x.ayah)'), 'Both riwayat must use the shared tajweed renderer');
-assert(reader.includes("state.edition==='hafs'&&window.NOOR_TAJWEED_ENGINE"), 'Unverified generic heuristic rules must not be painted over Warsh text');
-assert(reader.includes("'علامات QTE — مصدر مستقل عن دار المعرفة'") && reader.includes('initialWarshQte=false') && reader.includes("noor_quran_warsh_qte_v1')==='1'"), 'Independent Warsh QTE annotations must remain opt-in and must not be confused with publisher colors');
-assert(reader.includes('darAlMaarifahKeyHtml()') && reader.includes('دليل دار المعرفة — تفريغ جدول ورش الموجود في مكتبة المستخدم'), 'Dar Al-Maarifah printed key must remain visible as a reference only');
+assert(reader.includes('renderTajweedText(pure,x.surah,x.ayah)') && reader.includes('renderMushafLines(rows)'), 'Both riwayat must use the shared tajweed renderer inside the line-oriented page renderer');
+assert(reader.includes("state.edition==='hafs'||(state.edition==='warsh'&&state.tajweedPalette==='given')"), 'The supplied Warsh palette must include the shared tajweed-engine spans just like its HTML reference, while QTE remains isolated');
+assert(reader.includes('initialWarshQte=true') && reader.includes("noor_quran_warsh_qte_v1')!=='0'"), 'Warsh QTE annotations must be enabled by default and remain user-toggleable');
+assert(reader.includes("state.tajweedPalette==='qte'||state.tajweedPalette==='given'") && reader.includes('applyWarshAnnotationMap(text,surah,ayah,marks);'), 'QTE and supplied palettes must render their pinned Warsh letter annotations');
+assert(reader.includes("state.edition==='warsh'&&state.tajweedPalette==='given'&&window.NOOR_TAJWEED_EXTRA"), 'The supplied palette must use its own rule engine, without QTE overlays');
+assert(reader.includes("if(category==='lamShamsiyah')category='lamShamsiyyah';else if(category==='hamzatWaslSilent')category='hamzatWasl'"), 'Shared engine category names must map to the supplied Warsh palette identifiers');
+assert(reader.includes("window.NOOR_TAJWEED_EXTRA.labels[runRule]"), 'Supplied rule names must be shown for shared engine spans');
+assert(reader.includes('value="dar"')&&reader.includes('tajweedToggle.disabled=darReference')&&!reader.includes('darAlMaarifahKeyHtml()'), 'Dar Al-Maarifah must be offered only as a reference key and never as invented per-letter coloring');
 assert(reader.includes('localLetterIndex'), 'Multiple Warsh annotations in one word must retain independent letter indexes');
 assert(reader.includes('window.NOOR_QURAN_BACK') && reader.includes('AndroidUsage.setQuranImmersive'), 'Quran reader must enter and exit native immersive mode');
 assert(html.indexOf('quran-tajweed-engine.js') < html.indexOf('quran-reader.js'), 'Tajweed engine must load before the Quran reader');

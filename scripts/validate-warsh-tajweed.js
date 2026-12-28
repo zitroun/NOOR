@@ -4,13 +4,16 @@ const path = require("node:path");
 
 async function main() {
 const root = path.resolve(__dirname, "..");
-const dataPath = path.join(root, "app/src/main/assets/js/warsh-tajweed-data.js");
-const source = fs.readFileSync(dataPath, "utf8");
-const assignment = "window.NOOR_WARSH_TAJWEED=";
-const start = source.indexOf(assignment);
-const end = source.lastIndexOf(";");
-assert(start >= 0 && end > start, "Warsh tajweed data wrapper is invalid");
-const pack = JSON.parse(source.slice(start + assignment.length, end));
+function readPack(relativePath, assignment) {
+  const source = fs.readFileSync(path.join(root, relativePath), "utf8");
+  const start = source.indexOf(assignment);
+  const end = source.lastIndexOf(";");
+  assert(start >= 0 && end > start, `Warsh tajweed data wrapper is invalid: ${relativePath}`);
+  return JSON.parse(source.slice(start + assignment.length, end));
+}
+const pack = readPack("app/src/main/assets/js/warsh-tajweed-data.js", "window.NOOR_WARSH_TAJWEED=");
+const givenPack = readPack("app/src/main/assets/js/given-warsh-tajweed-data.js", "window.NOOR_GIVEN_WARSH_TAJWEED=");
+assert.deepEqual(givenPack, pack, "The isolated supplied-file snapshot must preserve the exact eight-rule map embedded in the supplied HTML reference.");
 
 const sources = {
   kfgqpc: "https://raw.githubusercontent.com/thetruetruth/quran-data-kfgqpc/281dbbe8eed1370daa5a023b6cd81655cbfd6473/warsh/data/warshData_v10.json",
@@ -18,9 +21,27 @@ const sources = {
   qteAnnotations: "https://raw.githubusercontent.com/TheAbubakrAbu/Quran-Tajweed-Engine/edd7afc0551d4bbbb14416a661534f595c97bb67/data/tajweed-qiraat/warsh.json",
 };
 async function json(url) {
-  const response = await fetch(url);
-  assert(response.ok, `Unable to fetch validation source: ${response.status} ${url}`);
-  return response.json();
+  const delays = [1000, 2000, 4000, 8000, 12000];
+  let lastError;
+  for (let attempt = 0; attempt <= delays.length; attempt++) {
+    try {
+      const response = await fetch(url, {
+        headers: { "accept": "application/json", "cache-control": "no-cache" },
+        signal: AbortSignal.timeout(30000),
+      });
+      if (response.ok) return await response.json();
+      lastError = new Error(`HTTP ${response.status} ${response.statusText} from ${url}`);
+      // Retry transient upstream failures; fail immediately for invalid URLs or missing pinned files.
+      if (response.status !== 408 && response.status !== 429 && response.status < 500) break;
+    } catch (error) {
+      lastError = error;
+    }
+    if (attempt < delays.length) {
+      console.warn(`Validation source temporarily unavailable (attempt ${attempt + 1}/${delays.length + 1}); retrying in ${delays[attempt]} ms: ${url}`);
+      await new Promise(resolve => setTimeout(resolve, delays[attempt]));
+    }
+  }
+  throw new Error(`Unable to fetch pinned validation source after retries: ${url}: ${lastError?.message || lastError}`);
 }
 const [appRows, qteSurahs, qteAnnotations] = await Promise.all([json(sources.kfgqpc), json(sources.qte), json(sources.qteAnnotations)]);
 assert.deepEqual(pack, qteAnnotations, "The shipped Warsh annotations must exactly match the pinned upstream Warsh pack; no missing or invented ranges are allowed.");
