@@ -10,10 +10,11 @@ assert(!/icon-pack-[12]\.webp/.test(js+html+service),'Old sprite sheets must not
 assert(js.includes('window.NOOR_BUBBLE_VECTORS = VECTOR_ICON_PATHS'),'Vector paths must be exposed to the WebView');
 assert(html.includes('رسومات متجهية'),'Gallery should identify its vector artwork');
 const groups=Array.from(js.matchAll(/icon:"([a-z-]+)"/g),m=>m[1]);
-assert(groups.length>=36,'Both gallery groups must preserve the 36 category choices');
+assert(groups.length===36,'Both gallery groups must preserve exactly 36 category choices');
 const names=Array.from(new Set(groups));
-for(const name of names) assert(js.includes(name+':['),'Missing vector path data for '+name);
+for(const name of names) assert(js.includes(name+':[') || js.includes('"'+name+'":['),'Missing vector path data for '+name);
 for(let i=1;i<=24;i++) assert(renderer.includes('"p2-'+i+'"'),'Native mapping missing p2-'+i);
 assert(service.includes('val selectedKey = groups.firstOrNull'),'Native lookup must use stable category IDs');
 assert(renderer.includes('option.coerceIn(1, 5)'),'Five native icon treatments must be supported');
+assert(renderer.includes('Regex.escape(iconName)'),'Native renderer must resolve quoted icon names');
 console.log('NOOR vector bubble icon tests passed:',names.length,'drawings');

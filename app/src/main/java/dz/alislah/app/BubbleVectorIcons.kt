@@ -37,7 +37,7 @@ internal object BubbleVectorIcons {
             sourceCache ?: context.assets.open(VECTOR_SOURCE).bufferedReader(Charsets.UTF_8).use { it.readText() }
                 .also { sourceCache = it }
         }
-        val pattern = Regex("""(?s)\b${Regex.escape(iconName)}\s*:\s*\[([^\]]*)\]""")
+        val pattern = Regex("""(?s)["']?${Regex.escape(iconName)}["']?\s*:\s*\[([^\]]*)\]""")
         val block = pattern.find(source)?.groupValues?.getOrNull(1) ?: return emptyList()
         val paths = Regex("\"([^\"]+)\"").findAll(block).map { it.groupValues[1] }.toList()
         if (paths.isNotEmpty()) pathCache.putIfAbsent(iconName, paths)
