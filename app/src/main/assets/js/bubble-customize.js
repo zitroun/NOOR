@@ -111,15 +111,35 @@
     if (choice === 5) return ["M50 4 C61 17 75 15 84 25 C83 39 96 44 96 50 C96 61 83 67 84 78 C75 86 61 84 50 96 C39 84 25 86 16 78 C17 67 4 61 4 50 C4 44 17 39 16 25 C25 15 39 17 50 4 Z"];
     return [];
   }
+  function iconVariantAccent(choice) {
+    if(choice===2)return ["M72 14 L75 22 L83 25 L75 28 L72 36 L69 28 L61 25 L69 22 Z"];
+    if(choice===3)return ["M50 65 L59 74 L50 83 L41 74 Z"];
+    if(choice===4)return ["M18 50 H29 M71 50 H82 M50 18 V29"];
+    if(choice===5)return ["M70 18 C61 18 55 25 55 34 C55 43 62 49 71 48 C66 54 58 58 49 58 C36 58 26 48 26 35 C26 22 36 12 49 12 C57 12 65 14 70 18 Z"];
+    return [];
+  }
+  function iconVariantTransform(choice){return choice===2?"translate(16 16) scale(.68)":choice===3?"rotate(45 50 50) translate(14 14) scale(.72)":choice===4?"translate(100 0) scale(-.72 .72) translate(14 14)":choice===5?"skewX(9) translate(16 16) scale(.68)":""}
   function iconVariantPaths(iconName, choice) {
     var base = (VECTOR_ICON_PATHS[iconName] || []).slice();
     if (choice <= 1) return base;
-    return base.map(function(d) { return d; }).concat(iconVariantFrame(choice));
+    return base.concat(iconVariantAccent(choice),iconVariantFrame(choice));
   }
   window.NOOR_BUBBLE_VECTORS = VECTOR_ICON_PATHS;
   window.NOOR_BUBBLE_ICON_VARIANTS = iconVariantPaths;
   var ICON_GROUPS_1 = [{"id":"p1-1","name":"الصلاة","icon":"prayer"},{"id":"p1-2","name":"المصحف","icon":"quran"},{"id":"p1-3","name":"الذكر","icon":"adhkar"},{"id":"p1-4","name":"التقويم","icon":"calendar"},{"id":"p1-5","name":"القبلة","icon":"qibla"},{"id":"p1-6","name":"الإعدادات","icon":"settings"},{"id":"p1-7","name":"المزيد","icon":"more"},{"id":"p1-8","name":"المصحف","icon":"quran"},{"id":"p1-9","name":"التلاوة","icon":"audio"},{"id":"p1-10","name":"التفسير","icon":"tafsir"},{"id":"p1-11","name":"المظهر","icon":"themes"},{"id":"p1-12","name":"مواقيت الصلاة","icon":"prayer-times"}];
   var ICON_GROUPS_2 = [{"id":"p2-1","name":"الصلاة والمواقيت","icon":"prayer"},{"id":"p2-2","name":"المصحف","icon":"quran"},{"id":"p2-3","name":"القبلة والاتجاهات","icon":"qibla"},{"id":"p2-4","name":"الأذكار والأدعية","icon":"adhkar"},{"id":"p2-5","name":"المناسبات الإسلامية","icon":"events"},{"id":"p2-6","name":"التقويم","icon":"calendar"},{"id":"p2-7","name":"الختمة","icon":"khatma"},{"id":"p2-8","name":"الورد اليومي","icon":"wird"},{"id":"p2-9","name":"العلامات المرجعية","icon":"bookmark"},{"id":"p2-10","name":"البحث","icon":"search"},{"id":"p2-11","name":"المفضلة","icon":"favorite"},{"id":"p2-12","name":"الملاحظات","icon":"notes"},{"id":"p2-13","name":"المهام والعادات","icon":"tasks"},{"id":"p2-14","name":"الأسرة","icon":"family"},{"id":"p2-15","name":"التحليل والإحصاءات","icon":"analytics"},{"id":"p2-16","name":"المساعد الذكي","icon":"assistant"},{"id":"p2-17","name":"التحميلات","icon":"downloads"},{"id":"p2-18","name":"الصوتيات والتلاوات","icon":"audio"},{"id":"p2-19","name":"تخصيص الفقاعات","icon":"customize"},{"id":"p2-20","name":"الثيمات والألوان","icon":"themes"},{"id":"p2-21","name":"النسخ الاحتياطي","icon":"backup"},{"id":"p2-22","name":"الإعدادات","icon":"settings"},{"id":"p2-23","name":"المزيد","icon":"more"},{"id":"p2-24","name":"حول التطبيق","icon":"about"}];
+  var iconAliases={
+    'p2-1':['p2-1','p1-1','p1-12'],'p1-1':['p2-1','p1-1','p1-12'],'p1-12':['p2-1','p1-1','p1-12'],
+    'p2-2':['p2-2','p1-2','p1-8'],'p1-2':['p2-2','p1-2','p1-8'],'p1-8':['p2-2','p1-2','p1-8'],
+    'p2-3':['p2-3','p1-5'],'p1-5':['p2-3','p1-5'],'p2-4':['p2-4','p1-3'],'p1-3':['p2-4','p1-3'],
+    'p2-5':['p2-5'],'p2-6':['p2-6','p1-4'],'p1-4':['p2-6','p1-4'],
+    'p2-7':['p2-7','p2-8'],'p2-8':['p2-7','p2-8'],'p2-9':['p2-9'],'p2-10':['p2-10'],
+    'p2-11':['p2-11'],'p2-12':['p2-12'],'p2-13':['p2-13'],'p2-14':['p2-14'],'p2-15':['p2-15'],
+    'p2-16':['p2-16'],'p2-17':['p2-17'],'p2-18':['p2-18','p1-9'],'p1-9':['p2-18','p1-9'],
+    'p2-19':['p2-19'],'p2-20':['p2-20','p1-11'],'p1-11':['p2-20','p1-11'],
+    'p2-21':['p2-21'],'p2-22':['p2-22','p1-6'],'p1-6':['p2-22','p1-6'],
+    'p2-23':['p2-23','p1-7'],'p1-7':['p2-23','p1-7'],'p2-24':['p2-24'],'p1-10':['p1-10']
+  };
   var iconPack = 2, iconSelections = {};
   function renderIconGallery() {
     var host = $('bubbleIconGroups'); if (!host) return;
@@ -135,10 +155,10 @@
         var holder=document.createElement('span'); holder.className='atlas-icon-vector';
         var svg=document.createElementNS('http://www.w3.org/2000/svg','svg'); svg.setAttribute('viewBox','0 0 100 100'); svg.setAttribute('aria-hidden','true');
         var glyph=document.createElementNS('http://www.w3.org/2000/svg','g');
-        if(choice>1) glyph.setAttribute('transform','translate(15 15) scale(.70)');
-        (VECTOR_ICON_PATHS[g.icon]||[]).forEach(function(d){var p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',d);p.setAttribute('fill','none');p.setAttribute('stroke',($('bubbleIconColor')&&$('bubbleIconColor').value)||'#176B5B');p.setAttribute('stroke-width','5.5');p.setAttribute('stroke-linecap','round');p.setAttribute('stroke-linejoin','round');glyph.appendChild(p);});
+        if(choice>1) glyph.setAttribute('transform',iconVariantTransform(choice));
+        iconVariantPaths(g.icon,choice).forEach(function(d){var p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',d);p.setAttribute('fill','none');p.setAttribute('stroke',($('bubbleIconColor')&&$('bubbleIconColor').value)||'#176B5B');p.setAttribute('stroke-width','5.5');p.setAttribute('stroke-linecap','round');p.setAttribute('stroke-linejoin','round');glyph.appendChild(p);});
         svg.appendChild(glyph);
-        iconVariantFrame(choice).forEach(function(d){var p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',d);p.setAttribute('fill','none');p.setAttribute('stroke','#176B5B');p.setAttribute('stroke-width','4.2');p.setAttribute('stroke-linecap','round');p.setAttribute('stroke-linejoin','round');svg.appendChild(p);});
+        iconVariantFrame(choice).forEach(function(d){var p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',d);p.setAttribute('fill','none');p.setAttribute('stroke',($('bubbleIconColor')&&$('bubbleIconColor').value)||'#176B5B');p.setAttribute('stroke-width','4.2');p.setAttribute('stroke-linecap','round');p.setAttribute('stroke-linejoin','round');svg.appendChild(p);});
         holder.appendChild(svg);
         var ck=document.createElement('span'); ck.className='chosen'; ck.textContent='✓';
         var num=document.createElement('em'); num.textContent=String(choice);
@@ -166,8 +186,8 @@
     ['bubbleScale', 'bubbleAlpha'].forEach(function (id) {
       var el = $(id); if (el) el.addEventListener('input', outputs);
     });
-    var iconColor=$('bubbleIconColor');if(iconColor)iconColor.addEventListener('input',renderIconGallery);
-    var gallery=$('bubbleIconGroups');if(gallery)gallery.addEventListener('click',function(e){var b=e.target.closest('.bubble-icon-option');if(!b)return;iconSelections[b.dataset.group]=Number(b.dataset.option);renderIconGallery();saveIconSelections();});document.querySelectorAll('[data-icon-pack]').forEach(function(b){b.addEventListener('click',function(){iconPack=Number(b.dataset.iconPack);document.querySelectorAll('[data-icon-pack]').forEach(function(x){x.classList.toggle('active',x===b);});renderIconGallery();});});
+    var iconColor=$('bubbleIconColor');if(iconColor)iconColor.addEventListener('input',function(){call('setBubbleIconColor',iconColor.value);renderIconGallery();});var colorChoices=$('bubbleIconColorChoices');if(colorChoices)colorChoices.addEventListener('click',function(e){var b=e.target.closest('[data-icon-color]');if(!b)return;var color=b.dataset.iconColor;if(iconColor)iconColor.value=color;colorChoices.querySelectorAll('[data-icon-color]').forEach(function(x){x.classList.toggle('active',x===b)});call('setBubbleIconColor',color);renderIconGallery();});
+    var gallery=$('bubbleIconGroups');if(gallery)gallery.addEventListener('click',function(e){var b=e.target.closest('.bubble-icon-option');if(!b)return;(iconAliases[b.dataset.group]||[b.dataset.group]).forEach(function(key){delete iconSelections[key]});iconSelections[b.dataset.group]=Number(b.dataset.option);renderIconGallery();saveIconSelections();});document.querySelectorAll('[data-icon-pack]').forEach(function(b){b.addEventListener('click',function(){iconPack=Number(b.dataset.iconPack);document.querySelectorAll('[data-icon-pack]').forEach(function(x){x.classList.toggle('active',x===b);});renderIconGallery();});});
     var saveButton = $('bubbleConfigSave');
     if (saveButton) saveButton.addEventListener('click', save);
     var resetButton = $('bubbleMainColorReset');
