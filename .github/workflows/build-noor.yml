@@ -11,6 +11,16 @@ on:
       - "gradle.properties"
       - "tests/**"
       - ".github/workflows/build-noor.yml"
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths:
+      - "app/**"
+      - "scripts/**"
+      - "*.gradle"
+      - "settings.gradle"
+      - "gradle.properties"
+      - "tests/**"
+      - ".github/workflows/build-noor.yml"
   workflow_dispatch:
 
 permissions:
