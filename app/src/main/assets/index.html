@@ -206,6 +206,16 @@
 <div class="bubble-icon-gallery" id="bubbleIconGallery">
    <h4>معرض الأيقونات المرسومة — رسومات متجهية</h4>
    <label class="fld" style="display:flex;align-items:center;gap:10px;margin:8px 0"><span>لون رسومات الأيقونات (مستقل عن الشكل)</span><input id="bubbleIconColor" type="color" value="#176B5B" aria-label="لون رسومات الأيقونات"></label>
+   <div id="bubbleIconColorChoices" class="bubble-icon-color-choices" aria-label="ألوان الأيقونات">
+     <button type="button" data-icon-color="#176B5B" aria-label="أخضر" style="--swatch:#176B5B"></button>
+     <button type="button" data-icon-color="#2563A6" aria-label="أزرق" style="--swatch:#2563A6"></button>
+     <button type="button" data-icon-color="#8B4FA3" aria-label="بنفسجي" style="--swatch:#8B4FA3"></button>
+     <button type="button" data-icon-color="#B87916" aria-label="ذهبي" style="--swatch:#B87916"></button>
+     <button type="button" data-icon-color="#B43C52" aria-label="أحمر" style="--swatch:#B43C52"></button>
+     <button type="button" data-icon-color="#168B83" aria-label="فيروزي" style="--swatch:#168B83"></button>
+     <button type="button" data-icon-color="#30343B" aria-label="رمادي داكن" style="--swatch:#30343B"></button>
+     <button type="button" data-icon-color="#F0B93C" aria-label="أصفر" style="--swatch:#F0B93C"></button>
+   </div>
    <p class="muted">رسومات أصلية مرسومة داخل نور، واضحة عند التكبير ولا تعتمد على الصورتين القديمتين. اختر تصميمًا لكل فقاعة.</p>
    <div class="bubble-icon-pack-tabs">
      <button type="button" class="active" data-icon-pack="2">المجموعة الثانية · 24 فئة</button>
@@ -217,6 +227,9 @@
  <style>
  .bubble-icon-gallery{margin:14px 0;padding:12px;border:1px solid var(--line,#d8e5df);border-radius:16px;background:var(--surface,#fff)}
  .bubble-icon-gallery h4{margin:0 0 6px}
+ .bubble-icon-color-choices{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0}
+ .bubble-icon-color-choices button{width:27px;height:27px;min-width:27px;border:2px solid var(--line,#d8e5df);border-radius:50%;background:var(--swatch);box-shadow:inset 0 0 0 2px rgba(255,255,255,.55)}
+ .bubble-icon-color-choices button.active{outline:2px solid var(--brand,#176b5b);outline-offset:2px}
  .bubble-icon-pack-tabs{display:flex;gap:8px;margin:10px 0;flex-wrap:wrap}
  .bubble-icon-pack-tabs button{border:1px solid #b8d2c7;border-radius:20px;padding:8px 12px;background:#f4faf7;color:#155d4d}
  .bubble-icon-pack-tabs button.active{background:#176b5b;color:#fff}
