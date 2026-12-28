@@ -136,7 +136,10 @@ internal object BubbleVectorIcons {
                 strokeJoin = Paint.Join.ROUND
             }
             val accent = parsePath(accentData)
+            canvas.save()
+            canvas.translate(22f, 22f)
             if (!accent.isEmpty) canvas.drawPath(accent, accentPaint)
+            canvas.restore()
         }
         val frameData = when (variant) {
             2 -> "M50 5 C25 5 5 25 5 50 C5 75 25 95 50 95 C75 95 95 75 95 50 C95 25 75 5 50 5 Z"
