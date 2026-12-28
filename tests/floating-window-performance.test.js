@@ -1,0 +1,39 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+
+const servicePath = path.join(
+  __dirname,
+  '..',
+  'app',
+  'src',
+  'main',
+  'java',
+  'dz',
+  'alislah',
+  'app',
+  'FloatingBubbleService.kt'
+);
+const source = fs.readFileSync(servicePath, 'utf8');
+
+// The bubble service should warm the real app shell before the first window tap.
+assert.match(source, /handler\.postDelayed\(\{ prewarmMiniOverlayWebView\(\) \}, 450L\)/);
+assert.match(source, /private fun prewarmMiniOverlayWebView\(\)/);
+assert.match(source, /web\.loadUrl\("file:\/\/\/android_asset\/index\.html\?noorOverlay=1"\)/);
+
+// The first new window must consume the preloaded engine instead of always creating
+// a cold WebView and reloading the full HTML/JavaScript application.
+assert.match(source, /val warmWeb = prewarmedMiniWebView/);
+assert.match(source, /warmWeb != null && warmWasReady -> miniPageClient\.onPageFinished/);
+assert.match(source, /warmWeb != null && warmWasLoading && !warmHadFailed -> Unit/);
+
+// Reopening the most recently closed, fully loaded page should reattach the same
+// live WebView and preserve its DOM state instead of constructing/reloading it.
+assert.match(source, /cachedMiniWindow\?\.let \{ cached ->[\s\S]*?if \(cached\.id == key\)/);
+assert.match(source, /if \(item\.pageReady\)[\s\S]*?cachedMiniWindow = item/);
+assert.match(source, /private fun destroyCachedMiniWindow\(\)/);
+
+// Keep the cache bounded and release all WebViews when the overlay service is torn down.
+assert.match(source, /private fun closeAllMiniWindows\(clearSaved:Boolean=true\)[\s\S]*?destroyCachedMiniWindow\(\)[\s\S]*?destroyPrewarmedMiniOverlayWebView\(\)/);
+
+console.log('Floating window prewarm/reuse lifecycle checks passed.');
