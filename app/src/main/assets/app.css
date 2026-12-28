@@ -3281,3 +3281,14 @@ input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea{bo
  #quranReader.quran-palette-given .quran-tajweed-legend-items,
  #quranReader .quran-phone-tajweed-warsh{grid-template-columns:repeat(2,minmax(0,1fr))!important;max-height:58px!important}
 }
+
+
+/* Dar palette colours for the eight Warsh annotation classes currently bundled with NOOR. */
+#quranReader.quran-palette-dar .quran-page-text .quran-tajweed.quran-tajweed-khilaf_harf{color:#8e0f4d!important;-webkit-text-fill-color:#8e0f4d!important}
+#quranReader.quran-palette-dar .quran-page-text .quran-tajweed.quran-tajweed-idgham{color:#7d8494!important;-webkit-text-fill-color:#7d8494!important}
+#quranReader.quran-palette-dar .quran-page-text .quran-tajweed.quran-tajweed-taqlil{color:#0b6aa2!important;-webkit-text-fill-color:#0b6aa2!important}
+#quranReader.quran-palette-dar .quran-page-text .quran-tajweed.quran-tajweed-madd_badal{color:#f28c1c!important;-webkit-text-fill-color:#f28c1c!important}
+#quranReader.quran-palette-dar .quran-page-text .quran-tajweed.quran-tajweed-raa_muraqqaqah{color:#0b9f55!important;-webkit-text-fill-color:#0b9f55!important}
+#quranReader.quran-palette-dar .quran-page-text .quran-tajweed.quran-tajweed-lam_mughallazah{color:#0b6aa2!important;-webkit-text-fill-color:#0b6aa2!important}
+#quranReader.quran-palette-dar .quran-page-text .quran-tajweed.quran-tajweed-madd_leen{color:#e0a800!important;-webkit-text-fill-color:#e0a800!important}
+#quranReader.quran-palette-dar .quran-page-text .quran-tajweed.quran-tajweed-silah_meem{color:#e5198a!important;-webkit-text-fill-color:#e5198a!important}
