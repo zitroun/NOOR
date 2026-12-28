@@ -20,6 +20,7 @@ assert(renderer.includes('val accentData = when (variant)'),'Native renderer mus
 assert(service.includes('if (selectedKey == null) return loadBubbleIcon(fallbackFile, tintColor)'),'Legacy icon artwork must remain visible until the user explicitly chooses a new icon');
 assert(service.includes('if (reopenOrbit && anchor != null) showQuickMenu(anchor)'),'Changing a selection must refresh the open icon orbit immediately');
 assert(html.includes('id="bubbleIconColorChoices"'),'The icon picker must expose visible independent color choices');
+assert(html.includes('id="bubbleIconRestoreOriginal"')&&js.includes("setBubbleIconSelectionsJson','{}'"),'The icon picker must preserve and restore the original legacy icons on demand');
 assert(html.includes('رسومات متجهية'),'Gallery should identify vector artwork');
 const groups=Array.from(js.matchAll(/"icon":"([a-z-]+)"/g),m=>m[1]);
 assert(groups.length===36,'Both gallery groups must preserve all 36 category options');
