@@ -23,7 +23,7 @@ for(const feature of [
 
 if(!html.includes('js/quran-reader.js')||!html.includes('js/given-warsh-tajweed-data.js')||!html.includes('id="quranReader"')||!html.includes('data-go="quran"'))throw new Error('Quran reader or isolated supplied Warsh data not mounted');
 if(!reader.includes("state.edition==='hafs'||(state.edition==='warsh'&&state.tajweedPalette==='given')"))throw new Error('Shared engine spans must be included for the supplied Warsh palette, not QTE');
-if(!reader.includes("state.tajweedPalette==='qte'||state.tajweedPalette==='given'")||!reader.includes('applyWarshAnnotationMap(text,surah,ayah,marks);'))throw new Error('QTE and supplied palette must use the pinned Warsh annotation map');
+if(!reader.includes("state.tajweedPalette==='qte'||state.tajweedPalette==='given'||state.tajweedPalette==='dar'")||!reader.includes('applyWarshAnnotationMap(text,surah,ayah,marks);'))throw new Error('QTE and supplied palette must use the pinned Warsh annotation map');
 if(!reader.includes("state.edition==='warsh'&&state.tajweedPalette==='given'&&window.NOOR_TAJWEED_EXTRA"))throw new Error('Supplied rules must render only in the supplied palette');
 if(!reader.includes("var data=state.tajweedPalette==='given'?givenWarshTajweed:warshTajweed"))throw new Error('Supplied and QTE annotations must load from separate data objects');
 if(!reader.includes('function applyWarshAnnotationMap(text,surah,ayah,marks)'))throw new Error('Supplied Warsh letter-level annotations must be available to the given palette');
