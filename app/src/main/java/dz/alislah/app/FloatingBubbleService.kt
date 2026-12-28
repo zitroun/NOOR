@@ -1673,9 +1673,11 @@ private class NoorSideIconDrawable(private val command: String, private val pack
             org.json.JSONObject(prefs().getString("bubbleIconSelectionsJson", "{}") ?: "{}")
         } catch (_: Exception) { org.json.JSONObject() }
         val selectedKey = groups.firstOrNull { saved.optInt(it, 0) in 1..5 }
-        val iconKey = selectedKey ?: groups.firstOrNull()
-        val option = if (selectedKey != null) saved.optInt(selectedKey, 1) else 1
-        val iconName = iconKey?.let { BubbleVectorIcons.assetNameFor(it) }
+        // Keep the original NOOR artwork unless the user explicitly chose a gallery design.
+        if (selectedKey == null) return loadBubbleIcon(fallbackFile, tintColor)
+        val iconKey = selectedKey
+        val option = saved.optInt(selectedKey, 1)
+        val iconName = BubbleVectorIcons.assetNameFor(iconKey)
         val selectedIconTint = try { Color.parseColor(prefs().getString("bubbleIconColor", "#176B5B")) } catch (_: Exception) { tintColor }
         if (iconName != null) BubbleVectorIcons.render(this, iconName, option, selectedIconTint ?: tintColor)?.let { return it }
         return loadBubbleIcon(fallbackFile, tintColor)
@@ -2770,10 +2772,13 @@ private class NoorSideIconDrawable(private val command: String, private val pack
 
     /** Rebuild the orbit on next open so every saved gallery choice is read from native preferences. */
     private fun refreshSavedBubbleIcons() {
+        val reopenOrbit = quickMenu != null
+        val anchor = params
         bubbleIconCache.clear()
         hideQuickMenu()
         bubble?.invalidate()
         refreshBubbleIndicator()
+        if (reopenOrbit && anchor != null) showQuickMenu(anchor)
     }
 
     private fun refreshBubbleIndicator() {
