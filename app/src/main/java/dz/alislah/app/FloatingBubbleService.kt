@@ -291,7 +291,7 @@ class FloatingBubbleService : Service() {
             ACTION_SET_BUBBLE_STATE -> setBubbleState(intent.getStringExtra(EXTRA_BUBBLE_STATE) ?: "idle")
             ACTION_DATA_UPDATED -> refreshBubbleIndicator()
             ACTION_REFRESH_BUBBLE_CONFIG -> {
-                hideQuickMenu()
+                refreshSavedBubbleIcons()
                 if (prefs().getBoolean("overlayEnabled", false) &&
                     (Build.VERSION.SDK_INT < Build.VERSION_CODES.M || Settings.canDrawOverlays(this)) &&
                     !prefs().getBoolean("bubbleHideGamesEnabled", false) && !prefs().getBoolean("bubbleHideFullscreenEnabled", false)) {
@@ -2560,6 +2560,14 @@ private class NoorSideIconDrawable(private val command: String, private val pack
         lastLivePrayerName = ""
     }
 
+    /** Rebuild the orbit on next open so every saved gallery choice is read from native preferences. */
+    private fun refreshSavedBubbleIcons() {
+        bubbleIconCache.clear()
+        hideQuickMenu()
+        bubble?.invalidate()
+        refreshBubbleIndicator()
+    }
+
     private fun refreshBubbleIndicator() {
         val brandColor = try { Color.parseColor(prefs().getString("mainBubbleColor", "#176B5B")) } catch (_: Exception) { Color.rgb(23,107,91) }
         (bubble as? MainBubbleView)?.setBrandColor(brandColor)
@@ -2732,7 +2740,7 @@ private class NoorSideIconDrawable(private val command: String, private val pack
                     if (index !in 1..max || parsed.optInt(key, 0) !in 1..5) return "invalid-choice"
                 }
                 prefs().edit().putString("bubbleIconSelectionsJson", parsed.toString()).apply()
-                handler.post { hideQuickMenu(); refreshBubbleIndicator() }
+                handler.post { refreshSavedBubbleIcons() }
                 "saved"
             } catch (_: Exception) { "invalid-json" }
         }
