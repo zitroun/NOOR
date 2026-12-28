@@ -103,18 +103,30 @@
     "tafsir": ["M13 29 C26 24 39 27 50 36 C61 27 74 24 87 29 V76 C74 72 61 75 50 84 C39 75 26 72 13 76 Z","M50 36 V84","M68 40 C59 40 53 46 53 55 C53 64 59 70 68 70 C77 70 83 64 83 55 C83 46 77 40 68 40 Z","M78 66 L90 79"],
     "prayer-times": ["M50 13 C30 13 14 29 14 49 C14 69 30 85 50 85 C70 85 86 69 86 49 C86 29 70 13 50 13 Z","M50 28 V50 L67 60","M50 8 V14 M92 49 H86"]
   };
-  // Five genuinely different vector silhouettes, not five recolors of one glyph.
-  function iconVariantFrame(choice) {
-    if (choice === 2) return ["M50 5 C25 5 5 25 5 50 C5 75 25 95 50 95 C75 95 95 75 95 50 C95 25 75 5 50 5 Z"];
-    if (choice === 3) return ["M50 4 L96 50 L50 96 L4 50 Z"];
-    if (choice === 4) return ["M24 5 H76 L95 50 L76 95 H24 L5 50 Z"];
-    if (choice === 5) return ["M50 4 C61 17 75 15 84 25 C83 39 96 44 96 50 C96 61 83 67 84 78 C75 86 61 84 50 96 C39 84 25 86 16 78 C17 67 4 61 4 50 C4 44 17 39 16 25 C25 15 39 17 50 4 Z"];
-    return [];
-  }
-  function iconVariantPaths(iconName, choice) {
-    var base = (VECTOR_ICON_PATHS[iconName] || []).slice();
-    if (choice <= 1) return base;
-    return base.map(function(d) { return d; }).concat(iconVariantFrame(choice));
+  // Five distinct treatments of each service glyph: clean, bold, double-line,
+  // segmented and engraved. Variants alter the actual symbol strokes, not its frame.
+  function iconVariantFrame() { return []; }
+  function iconVariantPaths(iconName) { return (VECTOR_ICON_PATHS[iconName] || []).slice(); }
+  function applyGalleryIconStyle(glyph, choice, color) {
+    var paths = glyph.querySelectorAll('path');
+    paths.forEach(function(p) {
+      p.setAttribute('fill','none'); p.setAttribute('stroke',color);
+      p.setAttribute('stroke-linecap',choice===4?'square':'round');
+      p.setAttribute('stroke-linejoin',choice===4?'bevel':'round');
+      p.setAttribute('stroke-width',choice===1?'5.2':choice===2?'9.2':choice===3?'3.1':choice===4?'5.4':'4.4');
+      if(choice===4)p.setAttribute('stroke-dasharray','7 4');
+      if(choice===3)p.setAttribute('transform','translate(0 -2)');
+      if(choice===5)p.setAttribute('transform','translate(0 -1)');
+    });
+    if(choice===3||choice===5){
+      var under=glyph.cloneNode(true);
+      under.setAttribute('transform',choice===3?'translate(0 4)':'translate(2 2)');
+      under.querySelectorAll('path').forEach(function(p){
+        p.setAttribute('stroke',choice===3?'#A8A8A8':'#D5B66C');
+        p.setAttribute('stroke-width',choice===3?'2.2':'3.2');p.removeAttribute('stroke-dasharray');
+      });
+      glyph.parentNode.insertBefore(under,glyph);
+    }
   }
   window.NOOR_BUBBLE_VECTORS = VECTOR_ICON_PATHS;
   window.NOOR_BUBBLE_ICON_VARIANTS = iconVariantPaths;
@@ -135,10 +147,9 @@
         var holder=document.createElement('span'); holder.className='atlas-icon-vector';
         var svg=document.createElementNS('http://www.w3.org/2000/svg','svg'); svg.setAttribute('viewBox','0 0 100 100'); svg.setAttribute('aria-hidden','true');
         var glyph=document.createElementNS('http://www.w3.org/2000/svg','g');
-        if(choice>1) glyph.setAttribute('transform','translate(15 15) scale(.70)');
-        (VECTOR_ICON_PATHS[g.icon]||[]).forEach(function(d){var p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',d);p.setAttribute('fill','none');p.setAttribute('stroke',($('bubbleIconColor')&&$('bubbleIconColor').value)||'#176B5B');p.setAttribute('stroke-width','5.5');p.setAttribute('stroke-linecap','round');p.setAttribute('stroke-linejoin','round');glyph.appendChild(p);});
+        (VECTOR_ICON_PATHS[g.icon]||[]).forEach(function(d){var p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',d);glyph.appendChild(p);});
         svg.appendChild(glyph);
-        iconVariantFrame(choice).forEach(function(d){var p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',d);p.setAttribute('fill','none');p.setAttribute('stroke','#176B5B');p.setAttribute('stroke-width','4.2');p.setAttribute('stroke-linecap','round');p.setAttribute('stroke-linejoin','round');svg.appendChild(p);});
+        applyGalleryIconStyle(glyph,choice,($('bubbleIconColor')&&$('bubbleIconColor').value)||'#176B5B');
         holder.appendChild(svg);
         var ck=document.createElement('span'); ck.className='chosen'; ck.textContent='✓';
         var num=document.createElement('em'); num.textContent=String(choice);
