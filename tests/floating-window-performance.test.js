@@ -33,6 +33,10 @@ assert.match(source, /cachedMiniWindow\?\.let \{ cached ->[\s\S]*?if \(cached\.i
 assert.match(source, /if \(item\.pageReady\)[\s\S]*?cachedMiniWindow = item/);
 assert.match(source, /private fun destroyCachedMiniWindow\(\)/);
 
+// The prewarm path also runs when the user enables overlays after the service has started.
+assert.match(source, /The overlay may have been enabled after this service was already running/);
+assert.match(source, /ACTION_REFRESH_BUBBLE_CONFIG ->[\\s\\S]*?prewarmMiniOverlayWebView\\(\\)/);
+
 // Keep the cache bounded and release all WebViews when the overlay service is torn down.
 assert.match(source, /private fun closeAllMiniWindows\(clearSaved:Boolean=true\)[\s\S]*?destroyCachedMiniWindow\(\)[\s\S]*?destroyPrewarmedMiniOverlayWebView\(\)/);
 
