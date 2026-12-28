@@ -52,10 +52,20 @@
 
  function warshIsBase(cp){return (cp>=0x0621&&cp<=0x063a)||(cp>=0x0641&&cp<=0x064a)||cp===0x0671||cp===0x06d2||cp===0x06cc}
  function warshIsMark(cp){return (cp>=0x0610&&cp<=0x061a)||(cp>=0x064b&&cp<=0x065f)||cp===0x0670||(cp>=0x06d6&&cp<=0x06ed)||(cp>=0x08d3&&cp<=0x08ff)}
+ // Display-only compatibility for the official KFGQPC Warsh font. Keep stored
+ // Quran text, search indexing, selection, and copying completely unchanged.
+ function fixWarshKfgqpcDisplay(text){return String(text==null?'':text).replace(/ئْ/g,'يْـٔ')}
  function warshClusters(word){
   var chars=Array.from(String(word)),out=[];
   for(var i=0;i<chars.length;i++){
    var cp=chars[i].codePointAt(0),next=chars[i+1];
+   // Keep the KFGQPC Warsh hamza carrier attached to yeh+sukun; otherwise the
+   // font may suppress the yeh glyph when tajweed spans split the word.
+   if(cp===0x0640&&next==='ٔ'&&out.length&&/يْ$/.test(out[out.length-1].text)){
+    out[out.length-1].text+=chars[i]+next;i++;
+    while(i+1<chars.length&&warshIsMark(chars[i+1].codePointAt(0)))out[out.length-1].text+=chars[++i];
+    continue;
+   }
    if(cp===0x0640&&(next==='ٔ'||next==='ٕ')){
     var hamzaCluster=chars[i]+next;i++;
     while(i+1<chars.length&&warshIsMark(chars[i+1].codePointAt(0)))hamzaCluster+=chars[++i];
@@ -502,7 +512,8 @@
     if(x.surah!==9)addBlock('<span class="quran-basmala">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</span>');
    }
    var pure=x.text.replace(/[\\u00a0\\s]*[٠-٩۰-۹0-9]+$/u,'');
-   var html=state.tajweedEnabled?renderTajweedText(pure,x.surah,x.ayah)+esc(x.text.slice(pure.length)):esc(x.text);
+   var displayText=state.edition==='warsh'?fixWarshKfgqpcDisplay(pure):pure;
+   var html=(state.tajweedEnabled?renderTajweedText(displayText,x.surah,x.ayah):esc(displayText))+esc(x.text.slice(pure.length));
    quranRichWords(html,x).forEach(function(word){
     var width=quranWordWidth(word,ctx),gap=current.length?ctx.measureText(' ').width:0;
     if(current.length&&currentWidth+gap+width>maxWidth){flush();gap=0}
