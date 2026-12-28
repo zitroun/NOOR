@@ -35,7 +35,7 @@ assert.match(source, /private fun destroyCachedMiniWindow\(\)/);
 
 // The prewarm path also runs when the user enables overlays after the service has started.
 assert.match(source, /The overlay may have been enabled after this service was already running/);
-assert.match(source, /ACTION_REFRESH_BUBBLE_CONFIG ->[\\s\\S]*?prewarmMiniOverlayWebView\\(\\)/);
+assert.match(source, /ACTION_REFRESH_BUBBLE_CONFIG ->[\s\S]*?prewarmMiniOverlayWebView\(\)/);
 
 // A detached cached page must not burn CPU in background timers and must resume when reopened.
 assert.match(source, /cached\.web\.onResume\(\)/);
