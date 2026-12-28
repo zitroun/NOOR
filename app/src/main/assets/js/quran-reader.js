@@ -160,7 +160,7 @@
   var marks=Object.create(null),spans=[];
   try{if(window.NOOR_TAJWEED_ENGINE&&(state.edition==='hafs'||(state.edition==='warsh'&&state.tajweedPalette==='given')))spans=window.NOOR_TAJWEED_ENGINE.tajweedSpans(text,{surahId:surah,ayahId:ayah})||[]}catch(_){}
   spans.forEach(function(span){var category=span.category;if(state.edition==='warsh'&&state.tajweedPalette==='given'){if(category==='lamShamsiyah')category='lamShamsiyyah';else if(category==='hamzatWaslSilent')category='hamzatWasl'}for(var p=span.start;p<span.end;p++)addTajweedMark(marks,p,category)});
-  if(state.edition==='warsh'&&(state.tajweedPalette==='qte'||state.tajweedPalette==='given')){
+  if(state.edition==='warsh'&&(state.tajweedPalette==='qte'||state.tajweedPalette==='given'||state.tajweedPalette==='dar')){
    applyWarshAnnotationMap(text,surah,ayah,marks);
   }
   if(state.edition==='warsh'&&state.tajweedPalette==='given'&&window.NOOR_TAJWEED_EXTRA){
@@ -638,10 +638,11 @@ function renderReader(){
   var max=Math.max.apply(null,state.rows.map(function(x){return x.page}));var sel=host.querySelector('#quranPageSelect');sel.innerHTML=Array.from({length:state.maxPage},function(_,i){return '<option value="'+(i+1)+'">'+(i+1)+'</option>'}).join('');
   host.querySelector('#quranSurahSelect').innerHTML=surahOptions();host.querySelector('#quranReadTools').hidden=false;if(switchQuranSettingsTab)switchQuranSettingsTab('quranSettingsRead',false);host.querySelector('#quranJuzSelect').innerHTML=Array.from({length:30},function(_,i){return '<option value=\"'+(i+1)+'\">الجزء '+(i+1)+'</option>'}).join('');renderReader();
  }
- function normalizeSearch(s){return String(s||'').normalize('NFD').replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/\s+/g,' ').trim()}
+ function normalizeSearch(s){return String(s||'').normalize('NFD').replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/\s+/g,' ').trim()}
+ function searchForms(s){var base=normalizeSearch(s),forms=[base];if(base.indexOf('شيئا')>=0)forms.push(base.replace(/شيئا/g,'شئا'));if(base.indexOf('شئا')>=0)forms.push(base.replace(/شئا/g,'شيئا'));return forms.filter(function(x,i,a){return x&&a.indexOf(x)===i})}
  function search(q){
-  var term=normalizeSearch(q),box=host.querySelector('#quranSearchResults');if(!term){box.innerHTML='';return}
-  var found=state.rows.filter(function(x){return normalizeSearch(x.search).includes(term)}).slice(0,40);
+  var terms=searchForms(q),box=host.querySelector('#quranSearchResults');if(!terms.length){box.innerHTML='';return}
+  var found=state.rows.filter(function(x){var hay=normalizeSearch(String(x.search||'')+' '+String(x.text||''));return terms.some(function(term){return hay.includes(term)})}).slice(0,40);
   box.innerHTML=found.length?found.map(function(x){return '<button type="button" class="quran-search-result" data-page="'+x.page+'"><b>'+esc(x.surahName)+' · '+x.surah+':'+x.ayah+'</b><span>'+esc(x.text)+'</span></button>'}).join(''):'<div class="muted">لا توجد نتائج في الرواية المحمّلة.</div>';
   box.querySelectorAll('[data-page]').forEach(function(b){b.onclick=function(){state.page=Number(b.dataset.page);renderReader();host.querySelector('#quranSearchResults').innerHTML='';host.querySelector('#quranSearch').value='';host.querySelector('#quranPage').scrollIntoView({behavior:'smooth',block:'start'})}})
  }
