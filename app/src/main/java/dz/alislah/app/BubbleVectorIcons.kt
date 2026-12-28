@@ -106,13 +106,40 @@ internal object BubbleVectorIcons {
             strokeCap = Paint.Cap.ROUND
             strokeJoin = Paint.Join.ROUND
         }
+        // The selected number changes the actual vector silhouette as well as its palette.
         canvas.save()
-        canvas.translate(22f, 22f)
+        if (variant > 1) {
+            canvas.translate(22f + 15f * 1.0f, 22f + 15f * 1.0f)
+            canvas.scale(0.70f, 0.70f)
+        } else {
+            canvas.translate(22f, 22f)
+        }
         paths.forEach { data ->
             val path = parsePath(data)
             if (!path.isEmpty) canvas.drawPath(path, pathPaint)
         }
         canvas.restore()
+        val frameData = when (variant) {
+            2 -> "M50 5 C25 5 5 25 5 50 C5 75 25 95 50 95 C75 95 95 75 95 50 C95 25 75 5 50 5 Z"
+            3 -> "M50 4 L96 50 L50 96 L4 50 Z"
+            4 -> "M24 5 H76 L95 50 L76 95 H24 L5 50 Z"
+            5 -> "M50 4 C61 17 75 15 84 25 C83 39 96 44 96 50 C96 61 83 67 84 78 C75 86 61 84 50 96 C39 84 25 86 16 78 C17 67 4 61 4 50 C4 44 17 39 16 25 C25 15 39 17 50 4 Z"
+            else -> null
+        }
+        if (frameData != null) {
+            val framePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                style = Paint.Style.STROKE
+                color = tintColor?.takeIf { variant == 1 } ?: foreground
+                strokeWidth = 4.2f
+                strokeCap = Paint.Cap.ROUND
+                strokeJoin = Paint.Join.ROUND
+            }
+            canvas.save()
+            canvas.translate(22f, 22f)
+            val frame = parsePath(frameData)
+            if (!frame.isEmpty) canvas.drawPath(frame, framePaint)
+            canvas.restore()
+        }
         return bitmap
     }
 
