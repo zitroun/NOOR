@@ -16,7 +16,7 @@ internal object BubbleVectorIcons {
     private const val VECTOR_SOURCE = "js/bubble-customize.js"
     private val pathCache = ConcurrentHashMap<String, List<String>>()
     @Volatile private var sourceCache: String? = null
-    private val tokenPattern = Regex("""[A-Za-z]|[-+]?(?:\\d*\\.?\\d+)(?:[eE][-+]?\\d+)?""")
+    private val tokenPattern = Regex("""[A-Za-z]|[-+]?(?:\d*\.?\d+)(?:[eE][-+]?\d+)?""")
     private val iconNames = mapOf(
         "p2-1" to "prayer", "p2-2" to "quran", "p2-3" to "qibla", "p2-4" to "adhkar",
         "p2-5" to "events", "p2-6" to "calendar", "p2-7" to "khatma", "p2-8" to "wird",
@@ -37,7 +37,7 @@ internal object BubbleVectorIcons {
             sourceCache ?: context.assets.open(VECTOR_SOURCE).bufferedReader(Charsets.UTF_8).use { it.readText() }
                 .also { sourceCache = it }
         }
-        val pattern = Regex("""(?s)["']?\${Regex.escape(iconName)}["']?\\s*:\\s*\\[([^\\]]*)\\]""")
+        val pattern = Regex("""(?s)[\"']?${Regex.escape(iconName)}[\"']?\s*:\s*\[([^\]]*)\]""")
         val block = pattern.find(source)?.groupValues?.getOrNull(1) ?: return emptyList()
         val paths = Regex("\\\"([^\\\"]+)\\\"").findAll(block).map { it.groupValues[1] }.toList()
         if (paths.isNotEmpty()) pathCache.putIfAbsent(iconName, paths)
