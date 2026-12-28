@@ -41,6 +41,13 @@
   var chars=Array.from(String(word)),out=[];
   for(var i=0;i<chars.length;i++){
    var cp=chars[i].codePointAt(0),next=chars[i+1];
+   // KFGQPC Warsh font needs a tatweel carrier after yeh+sukun for hamza-above;
+   // keep that carrier inside the preceding yeh cluster (not a new tajweed letter).
+   if(cp===0x0640&&next==='ٔ'&&out.length&&/يْ$/.test(out[out.length-1].text)){
+    out[out.length-1].text+=chars[i]+next;i++;
+    while(i+1<chars.length&&warshIsMark(chars[i+1].codePointAt(0)))out[out.length-1].text+=chars[++i];
+    continue;
+   }
    if(cp===0x0640&&(next==='ٔ'||next==='ٕ')){
     var hamzaCluster=chars[i]+next;i++;
     while(i+1<chars.length&&warshIsMark(chars[i+1].codePointAt(0)))hamzaCluster+=chars[++i];
@@ -147,6 +154,9 @@
   }catch(err){progress(e,'تعذّر التنزيل: '+(err&&err.message?err.message:'تحققي من الاتصال')+' — أعيدي المحاولة',0)}
   finally{button.disabled=false}
  }
+ // Display-only workaround for the official KFGQPC Warsh font: the sequence yeh+sukun+hamza-above
+ // hides the yeh glyph unless a tatweel carrier is inserted. Stored Quran text and search data stay untouched.
+ function fixWarshKfgqpcDisplay(text){return String(text==null?'':text).replace(/ئْ/g,'يْـٔ')}
  function pageRows(){return state.rows.filter(function(x){return x.page===state.page})}
  function saved(){try{return JSON.parse(localStorage.getItem('noor_quran_bookmarks_v1')||'{}')}catch(_){return {}}}
  function bookmarkList(edition){var value=saved()[edition];if(Array.isArray(value))return value;if(value&&value.surah&&value.ayah)return [value];return []}
@@ -165,7 +175,7 @@
  function renderReader(){
   var rows=pageRows();if(!rows.length)return;
   var first=rows[0],last=rows[rows.length-1],container=host.querySelector('#quranPage');
-  var text=rows.map(function(x){var pureText=x.text.replace(/[\u00a0\s]*[٠-٩۰-۹0-9]+$/u,'');var verseText=state.tajweedEnabled?renderTajweedText(pureText,x.surah,x.ayah)+esc(x.text.slice(pureText.length)):esc(x.text);return '<span class="quran-verse" data-ayah="'+x.ayah+'" data-surah="'+x.surah+'" data-line-start="'+x.lineStart+'" data-line-end="'+x.lineEnd+'" tabindex="0">'+verseText+'</span>'}).join(' ');
+  var text=rows.map(function(x){var pureText=x.text.replace(/[\u00a0\s]*[٠-٩۰-۹0-9]+$/u,'');var displayText=state.edition==='warsh'?fixWarshKfgqpcDisplay(pureText):pureText;var verseText=(state.tajweedEnabled?renderTajweedText(displayText,x.surah,x.ayah):esc(displayText))+esc(x.text.slice(pureText.length));return '<span class="quran-verse" data-ayah="'+x.ayah+'" data-surah="'+x.surah+'" data-line-start="'+x.lineStart+'" data-line-end="'+x.lineEnd+'" tabindex="0">'+verseText+'</span>'}).join(' ');
   container.innerHTML='<div class="quran-page-head"><span style="font-family:'+(state.fontReady?editions[state.edition].fontName:'inherit')+'">'+esc(first.surahName||'المصحف')+'</span><span>الجزء '+first.juz+' · الصفحة '+state.page+'</span></div><div class="quran-page-text" style="font-size:'+state.fontSize+'px;font-family:'+(state.fontReady?editions[state.edition].fontName:'serif')+'">'+text+'</div><div class="quran-page-foot">نور · رواية '+editions[state.edition].label+'</div>';
   applyPageTheme();
   host.querySelector('#quranPageInfo').textContent='الآيات '+first.ayah+' – '+last.ayah+' · الصفحة '+state.page;host.querySelector('#quranEditionLabel').textContent='رواية '+editions[state.edition].label;host.querySelector('#quranPage').style.display='block';
