@@ -37,6 +37,10 @@ assert.match(source, /private fun destroyCachedMiniWindow\(\)/);
 assert.match(source, /The overlay may have been enabled after this service was already running/);
 assert.match(source, /ACTION_REFRESH_BUBBLE_CONFIG ->[\s\S]*?prewarmMiniOverlayWebView\(\)/);
 
+// Pending warmup must not create a detached WebView after the service has shut down.
+assert.match(source, /private val prewarmMiniOverlayRunnable = Runnable/);
+assert.match(source, /serviceDestroying = true[\\s\\S]*?handler\.removeCallbacks\(prewarmMiniOverlayRunnable\)/);
+
 // A detached cached page must not burn CPU in background timers and must resume when reopened.
 assert.match(source, /cached\.web\.onResume\(\)/);
 assert.match(source, /item\.web\.onPause\(\)/);
