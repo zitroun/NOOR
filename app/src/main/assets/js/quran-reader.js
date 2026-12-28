@@ -98,16 +98,15 @@
     return warshTajweed.legend.map(function(entry){return '<span class="quran-tajweed-legend-item"><i class="quran-tajweed-swatch quran-tajweed-'+esc(entry.rule)+'"></i>'+esc(entry.arabic||entry.english||entry.rule)+'</span>'}).join('');
    }
    if(state.tajweedPalette==='given'&&window.NOOR_TAJWEED_EXTRA)return window.NOOR_TAJWEED_EXTRA.legendHtml('warsh');
-   if(state.tajweedPalette==='dar')return [
-    ['مد 6 حركات لازماً','#8e0f4d'],
-    ['مد مشبع 4 أو 5 حركات','#e5198a'],
-    ['مد 2 أو 4 أو 6 جوازاً','#f28c1c'],
-    ['مد حركتان','#e0a800'],
-    ['تفخيم','#0b6aa2'],
-    ['قلقلة','#19b0f0'],
-    ['إخفاء، ومواقع الغنة (حركتان)','#0b9f55'],
-    ['إدغام، وما لا يلفظ','#7d8494']
-   ].map(function(item){return '<span class="quran-tajweed-legend-item"><i class="quran-tajweed-swatch dar-swatch" style="background:'+item[1]+'"></i>'+item[0]+'</span>'}).join('');
+   if(state.tajweedPalette==='dar'){
+    var darCatalog=window.NOOR_DAR_ALMAARIFAH_WARSH_CATALOG;
+    if(darCatalog&&Array.isArray(darCatalog.rules)){
+     return darCatalog.rules.map(function(rule){
+      return '<span class="quran-tajweed-legend-item" title="'+esc(rule.colorLabel)+'"><i class="quran-tajweed-swatch dar-swatch" style="background:'+esc(rule.color)+'"></i>'+esc(rule.name)+'</span>';
+     }).join('');
+    }
+    return '<span class="quran-tajweed-legend-item">تعذر تحميل فهرس دار المعرفة</span>';
+   }
    return '';
   }
   return Object.keys(tajweedRuleNames).map(function(rule){return '<span class="quran-tajweed-legend-item"><i class="quran-tajweed-swatch quran-tajweed-'+rule+'"></i>'+tajweedRuleNames[rule]+'</span>'}).join('');
@@ -383,8 +382,8 @@
   var tajweedPanel=host.querySelector('#quranTajweedPanel');if(tajweedPanel)tajweedPanel.hidden=false;
   var legend=host.querySelector('.quran-tajweed-legend-items');if(legend)legend.innerHTML=tajweedLegendHtml();
   var legendSummary=host.querySelector('.quran-tajweed-legend>summary');if(legendSummary)legendSummary.textContent=state.edition==='warsh'?(state.tajweedPalette==='qte'?'مفتاح QTE — قواعده فقط':state.tajweedPalette==='dar'?'مفتاح دار المعرفة المرجعي':'مفتاح المعطى — قواعده فقط'):'مفتاح قواعد التجويد';
-  var paletteDescription=host.querySelector('#quranTajweedPaletteDescription');if(paletteDescription)paletteDescription.textContent=state.edition==='warsh'?(state.tajweedPalette==='qte'?'QTE: مواضع ورش الحرفية من مصدر مستقل، ولا تختلط بقواعد المعطى.':state.tajweedPalette==='dar'?'مفتاح مرجعي فقط؛ لن تُلوّن آية قبل التحقق من مواضعها وحروفها في مصحف دار المعرفة.':'المعطى: قواعد الملف وألوانه، ولا تختلط بمواضع QTE.'):'قواعد عامة للتجويد، وهي طبقة تعليمية آلية وليست بديلاً عن المصحف المعتمد أو التلقي.';
-  var paletteSource=host.querySelector('#quranTajweedPaletteSource');if(paletteSource)paletteSource.textContent=state.edition==='warsh'?(state.tajweedPalette==='qte'?'مصدر QTE: 14,139 نطاقاً حرفياً موثقاً في بيانات ورش، موزعة على 6,214 آية.':state.tajweedPalette==='dar'?'المصدر: مفتاح الألوان المطبوع في مرجع دار المعرفة؛ درجات الشاشة تقريبية ولا تمثل فهرساً موضعياً كاملاً.':'مصدر المعطى: جدول قواعد وألوان الملف المرفوع؛ التطبيق الآلي الحالي لا يكتشف جميع الأنواع الـ33 بعد.'):'محرك Quran Tajweed Engine مفتوح المصدر بترخيص MIT.';
+  var paletteDescription=host.querySelector('#quranTajweedPaletteDescription');if(paletteDescription)paletteDescription.textContent=state.edition==='warsh'?(state.tajweedPalette==='qte'?'QTE: مواضع ورش الحرفية من مصدر مستقل، ولا تختلط بقواعد المعطى.':state.tajweedPalette==='dar'?'فهرس دار المعرفة يضم 28 حكماً وألوانها الرسمية. يبقى التلوين الموضعي معطلاً حتى اعتماد خريطة كل حرف في صفحات ورش.':'المعطى: قواعد الملف وألوانه، ولا تختلط بمواضع QTE.'):'قواعد عامة للتجويد، وهي طبقة تعليمية آلية وليست بديلاً عن المصحف المعتمد أو التلقي.';
+  var paletteSource=host.querySelector('#quranTajweedPaletteSource');if(paletteSource)paletteSource.textContent=state.edition==='warsh'?(state.tajweedPalette==='qte'?'مصدر QTE: 14,139 نطاقاً حرفياً موثقاً في بيانات ورش، موزعة على 6,214 آية.':state.tajweedPalette==='dar'?'المصدر: عجلة دار المعرفة الرسمية ومفتاح الألوان في مصحف ورش ذي 604 صفحات؛ 61 موضعاً مرشحاً لمد العارض، وموضعان فُحصا بصرياً حتى الآن. لم تُعتمد بعد خريطة الحروف الكاملة.':'مصدر المعطى: جدول قواعد وألوان الملف المرفوع؛ التطبيق الآلي الحالي لا يكتشف جميع الأنواع الـ33 بعد.'):'محرك Quran Tajweed Engine مفتوح المصدر بترخيص MIT.';
   var tajweedToggle=host.querySelector('#quranTajweedToggle');if(tajweedToggle)tajweedToggle.checked=state.tajweedEnabled;var toggleLabel=host.querySelector('#quranTajweedToggleLabel');if(toggleLabel)toggleLabel.textContent=state.edition==='warsh'?(state.tajweedPalette==='qte'?'تلوين ورش — قواعد QTE فقط':state.tajweedPalette==='dar'?'مفتاح مرجعي — دون تلوين موضعي':'تلوين ورش — قواعد المعطى فقط'):'تلوين أحكام التجويد';var darReference=state.edition==='warsh'&&state.tajweedPalette==='dar';if(tajweedToggle){tajweedToggle.disabled=darReference;tajweedToggle.checked=darReference?false:state.tajweedEnabled}
   onQuranPageShown();
  }
