@@ -574,6 +574,8 @@ class FloatingBubbleService : Service() {
                     cached.web.onResume()
                     cached.root.visibility = View.VISIBLE
                     windowManager.addView(cached.root, cached.params)
+                    // Refresh the page model from the shared NOOR storage before interaction.
+                    cached.web.evaluateJavascript("window.__alislahSync&&window.__alislahSync();", null)
                     miniWindows[key] = cached
                     if (cached.command == "ask" || cached.command == "voice") {
                         activeMiniAssistantWebView = cached.web
