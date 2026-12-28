@@ -22,7 +22,7 @@
   ['wheel03','مد الصلة الكبرى','madd_wajib_4_5'],
   ['wheel04','المد الواجب المنفصل (اختيار الشاطبي)','madd_wajib_4_5'],
   ['wheel05','المد الواجب المتصل','madd_wajib_4_5'],
-  ['wheel06','مد الفرق','madd_wajib_4_5'],
+  ['wheel06','مد الفرق','madd_6_lazim'],
   ['wheel07','المد اللازم الحرفي','madd_6_lazim'],
   ['wheel08','المد اللازم الكلمي المثقل','madd_6_lazim'],
   ['wheel09','مد الصلة الصغرى','madd_2'],
@@ -30,7 +30,7 @@
   ['wheel11','اللام الشمسية','idgham_silent'],
   ['wheel12','ألف التفريق (الجماعة)','idgham_silent'],
   ['wheel13','همزة الوصل','idgham_silent'],
-  ['wheel14','اللام القمرية','idgham_silent'],
+  ['wheel14','اللام القمرية','default_ink'],
   ['wheel15','الإدغام الكامل (بلا غنة)','idgham_silent'],
   ['wheel16','الإدغام المتجانس','idgham_silent'],
   ['wheel17','الإدغام المتقارب','idgham_silent'],
@@ -39,12 +39,12 @@
   ['wheel20','النون المشددة','ikhfa_ghunna'],
   ['wheel21','الميم المشددة','ikhfa_ghunna'],
   ['wheel22','الإدغام بغنة','ikhfa_ghunna'],
-  ['wheel23','الإدغام المتماثل','ikhfa_ghunna'],
+  ['wheel23','الإدغام المتماثل','default_ink'],
   ['wheel24','القلقلة','qalqalah'],
   ['wheel25','التفخيم','tafkhim'],
   ['wheel26','ترقيق الراء','default_ink'],
   ['wheel27','الإظهار','default_ink'],
-  ['wheel28','مد البدل','madd_2_4_6_jaiz']
+  ['wheel28','مد البدل','default_ink']
  ].map(function(r,i){return {id:r[0],order:i+1,name:r[1],colorKey:r[2],color:colors[r[2]].color,colorLabel:colors[r[2]].label}});
  window.NOOR_DAR_ALMAARIFAH_WARSH_CATALOG={
   schema:'noor.dar-almaarifah.warsh-28-rule-catalog.v1',
