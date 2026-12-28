@@ -141,7 +141,7 @@ for(const token of ['override fun onPermissionRequest(request: PermissionRequest
 // Dar al-Ma'arifah is exposed as a clearly reference-only Warsh key, never as fabricated letter coloring.
 for(const token of [
  "['qte','given','dar'].indexOf(savedPalette)>=0",
- "<option value=\\"dar\\">دار المعرفة — تلوين مواضع ورش</option>",
+ '<option value="dar">دار المعرفة — تلوين مواضع ورش</option>',
  "state.tajweedPalette==='dar'",
  "تُعرض مواضع ورش المتاحة بألوان مرجع دار المعرفة",
  "الألوان مستمدة من مفتاح دار المعرفة",
