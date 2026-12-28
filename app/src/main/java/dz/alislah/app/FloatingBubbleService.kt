@@ -1444,16 +1444,16 @@ private class NoorSideIconDrawable(private val command: String, private val pack
     /** Resolve a saved gallery choice to its original sprite-sheet cell. Missing sheets safely fall back to the built-in icon. */
     private fun loadSelectedBubbleIcon(command: String, fallbackFile: String, tintColor: Int? = null): Bitmap {
         val groups = when (command) {
-            "prayer" -> listOf(2 to 0, 1 to 0, 1 to 11)
-            "quran" -> listOf(2 to 1, 1 to 1, 1 to 7)
-            "qibla" -> listOf(2 to 2, 1 to 4)
-            "adhkar" -> listOf(2 to 3, 1 to 2)
-            "content" -> listOf(2 to 4)
-            "calendar" -> listOf(2 to 5, 1 to 3)
-            "worship" -> listOf(2 to 7, 1 to 8)
-            "ask" -> listOf(2 to 15)
-            "bubbleCustomize" -> listOf(2 to 18, 1 to 6)
-            "settings" -> listOf(2 to 21, 1 to 5)
+            "prayer" -> listOf(2 to 1, 1 to 0, 1 to 11)
+            "quran" -> listOf(2 to 0, 1 to 1, 1 to 7)
+            "qibla" -> listOf(2 to 3, 1 to 4)
+            "adhkar" -> listOf(2 to 2, 1 to 2)
+            "content" -> listOf(2 to 5)
+            "calendar" -> listOf(2 to 4, 1 to 3)
+            "worship" -> listOf(2 to 6, 1 to 8)
+            "ask" -> listOf(2 to 14)
+            "bubbleCustomize" -> listOf(2 to 19, 1 to 6)
+            "settings" -> listOf(2 to 20, 1 to 5)
             else -> emptyList()
         }
         val saved = try { org.json.JSONObject(prefs().getString("bubbleIconSelectionsJson", "{}") ?: "{}") } catch (_: Exception) { org.json.JSONObject() }
