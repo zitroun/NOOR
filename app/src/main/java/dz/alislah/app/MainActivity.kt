@@ -1389,6 +1389,16 @@ class MainActivity : Activity() {
                 } catch (_: Exception) { }
             }
         }
+        @JavascriptInterface fun setBubbleIconColor(color: String) {
+            val clean = color.trim()
+            if (clean.matches(Regex("#[0-9a-fA-F]{6}"))) {
+                prefs.edit().putString("bubbleIconColor", clean.uppercase(java.util.Locale.ROOT)).apply()
+                try {
+                    val intent = Intent(this@MainActivity, FloatingBubbleService::class.java).apply { action = FloatingBubbleService.ACTION_REFRESH_BUBBLE_CONFIG }
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) startForegroundService(intent) else startService(intent)
+                } catch (_: Exception) { }
+            }
+        }
         @JavascriptInterface fun getBubbleExtrasJson(): String = JSONObject()
             .put("mode", prefs.getString("bubbleMode", "custom"))
             .put("mainBubbleColor", prefs.getString("mainBubbleColor", "#176B5B"))
