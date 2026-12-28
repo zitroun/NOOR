@@ -114,16 +114,11 @@
     return warshTajweed.legend.map(function(entry){return '<span class="quran-tajweed-legend-item"><i class="quran-tajweed-swatch quran-tajweed-'+esc(entry.rule)+'"></i>'+esc(entry.arabic||entry.english||entry.rule)+'</span>'}).join('');
    }
    if(state.tajweedPalette==='given'&&window.NOOR_TAJWEED_EXTRA)return window.NOOR_TAJWEED_EXTRA.legendHtml('warsh');
-   if(state.tajweedPalette==='dar')return [
-    ['مد 6 حركات لازماً','#8e0f4d'],
-    ['مد مشبع 4 أو 5 حركات','#e5198a'],
-    ['مد 2 أو 4 أو 6 جوازاً','#f28c1c'],
-    ['مد حركتان','#e0a800'],
-    ['تفخيم','#0b6aa2'],
-    ['قلقلة','#19b0f0'],
-    ['إخفاء، ومواقع الغنة (حركتان)','#0b9f55'],
-    ['إدغام، وما لا يلفظ','#7d8494']
-   ].map(function(item){return '<span class="quran-tajweed-legend-item"><i class="quran-tajweed-swatch dar-swatch" style="background:'+item[1]+'"></i>'+item[0]+'</span>'}).join('');
+   if(state.tajweedPalette==='dar'){
+    var darColors={khilaf_harf:'#8e0f4d',idgham:'#7d8494',taqlil:'#0b6aa2',madd_badal:'#f28c1c',raa_muraqqaqah:'#0b9f55',lam_mughallazah:'#0b6aa2',madd_leen:'#e0a800',silah_meem:'#e5198a'};
+    return (warshTajweed&&warshTajweed.legend||[]).map(function(entry){var color=darColors[entry.rule]||'#7d8494';return '<span class="quran-tajweed-legend-item"><i class="quran-tajweed-swatch dar-swatch" style="background:'+color+'"></i>'+esc(entry.arabic||entry.rule)+'</span>'}).join('');
+   }
+
    return '';
   }
   return Object.keys(tajweedRuleNames).map(function(rule){return '<span class="quran-tajweed-legend-item"><i class="quran-tajweed-swatch quran-tajweed-'+rule+'"></i>'+tajweedRuleNames[rule]+'</span>'}).join('');
