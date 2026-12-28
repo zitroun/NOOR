@@ -309,6 +309,9 @@ class FloatingBubbleService : Service() {
                     !prefs().getBoolean("bubbleHideGamesEnabled", false) && !prefs().getBoolean("bubbleHideFullscreenEnabled", false)) {
                     setBubbleHiddenByFullscreen(false)
                     if (bubble == null) showBubble() else refreshBubbleAppearance()
+                    // The overlay may have been enabled after this service was already running.
+                    // Warm the app shell on that path as well, not only from onCreate().
+                    handler.postDelayed({ prewarmMiniOverlayWebView() }, 450L)
                 }
                 updateLivePrayerCountdown()
             }
@@ -316,6 +319,7 @@ class FloatingBubbleService : Service() {
                 if (prefs().getBoolean("overlayEnabled", false) &&
                     (Build.VERSION.SDK_INT < Build.VERSION_CODES.M || Settings.canDrawOverlays(this))) {
                     if (bubble == null) showBubble()
+                    handler.postDelayed({ prewarmMiniOverlayWebView() }, 450L)
                     handler.postDelayed({
                         if (bubble == null && prefs().getBoolean("overlayEnabled", false)) showBubble()
                         val result = if (bubble != null) "bubble_shown" else "bubble_not_visible"
