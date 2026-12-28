@@ -7,6 +7,7 @@ const html=fs.readFileSync(path.join(root,'app/src/main/assets/index.html'),'utf
 const service=fs.readFileSync(path.join(root,'app/src/main/java/dz/alislah/app/FloatingBubbleService.kt'),'utf8');
 const renderer=fs.readFileSync(path.join(root,'app/src/main/java/dz/alislah/app/BubbleVectorIcons.kt'),'utf8');
 assert(!js.includes('icon-pack-1.webp')&&!js.includes('icon-pack-2.webp')&&!html.includes('icon-pack-1.webp')&&!html.includes('icon-pack-2.webp')&&!service.includes('icon-pack-1.webp')&&!service.includes('icon-pack-2.webp'),'Old sprite sheets must not be referenced');
+assert(!fs.existsSync(path.join(root,'app/src/main/assets/bubble_icons/icon-pack-1.webp'))&&!fs.existsSync(path.join(root,'app/src/main/assets/bubble_icons/icon-pack-2.webp')),'Old low-resolution sprite sheets must be removed from the APK assets');
 assert(js.includes('window.NOOR_BUBBLE_VECTORS = VECTOR_ICON_PATHS'),'Vector paths must be exposed to the WebView');
 assert(html.includes('رسومات متجهية'),'Gallery should identify vector artwork');
 const groups=Array.from(js.matchAll(/"icon":"([a-z-]+)"/g),m=>m[1]);
