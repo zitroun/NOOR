@@ -14,6 +14,7 @@
  var initialEdition='hafs';try{var savedEdition=localStorage.getItem('noor_quran_edition_v1');if(savedEdition==='warsh'||savedEdition==='hafs')initialEdition=savedEdition}catch(_){}
  var initialPageTheme='paper';try{var storedPageTheme=localStorage.getItem('noor_quran_page_theme_v1');if(['paper','white','green','night','classic'].indexOf(storedPageTheme)>=0)initialPageTheme=storedPageTheme}catch(_){}
  var initialPalette='given';try{var savedPalette=localStorage.getItem('noor_quran_tajweed_palette_v1');if(['qte','given','dar'].indexOf(savedPalette)>=0)initialPalette=savedPalette}catch(_){}
+ if(initialPalette==='dar')initialWarshQte=true;
  function readSetting(key,fallback,allowed){try{var v=localStorage.getItem(key);return allowed.indexOf(v)>=0?v:fallback}catch(_){return fallback}}
  var initialFontSize=Number(readSetting('noor_quran_font_size_v1','25',['18','19','20','21','22','23','24','25','26','27','28','29','30','31','32','33','34','35','36','37','38','39','40','41','42']))||25;
  var initialReciter=readSetting('noor_quran_reciter_v1','ar.alafasy',['ar.alafasy','ar.husary','ar.minshawi','ar.sudais','ar.shuraim','ar.abdulbasit']);
@@ -626,7 +627,7 @@ function renderReader(){
   onQuranPageShown();
  }
  async function openEdition(e){
-  if(!editions[e])return;state.edition=e;try{localStorage.setItem('noor_quran_edition_v1',e)}catch(_){}try{state.tajweedEnabled=e==='warsh'?(localStorage.getItem('noor_quran_warsh_qte_v1')!=='0'):(localStorage.getItem('noor_quran_tajweed_v1')!=='0')}catch(_){state.tajweedEnabled=true}host.querySelector('#quranEdition').value=e;host.querySelector('#quranReadTools').hidden=true;var savedEdition=await get(e);
+  if(!editions[e])return;state.edition=e;try{localStorage.setItem('noor_quran_edition_v1',e)}catch(_){}try{state.tajweedEnabled=e==='warsh'?(state.tajweedPalette==='dar'?true:(localStorage.getItem('noor_quran_warsh_qte_v1')!=='0')):(localStorage.getItem('noor_quran_tajweed_v1')!=='0')}catch(_){state.tajweedEnabled=true}host.querySelector('#quranEdition').value=e;host.querySelector('#quranReadTools').hidden=true;var savedEdition=await get(e);
   if(!savedEdition){progress(e,'حمّلي هذه الرواية أولًا لتفعيل القراءة دون إنترنت',0);return}
   state.rows=savedEdition.rows;buildPageRowsIndex();state.maxPage=Math.max.apply(null,state.rows.map(function(x){return Number(x.page)||1}));state.fontReady=await loadFont(e,savedEdition.font);
   var bm=saved()[e],last=0;try{last=parseInt(localStorage.getItem('noor_quran_last_v2_'+e),10)||0}catch(_){}state.page=last>0&&last<=totalPages()?last:(bm&&bm.page&&bm.page<=totalPages()?bm.page:1);
