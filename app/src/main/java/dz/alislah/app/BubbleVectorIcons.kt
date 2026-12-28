@@ -101,7 +101,7 @@ internal object BubbleVectorIcons {
         background.clearShadowLayer()
         val pathPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             style = Paint.Style.STROKE
-            color = tintColor?.takeIf { variant == 1 } ?: foreground
+            color = tintColor ?: foreground
             strokeWidth = 5.4f
             strokeCap = Paint.Cap.ROUND
             strokeJoin = Paint.Join.ROUND
