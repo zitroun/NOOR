@@ -44,45 +44,42 @@ internal object BubbleVectorIcons {
         return paths
     }
 
+    private fun designNameFor(context: Context, iconName: String, variant: Int): String {
+        val source = sourceCache ?: synchronized(this) {
+            sourceCache ?: context.assets.open(VECTOR_SOURCE).bufferedReader(Charsets.UTF_8).use { it.readText() }
+                .also { sourceCache = it }
+        }
+        val marker = "var VECTOR_ICON_DESIGN_MAP ="
+        val start = source.indexOf(marker)
+        if (start < 0) return iconName
+        val end = source.indexOf("};", start).takeIf { it >= 0 } ?: return iconName
+        val block = source.substring(start, end)
+        val pattern = Regex("\\\"${Regex.escape(iconName)}\\\"\\s*:\\s*\\[([^\\]]*)\\]")
+        val entry = pattern.find(block)?.groupValues?.getOrNull(1) ?: return iconName
+        val names = Regex("\\\"([a-z-]+)\\\"").findAll(entry).map { it.groupValues[1] }.toList()
+        return names.getOrNull(variant.coerceIn(1, 5) - 1) ?: iconName
+    }
+
     fun render(context: Context, iconName: String, option: Int, tintColor: Int? = null): Bitmap? {
         val safeName = iconName.takeIf { it.matches(Regex("[a-z-]{2,24}")) } ?: return null
-        val paths = try { pathsFor(context, safeName) } catch (_: Exception) { emptyList() }
+        val variant = option.coerceIn(1, 5)
+        val selectedName = try { designNameFor(context, safeName, variant) } catch (_: Exception) { safeName }
+        val paths = try { pathsFor(context, selectedName) } catch (_: Exception) { emptyList() }
         if (paths.isEmpty()) return null
 
-        val variant = option.coerceIn(1, 5)
         val bitmap = Bitmap.createBitmap(144, 144, Bitmap.Config.ARGB_8888)
         val canvas = Canvas(bitmap)
-        // Five different treatments of the service glyph itself; no outer frame.
+        // Draw the exact pictogram chosen in the customization gallery.
         val pathPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             style = Paint.Style.STROKE
             color = tintColor ?: Color.rgb(23, 107, 91)
-            strokeCap = if (variant == 4) Paint.Cap.SQUARE else Paint.Cap.ROUND
-            strokeJoin = if (variant == 4) Paint.Join.BEVEL else Paint.Join.ROUND
-            strokeWidth = when (variant) { 1 -> 5.2f; 2 -> 9.2f; 3 -> 3.1f; 4 -> 5.4f; else -> 4.4f }
-            if (variant == 4) pathEffect = android.graphics.DashPathEffect(floatArrayOf(7f, 4f), 0f)
+            strokeCap = Paint.Cap.ROUND
+            strokeJoin = Paint.Join.ROUND
+            strokeWidth = 5.2f
         }
-        val parsed = paths.map { parsePath(it) }.filter { !it.isEmpty }
-        if (variant == 3 || variant == 5) {
-            val underPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-                style = Paint.Style.STROKE
-                color = if (variant == 3) Color.rgb(168, 168, 168) else Color.rgb(213, 182, 108)
-                strokeWidth = if (variant == 3) 2.2f else 3.2f
-                strokeCap = Paint.Cap.ROUND
-                strokeJoin = Paint.Join.ROUND
-            }
-            canvas.save()
-            canvas.translate(if (variant == 3) 0f else 2f, if (variant == 3) 4f else 2f)
-            parsed.forEach { canvas.drawPath(it, underPaint) }
-            canvas.restore()
-        }
-        canvas.save()
-        if (variant == 3) canvas.translate(0f, -2f)
-        if (variant == 5) canvas.translate(0f, -1f)
-        parsed.forEach { canvas.drawPath(it, pathPaint) }
-        canvas.restore()
+        paths.map { parsePath(it) }.filter { !it.isEmpty }.forEach { canvas.drawPath(it, pathPaint) }
         return bitmap
     }
-
     private fun parsePath(data: String): Path {
         val tokens = tokenPattern.findAll(data).map { it.value }.toList()
         val path = Path()
