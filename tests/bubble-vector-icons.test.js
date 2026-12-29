@@ -27,7 +27,7 @@ assert(renderer.includes('Regex.escape(iconName)'),'Native renderer must safely 
 assert(renderer.includes('?:\\d*\\.?\\d+'),'Native path parser must parse floating point coordinates');
 assert(service.includes('val selectedKey = groups.firstOrNull'),'Native selection must use stable group IDs');
 assert(js.includes('sameIconSelections(verified,iconSelections)'),'Saving must ignore JSON key order');
-const designBlock=js.match(/var VECTOR_ICON_DESIGN_MAP = \\{([\\s\\S]*?)\\n  \\};/);
+const designBlock=js.match(/var VECTOR_ICON_DESIGN_MAP = \{([\s\S]*?)\n  \};/);
 assert(designBlock,'Per-service design map must exist');
 const designEntries=Array.from(designBlock[1].matchAll(/"([a-z-]+)"\\s*:\\s*\\[([^\\]]+)\\]/g));
 assert(designEntries.length===26,'All 26 service icons must have explicit design sets');
