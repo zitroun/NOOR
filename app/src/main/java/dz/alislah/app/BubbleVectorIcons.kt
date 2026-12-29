@@ -53,6 +53,9 @@ internal object BubbleVectorIcons {
 
         val bitmap = Bitmap.createBitmap(144, 144, Bitmap.Config.ARGB_8888)
         val canvas = Canvas(bitmap)
+        // The source paths use a 0..100 viewBox; scale and center them in the native bitmap.
+        canvas.translate(8f, 8f)
+        canvas.scale(1.28f, 1.28f)
         // Draw the exact pictogram chosen in the customization gallery.
         val iconColor = tintColor ?: Color.rgb(23, 107, 91)
         val fillPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
