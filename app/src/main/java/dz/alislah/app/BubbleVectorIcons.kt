@@ -29,7 +29,7 @@ internal object BubbleVectorIcons {
         "p1-9" to "audio", "p1-10" to "tafsir", "p1-11" to "themes", "p1-12" to "prayer-times"
     )
 
-    fun assetNameFor(selectionKey: String): String? = iconNames[selectionKey]
+    fun assetNameFor(selectionKey: String): String? = selectionKey.takeIf { it.matches(Regex("p[12]-\\d{1,2}")) }
 
     private fun pathsFor(context: Context, iconName: String): List<String> {
         pathCache[iconName]?.let { return it }
@@ -45,44 +45,25 @@ internal object BubbleVectorIcons {
     }
 
     fun render(context: Context, iconName: String, option: Int, tintColor: Int? = null): Bitmap? {
-        val safeName = iconName.takeIf { it.matches(Regex("[a-z-]{2,24}")) } ?: return null
-        val paths = try { pathsFor(context, safeName) } catch (_: Exception) { emptyList() }
+        val safeName = iconName.takeIf { it.matches(Regex("p[12]-\\d{1,2}")) } ?: return null
+        val variant = option.coerceIn(1, 5)
+        val selectedName = "$safeName-v$variant"
+        val paths = try { pathsFor(context, selectedName) } catch (_: Exception) { emptyList() }
         if (paths.isEmpty()) return null
 
-        val variant = option.coerceIn(1, 5)
         val bitmap = Bitmap.createBitmap(144, 144, Bitmap.Config.ARGB_8888)
         val canvas = Canvas(bitmap)
-        // Five different treatments of the service glyph itself; no outer frame.
+        // Draw the exact pictogram chosen in the customization gallery.
         val pathPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             style = Paint.Style.STROKE
             color = tintColor ?: Color.rgb(23, 107, 91)
-            strokeCap = if (variant == 4) Paint.Cap.SQUARE else Paint.Cap.ROUND
-            strokeJoin = if (variant == 4) Paint.Join.BEVEL else Paint.Join.ROUND
-            strokeWidth = when (variant) { 1 -> 5.2f; 2 -> 9.2f; 3 -> 3.1f; 4 -> 5.4f; else -> 4.4f }
-            if (variant == 4) pathEffect = android.graphics.DashPathEffect(floatArrayOf(7f, 4f), 0f)
+            strokeCap = Paint.Cap.ROUND
+            strokeJoin = Paint.Join.ROUND
+            strokeWidth = 5.2f
         }
-        val parsed = paths.map { parsePath(it) }.filter { !it.isEmpty }
-        if (variant == 3 || variant == 5) {
-            val underPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-                style = Paint.Style.STROKE
-                color = if (variant == 3) Color.rgb(168, 168, 168) else Color.rgb(213, 182, 108)
-                strokeWidth = if (variant == 3) 2.2f else 3.2f
-                strokeCap = Paint.Cap.ROUND
-                strokeJoin = Paint.Join.ROUND
-            }
-            canvas.save()
-            canvas.translate(if (variant == 3) 0f else 2f, if (variant == 3) 4f else 2f)
-            parsed.forEach { canvas.drawPath(it, underPaint) }
-            canvas.restore()
-        }
-        canvas.save()
-        if (variant == 3) canvas.translate(0f, -2f)
-        if (variant == 5) canvas.translate(0f, -1f)
-        parsed.forEach { canvas.drawPath(it, pathPaint) }
-        canvas.restore()
+        paths.map { parsePath(it) }.filter { !it.isEmpty }.forEach { canvas.drawPath(it, pathPaint) }
         return bitmap
     }
-
     private fun parsePath(data: String): Path {
         val tokens = tokenPattern.findAll(data).map { it.value }.toList()
         val path = Path()

@@ -10,13 +10,14 @@ assert(!js.includes('icon-pack-1.webp')&&!js.includes('icon-pack-2.webp')&&!html
 assert(!fs.existsSync(path.join(root,'app/src/main/assets/bubble_icons/icon-pack-1.webp'))&&!fs.existsSync(path.join(root,'app/src/main/assets/bubble_icons/icon-pack-2.webp')),'Old low-resolution sprite sheets must be removed from the APK assets');
 assert(js.includes('window.NOOR_BUBBLE_VECTORS = VECTOR_ICON_PATHS'),'Vector paths must be exposed to the WebView');
 assert(js.includes('function applyGalleryIconStyle(glyph, choice, color)'),'Gallery must render distinct glyph artwork styles');
-assert(js.includes("choice===1?'5.2':choice===2?'9.2':choice===3?'3.1':choice===4?'5.4':'4.4'"),'Each choice must materially change the service glyph stroke design');
-assert(js.includes("p.setAttribute('stroke-dasharray','7 4')"),'Segmented design must alter the glyph itself');
-assert(js.includes('under=glyph.cloneNode(true)'),'Layered designs must add an actual second glyph layer');
-assert(js.includes("(iconAliases[b.dataset.group]||[b.dataset.group]).forEach(function(key){delete iconSelections[key]})"),'Selecting either gallery pack must clear stale aliases so the chosen pack controls the native bubble');
+assert(js.includes('var NOOR_SERVICE_ICON_VARIANTS ='),'Each service slot must own original pictogram data');
+assert(js.includes('iconVariantPaths(g.id,choice).forEach'),'Gallery must render artwork by independent service slot');
+assert(!js.includes('under=glyph.cloneNode(true)'),'Choices must not be simulated by duplicate stroke layers');
+assert(!js.includes('var iconAliases='),'Each of the 36 gallery positions must keep an independent selection');
+assert(js.includes('iconSelections[b.dataset.group]=Number(b.dataset.option);'),'Selecting a design must save it only for the selected service position');
 assert(js.includes('setBubbleIconColor',0),'Gallery must send independent icon color changes to Android');
 assert(renderer.includes('val pathPaint = Paint'),'Native overlay must style the glyph itself');
-assert(renderer.includes('DashPathEffect(floatArrayOf(7f, 4f)'),'Native segmented design must match the gallery');
+assert(renderer.includes('val selectedName = "$safeName-v$variant"'),'Native renderer must resolve the exact slot and variant selected in the gallery');
 assert(!renderer.includes('val frameData = when (variant)'),'Native variants must not be outer frames');
 assert(service.includes('if (selectedKey == null) return loadBubbleIcon(fallbackFile, tintColor)'),'Legacy icon artwork must remain visible until the user explicitly chooses a new icon');
 assert(service.includes('if (reopenOrbit && anchor != null) showQuickMenu(anchor)'),'Changing a selection must refresh the open icon orbit immediately');
@@ -25,11 +26,27 @@ assert(html.includes('id="bubbleIconRestoreOriginal"')&&js.includes("setBubbleIc
 assert(html.includes('رسومات متجهية'),'Gallery should identify vector artwork');
 const groups=Array.from(js.matchAll(/"icon":"([a-z-]+)"/g),m=>m[1]);
 assert(groups.length===36,'Both gallery groups must preserve all 36 category options');
-const map=js.slice(js.indexOf('var VECTOR_ICON_PATHS'),js.indexOf('window.NOOR_BUBBLE_VECTORS'));
+const map=js.slice(js.indexOf('var VECTOR_ICON_PATHS'),js.indexOf('var VECTOR_ICON_DESIGN_MAP'));
 for(const name of new Set(groups)) assert(map.includes(JSON.stringify(name)+':'),'Missing vector path data for '+name);
 for(let i=1;i<=24;i++) assert(renderer.includes('"p2-'+i+'"'),'Native map missing p2-'+i);
 assert(renderer.includes('Regex.escape(iconName)'),'Native renderer must safely resolve quoted icon keys');
 assert(renderer.includes('?:\\d*\\.?\\d+'),'Native path parser must parse floating point coordinates');
 assert(service.includes('val selectedKey = groups.firstOrNull'),'Native selection must use stable group IDs');
 assert(js.includes('sameIconSelections(verified,iconSelections)'),'Saving must ignore JSON key order');
-console.log('NOOR vector bubble icon tests passed:',new Set(groups).size,'distinct vector drawings');
+const variantBlock=js.match(/var NOOR_SERVICE_ICON_VARIANTS = \{([\s\S]*?)\n  \};/);
+assert(variantBlock,'Service-specific artwork map must exist');
+const variantEntries=Array.from(variantBlock[1].matchAll(/"(p[12]-\d+-v[1-5])":(\[[^\n]*\])/g),m=>({key:m[1],paths:JSON.parse(m[2])}));
+assert(variantEntries.length===180,'Exactly 180 service pictograms must be defined');
+for(let pack=1;pack<=2;pack++){
+ const count=pack===1?12:24;
+ for(let i=1;i<=count;i++){
+  const key='p'+pack+'-'+i;
+  const designs=variantEntries.filter(x=>x.key.startsWith(key+'-v'));
+  assert(designs.length===5,'Service '+key+' must have five pictograms');
+  assert(new Set(designs.map(x=>JSON.stringify(x.paths))).size===5,'Service '+key+' drawings must be structurally distinct');
+  designs.forEach(d=>assert(d.paths.length>=2,'Service '+key+' pictogram must contain a composed drawing'));
+ }
+}
+assert(renderer.includes('val selectedName = "$safeName-v$variant"'),'Native overlay must use the selected service-specific design');
+assert(renderer.includes('it.matches(Regex("p[12]-\\\\d{1,2}"))'),'Native renderer must accept stable service slot keys');
+console.log('NOOR distinct pictogram coverage passed:',variantEntries.length,'pictograms (36 services × 5 designs)');
