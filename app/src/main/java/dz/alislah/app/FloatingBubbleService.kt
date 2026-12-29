@@ -3445,7 +3445,21 @@ private class NoorSideIconDrawable(private val command: String, private val pack
         val panelWidth = if (quranFullscreen) screenWidth else (screenWidth - 82 * density).toInt().coerceAtLeast((245 * density).toInt())
         val panelHeight = if (quranFullscreen) screenHeight else (screenHeight * 0.72f).toInt().coerceAtMost((screenHeight - 28 * density).toInt()).coerceAtLeast((360 * density).toInt())
         val root = LinearLayout(this).apply {
-            if (quranFullscreen) systemUiVisibility = View.SYSTEM_UI_FLAG_FULLSCREEN or View.SYSTEM_UI_FLAG_HIDE_NAVIGATION or View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY or View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN or View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION or View.SYSTEM_UI_FLAG_LAYOUT_STABLE
+            if (quranFullscreen) {
+                val immersiveFlags = View.SYSTEM_UI_FLAG_FULLSCREEN or View.SYSTEM_UI_FLAG_HIDE_NAVIGATION or
+                    View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY or View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN or
+                    View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION or View.SYSTEM_UI_FLAG_LAYOUT_STABLE
+                systemUiVisibility = immersiveFlags
+                setOnSystemUiVisibilityChangeListener { visibility ->
+                    if ((visibility and View.SYSTEM_UI_FLAG_FULLSCREEN) == 0) {
+                        postDelayed({
+                            if (assistantPanel === this && activeOverlayCommand == "quran") {
+                                systemUiVisibility = immersiveFlags
+                            }
+                        }, 260L)
+                    }
+                }
+            }
             orientation = LinearLayout.VERTICAL
             setBackgroundColor(Color.WHITE)
             elevation = if (quranFullscreen) 0f else 18 * density
