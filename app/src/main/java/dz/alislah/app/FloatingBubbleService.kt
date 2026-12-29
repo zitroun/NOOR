@@ -3943,6 +3943,8 @@ private class NoorSideIconDrawable(private val command: String, private val pack
     companion object {
         @Volatile private var liveInstance: FloatingBubbleService? = null
         fun refreshLiveIndicator() { liveInstance?.let { service -> service.handler.post { service.refreshBubbleIndicator() } } }
+        /** Immediately propagate committed app data to all open floating pages. */
+        fun notifyFloatingPagesDataChanged() { liveInstance?.let { service -> service.handler.post { service.notifyFloatingPagesDataChanged() } } }
         fun setLiveBubbleState(state: String) { liveInstance?.let { service -> service.handler.post { service.setBubbleState(state) } } }
         fun showPrayerReminder(context: Context, title: String, text: String) {
             if (text.isBlank()) return
