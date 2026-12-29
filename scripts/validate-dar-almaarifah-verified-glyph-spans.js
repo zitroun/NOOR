@@ -9,7 +9,7 @@ if(d.verifiedGlyphSpanCount!==70||!Array.isArray(d.disputedCandidates)||d.disput
 if(d.disputedCandidates.some(x=>x.ruleId!=="r20"||x.status!=="disputed-not-verified"||x.letterSpanVerified!==false||x.publisherColorVerified!==false))throw Error("Disputed r20 candidates must never enter the verified layer");
 const r20Iman=d.disputedCandidates.find(x=>x.surah===2&&x.ayah===92);
 if(!r20Iman||r20Iman.possibleLetterIndex0!==null||r20Iman.chartColorFamily!=="orange"||r20Iman.observedColorFamily!=="orange")throw Error("Page 14 r20 glyph boundary and colour conflict must remain unresolved");
-const r20Adam=d.locations.find(x=>x.ruleId==="r20"&&x.surah===2&&x.ayah===30&&x.printedPage===6);
+const r20Adam=d.locations.find(x=>x.ruleId==="r20"&&x.surah===2&&x.ayah===31&&x.printedPage===6);
 if(!r20Adam||r20Adam.wordIndex0!==1||r20Adam.letterIndexStart0!==1||r20Adam.letterText!=="ا"||r20Adam.colorFamily!=="orange")throw Error("The visually checked printed-page-6 madd-badal example must be orange at the verified alif");
 if(d.locations.some(x=>x.ruleId==="r20"&&x.colorFamily!=="orange"))throw Error("All verified madd-badal examples must use the printed orange example color");
 
