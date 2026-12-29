@@ -144,13 +144,13 @@ for(const token of [
  '<option value="dar">دار المعرفة — تلوين مواضع ورش</option>',
  "state.tajweedPalette==='dar'",
  "تُعرض 70 علامة حرفية مثبتة بصرياً فقط",
- "الألوان مستمدة من مفتاح دار المعرفة",
+ "مد البدل — لون المثال المطبوع",
  "if(v==='dar'&&state.edition!=='warsh')",
  "state.tajweedPalette==='qte'||state.tajweedPalette==='given'"
 ])if(!reader.includes(token))throw new Error('Missing active Dar al-Ma\'arifah palette contract: '+token);
 if(reader.includes('tajweedToggle.disabled=darReference')||reader.includes('مفتاح مرجعي — دون تلوين موضعي'))throw new Error('Dar palette must no longer be disabled as a reference-only key');
 
-if(!reader.includes("الألوان مستمدة من مفتاح دار المعرفة")||!css.includes("#8e0f4d")||!css.includes("#e5198a")||!css.includes("#f28c1c")||!css.includes("#e0a800")||!css.includes("#0b6aa2")||!css.includes("#0b9f55")||!css.includes("#7d8494"))throw new Error('Dar palette colour mapping or provenance is missing');
+if(!reader.includes("الألوان مستمدة من مفتاح دار المعرفة")||!css.includes("#a60b58")||!css.includes("#de0275")||!css.includes("#e68713")||!css.includes("#e0ae0a")||!css.includes("#006990")||!css.includes("#0a9a39")||!css.includes("#9f9f9f"))throw new Error('Dar palette colour mapping or provenance is missing');
 // Teacher/learner assignments are local, schema-validated, and exchanged manually.
 for(const token of ['noor_quran_classroom_v1',"schema:'noor.quran.classroom.v1'",'function classroomCreateAssignment()','function classroomImport()','function classroomExport()','function classroomUpdate(id,action)','data-quran-classroom-action="complete"','data-quran-classroom-action="review"','id="quranClassroomMode"','id="quranClassroomCreate"','id="quranClassroomImport"','id="quranClassroomExport"','تم استيراد التكليفات وتحديث التقدم'])if(!reader.includes(token))throw new Error('Teacher/learner Quran assignment contract missing: '+token);
 if(!css.includes('.quran-classroom-panel')||!css.includes('.quran-classroom-item'))throw new Error('Teacher/learner assignment styling is missing');
