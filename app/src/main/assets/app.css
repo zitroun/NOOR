@@ -4040,3 +4040,53 @@ input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea{bo
     min-height:48px!important;padding:10px 12px!important;font-size:.86rem!important;
   }
 }
+
+
+/* The Tajweed controls belong to the full settings row, not one cell of the two-column reader form.
+   This targets settings only; the accepted bottom reading dock is deliberately untouched. */
+#quranReader #quranSettingsRead #quranTajweedPanel{
+  grid-column:1 / -1!important;
+  justify-self:stretch!important;
+  align-self:stretch!important;
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  box-sizing:border-box!important;
+}
+#quranReader #quranSettingsRead #quranTajweedPanel .quran-tajweed-legend,
+#quranReader #quranSettingsRead #quranTajweedPanel .quran-tajweed-legend-items{
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  box-sizing:border-box!important;
+}
+#quranReader #quranSettingsRead #quranTajweedPanel .quran-tajweed-legend-items{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  max-height:none!important;
+  height:auto!important;
+  overflow:visible!important;
+}
+#quranReader #quranSettingsRead #quranTajweedPanel .quran-tajweed-legend-items>.qtj-grid{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  width:100%!important;
+  min-width:0!important;
+  gap:9px!important;
+}
+#quranReader #quranSettingsRead #quranTajweedPanel .quran-tajweed-legend-items .qtj-chip{
+  width:100%!important;
+  min-width:0!important;
+  min-height:46px!important;
+  height:auto!important;
+  padding:9px 11px!important;
+  white-space:normal!important;
+  overflow-wrap:anywhere!important;
+  box-sizing:border-box!important;
+}
+@media(max-width:560px){
+  #quranReader #quranSettingsRead #quranTajweedPanel .quran-tajweed-legend-items>.qtj-grid{
+    grid-template-columns:minmax(0,1fr)!important;
+  }
+}
