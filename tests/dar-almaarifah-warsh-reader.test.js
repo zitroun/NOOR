@@ -18,6 +18,7 @@ assert.equal(badal[8],"ءَادَمَ");
 assert(reader.includes("state.tajweedPalette==='dar'"),"Dar palette must route through its independent renderer");
 assert(reader.includes("renderDarAlMaarifahText(sourceText,text,surah,ayah)"),"Dar palette must use verified publisher glyph spans");
 assert(reader.includes("loc[8]===sourcePart"),"Exact original Quran word text must match before coloring");
+assert(reader.includes("split(/(\\s+)/u)") && reader.includes("/^\\s+$/u"),"Dar renderer must split verse text into real whitespace-delimited words; escaped literal backslash-s breaks all glyph matches.");
 assert(reader.includes("state.tajweedPalette==='qte'")&&reader.includes("state.tajweedPalette==='given'"),"QTE and supplied palettes must remain selectable independently");
 const darRoute=reader.indexOf("if(state.edition==='warsh'&&state.tajweedPalette==='dar')return renderDarAlMaarifahText(sourceText,text,surah,ayah);"); const qteApply=reader.indexOf("applyWarshAnnotationMap(text,surah,ayah,marks);",reader.indexOf("function renderTajweedText")); assert(darRoute>=0&&qteApply>darRoute,"Dar renderer must short-circuit before independent QTE/given mappings");
 console.log("Dar al-Ma'arifah 1.5.5 reader integration PASS: 70 exact verified glyph spans; orange madd-badal example; QTE and supplied palettes separate.");
