@@ -39,3 +39,11 @@ if (!String(data.status).includes("taxonomy_transcribed")) {
 }
 console.log("Validated 28 unique rules across 7 groups (6,3,2,9,3,4,1).");
 console.log("This validates the source-table catalog only; page/word/letter locations remain unverified.");
+
+// The reader's visual legend must expose the same 28-rule taxonomy without enabling unverified locations.
+global.window = {};
+require('../app/src/main/assets/js/dar-almaarifah-warsh-catalog.js');
+const uiCatalog = global.window.NOOR_DAR_ALMAARIFAH_WARSH_CATALOG;
+if (!uiCatalog || uiCatalog.rules.length !== 28) throw new Error('UI catalogue must expose all 28 rules');
+if (uiCatalog.occurrenceMapStatus !== 'reference_only_not_complete') throw new Error('UI catalogue must remain reference-only');
+if (uiCatalog.verifiedLetterSpans !== 70) throw new Error('Expected 70 separately verified glyph spans');
