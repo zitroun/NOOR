@@ -1,0 +1,213 @@
+{
+  "as_of": "2026-12-28",
+  "publisher_wheel": {
+    "sectors": 28,
+    "transcribed": 28,
+    "wheel_id_prefix": "W01-W28"
+  },
+  "source_text": {
+    "warsh_verse_records": 6214,
+    "printed_mushaf_pages": 604
+  },
+  "page_image_color_extraction": {
+    "pages_processed": 604,
+    "coverage_percent": 100,
+    "components": 272633,
+    "groups": {
+      "madd_6_lazim": 435,
+      "madd_6_mushba": 6524,
+      "madd_2_4_6_jaiz": 8799,
+      "madd_2": 1727,
+      "ikhfa_ghunna": 16298,
+      "idgham_silent": 197398,
+      "tafkhim": 35230,
+      "qalqalah": 6222
+    },
+    "letter_mapping_complete": false,
+    "extracted_color_classes": 8,
+    "black_special_class_extracted": false,
+    "missing_rule_color_families": [
+      "black_special"
+    ]
+  },
+  "line_geometry": {
+    "line_bands": 8866,
+    "assigned_components": 179104,
+    "unassigned_components": 93529,
+    "assigned_percent": 65.7,
+    "not_semantic_match": true
+  },
+  "row_candidates": {
+    "groups": 6026,
+    "pages": 604,
+    "validated_lines": false
+  },
+  "anchors": {
+    "records": 30,
+    "with_surah_ayah": 27,
+    "page_ayah_matches": 27,
+    "text_example_matches_after_uthmani_normalization": 27,
+    "word_index_ranges_in_verse": 27,
+    "three_records_not_indexed": true,
+    "verified_letter_spans": 70,
+    "anchor_record_id_prefix": "r01-r28",
+    "anchor_ids_linked_to_wheel_labels": false,
+    "printed_end_ayah_markers_match": 27,
+    "printed_end_ayah_markers_total": 27
+  },
+  "final_match_percentage": null,
+  "final_match_percentage_note": "لا يمكن حساب نسبة المطابقة الحرفية من دون خريطة مواضع مرفقة بالقاعدة والحرف واللون ودليل الصورة؛ تغطية الصور وإسناد السطور ليسا نسبة مطابقة.",
+  "word_glyph_candidate_map": {
+    "schema": "NOOR.DarAlMaarifahWarshWordGlyphCandidates.v1",
+    "included_printed_pages": 592,
+    "total_printed_pages": 604,
+    "page_coverage_percent": 98.01,
+    "excluded_printed_pages": [
+      1,
+      2,
+      355,
+      595,
+      597,
+      598,
+      599,
+      600,
+      601,
+      602,
+      603,
+      604
+    ],
+    "word_candidates": 76493,
+    "color_components_in_included_pages": 266289,
+    "components_associated_with_candidate_word_boxes": 263093,
+    "component_to_word_candidate_coverage_percent": 98.8,
+    "unmapped_components": 3196,
+    "word_box_confidence": {
+      "high": 40607,
+      "medium": 17292,
+      "low": 18594
+    },
+    "word_segmentation": {
+      "font_aware_words": 75006,
+      "topgap_fallback_words": 1487,
+      "fallback_lines": 161,
+      "fallback_pages": 122
+    },
+    "harfbuzz_glyph_cluster_candidates": {
+      "candidate_clusters": 195596,
+      "cluster_without_base_letter": 9,
+      "word_box_low_confidence": 67488,
+      "confidence": {
+        "high": 125073,
+        "medium": 69539,
+        "low": 993
+      },
+      "candidate_cluster_percent_of_word_mapped_components": 74.34,
+      "confidence_high_plus_medium_percent_of_word_mapped_components": 73.98
+    },
+    "technical_color_families": {
+      "idgham_silent": 191598,
+      "tafkhim": 34444,
+      "ikhfa_ghunna": 15621,
+      "madd_2_4_6_jaiz": 8218,
+      "madd_6_mushba": 6224,
+      "qalqalah": 5952,
+      "madd_2": 845,
+      "madd_6_lazim": 191
+    },
+    "special_late_pages": {
+      "included": [
+        594,
+        596
+      ],
+      "reason": "Source line IDs count matches detected line bands; included as candidate-only pages with many low-confidence/fallback word boxes due surah headers and basmalas."
+    },
+    "anchor_word_span_diagnostic": {
+      "automatic_anchor_examples": 25,
+      "components_found_in_those_word_spans": 112,
+      "family_counts": {
+        "idgham_silent": 70,
+        "tafkhim": 23,
+        "ikhfa_ghunna": 6,
+        "madd_2_4_6_jaiz": 7,
+        "madd_6_mushba": 3,
+        "qalqalah": 2,
+        "madd_6_lazim": 1
+      },
+      "publisher_rule_verified": false
+    },
+    "verified_publisher_letter_spans": 70,
+    "verified_publisher_rule_assignments": 70,
+    "final_publisher_match_percentage": null,
+    "interpretation": "70 manually verified publisher letter spans across 18 reviewed pages and all 28 rule IDs form a partial app-testable evidence layer. Remaining page/letter occurrences have not been approved; candidate geometry must not be presented as verified publisher coloring. 98.80% remains component-to-word-box association only."
+  },
+  "manual_visual_glyph_verification": {
+    "source_pdf_pages": 606,
+    "printed_pages": 604,
+    "verified_glyph_spans": 70,
+    "reviewed_printed_pages": [
+      1,
+      4,
+      5,
+      6,
+      12,
+      14,
+      19,
+      23,
+      105,
+      147,
+      206,
+      322,
+      367,
+      385,
+      419,
+      525,
+      601,
+      602
+    ],
+    "represented_rule_ids": 28,
+    "total_rule_ids": 28,
+    "represented_rule_ids_list": [
+      "r01",
+      "r02",
+      "r03",
+      "r04",
+      "r05",
+      "r06",
+      "r07",
+      "r08",
+      "r09",
+      "r10",
+      "r11",
+      "r12",
+      "r13",
+      "r14",
+      "r15",
+      "r16",
+      "r17",
+      "r18",
+      "r19",
+      "r20",
+      "r21",
+      "r22",
+      "r23",
+      "r24",
+      "r25",
+      "r26",
+      "r27",
+      "r28"
+    ],
+    "unresolved_rule_ids": [],
+    "latest_page_review": {
+      "printed_page": 602,
+      "pdf_page": 604,
+      "render_dpi": 600,
+      "newly_verified_spans": 7,
+      "line_number": null,
+      "reason": "multi-surah special page layout"
+    },
+    "status": "partial_manual_verification_not_full_page_or_full_quran_coverage",
+    "final_publisher_match_percentage": null,
+    "note": "70 is the number of visually verified example spans only. It is not a percentage of all rule occurrences or a 604-page completion rate.",
+    "madd_badal_color_decision": "orange: verified from the 600dpi printed example on page 6; page-14 letter boundary remains excluded"
+  }
+}

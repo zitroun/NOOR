@@ -1,0 +1,414 @@
+{
+  "schema": "noor.dar-almaarifah.warsh-28-rule-catalog.v1",
+  "edition": {
+    "publisher": "دار المعرفة",
+    "title": "مصحف التجويد برواية ورش عن نافع من طريق الأزرق",
+    "printed_pages": 604,
+    "pdf_pages": 606,
+    "preliminary_pdf_pages": 2,
+    "edition_year_hijri": 1436
+  },
+  "taxonomy_source": "Official Al-Muneer / Dar Al-Ma'arifah 28-sector colour wheel, viewed 2026-12-28",
+  "taxonomy_url": "https://almuneerquran.com/wp-content/uploads/2024/12/TheColorCircule.jpg",
+  "palette_families": {
+    "madd_2_4_6_jaiz": {
+      "arabic": "مد 2 أو 4 أو 6 جوازاً",
+      "rules": [
+        "wheel01",
+        "wheel02"
+      ]
+    },
+    "madd_wajib_4_5": {
+      "arabic": "مد واجب 4 أو 5 حركات",
+      "rules": [
+        "wheel03",
+        "wheel04",
+        "wheel05"
+      ]
+    },
+    "madd_6_lazim": {
+      "arabic": "مد 6 حركات لزوماً",
+      "rules": [
+        "wheel06",
+        "wheel07",
+        "wheel08"
+      ]
+    },
+    "madd_2": {
+      "arabic": "مد حركتان",
+      "rules": [
+        "wheel09",
+        "wheel10"
+      ]
+    },
+    "idgham_silent": {
+      "arabic": "إدغام، وما لا يلفظ",
+      "rules": [
+        "wheel11",
+        "wheel12",
+        "wheel13",
+        "wheel15",
+        "wheel16",
+        "wheel17"
+      ]
+    },
+    "ikhfa_ghunna": {
+      "arabic": "إخفاء ومواقع الغنة",
+      "rules": [
+        "wheel18",
+        "wheel19",
+        "wheel20",
+        "wheel21",
+        "wheel22"
+      ]
+    },
+    "qalqalah": {
+      "arabic": "قلقلة",
+      "rules": [
+        "wheel24"
+      ]
+    },
+    "tafkhim": {
+      "arabic": "تفخيم",
+      "rules": [
+        "wheel25"
+      ]
+    },
+    "default_ink": {
+      "arabic": "لون الحبر الأصلي",
+      "rules": [
+        "wheel14",
+        "wheel23",
+        "wheel26",
+        "wheel27",
+        "wheel28"
+      ],
+      "rendering": "default_ink_no_extra_color_overlay"
+    }
+  },
+  "sampled_pdf_palette_rgb": {
+    "madd_6_lazim": [
+      166,
+      11,
+      88
+    ],
+    "madd_wajib_4_5": [
+      222,
+      2,
+      117
+    ],
+    "madd_2_4_6_jaiz": [
+      230,
+      135,
+      19
+    ],
+    "madd_2": [
+      224,
+      174,
+      10
+    ],
+    "ikhfa_ghunna": [
+      10,
+      154,
+      57
+    ],
+    "idgham_silent": [
+      159,
+      159,
+      159
+    ],
+    "tafkhim": [
+      0,
+      105,
+      144
+    ],
+    "qalqalah": [
+      5,
+      170,
+      219
+    ]
+  },
+  "rules": [
+    {
+      "id": "wheel01",
+      "order": 1,
+      "name": "مد اللين",
+      "family": "madd_red_shades",
+      "colorKey": "madd_2_4_6_jaiz"
+    },
+    {
+      "id": "wheel02",
+      "order": 2,
+      "name": "مد العارض للسكون",
+      "family": "madd_red_shades",
+      "colorKey": "madd_2_4_6_jaiz"
+    },
+    {
+      "id": "wheel03",
+      "order": 3,
+      "name": "مد الصلة الكبرى",
+      "family": "madd_red_shades",
+      "colorKey": "madd_wajib_4_5"
+    },
+    {
+      "id": "wheel04",
+      "order": 4,
+      "name": "المد الواجب المنفصل (اختيار الشاطبي)",
+      "family": "madd_red_shades",
+      "colorKey": "madd_wajib_4_5"
+    },
+    {
+      "id": "wheel05",
+      "order": 5,
+      "name": "المد الواجب المتصل",
+      "family": "madd_red_shades",
+      "colorKey": "madd_wajib_4_5"
+    },
+    {
+      "id": "wheel06",
+      "order": 6,
+      "name": "مد الفرق",
+      "family": "madd_red_shades",
+      "colorKey": "madd_6_lazim"
+    },
+    {
+      "id": "wheel07",
+      "order": 7,
+      "name": "المد اللازم الحرفي",
+      "family": "madd_red_shades",
+      "colorKey": "madd_6_lazim"
+    },
+    {
+      "id": "wheel08",
+      "order": 8,
+      "name": "المد اللازم الكلمي المثقل",
+      "family": "madd_red_shades",
+      "colorKey": "madd_6_lazim"
+    },
+    {
+      "id": "wheel09",
+      "order": 9,
+      "name": "مد الصلة الصغرى",
+      "family": "madd_red_shades",
+      "colorKey": "madd_2"
+    },
+    {
+      "id": "wheel10",
+      "order": 10,
+      "name": "الألف الخنجرية",
+      "family": "madd_red_shades",
+      "colorKey": "madd_2"
+    },
+    {
+      "id": "wheel11",
+      "order": 11,
+      "name": "اللام الشمسية",
+      "family": "gray_unpronounced",
+      "colorKey": "idgham_silent"
+    },
+    {
+      "id": "wheel12",
+      "order": 12,
+      "name": "ألف التفريق (الجماعة)",
+      "family": "gray_unpronounced",
+      "colorKey": "idgham_silent"
+    },
+    {
+      "id": "wheel13",
+      "order": 13,
+      "name": "همزة الوصل",
+      "family": "gray_unpronounced",
+      "colorKey": "idgham_silent"
+    },
+    {
+      "id": "wheel14",
+      "order": 14,
+      "name": "اللام القمرية",
+      "family": "gray_unpronounced",
+      "colorKey": "default_ink"
+    },
+    {
+      "id": "wheel15",
+      "order": 15,
+      "name": "الإدغام الكامل (بلا غنة)",
+      "family": "gray_unpronounced",
+      "colorKey": "idgham_silent"
+    },
+    {
+      "id": "wheel16",
+      "order": 16,
+      "name": "الإدغام المتجانس",
+      "family": "gray_unpronounced",
+      "colorKey": "idgham_silent"
+    },
+    {
+      "id": "wheel17",
+      "order": 17,
+      "name": "الإدغام المتقارب",
+      "family": "gray_unpronounced",
+      "colorKey": "idgham_silent"
+    },
+    {
+      "id": "wheel18",
+      "order": 18,
+      "name": "الإقلاب",
+      "family": "green_ghunna",
+      "colorKey": "ikhfa_ghunna"
+    },
+    {
+      "id": "wheel19",
+      "order": 19,
+      "name": "غنة الإخفاء",
+      "family": "green_ghunna",
+      "colorKey": "ikhfa_ghunna"
+    },
+    {
+      "id": "wheel20",
+      "order": 20,
+      "name": "النون المشددة",
+      "family": "green_ghunna",
+      "colorKey": "ikhfa_ghunna"
+    },
+    {
+      "id": "wheel21",
+      "order": 21,
+      "name": "الميم المشددة",
+      "family": "green_ghunna",
+      "colorKey": "ikhfa_ghunna"
+    },
+    {
+      "id": "wheel22",
+      "order": 22,
+      "name": "الإدغام بغنة",
+      "family": "green_ghunna",
+      "colorKey": "ikhfa_ghunna"
+    },
+    {
+      "id": "wheel23",
+      "order": 23,
+      "name": "الإدغام المتماثل",
+      "family": "green_ghunna",
+      "colorKey": "default_ink"
+    },
+    {
+      "id": "wheel24",
+      "order": 24,
+      "name": "القلقلة",
+      "family": "light_blue_qalqalah",
+      "colorKey": "qalqalah"
+    },
+    {
+      "id": "wheel25",
+      "order": 25,
+      "name": "التفخيم",
+      "family": "dark_blue_tafkhim",
+      "colorKey": "tafkhim"
+    },
+    {
+      "id": "wheel26",
+      "order": 26,
+      "name": "ترقيق الراء",
+      "family": "black_ink",
+      "colorKey": "default_ink"
+    },
+    {
+      "id": "wheel27",
+      "order": 27,
+      "name": "الإظهار",
+      "family": "black_ink",
+      "colorKey": "default_ink"
+    },
+    {
+      "id": "wheel28",
+      "order": 28,
+      "name": "مد البدل",
+      "family": "madd_red_shades",
+      "colorKey": "default_ink"
+    }
+  ],
+  "occurrence_mapping_status": {
+    "verified_rule_definitions": 28,
+    "verified_word_letter_spans": 0,
+    "candidate_anchor_examples": 30,
+    "visually_reviewed_anchor_examples": 0,
+    "note": "The canonical wheel IDs (wheel01-wheel28) are separate from opaque r01-r28 IDs in the historical anchor-review CSV. Display colour classes are transcribed from the publisher's rule chart and page footer key. This is a reference catalogue, not a completed Warsh occurrence map.",
+    "candidate_anchor_ids_are_independent": true
+  },
+  "official_time_color_key": [
+    {
+      "key": "madd_6_lazim",
+      "label": "مد 6 حركات لزوماً",
+      "rgb": [
+        166,
+        11,
+        88
+      ]
+    },
+    {
+      "key": "madd_wajib_4_5",
+      "label": "مد واجب 4 أو 5 حركات",
+      "rgb": [
+        222,
+        2,
+        117
+      ]
+    },
+    {
+      "key": "madd_2_4_6_jaiz",
+      "label": "مد 2 أو 4 أو 6 جوازاً",
+      "rgb": [
+        230,
+        135,
+        19
+      ]
+    },
+    {
+      "key": "madd_2",
+      "label": "مد حركتان",
+      "rgb": [
+        224,
+        174,
+        10
+      ]
+    },
+    {
+      "key": "ikhfa_ghunna",
+      "label": "إخفاء ومواقع الغنة (حركتان)",
+      "rgb": [
+        10,
+        154,
+        57
+      ]
+    },
+    {
+      "key": "idgham_silent",
+      "label": "إدغام، وما لا يلفظ",
+      "rgb": [
+        159,
+        159,
+        159
+      ]
+    },
+    {
+      "key": "tafkhim",
+      "label": "تفخيم",
+      "rgb": [
+        0,
+        105,
+        144
+      ]
+    },
+    {
+      "key": "qalqalah",
+      "label": "قلقلة",
+      "rgb": [
+        5,
+        170,
+        219
+      ]
+    }
+  ],
+  "legacy_data_aliases": {
+    "madd_6_mushba": "madd_wajib_4_5"
+  }
+}
