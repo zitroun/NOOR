@@ -54,14 +54,29 @@ internal object BubbleVectorIcons {
         val bitmap = Bitmap.createBitmap(144, 144, Bitmap.Config.ARGB_8888)
         val canvas = Canvas(bitmap)
         // Draw the exact pictogram chosen in the customization gallery.
-        val pathPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        val palette = intArrayOf(
+            tintColor ?: Color.rgb(23, 107, 91),
+            Color.rgb(31, 119, 181),
+            Color.rgb(231, 156, 35),
+            Color.rgb(121, 82, 181),
+            Color.rgb(24, 151, 132)
+        )
+        val fillPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            style = Paint.Style.FILL
+            color = palette[(variant - 1).coerceIn(0, 4)]
+        }
+        val linePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             style = Paint.Style.STROKE
-            color = tintColor ?: Color.rgb(23, 107, 91)
+            color = Color.WHITE
             strokeCap = Paint.Cap.ROUND
             strokeJoin = Paint.Join.ROUND
-            strokeWidth = 5.2f
+            strokeWidth = 3.8f
         }
-        paths.map { parsePath(it) }.filter { !it.isEmpty }.forEach { canvas.drawPath(it, pathPaint) }
+        val parsed = paths.map { parsePath(it) }.filter { !it.isEmpty }
+        parsed.forEachIndexed { index, path ->
+            if (index % 2 == 0) canvas.drawPath(path, fillPaint)
+            canvas.drawPath(path, linePaint)
+        }
         return bitmap
     }
     private fun parsePath(data: String): Path {
