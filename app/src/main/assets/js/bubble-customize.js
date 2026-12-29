@@ -320,7 +320,21 @@
     "p2-24-v4":["M12 12 H88 V88 H12 Z","M50 13 A37 37 0 1 0 50 87 A37 37 0 1 0 50 13 Z","M50 42 V69 M50 29 V31"],
     "p2-24-v5":["M50 13 A37 37 0 1 0 50 87 A37 37 0 1 0 50 13 Z","M50 42 V69 M50 29 V31","M72 8 L78 21 L92 22 L82 32 L85 46 L72 39 L59 46 L62 32 L52 22 L66 21 Z"]
   };
+  function applyGalleryIconStyle(glyph, choice, color) {
+    glyph.querySelectorAll('path').forEach(function(p, index) {
+      var filled = choice !== 1;
+      p.setAttribute('fill', filled ? color : 'none');
+      p.setAttribute('fill-opacity', choice === 3 ? '0.72' : '1');
+      p.setAttribute('stroke', choice === 2 ? '#FFFFFF' : color);
+      p.setAttribute('stroke-linecap','round');
+      p.setAttribute('stroke-linejoin','round');
+      p.setAttribute('stroke-width', choice === 1 ? '5.2' : (choice === 5 ? '2.8' : '3.8'));
+      if (choice === 4 && index % 2 === 1) p.setAttribute('fill','none');
+    });
+  }
   window.NOOR_BUBBLE_VECTORS = VECTOR_ICON_PATHS;
+  window.NOOR_BUBBLE_ICON_VARIANTS = iconVariantPaths;
+  window.NOOR_SERVICE_ICON_VARIANTS = NOOR_SERVICE_ICON_VARIANTS;
   var ICON_GROUPS_1 = [{"id":"p1-1","name":"الصلاة","icon":"prayer"},{"id":"p1-2","name":"المصحف","icon":"quran"},{"id":"p1-3","name":"الذكر","icon":"adhkar"},{"id":"p1-4","name":"التقويم","icon":"calendar"},{"id":"p1-5","name":"القبلة","icon":"qibla"},{"id":"p1-6","name":"الإعدادات","icon":"settings"},{"id":"p1-7","name":"المزيد","icon":"more"},{"id":"p1-8","name":"المصحف","icon":"quran"},{"id":"p1-9","name":"التلاوة","icon":"audio"},{"id":"p1-10","name":"التفسير","icon":"tafsir"},{"id":"p1-11","name":"المظهر","icon":"themes"},{"id":"p1-12","name":"مواقيت الصلاة","icon":"prayer-times"}];
   var ICON_GROUPS_2 = [{"id":"p2-1","name":"الصلاة والمواقيت","icon":"prayer"},{"id":"p2-2","name":"المصحف","icon":"quran"},{"id":"p2-3","name":"القبلة والاتجاهات","icon":"qibla"},{"id":"p2-4","name":"الأذكار والأدعية","icon":"adhkar"},{"id":"p2-5","name":"المناسبات الإسلامية","icon":"events"},{"id":"p2-6","name":"التقويم","icon":"calendar"},{"id":"p2-7","name":"الختمة","icon":"khatma"},{"id":"p2-8","name":"الورد اليومي","icon":"wird"},{"id":"p2-9","name":"العلامات المرجعية","icon":"bookmark"},{"id":"p2-10","name":"البحث","icon":"search"},{"id":"p2-11","name":"المفضلة","icon":"favorite"},{"id":"p2-12","name":"الملاحظات","icon":"notes"},{"id":"p2-13","name":"المهام والعادات","icon":"tasks"},{"id":"p2-14","name":"الأسرة","icon":"family"},{"id":"p2-15","name":"التحليل والإحصاءات","icon":"analytics"},{"id":"p2-16","name":"المساعد الذكي","icon":"assistant"},{"id":"p2-17","name":"التحميلات","icon":"downloads"},{"id":"p2-18","name":"الصوتيات والتلاوات","icon":"audio"},{"id":"p2-19","name":"تخصيص الفقاعات","icon":"customize"},{"id":"p2-20","name":"الثيمات والألوان","icon":"themes"},{"id":"p2-21","name":"النسخ الاحتياطي","icon":"backup"},{"id":"p2-22","name":"الإعدادات","icon":"settings"},{"id":"p2-23","name":"المزيد","icon":"more"},{"id":"p2-24","name":"حول التطبيق","icon":"about"}];
   // Every gallery position owns an independent selection key.
