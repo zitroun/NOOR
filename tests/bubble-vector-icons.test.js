@@ -20,10 +20,11 @@ assert(renderer.includes('val fillPaint = Paint')&&renderer.includes('val linePa
 assert(renderer.includes("'A' ->")&&renderer.includes('path.arcTo'),'Native renderer must support the circular arcs used by pictograms');
 assert(renderer.includes('val selectedName = "$safeName-v$variant"'),'Native renderer must resolve the exact slot and variant selected in the gallery');
 assert(!renderer.includes('val frameData = when (variant)'),'Native variants must not be outer frames');
-assert(service.includes('if (selectedKey == null) return loadBubbleIcon(fallbackFile, tintColor)'),'Legacy icon artwork must remain visible until the user explicitly chooses a new icon');
+assert(service.includes('?: groups.firstOrNull()'),'New semantic pictograms must appear by default even before a gallery choice is saved');
+assert(service.includes('saved.optInt(selectedKey, 1).coerceIn(1, 5)'),'Each service must use its own default first design unless the user chooses another');
 assert(service.includes('if (reopenOrbit && anchor != null) showQuickMenu(anchor)'),'Changing a selection must refresh the open icon orbit immediately');
 assert(html.includes('id="bubbleIconColorChoices"'),'The icon picker must expose visible independent color choices');
-assert(html.includes('id="bubbleIconRestoreOriginal"')&&js.includes("setBubbleIconSelectionsJson','{}'"),'The icon picker must preserve and restore the original legacy icons on demand');
+assert(html.includes('id="bubbleIconRestoreOriginal"')&&js.includes("setBubbleIconSelectionsJson','{}'"),'The icon picker must provide a way to reset gallery choices to the new defaults');
 assert(html.includes('رسومات متجهية'),'Gallery should identify vector artwork');
 const groups=Array.from(js.matchAll(/"icon":"([a-z-]+)"/g),m=>m[1]);
 assert(groups.length===36,'Both gallery groups must preserve all 36 category options');
