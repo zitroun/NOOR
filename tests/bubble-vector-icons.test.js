@@ -13,7 +13,8 @@ assert(js.includes('function applyGalleryIconStyle(glyph, choice, color)'),'Gall
 assert(js.includes('var VECTOR_ICON_DESIGN_MAP ='),'Each service must declare five separate pictogram choices');
 assert(js.includes('iconVariantPaths(g.icon,choice).forEach'),'Gallery must render the selected pictogram paths');
 assert(!js.includes('under=glyph.cloneNode(true)'),'Choices must not be simulated by duplicate stroke layers');
-assert(js.includes("(iconAliases[b.dataset.group]||[b.dataset.group]).forEach(function(key){delete iconSelections[key]})"),'Selecting either gallery pack must clear stale aliases so the chosen pack controls the native bubble');
+assert(!js.includes('var iconAliases='),'Each of the 36 gallery positions must keep an independent selection');
+assert(js.includes('iconSelections[b.dataset.group]=Number(b.dataset.option);'),'Selecting a design must save it only for the selected service position');
 assert(js.includes('setBubbleIconColor',0),'Gallery must send independent icon color changes to Android');
 assert(renderer.includes('val pathPaint = Paint'),'Native overlay must style the glyph itself');
 assert(renderer.includes('designNameFor(context, safeName, variant)'),'Native renderer must resolve the same pictogram as the gallery');
