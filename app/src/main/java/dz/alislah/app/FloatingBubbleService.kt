@@ -1693,7 +1693,7 @@ private class NoorSideIconDrawable(private val command: String, private val pack
         val selectedKey = groups.firstOrNull { saved.optInt(it, 0) in 1..5 } ?: groups.firstOrNull()
         if (selectedKey == null) return loadBubbleIcon(fallbackFile, tintColor)
         val option = saved.optInt(selectedKey, 1).coerceIn(1, 5)
-        val iconName = BubbleVectorIcons.assetNameFor(iconKey)
+        val iconName = BubbleVectorIcons.assetNameFor(selectedKey)
         val selectedIconTint = try { Color.parseColor(prefs().getString("bubbleIconColor", "#176B5B")) } catch (_: Exception) { tintColor }
         if (iconName != null) BubbleVectorIcons.render(this, iconName, option, selectedIconTint ?: tintColor)?.let { return it }
         return loadBubbleIcon(fallbackFile, tintColor)
