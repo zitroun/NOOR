@@ -83,7 +83,7 @@ const expected=[
 ["r03",106,4,602,null,2,1,"ن","green","مِّن"],
 ["r07",106,5,602,null,1,0,"م","green","مِّنْ"],
 ["r06",106,5,602,null,1,1,"ن","black","مِّنْ"],
-["r20",2,30,6,4,1,1,"ا","orange","ءَادَمَ"]
+["r20",2,31,6,4,1,1,"ا","orange","ءَادَمَ"]
 ];
 if(!Array.isArray(d.locations)||d.locations.length!==expected.length||d.verifiedGlyphSpanCount!==expected.length)throw Error("Expected "+expected.length+" manually verified glyph spans");
 for(let i=0;i<expected.length;i++){
