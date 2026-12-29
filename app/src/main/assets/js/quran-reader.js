@@ -118,8 +118,9 @@
    }
    if(state.tajweedPalette==='given'&&window.NOOR_TAJWEED_EXTRA)return window.NOOR_TAJWEED_EXTRA.legendHtml('warsh');
    if(state.tajweedPalette==='dar'){
-    var darFamilies=[['deep_magenta','#a60b58','المد اللازم ومد الفرق'],['pink','#de0275','الصلة وبعض المدود'],['orange','#e68713','مد البدل — لون المثال المطبوع'],['yellow','#e0ae0a','مدود أخرى'],['green','#0a9a39','الغنة وأحكام النون والميم'],['gray','#9f9f9f','اللام الشمسية وما لا يلفظ'],['light_gray','#b7b7b7','علامات رمادية'],['dark_blue','#006990','التفخيم'],['light_blue','#05aadb','القلقلة'],['black','#171717','الإظهار وبعض الأمثلة']];
-    return darFamilies.map(function(item){return '<span class="quran-tajweed-legend-item"><i class="quran-tajweed-swatch dar-swatch quran-dar-swatch" style="background:'+item[1]+'"></i>'+item[2]+'</span>'}).join('');
+    var darCatalog=window.NOOR_DAR_ALMAARIFAH_WARSH_CATALOG;
+    if(darCatalog&&Array.isArray(darCatalog.rules))return darCatalog.rules.map(function(rule){return '<span class="quran-tajweed-legend-item" title="'+esc(rule.colorLabel)+'"><i class="quran-tajweed-swatch dar-swatch quran-dar-swatch" style="background:'+esc(rule.color)+'"></i>'+esc(rule.name)+'</span>'}).join('');
+    return '<span class="quran-tajweed-legend-item">تعذر تحميل فهرس دار المعرفة</span>';
    }
 
    return '';
