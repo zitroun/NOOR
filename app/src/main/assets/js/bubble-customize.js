@@ -149,18 +149,8 @@
   window.NOOR_BUBBLE_ICON_VARIANTS = iconVariantPaths;
   var ICON_GROUPS_1 = [{"id":"p1-1","name":"الصلاة","icon":"prayer"},{"id":"p1-2","name":"المصحف","icon":"quran"},{"id":"p1-3","name":"الذكر","icon":"adhkar"},{"id":"p1-4","name":"التقويم","icon":"calendar"},{"id":"p1-5","name":"القبلة","icon":"qibla"},{"id":"p1-6","name":"الإعدادات","icon":"settings"},{"id":"p1-7","name":"المزيد","icon":"more"},{"id":"p1-8","name":"المصحف","icon":"quran"},{"id":"p1-9","name":"التلاوة","icon":"audio"},{"id":"p1-10","name":"التفسير","icon":"tafsir"},{"id":"p1-11","name":"المظهر","icon":"themes"},{"id":"p1-12","name":"مواقيت الصلاة","icon":"prayer-times"}];
   var ICON_GROUPS_2 = [{"id":"p2-1","name":"الصلاة والمواقيت","icon":"prayer"},{"id":"p2-2","name":"المصحف","icon":"quran"},{"id":"p2-3","name":"القبلة والاتجاهات","icon":"qibla"},{"id":"p2-4","name":"الأذكار والأدعية","icon":"adhkar"},{"id":"p2-5","name":"المناسبات الإسلامية","icon":"events"},{"id":"p2-6","name":"التقويم","icon":"calendar"},{"id":"p2-7","name":"الختمة","icon":"khatma"},{"id":"p2-8","name":"الورد اليومي","icon":"wird"},{"id":"p2-9","name":"العلامات المرجعية","icon":"bookmark"},{"id":"p2-10","name":"البحث","icon":"search"},{"id":"p2-11","name":"المفضلة","icon":"favorite"},{"id":"p2-12","name":"الملاحظات","icon":"notes"},{"id":"p2-13","name":"المهام والعادات","icon":"tasks"},{"id":"p2-14","name":"الأسرة","icon":"family"},{"id":"p2-15","name":"التحليل والإحصاءات","icon":"analytics"},{"id":"p2-16","name":"المساعد الذكي","icon":"assistant"},{"id":"p2-17","name":"التحميلات","icon":"downloads"},{"id":"p2-18","name":"الصوتيات والتلاوات","icon":"audio"},{"id":"p2-19","name":"تخصيص الفقاعات","icon":"customize"},{"id":"p2-20","name":"الثيمات والألوان","icon":"themes"},{"id":"p2-21","name":"النسخ الاحتياطي","icon":"backup"},{"id":"p2-22","name":"الإعدادات","icon":"settings"},{"id":"p2-23","name":"المزيد","icon":"more"},{"id":"p2-24","name":"حول التطبيق","icon":"about"}];
-  var iconAliases={
-    'p2-1':['p2-1','p1-1','p1-12'],'p1-1':['p2-1','p1-1','p1-12'],'p1-12':['p2-1','p1-1','p1-12'],
-    'p2-2':['p2-2','p1-2','p1-8'],'p1-2':['p2-2','p1-2','p1-8'],'p1-8':['p2-2','p1-2','p1-8'],
-    'p2-3':['p2-3','p1-5'],'p1-5':['p2-3','p1-5'],'p2-4':['p2-4','p1-3'],'p1-3':['p2-4','p1-3'],
-    'p2-5':['p2-5'],'p2-6':['p2-6','p1-4'],'p1-4':['p2-6','p1-4'],
-    'p2-7':['p2-7','p2-8'],'p2-8':['p2-7','p2-8'],'p2-9':['p2-9'],'p2-10':['p2-10'],
-    'p2-11':['p2-11'],'p2-12':['p2-12'],'p2-13':['p2-13'],'p2-14':['p2-14'],'p2-15':['p2-15'],
-    'p2-16':['p2-16'],'p2-17':['p2-17'],'p2-18':['p2-18','p1-9'],'p1-9':['p2-18','p1-9'],
-    'p2-19':['p2-19'],'p2-20':['p2-20','p1-11'],'p1-11':['p2-20','p1-11'],
-    'p2-21':['p2-21'],'p2-22':['p2-22','p1-6'],'p1-6':['p2-22','p1-6'],
-    'p2-23':['p2-23','p1-7'],'p1-7':['p2-23','p1-7'],'p2-24':['p2-24'],'p1-10':['p1-10']
-  };
+  // Every gallery position owns an independent selection key.
+
   var iconPack = 2, iconSelections = {};
   function renderIconGallery() {
     var host = $('bubbleIconGroups'); if (!host) return;
@@ -207,7 +197,7 @@
       var el = $(id); if (el) el.addEventListener('input', outputs);
     });
     var iconColor=$('bubbleIconColor');if(iconColor)iconColor.addEventListener('input',function(){call('setBubbleIconColor',iconColor.value);renderIconGallery();});var colorChoices=$('bubbleIconColorChoices');if(colorChoices)colorChoices.addEventListener('click',function(e){var b=e.target.closest('[data-icon-color]');if(!b)return;var color=b.dataset.iconColor;if(iconColor)iconColor.value=color;colorChoices.querySelectorAll('[data-icon-color]').forEach(function(x){x.classList.toggle('active',x===b)});call('setBubbleIconColor',color);renderIconGallery();});
-    var gallery=$('bubbleIconGroups');if(gallery)gallery.addEventListener('click',function(e){var b=e.target.closest('.bubble-icon-option');if(!b)return;(iconAliases[b.dataset.group]||[b.dataset.group]).forEach(function(key){delete iconSelections[key]});iconSelections[b.dataset.group]=Number(b.dataset.option);renderIconGallery();saveIconSelections();});document.querySelectorAll('[data-icon-pack]').forEach(function(b){b.addEventListener('click',function(){iconPack=Number(b.dataset.iconPack);document.querySelectorAll('[data-icon-pack]').forEach(function(x){x.classList.toggle('active',x===b);});renderIconGallery();});});
+    var gallery=$('bubbleIconGroups');if(gallery)gallery.addEventListener('click',function(e){var b=e.target.closest('.bubble-icon-option');if(!b)return;iconSelections[b.dataset.group]=Number(b.dataset.option);renderIconGallery();saveIconSelections();});document.querySelectorAll('[data-icon-pack]').forEach(function(b){b.addEventListener('click',function(){iconPack=Number(b.dataset.iconPack);document.querySelectorAll('[data-icon-pack]').forEach(function(x){x.classList.toggle('active',x===b);});renderIconGallery();});});
     var restoreIcons=$('bubbleIconRestoreOriginal');if(restoreIcons)restoreIcons.addEventListener('click',function(){var result=call('setBubbleIconSelectionsJson','{}');if(result==='saved'){iconSelections={};try{localStorage.setItem('noorBubbleIconSelections','{}')}catch(_){}renderIconGallery();var e=$('bubbleIconStatus');if(e)e.textContent='عادت الأيقونات الأصلية القديمة لكل الفقاعات؛ ويمكنك اختيار تصميم مستقل لكل خدمة لاحقاً.';}else{var e=$('bubbleIconStatus');if(e)e.textContent='تعذر استعادة الأيقونات الأصلية؛ افتحي التخصيص من تطبيق نور ثم حاولي مجدداً.';}});
     var saveButton = $('bubbleConfigSave');
     if (saveButton) saveButton.addEventListener('click', save);
