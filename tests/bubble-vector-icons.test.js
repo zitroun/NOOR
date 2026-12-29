@@ -34,7 +34,7 @@ const designEntries=designBlock[1].split('\n').filter(line=>line.includes(': [')
   return {name:values[0],choices:values.slice(1)};
 });
 for(const entry of designEntries){
-  const name=entry[1], choices=Array.from(entry[2].matchAll(/"([a-z-]+)"/g),m=>m[1]);
+  const name=entry.name, choices=entry.choices;
   assert(choices.length===5,'Service '+name+' must expose five drawings');
   assert(new Set(choices).size===5,'Service '+name+' drawings must be distinct');
   choices.forEach(choice=>assert(map.includes(JSON.stringify(choice)+':'),'Missing artwork '+choice+' for '+name));
