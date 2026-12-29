@@ -65,8 +65,11 @@ for (const token of [
 ]) assert.ok(css.includes(token), 'Missing compact supplied Warsh palette layout: ' + token);
 assert.ok(reader.includes("if(state.edition==='warsh'&&state.tajweedPalette==='dar')return renderDarAlMaarifahText(sourceText,text,surah,ayah);"),
   'Dar palette must use the visually verified publisher glyph layer and not the QTE annotation ranges.');
-assert.ok(reader.includes('darFamilies.map') && reader.includes("['orange','#e68713','مد البدل — لون المثال المطبوع']"),
-  'Dar palette legend must expose publisher color families and orange madd-badal example color.');
+assert.ok(reader.includes('darCatalog.rules.map') && reader.includes('NOOR_DAR_ALMAARIFAH_WARSH_CATALOG'),
+  'Dar palette legend must expose the publisher 28-rule catalogue.');
+const darCatalogSource = fs.readFileSync('app/src/main/assets/js/dar-almaarifah-warsh-catalog.js', 'utf8');
+assert.ok(darCatalogSource.includes('verifiedLetterSpans:70') && darCatalogSource.includes('wheel28'),
+  'Dar reference catalogue must disclose the 70 verified glyph spans separately from its 28-rule legend.');
 assert.ok(reader.includes("loc[8]===sourcePart") && reader.includes('darPublisherMap.verifiedGlyphSpanCount'),
   'Dar palette must match exact original Quran words and disclose the verified evidence count.');
 assert.ok(reader.includes("base.indexOf('شيئا')>=0") && reader.includes("base.replace(/شيئا/g,'شئا')"),
