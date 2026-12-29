@@ -3969,3 +3969,74 @@ input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea{bo
     transition:none!important;
   }
 }
+
+
+/* Settings-only correction. The bottom reading dock #quranPhoneTajweed is
+   intentionally not selected here and retains its accepted build-836 layout. */
+#quranReader #quranTajweedSettings,
+#quranReader #quranTajweedSettings #quranTajweedPanel,
+#quranReader #quranTajweedSettings .quran-tajweed-legend{
+  display:block!important;width:100%!important;max-width:100%!important;
+  min-width:0!important;box-sizing:border-box!important;overflow:visible!important;
+}
+#quranReader #quranTajweedSettings #quranTajweedPanel{
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;
+}
+#quranReader #quranTajweedSettings .quran-tajweed-legend-items{
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;
+  width:100%!important;max-width:100%!important;min-width:0!important;
+  max-height:none!important;overflow:visible!important;box-sizing:border-box!important;
+  gap:9px!important;padding:12px 0 5px!important;
+}
+#quranReader #quranTajweedSettings .quran-tajweed-legend-items>.qtj-presets{
+  display:flex!important;flex-wrap:wrap!important;gap:8px!important;
+  width:100%!important;margin:0 0 5px!important;
+}
+#quranReader #quranTajweedSettings .quran-tajweed-legend-items>.qtj-presets>button{
+  flex:1 1 100px!important;min-width:0!important;min-height:44px!important;
+  height:auto!important;padding:8px 10px!important;border-radius:12px!important;
+  white-space:normal!important;overflow-wrap:anywhere!important;font-size:.82rem!important;
+}
+#quranReader #quranTajweedSettings .quran-tajweed-legend-items>h4{
+  display:block!important;width:100%!important;min-height:40px!important;
+  margin:8px 0 0!important;padding:9px 12px!important;
+  border-inline-start:4px solid var(--brand)!important;border-radius:10px!important;
+  background:var(--soft)!important;color:var(--brand)!important;
+  font-size:.9rem!important;font-weight:850!important;line-height:1.5!important;
+}
+#quranReader #quranTajweedSettings .quran-tajweed-legend-items>.qtj-grid{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  align-items:stretch!important;width:100%!important;max-width:100%!important;
+  min-width:0!important;gap:9px!important;margin:0!important;padding:0!important;
+}
+#quranReader #quranTajweedSettings .quran-tajweed-legend-items .qtj-chip{
+  display:flex!important;align-items:center!important;justify-content:flex-start!important;
+  gap:9px!important;width:100%!important;min-width:0!important;min-height:46px!important;
+  height:auto!important;margin:0!important;padding:9px 11px!important;
+  border:1px solid var(--line)!important;border-radius:12px!important;
+  background:var(--card)!important;color:var(--ink)!important;
+  font-size:.82rem!important;font-weight:750!important;line-height:1.5!important;
+  text-align:start!important;white-space:normal!important;overflow-wrap:anywhere!important;
+  box-sizing:border-box!important;
+}
+#quranReader #quranTajweedSettings .quran-tajweed-legend-items .qtj-chip>i{
+  display:block!important;flex:0 0 13px!important;width:13px!important;height:13px!important;
+  margin:0!important;border-radius:50%!important;
+  box-shadow:0 0 0 2px var(--soft),0 0 0 3px var(--line)!important;
+}
+#quranReader #quranTajweedSettings #quranTajweedPaletteDescription,
+#quranReader #quranTajweedSettings #quranTajweedPaletteSource{
+  display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;
+  margin:8px 0 0!important;padding:10px 12px!important;border-radius:11px!important;
+  background:var(--soft-2)!important;color:var(--muted)!important;
+  font-size:.78rem!important;line-height:1.75!important;white-space:normal!important;
+  overflow-wrap:anywhere!important;box-sizing:border-box!important;
+}
+@media(max-width:560px){
+  #quranReader #quranTajweedSettings .quran-tajweed-legend-items>.qtj-grid{
+    grid-template-columns:minmax(0,1fr)!important;gap:8px!important;
+  }
+  #quranReader #quranTajweedSettings .quran-tajweed-legend-items .qtj-chip{
+    min-height:48px!important;padding:10px 12px!important;font-size:.86rem!important;
+  }
+}
