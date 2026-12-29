@@ -10,12 +10,12 @@ assert(!js.includes('icon-pack-1.webp')&&!js.includes('icon-pack-2.webp')&&!html
 assert(!fs.existsSync(path.join(root,'app/src/main/assets/bubble_icons/icon-pack-1.webp'))&&!fs.existsSync(path.join(root,'app/src/main/assets/bubble_icons/icon-pack-2.webp')),'Old low-resolution sprite sheets must be removed from the APK assets');
 assert(js.includes('window.NOOR_BUBBLE_VECTORS = VECTOR_ICON_PATHS'),'Vector paths must be exposed to the WebView');
 assert(js.includes('function applyGalleryIconStyle(glyph, choice, color)'),'Gallery must render distinct glyph artwork styles');
-assert(js.includes("choice===1?'5.2':choice===2?'9.2':choice===3?'3.1':choice===4?'5.4':'4.4'"),'Each choice must materially change the service glyph stroke design');
-assert(js.includes("p.setAttribute('stroke-dasharray','7 4')"),'Segmented design must alter the glyph itself');
-assert(js.includes('under=glyph.cloneNode(true)'),'Layered designs must add an actual second glyph layer');
+assert(js.includes('var VECTOR_ICON_DESIGN_MAP ='),'Every service must define a five-design pictogram map');
+assert(js.includes('iconVariantPaths(g.icon,choice).forEach'),'Gallery must draw the selected alternate vector artwork');
+assert(!js.includes('under=glyph.cloneNode(true)'),'Choices must not be simulated by duplicate layers');
 assert(renderer.includes('val pathPaint = Paint'),'Native overlay must style the glyph itself');
-assert(renderer.includes('DashPathEffect(floatArrayOf(7f, 4f)'),'Native segmented design must match the gallery');
-assert(!renderer.includes('val frameData = when (variant)'),'Native variants must not be outer frames');
+assert(renderer.includes('designNameFor(context, safeName, variant)'),'Native overlay must resolve the same design choice');
+assert(!renderer.includes('DashPathEffect(floatArrayOf(7f, 4f)'),'Native choices must not be stroke-only effects');
 assert(!js.includes('translate(15 15) scale(.70)'),'Variants must not only shrink the glyph into a frame');
 assert(html.includes('رسومات متجهية'),'Gallery should identify vector artwork');
 const groups=Array.from(js.matchAll(/"icon":"([a-z-]+)"/g),m=>m[1]);
@@ -27,4 +27,14 @@ assert(renderer.includes('Regex.escape(iconName)'),'Native renderer must safely 
 assert(renderer.includes('?:\\d*\\.?\\d+'),'Native path parser must parse floating point coordinates');
 assert(service.includes('val selectedKey = groups.firstOrNull'),'Native selection must use stable group IDs');
 assert(js.includes('sameIconSelections(verified,iconSelections)'),'Saving must ignore JSON key order');
-console.log('NOOR vector bubble icon tests passed:',new Set(groups).size,'distinct vector drawings');
+const designBlock=js.match(/var VECTOR_ICON_DESIGN_MAP = \\{([\\s\\S]*?)\\n  \\};/);
+assert(designBlock,'Per-service design map must exist');
+const designEntries=Array.from(designBlock[1].matchAll(/"([a-z-]+)"\\s*:\\s*\\[([^\\]]+)\\]/g));
+assert(designEntries.length===26,'All 26 service icons must have explicit design sets');
+for(const entry of designEntries){
+  const name=entry[1], choices=Array.from(entry[2].matchAll(/"([a-z-]+)"/g),m=>m[1]);
+  assert(choices.length===5,'Service '+name+' must expose five drawings');
+  assert(new Set(choices).size===5,'Service '+name+' drawings must be distinct');
+  choices.forEach(choice=>assert(map.includes(JSON.stringify(choice)+':'),'Missing artwork '+choice+' for '+name));
+}
+console.log('NOOR distinct bubble pictogram tests passed:',designEntries.length,'services × 5 designs');
