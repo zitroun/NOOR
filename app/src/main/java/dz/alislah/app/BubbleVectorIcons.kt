@@ -125,6 +125,21 @@ internal object BubbleVectorIcons {
                     currentX = number(); currentY = number()
                     path.quadTo(x1, y1, currentX, currentY)
                 }
+                'A' -> {
+                    val rx = number().coerceAtLeast(0.1f)
+                    val ry = number().coerceAtLeast(0.1f)
+                    number() // x-axis rotation; bubble pictograms use circular arcs
+                    val largeArc = number() != 0f
+                    val sweep = number() != 0f
+                    val endX = number(); val endY = number()
+                    val centerX = (currentX + endX) / 2f
+                    val centerY = (currentY + endY) / 2f
+                    val bounds = RectF(centerX - rx, centerY - ry, centerX + rx, centerY + ry)
+                    val startAngle = Math.toDegrees(kotlin.math.atan2((currentY - centerY).toDouble(), (currentX - centerX).toDouble())).toFloat()
+                    val endAngle = if (sweep) 180f else -180f
+                    path.arcTo(bounds, startAngle, if (largeArc) endAngle else endAngle / 2f, false)
+                    currentX = endX; currentY = endY
+                }
                 'Z' -> {
                     path.close()
                     currentX = startX; currentY = startY
