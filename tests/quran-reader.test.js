@@ -23,7 +23,7 @@ for(const feature of [
 
 if(!html.includes('js/quran-reader.js')||!html.includes('js/given-warsh-tajweed-data.js')||!html.includes('id="quranReader"')||!html.includes('data-go="quran"'))throw new Error('Quran reader or isolated supplied Warsh data not mounted');
 if(!reader.includes("state.edition==='hafs'||(state.edition==='warsh'&&state.tajweedPalette==='given')"))throw new Error('Shared engine spans must be included for the supplied Warsh palette, not QTE');
-if(!reader.includes("state.tajweedPalette==='qte'||state.tajweedPalette==='given'||state.tajweedPalette==='dar'")||!reader.includes('applyWarshAnnotationMap(text,surah,ayah,marks);'))throw new Error('QTE and supplied palette must use the pinned Warsh annotation map');
+if(!reader.includes("state.tajweedPalette==='qte'||state.tajweedPalette==='given'")||!reader.includes('applyWarshAnnotationMap(text,surah,ayah,marks);')||!reader.includes("state.tajweedPalette==='dar'")||!reader.includes('renderDarAlMaarifahText'))throw new Error('QTE/given mappings and verified Dar glyph renderer must remain separate');
 if(!reader.includes("state.edition==='warsh'&&state.tajweedPalette==='given'&&window.NOOR_TAJWEED_EXTRA"))throw new Error('Supplied rules must render only in the supplied palette');
 if(!reader.includes("var data=state.tajweedPalette==='given'?givenWarshTajweed:warshTajweed"))throw new Error('Supplied and QTE annotations must load from separate data objects');
 if(!reader.includes('function applyWarshAnnotationMap(text,surah,ayah,marks)'))throw new Error('Supplied Warsh letter-level annotations must be available to the given palette');
@@ -138,19 +138,19 @@ for(const token of ['recordingStarting=false','recordingSaving=true','recordingS
 if(!androidManifest.includes('android.permission.RECORD_AUDIO'))throw new Error('Android manifest must request the microphone permission for Quran recitation');
 for(const token of ['override fun onPermissionRequest(request: PermissionRequest)','PermissionRequest.RESOURCE_AUDIO_CAPTURE','pendingWebPermission = request','requestPermissions(arrayOf(Manifest.permission.RECORD_AUDIO), AUDIO_PERMISSION_REQUEST)','request.grant(arrayOf(PermissionRequest.RESOURCE_AUDIO_CAPTURE))','request.deny()'])if(!nativeActivity.includes(token))throw new Error('Android WebView microphone permission bridge missing: '+token);
 
-// Dar al-Ma'arifah is exposed as a clearly reference-only Warsh key, never as fabricated letter coloring.
+// Dar al-Ma'arifah colors only exact, visually verified letter spans; QTE and supplied maps stay independent.
 for(const token of [
  "['qte','given','dar'].indexOf(savedPalette)>=0",
  '<option value="dar">دار المعرفة — تلوين مواضع ورش</option>',
  "state.tajweedPalette==='dar'",
- "تُعرض مواضع ورش المتاحة بألوان مرجع دار المعرفة",
- "الألوان مستمدة من مفتاح دار المعرفة",
+ "تُعرض 70 علامة حرفية مثبتة بصرياً فقط",
+ "مد البدل — لون المثال المطبوع",
  "if(v==='dar'&&state.edition!=='warsh')",
- "state.tajweedPalette==='qte'||state.tajweedPalette==='given'||state.tajweedPalette==='dar'"
+ "state.tajweedPalette==='qte'||state.tajweedPalette==='given'"
 ])if(!reader.includes(token))throw new Error('Missing active Dar al-Ma\'arifah palette contract: '+token);
 if(reader.includes('tajweedToggle.disabled=darReference')||reader.includes('مفتاح مرجعي — دون تلوين موضعي'))throw new Error('Dar palette must no longer be disabled as a reference-only key');
 
-if(!reader.includes("الألوان مستمدة من مفتاح دار المعرفة")||!css.includes("#8e0f4d")||!css.includes("#e5198a")||!css.includes("#f28c1c")||!css.includes("#e0a800")||!css.includes("#0b6aa2")||!css.includes("#0b9f55")||!css.includes("#7d8494"))throw new Error('Dar palette colour mapping or provenance is missing');
+if(!reader.includes("مد البدل — لون المثال المطبوع") && !reader.includes("darFamilies.map")||!css.includes("#a60b58")||!css.includes("#de0275")||!css.includes("#e68713")||!css.includes("#e0ae0a")||!css.includes("#006990")||!css.includes("#0a9a39")||!css.includes("#9f9f9f"))throw new Error('Dar palette colour mapping or provenance is missing');
 // Teacher/learner assignments are local, schema-validated, and exchanged manually.
 for(const token of ['noor_quran_classroom_v1',"schema:'noor.quran.classroom.v1'",'function classroomCreateAssignment()','function classroomImport()','function classroomExport()','function classroomUpdate(id,action)','data-quran-classroom-action="complete"','data-quran-classroom-action="review"','id="quranClassroomMode"','id="quranClassroomCreate"','id="quranClassroomImport"','id="quranClassroomExport"','تم استيراد التكليفات وتحديث التقدم'])if(!reader.includes(token))throw new Error('Teacher/learner Quran assignment contract missing: '+token);
 if(!css.includes('.quran-classroom-panel')||!css.includes('.quran-classroom-item'))throw new Error('Teacher/learner assignment styling is missing');

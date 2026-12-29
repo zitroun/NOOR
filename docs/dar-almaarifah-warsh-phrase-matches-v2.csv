@@ -1,0 +1,1183 @@
+rule_id,table_example,printed_page,pdf_page,surah,ayah,verse_line_start,verse_line_end,word_start_0,word_end_0,matched_words,candidate_status
+r01,الشمس,137,139,6,79,7,8,2,2,اَ۬لشَّمْسَ,text-match-pending-rule-and-page-verification
+r01,الشمس,208,210,10,5,12,14,3,3,اَ۬لشَّمْسَ,text-match-pending-rule-and-page-verification
+r01,الشمس,249,251,13,2,4,7,12,12,اَ۬لشَّمْسَ,text-match-pending-rule-and-page-verification
+r01,الشمس,259,261,14,35,14,15,2,2,اُ۬لشَّمْسَ,text-match-pending-rule-and-page-verification
+r01,الشمس,290,292,17,78,3,5,3,3,اِ۬لشَّمْسِ,text-match-pending-rule-and-page-verification
+r01,الشمس,295,297,18,17,3,6,1,1,اَ۬لشَّمْسَ,text-match-pending-rule-and-page-verification
+r01,الشمس,303,305,18,84,2,4,6,6,اَ۬لشَّمْسِ,text-match-pending-rule-and-page-verification
+r01,الشمس,303,305,18,87,6,8,7,7,اَ۬لشَّمْسِ,text-match-pending-rule-and-page-verification
+r01,الشمس,321,323,20,128,6,8,9,9,اِ۬لشَّمْسِ,text-match-pending-rule-and-page-verification
+r01,الشمس,364,366,25,45,2,4,13,13,اَ۬لشَّمْسَ,text-match-pending-rule-and-page-verification
+r01,الشمس,403,405,29,61,10,12,7,7,اَ۬لشَّمْسَ,text-match-pending-rule-and-page-verification
+r01,الشمس,414,416,31,28,1,3,13,13,اَ۬لشَّمْسَ,text-match-pending-rule-and-page-verification
+r01,الشمس,436,438,35,13,4,7,9,9,اَ۬لشَّمْسَ,text-match-pending-rule-and-page-verification
+r01,الشمس,442,444,36,39,14,15,1,1,اَ۬لشَّمْسُ,text-match-pending-rule-and-page-verification
+r01,الشمس,458,460,39,6,13,15,13,13,اَ۬لشَّمْسَ,text-match-pending-rule-and-page-verification
+r01,الشمس,520,522,50,39,5,6,9,9,اِ۬لشَّمْسِ,text-match-pending-rule-and-page-verification
+r01,الشمس,531,533,55,3,8,8,0,0,اَ۬لشَّمْسُ,text-match-pending-rule-and-page-verification
+r01,الشمس,571,573,71,16,4,4,5,5,اَ۬لشَّمْسَ,text-match-pending-rule-and-page-verification
+r01,الشمس,577,579,75,9,11,11,1,1,اَ۬لشَّمْسُ,text-match-pending-rule-and-page-verification
+r01,الشمس,586,588,81,1,4,4,1,1,اَ۬لشَّمْسُ,text-match-pending-rule-and-page-verification
+r01,العين,51,53,3,13,6,9,17,17,اَ۬لْعَيْنِۖ,text-match-pending-rule-and-page-verification
+r02,من ربك,23,25,2,146,2,3,1,2,مِن رَّبِّكَۖ,text-match-pending-rule-and-page-verification
+r02,من ربك,23,25,2,148,5,7,10,11,مِن رَّبِّكَۖ,text-match-pending-rule-and-page-verification
+r02,من ربك,57,59,3,59,12,12,1,2,مِن رَّبِّكَۖ,text-match-pending-rule-and-page-verification
+r02,من ربك,118,120,5,66,11,15,22,23,مِن رَّبِّكَ,text-match-pending-rule-and-page-verification
+r02,من ربك,119,121,5,69,5,8,6,7,مِن رَّبِّكَۖ,text-match-pending-rule-and-page-verification
+r02,من ربك,119,121,5,70,8,11,21,22,مِن رَّبِّكَ,text-match-pending-rule-and-page-verification
+r02,من ربك,141,143,6,107,6,7,4,5,مِن رَّبِّكَۖ,text-match-pending-rule-and-page-verification
+r02,من ربك,142,144,6,115,7,10,16,17,مِّن رَّبِّكَ,text-match-pending-rule-and-page-verification
+r02,من ربك,210,212,10,19,12,13,10,11,مِن رَّبِّكَ,text-match-pending-rule-and-page-verification
+r02,من ربك,219,221,10,94,10,12,16,17,مِن رَّبِّكَۖ,text-match-pending-rule-and-page-verification
+r02,من ربك,223,225,11,17,8,11,32,33,مِن رَّبِّكَۖ,text-match-pending-rule-and-page-verification
+r02,من ربك,234,236,11,110,3,5,9,10,مِن رَّبِّكَ,text-match-pending-rule-and-page-verification
+r02,من ربك,249,251,13,1,3,4,7,8,مِن رَّبِّكَ,text-match-pending-rule-and-page-verification
+r02,من ربك,252,254,13,21,1,2,5,6,مِن رَّبِّكَ,text-match-pending-rule-and-page-verification
+r02,من ربك,278,280,16,102,14,15,4,5,مِن رَّبِّكَ,text-match-pending-rule-and-page-verification
+r02,من ربك,285,287,17,28,1,2,5,6,مِّن رَّبِّكَ,text-match-pending-rule-and-page-verification
+r02,من ربك,291,293,17,87,1,1,2,3,مِّن رَّبِّكَۖ,text-match-pending-rule-and-page-verification
+r02,من ربك,302,304,18,81,11,14,22,23,مِّن رَّبِّكَۖ,text-match-pending-rule-and-page-verification
+r02,من ربك,314,316,20,46,11,13,14,15,مِّن رَّبِّكَۖ,text-match-pending-rule-and-page-verification
+r02,من ربك,321,323,20,127,5,5,3,4,مِن رَّبِّكَ,text-match-pending-rule-and-page-verification
+r02,من ربك,338,340,22,52,12,14,6,7,مِن رَّبِّكَ,text-match-pending-rule-and-page-verification
+r02,من ربك,389,391,28,32,8,11,16,17,مِن رَّبِّكَ,text-match-pending-rule-and-page-verification
+r02,من ربك,391,393,28,46,4,6,8,9,مِّن رَّبِّكَ,text-match-pending-rule-and-page-verification
+r02,من ربك,396,398,28,86,2,4,9,10,مِّن رَّبِّكَۖ,text-match-pending-rule-and-page-verification
+r02,من ربك,397,399,29,9,6,9,18,19,مِّن رَّبِّكَ,text-match-pending-rule-and-page-verification
+r02,من ربك,415,417,32,2,3,5,6,7,مِن رَّبِّكَ,text-match-pending-rule-and-page-verification
+r02,من ربك,418,420,33,2,4,5,4,5,مِن رَّبِّكَۖ,text-match-pending-rule-and-page-verification
+r02,من ربك,428,430,34,6,12,14,7,8,مِن رَّبِّكَ,text-match-pending-rule-and-page-verification
+r02,من ربك,481,483,41,44,12,14,9,10,مِن رَّبِّكَ,text-match-pending-rule-and-page-verification
+r02,من ربك,484,486,42,12,9,11,13,14,مِن رَّبِّكَ,text-match-pending-rule-and-page-verification
+r02,من ربك,496,498,44,5,5,6,1,2,مِّن رَّبِّكَۖ,text-match-pending-rule-and-page-verification
+r02,من ربك,498,500,44,54,13,14,1,2,مِّن رَّبِّكَۖ,text-match-pending-rule-and-page-verification
+r02,من ربك,565,567,68,19,2,2,3,4,مِّن رَّبِّكَ,text-match-pending-rule-and-page-verification
+r02,من ربك,583,585,78,36,2,3,1,2,مِّن رَّبِّكَ,text-match-pending-rule-and-page-verification
+r03,من تحتها,5,7,2,24,1,4,9,10,مِن تَحْتِهَا,text-match-pending-rule-and-page-verification
+r03,من تحتها,45,47,2,265,4,8,10,11,مِن تَحْتِهَا,text-match-pending-rule-and-page-verification
+r03,من تحتها,51,53,3,15,12,15,11,12,مِن تَحْتِهَا,text-match-pending-rule-and-page-verification
+r03,من تحتها,67,69,3,136,7,9,7,8,مِن تَحْتِهَا,text-match-pending-rule-and-page-verification
+r03,من تحتها,76,78,3,195,1,6,32,33,مِن تَحْتِهَا,text-match-pending-rule-and-page-verification
+r03,من تحتها,76,78,3,198,8,10,7,8,مِن تَحْتِهَا,text-match-pending-rule-and-page-verification
+r03,من تحتها,79,81,4,13,11,13,10,11,مِن تَحْتِهَا,text-match-pending-rule-and-page-verification
+r03,من تحتها,87,89,4,56,8,10,7,8,مِن تَحْتِهَا,text-match-pending-rule-and-page-verification
+r03,من تحتها,98,100,4,121,1,3,7,8,مِن تَحْتِهَا,text-match-pending-rule-and-page-verification
+r03,من تحتها,109,111,5,13,5,11,33,34,مِن تَحْتِهَا,text-match-pending-rule-and-page-verification
+r03,من تحتها,122,124,5,87,2,4,6,7,مِن تَحْتِهَا,text-match-pending-rule-and-page-verification
+r03,من تحتها,127,129,5,121,12,14,10,11,مِن تَحْتِهَا,text-match-pending-rule-and-page-verification
+r03,من تحتها,198,200,9,73,13,15,6,7,مِن تَحْتِهَا,text-match-pending-rule-and-page-verification
+r03,من تحتها,201,203,9,90,4,5,5,6,مِن تَحْتِهَا,text-match-pending-rule-and-page-verification
+r03,من تحتها,254,256,13,36,1,3,6,7,مِن تَحْتِهَا,text-match-pending-rule-and-page-verification
+r03,من تحتها,258,260,14,25,12,14,7,8,مِن تَحْتِهَا,text-match-pending-rule-and-page-verification
+r03,من تحتها,270,272,16,31,9,10,4,5,مِن تَحْتِهَا,text-match-pending-rule-and-page-verification
+r03,من تحتها,306,308,19,23,14,14,1,2,مِن تَحْتِهَآ,text-match-pending-rule-and-page-verification
+r03,من تحتها,316,318,20,75,14,15,3,4,مِن تَحْتِهَا,text-match-pending-rule-and-page-verification
+r03,من تحتها,333,335,22,14,11,13,9,10,مِن تَحْتِهَا,text-match-pending-rule-and-page-verification
+r03,من تحتها,334,336,22,21,13,15,9,10,مِن تَحْتِهَا,text-match-pending-rule-and-page-verification
+r03,من تحتها,360,362,25,10,13,14,11,12,مِن تَحْتِهَا,text-match-pending-rule-and-page-verification
+r03,من تحتها,403,405,29,58,6,8,9,10,مِن تَحْتِهَا,text-match-pending-rule-and-page-verification
+r03,من تحتها,460,462,39,19,11,12,11,12,مِن تَحْتِهَا,text-match-pending-rule-and-page-verification
+r03,من تحتها,508,510,47,13,1,3,9,10,مِن تَحْتِهَا,text-match-pending-rule-and-page-verification
+r03,من تحتها,511,513,48,5,7,9,5,6,مِن تَحْتِهَا,text-match-pending-rule-and-page-verification
+r03,من تحتها,513,515,48,17,3,6,19,20,مِن تَحْتِهَا,text-match-pending-rule-and-page-verification
+r03,من تحتها,539,541,57,12,1,3,13,14,مِن تَحْتِهَا,text-match-pending-rule-and-page-verification
+r03,من تحتها,545,547,58,21,1,6,32,33,مِن تَحْتِهَا,text-match-pending-rule-and-page-verification
+r03,من تحتها,552,554,61,12,10,11,6,7,مِن تَحْتِهَا,text-match-pending-rule-and-page-verification
+r03,من تحتها,556,558,64,9,13,15,18,19,مِن تَحْتِهَا,text-match-pending-rule-and-page-verification
+r03,من تحتها,559,561,65,11,10,13,23,24,مِن تَحْتِهَا,text-match-pending-rule-and-page-verification
+r03,من تحتها,561,563,66,8,1,5,17,18,مِن تَحْتِهَا,text-match-pending-rule-and-page-verification
+r03,من تحتها,590,592,85,11,10,11,8,9,مِن تَحْتِهَا,text-match-pending-rule-and-page-verification
+r03,من تحتها,599,601,98,8,3,5,6,7,مِن تَحْتِهَا,text-match-pending-rule-and-page-verification
+r04,أن يكون,105,107,4,170,1,6,39,40,أَنْ يَّكُونَ,text-match-pending-rule-and-page-verification
+r04,أن يكون,105,107,4,171,6,9,3,4,أَنْ يَّكُونَ,text-match-pending-rule-and-page-verification
+r04,أن يكون,147,149,6,146,8,12,12,13,أَنْ يَّكُونَ,text-match-pending-rule-and-page-verification
+r04,أن يكون,174,176,7,185,9,11,13,14,أَنْ يَّكُونَ,text-match-pending-rule-and-page-verification
+r04,أن يكون,185,187,8,68,11,13,3,4,اَنْ يَّكُونَ,text-match-pending-rule-and-page-verification
+r04,أن يكون,263,265,15,31,15,15,3,4,أَنْ يَّكُونَ,text-match-pending-rule-and-page-verification
+r04,أن يكون,287,289,17,51,1,4,22,23,أَنْ يَّكُونَ,text-match-pending-rule-and-page-verification
+r04,أن يكون,383,385,27,74,10,11,2,3,أَنْ يَّكُونَ,text-match-pending-rule-and-page-verification
+r04,أن يكون,393,395,28,67,10,11,7,8,أَنْ يَّكُونَ,text-match-pending-rule-and-page-verification
+r04,أن يكون,491,493,43,32,13,15,1,2,أَنْ يَّكُونَ,text-match-pending-rule-and-page-verification
+r05,من بعد,5,7,2,26,9,11,4,5,مِنۢ بَعْدِ,text-match-pending-rule-and-page-verification
+r05,من بعد,8,10,2,51,6,6,3,4,مِّنۢ بَعْدِ,text-match-pending-rule-and-page-verification
+r05,من بعد,8,10,2,55,12,13,2,3,مِّنۢ بَعْدِ,text-match-pending-rule-and-page-verification
+r05,من بعد,10,12,2,63,5,7,2,3,مِّنۢ بَعْدِ,text-match-pending-rule-and-page-verification
+r05,من بعد,11,13,2,73,7,10,3,4,مِّنۢ بَعْدِ,text-match-pending-rule-and-page-verification
+r05,من بعد,11,13,2,74,11,13,13,14,مِنۢ بَعْدِ,text-match-pending-rule-and-page-verification
+r05,من بعد,17,19,2,108,6,10,7,8,مِّنۢ بَعْدِ,text-match-pending-rule-and-page-verification
+r05,من بعد,17,19,2,108,6,10,15,16,مِّنۢ بَعْدِ,text-match-pending-rule-and-page-verification
+r05,من بعد,20,22,2,132,11,14,12,13,مِنۢ بَعْدِےۖ,text-match-pending-rule-and-page-verification
+r05,من بعد,22,24,2,144,12,15,22,23,مِّنۢ بَعْدِ,text-match-pending-rule-and-page-verification
+r05,من بعد,24,26,2,158,8,10,8,9,مِنۢ بَعْدِ,text-match-pending-rule-and-page-verification
+r05,من بعد,32,34,2,207,12,13,2,3,مِّنۢ بَعْدِ,text-match-pending-rule-and-page-verification
+r05,من بعد,33,35,2,209,1,2,12,13,مِنۢ بَعْدِ,text-match-pending-rule-and-page-verification
+r05,من بعد,33,35,2,211,5,10,25,26,مِنۢ بَعْدِ,text-match-pending-rule-and-page-verification
+r05,من بعد,36,38,2,228,13,15,5,6,مِنۢ بَعْدُ,text-match-pending-rule-and-page-verification
+r05,من بعد,40,42,2,244,1,6,7,8,مِنۢ بَعْدِ,text-match-pending-rule-and-page-verification
+r05,من بعد,42,44,2,251,1,6,29,30,مِّنۢ بَعْدِ,text-match-pending-rule-and-page-verification
+r05,من بعد,52,54,3,19,5,8,11,12,مِنۢ بَعْدِ,text-match-pending-rule-and-page-verification
+r05,من بعد,57,59,3,60,13,15,3,4,مِنۢ بَعْدِ,text-match-pending-rule-and-page-verification
+r05,من بعد,61,63,3,88,10,11,3,4,مِنۢ بَعْدِ,text-match-pending-rule-and-page-verification
+r05,من بعد,62,64,3,94,5,6,5,6,مِنۢ بَعْدِ,text-match-pending-rule-and-page-verification
+r05,من بعد,63,65,3,105,10,11,5,6,مِنۢ بَعْدِ,text-match-pending-rule-and-page-verification
+r05,من بعد,69,71,3,152,6,11,14,15,مِّنۢ بَعْدِ,text-match-pending-rule-and-page-verification
+r05,من بعد,70,72,3,154,1,8,3,4,مِّنۢ بَعْدِ,text-match-pending-rule-and-page-verification
+r05,من بعد,72,74,3,172,12,13,4,5,مِنۢ بَعْدِ,text-match-pending-rule-and-page-verification
+r05,من بعد,78,80,4,11,8,15,48,49,مِنۢ بَعْدِ,text-match-pending-rule-and-page-verification
+r05,من بعد,79,81,4,12,1,11,18,19,مِنۢ بَعْدِ,text-match-pending-rule-and-page-verification
+r05,من بعد,79,81,4,12,1,11,42,43,مِّنۢ بَعْدِ,text-match-pending-rule-and-page-verification
+r05,من بعد,79,81,4,12,1,11,73,74,مِنۢ بَعْدِ,text-match-pending-rule-and-page-verification
+r05,من بعد,82,84,4,24,1,6,34,35,مِنۢ بَعْدِ,text-match-pending-rule-and-page-verification
+r05,من بعد,97,99,4,114,3,6,3,4,مِنۢ بَعْدِ,text-match-pending-rule-and-page-verification
+r05,من بعد,102,104,4,152,9,13,25,26,مِنۢ بَعْدِ,text-match-pending-rule-and-page-verification
+r05,من بعد,114,116,5,41,4,5,2,3,مِنۢ بَعْدِ,text-match-pending-rule-and-page-verification
+r05,من بعد,114,116,5,43,7,15,28,29,مِنۢ بَعْدِ,text-match-pending-rule-and-page-verification
+r05,من بعد,115,117,5,45,4,6,9,10,مِنۢ بَعْدِ,text-match-pending-rule-and-page-verification
+r05,من بعد,125,127,5,108,5,10,28,29,مِنۢ بَعْدِ,text-match-pending-rule-and-page-verification
+r05,من بعد,159,161,7,68,1,4,14,15,مِنۢ بَعْدِ,text-match-pending-rule-and-page-verification
+r05,من بعد,160,162,7,73,1,4,4,5,مِنۢ بَعْدِ,text-match-pending-rule-and-page-verification
+r05,من بعد,163,165,7,99,6,8,5,6,مِنۢ بَعْدِ,text-match-pending-rule-and-page-verification
+r05,من بعد,186,188,8,76,13,15,2,3,مِنۢ بَعْدُ,text-match-pending-rule-and-page-verification
+r05,من بعد,188,190,9,12,10,13,3,4,مِّنۢ بَعْدِ,text-match-pending-rule-and-page-verification
+r05,من بعد,191,193,9,27,1,2,3,4,مِنۢ بَعْدِ,text-match-pending-rule-and-page-verification
+r05,من بعد,205,207,9,114,3,6,12,13,مِنۢ بَعْدِ,text-match-pending-rule-and-page-verification
+r05,من بعد,205,207,9,118,13,15,12,13,مِنۢ بَعْدِ,text-match-pending-rule-and-page-verification
+r05,من بعد,208,210,10,3,6,8,20,21,مِنۢ بَعْدِ,text-match-pending-rule-and-page-verification
+r05,من بعد,211,213,10,21,1,2,4,5,مِّنۢ بَعْدِ,text-match-pending-rule-and-page-verification
+r05,من بعد,222,224,11,7,2,6,20,21,مِنۢ بَعْدِ,text-match-pending-rule-and-page-verification
+r05,من بعد,239,241,12,35,9,10,3,4,مِّنۢ بَعْدِ,text-match-pending-rule-and-page-verification
+r05,من بعد,241,243,12,48,7,8,2,3,مِنۢ بَعْدِ,text-match-pending-rule-and-page-verification
+r05,من بعد,241,243,12,49,8,9,2,3,مِنۢ بَعْدِ,text-match-pending-rule-and-page-verification
+r05,من بعد,247,249,12,100,6,10,29,30,مِنۢ بَعْدِ,text-match-pending-rule-and-page-verification
+r05,من بعد,252,254,13,26,9,11,4,5,مِنۢ بَعْدِ,text-match-pending-rule-and-page-verification
+r05,من بعد,271,273,16,41,13,15,4,5,مِنۢ بَعْدِ,text-match-pending-rule-and-page-verification
+r05,من بعد,277,279,16,92,10,13,5,6,مِنۢ بَعْدِ,text-match-pending-rule-and-page-verification
+r05,من بعد,279,281,16,106,6,8,3,4,مِنۢ بَعْدِ,text-match-pending-rule-and-page-verification
+r05,من بعد,279,281,16,110,13,15,5,6,مِنۢ بَعْدِ,text-match-pending-rule-and-page-verification
+r05,من بعد,281,283,16,119,1,2,9,10,مِنۢ بَعْدِ,text-match-pending-rule-and-page-verification
+r05,من بعد,283,285,17,17,14,15,4,5,مِنۢ بَعْدِ,text-match-pending-rule-and-page-verification
+r05,من بعد,331,333,21,104,6,7,4,5,مِنۢ بَعْدِ,text-match-pending-rule-and-page-verification
+r05,من بعد,332,334,22,5,9,15,51,52,مِنۢ بَعْدِ,text-match-pending-rule-and-page-verification
+r05,من بعد,350,352,24,5,9,10,3,4,مِنۢ بَعْدِ,text-match-pending-rule-and-page-verification
+r05,من بعد,354,356,24,33,3,7,43,44,مِنۢ بَعْدِ,text-match-pending-rule-and-page-verification
+r05,من بعد,356,358,24,45,5,7,9,10,مِّنۢ بَعْدِ,text-match-pending-rule-and-page-verification
+r05,من بعد,357,359,24,53,3,7,22,23,مِّنۢ بَعْدِ,text-match-pending-rule-and-page-verification
+r05,من بعد,376,378,26,226,13,15,9,10,مِنۢ بَعْدِ,text-match-pending-rule-and-page-verification
+r05,من بعد,390,392,28,43,13,15,4,5,مِنۢ بَعْدِ,text-match-pending-rule-and-page-verification
+r05,من بعد,403,405,29,63,13,15,10,11,مِنۢ بَعْدِ,text-match-pending-rule-and-page-verification
+r05,من بعد,404,406,30,1,12,13,7,8,مِّنۢ بَعْدِ,text-match-pending-rule-and-page-verification
+r05,من بعد,410,412,30,53,4,6,7,8,مِنۢ بَعْدِ,text-match-pending-rule-and-page-verification
+r05,من بعد,410,412,30,53,4,6,13,14,مِنۢ بَعْدِ,text-match-pending-rule-and-page-verification
+r05,من بعد,425,427,33,52,4,7,4,5,مِنۢ بَعْدُ,text-match-pending-rule-and-page-verification
+r05,من بعد,459,461,39,7,1,4,19,20,مِّنۢ بَعْدِ,text-match-pending-rule-and-page-verification
+r05,من بعد,482,484,41,49,6,9,4,5,مِنۢ بَعْدِ,text-match-pending-rule-and-page-verification
+r05,من بعد,484,486,42,12,9,11,3,4,مِنۢ بَعْدِ,text-match-pending-rule-and-page-verification
+r05,من بعد,485,487,42,14,1,2,4,5,مِنۢ بَعْدِ,text-match-pending-rule-and-page-verification
+r05,من بعد,486,488,42,26,10,11,4,5,مِنۢ بَعْدِ,text-match-pending-rule-and-page-verification
+r05,من بعد,500,502,45,16,5,7,7,8,مِنۢ بَعْدِ,text-match-pending-rule-and-page-verification
+r05,من بعد,501,503,45,22,1,3,19,20,مِنۢ بَعْدِ,text-match-pending-rule-and-page-verification
+r05,من بعد,506,508,46,29,3,4,6,7,مِنۢ بَعْدِ,text-match-pending-rule-and-page-verification
+r05,من بعد,509,511,47,26,8,10,5,6,مِّنۢ بَعْدِ,text-match-pending-rule-and-page-verification
+r05,من بعد,510,512,47,33,3,5,9,10,مِنۢ بَعْدِ,text-match-pending-rule-and-page-verification
+r05,من بعد,514,516,48,24,1,2,9,10,مِنۢ بَعْدِ,text-match-pending-rule-and-page-verification
+r05,من بعد,526,528,53,26,14,15,10,11,مِنۢ بَعْدِ,text-match-pending-rule-and-page-verification
+r05,من بعد,538,540,57,10,11,14,26,27,مِنۢ بَعْدُ,text-match-pending-rule-and-page-verification
+r05,من بعد,598,600,98,4,13,14,6,7,مِنۢ بَعْدِ,text-match-pending-rule-and-page-verification
+r06,من عند,12,14,2,78,3,5,8,9,مِنْ عِندِ,text-match-pending-rule-and-page-verification
+r06,من عند,14,16,2,88,1,3,3,4,مِّنْ عِندِ,text-match-pending-rule-and-page-verification
+r06,من عند,15,17,2,100,13,15,3,4,مِّنْ عِندِ,text-match-pending-rule-and-page-verification
+r06,من عند,16,18,2,102,9,10,5,6,مِّنْ عِندِ,text-match-pending-rule-and-page-verification
+r06,من عند,17,19,2,108,6,10,12,13,مِّنْ عِندِ,text-match-pending-rule-and-page-verification
+r06,من عند,50,52,3,7,9,13,38,39,مِّنْ عِندِ,text-match-pending-rule-and-page-verification
+r06,من عند,54,56,3,37,12,15,24,25,مِنْ عِندِ,text-match-pending-rule-and-page-verification
+r06,من عند,60,62,3,77,1,4,15,16,مِنْ عِندِ,text-match-pending-rule-and-page-verification
+r06,من عند,60,62,3,77,1,4,20,21,مِنْ عِندِ,text-match-pending-rule-and-page-verification
+r06,من عند,66,68,3,126,7,8,12,13,مِنْ عِندِ,text-match-pending-rule-and-page-verification
+r06,من عند,71,73,3,165,14,15,11,12,مِنْ عِندِ,text-match-pending-rule-and-page-verification
+r06,من عند,76,78,3,195,1,6,36,37,مِّنْ عِندِ,text-match-pending-rule-and-page-verification
+r06,من عند,76,78,3,198,8,10,13,14,مِّنْ عِندِ,text-match-pending-rule-and-page-verification
+r06,من عند,90,92,4,77,10,14,14,15,مِنْ عِندِ,text-match-pending-rule-and-page-verification
+r06,من عند,90,92,4,77,10,14,26,27,مِّنْ عِندِ,text-match-pending-rule-and-page-verification
+r06,من عند,91,93,4,81,5,6,5,6,مِنْ عِندِ,text-match-pending-rule-and-page-verification
+r06,من عند,178,180,8,10,2,4,11,12,مِنْ عِندِ,text-match-pending-rule-and-page-verification
+r06,من عند,358,360,24,59,6,15,64,65,مِّنْ عِندِ,text-match-pending-rule-and-page-verification
+r06,من عند,391,393,28,49,12,13,3,4,مِّنْ عِندِ,text-match-pending-rule-and-page-verification
+r06,من عند,482,484,41,51,11,12,4,5,مِنْ عِندِ,text-match-pending-rule-and-page-verification
+r06,من عند,503,505,46,9,7,9,4,5,مِنْ عِندِ,text-match-pending-rule-and-page-verification
+r06,من عند,555,557,63,7,5,7,6,7,مَنْ عِندَ,text-match-pending-rule-and-page-verification
+r07,لكم ما,5,7,2,28,13,15,3,4,لَكُم مَّا,text-match-pending-rule-and-page-verification
+r07,لكم ما,9,11,2,60,9,15,33,34,لَكُم مَّا,text-match-pending-rule-and-page-verification
+r07,لكم ما,82,84,4,24,1,6,11,12,لَكُم مَّا,text-match-pending-rule-and-page-verification
+r07,لكم ما,143,145,6,120,1,3,11,12,لَكُم مَّا,text-match-pending-rule-and-page-verification
+r07,لكم ما,340,342,22,63,1,3,5,6,لَكُم مَّا,text-match-pending-rule-and-page-verification
+r07,لكم ما,413,415,31,19,1,3,5,6,لَكُم مَّا,text-match-pending-rule-and-page-verification
+r07,لكم ما,499,501,45,12,14,15,1,2,لَكُم مَّا,text-match-pending-rule-and-page-verification
+r08,ترميهم بحجارة,601,603,105,4,15,15,0,1,تَرْمِيهِم بِحِجَارَةٖ,text-match-pending-rule-and-page-verification
+r09,عليهم ولا,1,3,1,7,7,8,2,3,عَلَيْهِمْ وَلَا,text-match-pending-rule-and-page-verification
+r09,عليهم ولا,7,9,2,37,1,2,13,14,عَلَيْهِمْ وَلَا,text-match-pending-rule-and-page-verification
+r09,عليهم ولا,10,12,2,61,1,3,20,21,عَلَيْهِمْ وَلَا,text-match-pending-rule-and-page-verification
+r09,عليهم ولا,17,19,2,111,14,15,13,14,عَلَيْهِمْ وَلَا,text-match-pending-rule-and-page-verification
+r09,عليهم ولا,44,46,2,261,7,10,20,21,عَلَيْهِمْ وَلَا,text-match-pending-rule-and-page-verification
+r09,عليهم ولا,46,48,2,273,13,15,13,14,عَلَيْهِمْ وَلَا,text-match-pending-rule-and-page-verification
+r09,عليهم ولا,47,49,2,276,7,9,15,16,عَلَيْهِمْ وَلَا,text-match-pending-rule-and-page-verification
+r09,عليهم ولا,72,74,3,170,8,10,15,16,عَلَيْهِمْ وَلَا,text-match-pending-rule-and-page-verification
+r09,عليهم ولا,119,121,5,71,11,13,16,17,عَلَيْهِمْ وَلَا,text-match-pending-rule-and-page-verification
+r09,عليهم ولا,133,135,6,49,5,7,11,12,عَلَيْهِمْ وَلَا,text-match-pending-rule-and-page-verification
+r09,عليهم ولا,154,156,7,33,9,10,14,15,عَلَيْهِمْ وَلَا,text-match-pending-rule-and-page-verification
+r09,عليهم ولا,216,218,10,62,1,1,6,7,عَلَيْهِمْ وَلَا,text-match-pending-rule-and-page-verification
+r09,عليهم ولا,281,283,16,127,13,14,7,8,عَلَيْهِمْ وَلَا,text-match-pending-rule-and-page-verification
+r09,عليهم ولا,383,385,27,72,9,9,2,3,عَلَيْهِمْ وَلَا,text-match-pending-rule-and-page-verification
+r09,عليهم ولا,503,505,46,12,13,14,9,10,عَلَيْهِمْ وَلَا,text-match-pending-rule-and-page-verification
+r10,إن الذين,3,5,2,5,1,2,0,1,إِنَّ اَ۬لذِينَ,text-match-pending-rule-and-page-verification
+r10,إن الذين,10,12,2,61,1,3,0,1,إِنَّ اَ۬لذِينَ,text-match-pending-rule-and-page-verification
+r10,إن الذين,24,26,2,158,8,10,0,1,اِنَّ اَ۬لذِينَ,text-match-pending-rule-and-page-verification
+r10,إن الذين,24,26,2,160,12,13,0,1,إِنَّ اَ۬لذِينَ,text-match-pending-rule-and-page-verification
+r10,إن الذين,26,28,2,173,9,12,0,1,اِنَّ اَ۬لذِينَ,text-match-pending-rule-and-page-verification
+r10,إن الذين,34,36,2,216,10,12,0,1,إِنَّ اَ۬لذِينَ,text-match-pending-rule-and-page-verification
+r10,إن الذين,47,49,2,276,7,9,0,1,اِنَّ اَ۬لذِينَ,text-match-pending-rule-and-page-verification
+r10,إن الذين,50,52,3,4,5,6,0,1,إِنَّ اَ۬لذِينَ,text-match-pending-rule-and-page-verification
+r10,إن الذين,51,53,3,10,1,2,0,1,إِنَّ اَ۬لذِينَ,text-match-pending-rule-and-page-verification
+r10,إن الذين,52,54,3,21,12,14,0,1,إِنَّ اَ۬لذِينَ,text-match-pending-rule-and-page-verification
+r10,إن الذين,59,61,3,76,13,15,0,1,إِنَّ اَ۬لذِينَ,text-match-pending-rule-and-page-verification
+r10,إن الذين,61,63,3,89,11,13,0,1,اِنَّ اَ۬لذِينَ,text-match-pending-rule-and-page-verification
+r10,إن الذين,61,63,3,90,13,15,0,1,إِنَّ اَ۬لذِينَ,text-match-pending-rule-and-page-verification
+r10,إن الذين,65,67,3,116,1,2,0,1,إِنَّ اَ۬لذِينَ,text-match-pending-rule-and-page-verification
+r10,إن الذين,70,72,3,155,8,10,0,1,إِنَّ اَ۬لذِينَ,text-match-pending-rule-and-page-verification
+r10,إن الذين,73,75,3,177,6,7,0,1,اِنَّ اَ۬لذِينَ,text-match-pending-rule-and-page-verification
+r10,إن الذين,78,80,4,10,6,8,0,1,اِنَّ اَ۬لذِينَ,text-match-pending-rule-and-page-verification
+r10,إن الذين,87,89,4,55,6,8,0,1,اِنَّ اَ۬لذِينَ,text-match-pending-rule-and-page-verification
+r10,إن الذين,94,96,4,96,5,8,0,1,اِنَّ اَ۬لذِينَ,text-match-pending-rule-and-page-verification
+r10,إن الذين,100,102,4,136,8,10,0,1,اِنَّ اَ۬لذِينَ,text-match-pending-rule-and-page-verification
+r10,إن الذين,102,104,4,149,3,6,0,1,اِنَّ اَ۬لذِينَ,text-match-pending-rule-and-page-verification
+r10,إن الذين,104,106,4,166,9,10,0,1,اِنَّ اَ۬لذِينَ,text-match-pending-rule-and-page-verification
+r10,إن الذين,104,106,4,167,10,12,0,1,اِنَّ اَ۬لذِينَ,text-match-pending-rule-and-page-verification
+r10,إن الذين,113,115,5,38,13,15,0,1,إِنَّ اَ۬لذِينَ,text-match-pending-rule-and-page-verification
+r10,إن الذين,119,121,5,71,11,13,0,1,إِنَّ اَ۬لذِينَ,text-match-pending-rule-and-page-verification
+r10,إن الذين,143,145,6,121,4,5,4,5,إِنَّ اَ۬لذِينَ,text-match-pending-rule-and-page-verification
+r10,إن الذين,150,152,6,160,4,5,0,1,إِنَّ اَ۬لذِينَ,text-match-pending-rule-and-page-verification
+r10,إن الذين,155,157,7,39,6,9,0,1,إِنَّ اَ۬لذِينَ,text-match-pending-rule-and-page-verification
+r10,إن الذين,169,171,7,152,6,8,0,1,إِنَّ اَ۬لذِينَ,text-match-pending-rule-and-page-verification
+r10,إن الذين,175,177,7,194,11,13,0,1,إِنَّ اَ۬لذِينَ,text-match-pending-rule-and-page-verification
+r10,إن الذين,176,178,7,201,6,8,0,1,اِنَّ اَ۬لذِينَ,text-match-pending-rule-and-page-verification
+r10,إن الذين,176,178,7,206,14,15,0,1,إِنَّ اَ۬لذِينَ,text-match-pending-rule-and-page-verification
+r10,إن الذين,181,183,8,36,5,8,0,1,إِنَّ اَ۬لذِينَ,text-match-pending-rule-and-page-verification
+r10,إن الذين,186,188,8,73,4,9,0,1,اِنَّ اَ۬لذِينَ,text-match-pending-rule-and-page-verification
+r10,إن الذين,209,211,10,7,1,2,0,1,إِنَّ اَ۬لذِينَ,text-match-pending-rule-and-page-verification
+r10,إن الذين,209,211,10,9,3,5,0,1,إِنَّ اَ۬لذِينَ,text-match-pending-rule-and-page-verification
+r10,إن الذين,216,218,10,69,13,14,1,2,اِنَّ اَ۬لذِينَ,text-match-pending-rule-and-page-verification
+r10,إن الذين,219,221,10,96,14,14,0,1,إِنَّ اَ۬لذِينَ,text-match-pending-rule-and-page-verification
+r10,إن الذين,224,226,11,23,5,7,0,1,إِنَّ اَ۬لذِينَ,text-match-pending-rule-and-page-verification
+r10,إن الذين,279,281,16,104,3,4,0,1,اِنَّ اَ۬لذِينَ,text-match-pending-rule-and-page-verification
+r10,إن الذين,280,282,16,116,11,13,14,15,إِنَّ اَ۬لذِينَ,text-match-pending-rule-and-page-verification
+r10,إن الذين,293,295,17,107,3,5,6,7,إِنَّ اَ۬لذِينَ,text-match-pending-rule-and-page-verification
+r10,إن الذين,297,299,18,30,7,8,0,1,اِنَّ اَ۬لذِينَ,text-match-pending-rule-and-page-verification
+r10,إن الذين,304,306,18,102,10,11,0,1,اِنَّ اَ۬لذِينَ,text-match-pending-rule-and-page-verification
+r10,إن الذين,312,314,19,97,1,2,0,1,اِنَّ اَ۬لذِينَ,text-match-pending-rule-and-page-verification
+r10,إن الذين,330,332,21,100,14,15,0,1,إِنَّ اَ۬لذِينَ,text-match-pending-rule-and-page-verification
+r10,إن الذين,334,336,22,17,2,4,0,1,إِنَّ اَ۬لذِينَ,text-match-pending-rule-and-page-verification
+r10,إن الذين,335,337,22,23,2,4,0,1,إِنَّ اَ۬لذِينَ,text-match-pending-rule-and-page-verification
+r10,إن الذين,341,343,22,71,1,4,6,7,إِنَّ اَ۬لذِينَ,text-match-pending-rule-and-page-verification
+r10,إن الذين,345,347,23,58,14,14,0,1,إِنَّ اَ۬لذِينَ,text-match-pending-rule-and-page-verification
+r10,إن الذين,351,353,24,11,1,3,0,1,اِنَّ اَ۬لذِينَ,text-match-pending-rule-and-page-verification
+r10,إن الذين,351,353,24,19,13,14,0,1,اِنَّ اَ۬لذِينَ,text-match-pending-rule-and-page-verification
+r10,إن الذين,352,354,24,23,7,9,0,1,اِنَّ اَ۬لذِينَ,text-match-pending-rule-and-page-verification
+r10,إن الذين,359,361,24,60,1,5,16,17,إِنَّ اَ۬لذِينَ,text-match-pending-rule-and-page-verification
+r10,إن الذين,377,379,27,4,5,5,0,1,إِنَّ اَ۬لذِينَ,text-match-pending-rule-and-page-verification
+r10,إن الذين,398,400,29,16,3,6,8,9,اِنَّ اَ۬لذِينَ,text-match-pending-rule-and-page-verification
+r10,إن الذين,411,413,31,7,10,10,0,1,اِنَّ اَ۬لذِينَ,text-match-pending-rule-and-page-verification
+r10,إن الذين,426,428,33,57,5,7,0,1,اِنَّ اَ۬لذِينَ,text-match-pending-rule-and-page-verification
+r10,إن الذين,437,439,35,29,13,14,0,1,اِنَّ اَ۬لذِينَ,text-match-pending-rule-and-page-verification
+r10,إن الذين,454,456,38,25,13,15,17,18,إِنَّ اَ۬لذِينَ,text-match-pending-rule-and-page-verification
+r10,إن الذين,468,470,40,9,4,6,0,1,إِنَّ اَ۬لذِينَ,text-match-pending-rule-and-page-verification
+r10,إن الذين,473,475,40,55,9,12,0,1,إِنَّ اَ۬لذِينَ,text-match-pending-rule-and-page-verification
+r10,إن الذين,474,476,40,60,2,4,5,6,إِنَّ اَ۬لذِينَ,text-match-pending-rule-and-page-verification
+r10,إن الذين,477,479,41,7,9,10,0,1,إِنَّ اَ۬لذِينَ,text-match-pending-rule-and-page-verification
+r10,إن الذين,480,482,41,29,1,3,0,1,إِنَّ اَ۬لذِينَ,text-match-pending-rule-and-page-verification
+r10,إن الذين,481,483,41,39,3,5,0,1,اِنَّ اَ۬لذِينَ,text-match-pending-rule-and-page-verification
+r10,إن الذين,481,483,41,40,5,6,0,1,اِنَّ اَ۬لذِينَ,text-match-pending-rule-and-page-verification
+r10,إن الذين,485,487,42,16,4,6,14,15,إِنَّ اَ۬لذِينَ,text-match-pending-rule-and-page-verification
+r10,إن الذين,503,505,46,12,13,14,0,1,إِنَّ اَ۬لذِينَ,text-match-pending-rule-and-page-verification
+r10,إن الذين,509,511,47,26,8,10,0,1,إِنَّ اَ۬لذِينَ,text-match-pending-rule-and-page-verification
+r10,إن الذين,510,512,47,33,3,5,0,1,إِنَّ اَ۬لذِينَ,text-match-pending-rule-and-page-verification
+r10,إن الذين,510,512,47,35,7,8,0,1,إِنَّ اَ۬لذِينَ,text-match-pending-rule-and-page-verification
+r10,إن الذين,512,514,48,10,1,3,0,1,اِنَّ اَ۬لذِينَ,text-match-pending-rule-and-page-verification
+r10,إن الذين,515,517,49,3,13,14,0,1,إِنَّ اَ۬لذِينَ,text-match-pending-rule-and-page-verification
+r10,إن الذين,515,517,49,4,14,15,0,1,اِنَّ اَ۬لذِينَ,text-match-pending-rule-and-page-verification
+r10,إن الذين,527,529,53,27,1,1,0,1,إِنَّ اَ۬لذِينَ,text-match-pending-rule-and-page-verification
+r10,إن الذين,542,544,58,5,12,14,0,1,اِنَّ اَ۬لذِينَ,text-match-pending-rule-and-page-verification
+r10,إن الذين,544,546,58,20,14,15,0,1,إِنَّ اَ۬لذِينَ,text-match-pending-rule-and-page-verification
+r10,إن الذين,562,564,67,13,14,15,0,1,إِنَّ اَ۬لذِينَ,text-match-pending-rule-and-page-verification
+r10,إن الذين,588,590,83,29,12,13,0,1,إِنَّ اَ۬لذِينَ,text-match-pending-rule-and-page-verification
+r10,إن الذين,590,592,85,10,8,10,0,1,اِنَّ اَ۬لذِينَ,text-match-pending-rule-and-page-verification
+r10,إن الذين,590,592,85,11,10,11,0,1,إِنَّ اَ۬لذِينَ,text-match-pending-rule-and-page-verification
+r10,إن الذين,599,601,98,6,1,2,0,1,إِنَّ اَ۬لذِينَ,text-match-pending-rule-and-page-verification
+r10,إن الذين,599,601,98,7,2,3,0,1,إِنَّ اَ۬لذِينَ,text-match-pending-rule-and-page-verification
+r11,فأما,5,7,2,25,4,9,11,11,فَأَمَّا,text-match-pending-rule-and-page-verification
+r11,فأما,7,9,2,37,1,2,4,4,فَإِمَّا,text-match-pending-rule-and-page-verification
+r11,فأما,50,52,3,7,9,13,13,13,فَأَمَّا,text-match-pending-rule-and-page-verification
+r11,فأما,57,59,3,55,6,8,0,0,فَأَمَّا,text-match-pending-rule-and-page-verification
+r11,فأما,63,65,3,106,11,13,5,5,فَأَمَّا,text-match-pending-rule-and-page-verification
+r11,فأما,105,107,4,172,9,12,0,0,فَأَمَّا,text-match-pending-rule-and-page-verification
+r11,فأما,105,107,4,174,14,15,0,0,فَأَمَّا,text-match-pending-rule-and-page-verification
+r11,فأما,184,186,8,58,7,8,0,0,فَإِمَّا,text-match-pending-rule-and-page-verification
+r11,فأما,207,209,9,125,3,5,11,11,فَأَمَّا,text-match-pending-rule-and-page-verification
+r11,فأما,233,235,11,106,11,12,0,0,فَأَمَّا,text-match-pending-rule-and-page-verification
+r11,فأما,251,253,13,19,9,13,27,27,فَأَمَّا,text-match-pending-rule-and-page-verification
+r11,فأما,307,309,19,25,1,2,4,4,فَإِمَّا,text-match-pending-rule-and-page-verification
+r11,فأما,320,322,20,120,11,12,7,7,فَإِمَّا,text-match-pending-rule-and-page-verification
+r11,فأما,393,395,28,67,10,11,0,0,فَأَمَّا,text-match-pending-rule-and-page-verification
+r11,فأما,405,407,30,14,14,15,0,0,فَأَمَّا,text-match-pending-rule-and-page-verification
+r11,فأما,475,477,40,76,14,15,5,5,فَإِمَّا,text-match-pending-rule-and-page-verification
+r11,فأما,478,480,41,14,6,8,0,0,فَأَمَّا,text-match-pending-rule-and-page-verification
+r11,فأما,492,494,43,40,8,9,0,0,فَإِمَّا,text-match-pending-rule-and-page-verification
+r11,فأما,501,503,45,29,11,12,0,0,فَأَمَّا,text-match-pending-rule-and-page-verification
+r11,فأما,507,509,47,4,7,8,11,11,فَإِمَّا,text-match-pending-rule-and-page-verification
+r11,فأما,537,539,56,91,6,6,0,0,فَأَمَّآ,text-match-pending-rule-and-page-verification
+r11,فأما,566,568,69,4,13,13,0,0,فَأَمَّا,text-match-pending-rule-and-page-verification
+r11,فأما,567,569,69,18,7,8,0,0,فَأَمَّا,text-match-pending-rule-and-page-verification
+r11,فأما,584,586,79,37,10,11,0,0,فَأَمَّا,text-match-pending-rule-and-page-verification
+r11,فأما,589,591,84,7,7,8,0,0,فَأَمَّا,text-match-pending-rule-and-page-verification
+r11,فأما,593,595,89,15,10,11,0,0,فَأَمَّا,text-match-pending-rule-and-page-verification
+r11,فأما,595,597,92,5,14,14,0,0,فَأَمَّا,text-match-pending-rule-and-page-verification
+r11,فأما,596,598,93,9,11,11,0,0,فَأَمَّا,text-match-pending-rule-and-page-verification
+r11,فأما,600,602,101,5,8,8,0,0,فَأَمَّا,text-match-pending-rule-and-page-verification
+r12,طسم,367,369,26,1,3,3,0,0,طَسِٓمِّٓۖ,text-match-pending-rule-and-page-verification
+r12,طسم,385,387,28,1,10,10,0,0,طَسِٓمِّٓۖ,text-match-pending-rule-and-page-verification
+r13,الذكرين,147,149,6,144,1,3,9,9,آٰلذَّكَرَيْنِ,text-match-pending-rule-and-page-verification
+r13,الذكرين,147,149,6,145,4,8,7,7,آٰلذَّكَرَيْنِ,text-match-pending-rule-and-page-verification
+r14,يشاء,14,16,2,89,4,6,17,17,يَّشَآءُ,text-match-pending-rule-and-page-verification
+r14,يشاء,16,18,2,104,12,15,20,20,يَّشَآءُۖ,text-match-pending-rule-and-page-verification
+r14,يشاء,22,24,2,141,1,3,17,17,يَّشَآءُ,text-match-pending-rule-and-page-verification
+r14,يشاء,33,35,2,210,2,4,17,17,يَّشَآءُ,text-match-pending-rule-and-page-verification
+r14,يشاء,33,35,2,211,5,10,45,45,يَّشَآءُ,text-match-pending-rule-and-page-verification
+r14,يشاء,40,42,2,245,6,11,39,39,يَّشَآءُۖ,text-match-pending-rule-and-page-verification
+r14,يشاء,41,43,2,249,10,14,12,12,يَشَآءُۖ,text-match-pending-rule-and-page-verification
+r14,يشاء,44,46,2,260,5,7,20,20,يَّشَآءُۖ,text-match-pending-rule-and-page-verification
+r14,يشاء,45,47,2,268,14,15,3,3,يَّشَآءُۖ,text-match-pending-rule-and-page-verification
+r14,يشاء,46,48,2,271,5,9,7,7,يَّشَآءُۖ,text-match-pending-rule-and-page-verification
+r14,يشاء,49,51,2,283,4,7,19,19,يَّشَآءُ,text-match-pending-rule-and-page-verification
+r14,يشاء,49,51,2,283,4,7,22,22,يَّشَآءُۖ,text-match-pending-rule-and-page-verification
+r14,يشاء,50,52,3,6,7,8,6,6,يَشَآءُۖ,text-match-pending-rule-and-page-verification
+r14,يشاء,51,53,3,13,6,9,22,22,يَّشَآءُۖ,text-match-pending-rule-and-page-verification
+r14,يشاء,54,56,3,37,12,15,31,31,يَّشَآءُ,text-match-pending-rule-and-page-verification
+r14,يشاء,55,57,3,40,4,6,16,16,يَشَآءُۖ,text-match-pending-rule-and-page-verification
+r14,يشاء,56,58,3,47,2,3,14,14,يَشَآءُۖ,text-match-pending-rule-and-page-verification
+r14,يشاء,59,61,3,72,4,7,28,28,يَّشَآءُۖ,text-match-pending-rule-and-page-verification
+r14,يشاء,59,61,3,73,7,8,3,3,يَّشَآءُۖ,text-match-pending-rule-and-page-verification
+r14,يشاء,66,68,3,129,11,12,9,9,يَّشَآءُ,text-match-pending-rule-and-page-verification
+r14,يشاء,66,68,3,129,11,12,12,12,يَّشَآءُۖ,text-match-pending-rule-and-page-verification
+r14,يشاء,73,75,3,179,9,12,26,26,يَّشَآءُۖ,text-match-pending-rule-and-page-verification
+r14,يشاء,86,88,4,47,9,10,12,12,يَّشَآءُۖ,text-match-pending-rule-and-page-verification
+r14,يشاء,86,88,4,48,11,12,10,10,يَّشَآءُۖ,text-match-pending-rule-and-page-verification
+r14,يشاء,97,99,4,115,6,8,12,12,يَّشَآءُۖ,text-match-pending-rule-and-page-verification
+r14,يشاء,110,112,5,19,10,15,36,36,يَشَآءُۖ,text-match-pending-rule-and-page-verification
+r14,يشاء,111,113,5,20,1,4,18,18,يَّشَآءُ,text-match-pending-rule-and-page-verification
+r14,يشاء,111,113,5,20,1,4,21,21,يَّشَآءُۖ,text-match-pending-rule-and-page-verification
+r14,يشاء,114,116,5,42,5,7,10,10,يَّشَآءُ,text-match-pending-rule-and-page-verification
+r14,يشاء,114,116,5,42,5,7,13,13,يَّشَآءُۖ,text-match-pending-rule-and-page-verification
+r14,يشاء,117,119,5,56,7,11,33,33,يَّشَآءُۖ,text-match-pending-rule-and-page-verification
+r14,يشاء,118,120,5,66,11,15,15,15,يَشَآءُۖ,text-match-pending-rule-and-page-verification
+r14,يشاء,137,139,6,81,10,13,15,15,يَّشَآءَ,text-match-pending-rule-and-page-verification
+r14,يشاء,138,140,6,89,10,12,6,6,يَّشَآءُ,text-match-pending-rule-and-page-verification
+r14,يشاء,142,144,6,112,1,3,17,17,يَّشَآءَ,text-match-pending-rule-and-page-verification
+r14,يشاء,145,147,6,134,3,5,11,11,يَشَآءُ,text-match-pending-rule-and-page-verification
+r14,يشاء,162,164,7,88,3,6,22,22,يَّشَآءَ,text-match-pending-rule-and-page-verification
+r14,يشاء,165,167,7,127,10,11,11,11,يَّشَآءُ,text-match-pending-rule-and-page-verification
+r14,يشاء,189,191,9,15,2,3,7,7,يَّشَآءُۖ,text-match-pending-rule-and-page-verification
+r14,يشاء,191,193,9,27,1,2,8,8,يَّشَآءُۖ,text-match-pending-rule-and-page-verification
+r14,يشاء,211,213,10,25,15,15,7,7,يَّشَآءُ,text-match-pending-rule-and-page-verification
+r14,يشاء,221,223,10,107,1,3,18,18,يَّشَآءُ,text-match-pending-rule-and-page-verification
+r14,يشاء,242,244,12,56,5,6,8,8,يَشَآءُۖ,text-match-pending-rule-and-page-verification
+r14,يشاء,244,246,12,76,8,11,22,22,يَّشَآءَ,text-match-pending-rule-and-page-verification
+r14,يشاء,247,249,12,100,6,10,41,41,يَشَآءُۖ,text-match-pending-rule-and-page-verification
+r14,يشاء,250,252,13,14,13,15,11,11,يَّشَآءُ,text-match-pending-rule-and-page-verification
+r14,يشاء,252,254,13,27,11,13,4,4,يَّشَآءُ,text-match-pending-rule-and-page-verification
+r14,يشاء,252,254,13,28,13,14,14,14,يَّشَآءُ,text-match-pending-rule-and-page-verification
+r14,يشاء,253,255,13,32,4,9,24,24,يَشَآءُ,text-match-pending-rule-and-page-verification
+r14,يشاء,254,256,13,40,10,10,3,3,يَشَآءُ,text-match-pending-rule-and-page-verification
+r14,يشاء,255,257,14,5,10,13,12,12,يَّشَآءُ,text-match-pending-rule-and-page-verification
+r14,يشاء,255,257,14,5,10,13,15,15,يَّشَآءُۖ,text-match-pending-rule-and-page-verification
+r14,يشاء,257,259,14,14,1,3,13,13,يَّشَآءُ,text-match-pending-rule-and-page-verification
+r14,يشاء,259,261,14,29,4,6,17,17,يَشَآءُۖ,text-match-pending-rule-and-page-verification
+r14,يشاء,267,269,16,2,10,11,7,7,يَّشَآءُ,text-match-pending-rule-and-page-verification
+r14,يشاء,277,279,16,93,14,15,9,9,يَّشَآءُ,text-match-pending-rule-and-page-verification
+r14,يشاء,277,279,16,93,14,15,12,12,يَّشَآءُۖ,text-match-pending-rule-and-page-verification
+r14,يشاء,285,287,17,30,3,4,5,5,يَّشَآءُ,text-match-pending-rule-and-page-verification
+r14,يشاء,296,298,18,24,8,10,9,9,يَّشَآءَ,text-match-pending-rule-and-page-verification
+r14,يشاء,334,336,22,18,4,8,36,36,يَشَآءُۖ۩,text-match-pending-rule-and-page-verification
+r14,يشاء,352,354,24,21,1,4,30,30,يَّشَآءُۖ,text-match-pending-rule-and-page-verification
+r14,يشاء,354,356,24,35,9,14,39,39,يَّشَآءُۖ,text-match-pending-rule-and-page-verification
+r14,يشاء,355,357,24,37,3,4,11,11,يَّشَآءُ,text-match-pending-rule-and-page-verification
+r14,يشاء,355,357,24,42,,,28,28,يَّشَآءُ,text-match-pending-rule-and-page-verification
+r14,يشاء,355,357,24,42,,,32,32,يَّشَآءُۖ,text-match-pending-rule-and-page-verification
+r14,يشاء,356,358,24,43,2,4,24,24,يَشَآءُۖ,text-match-pending-rule-and-page-verification
+r14,يشاء,356,358,24,44,4,5,7,7,يَّشَآءُ,text-match-pending-rule-and-page-verification
+r14,يشاء,392,394,28,56,7,8,9,9,يَّشَآءُۖ,text-match-pending-rule-and-page-verification
+r14,يشاء,393,395,28,68,12,13,3,3,يَشَآءُ,text-match-pending-rule-and-page-verification
+r14,يشاء,395,397,28,82,9,12,11,11,يَّشَآءُ,text-match-pending-rule-and-page-verification
+r14,يشاء,398,400,29,20,11,12,2,2,يَّشَآءُ,text-match-pending-rule-and-page-verification
+r14,يشاء,398,400,29,20,11,12,5,5,يَّشَآءُۖ,text-match-pending-rule-and-page-verification
+r14,يشاء,403,405,29,62,12,13,4,4,يَّشَآءُ,text-match-pending-rule-and-page-verification
+r14,يشاء,404,406,30,4,15,15,4,4,يَّشَآءُۖ,text-match-pending-rule-and-page-verification
+r14,يشاء,408,410,30,36,6,7,7,7,يَّشَآءُ,text-match-pending-rule-and-page-verification
+r14,يشاء,409,411,30,47,10,12,10,10,يَشَآءُ,text-match-pending-rule-and-page-verification
+r14,يشاء,409,411,30,47,10,12,22,22,يَّشَآءُ,text-match-pending-rule-and-page-verification
+r14,يشاء,410,412,30,53,4,6,20,20,يَشَآءُۖ,text-match-pending-rule-and-page-verification
+r14,يشاء,429,431,34,13,11,13,3,3,يَشَآءُ,text-match-pending-rule-and-page-verification
+r14,يشاء,432,434,34,36,8,10,6,6,يَّشَآءُ,text-match-pending-rule-and-page-verification
+r14,يشاء,432,434,34,39,14,15,6,6,يَّشَآءُ,text-match-pending-rule-and-page-verification
+r14,يشاء,434,436,35,1,10,12,17,17,يَشَآءُۖ,text-match-pending-rule-and-page-verification
+r14,يشاء,435,437,35,8,6,8,11,11,يَّشَآءُ,text-match-pending-rule-and-page-verification
+r14,يشاء,435,437,35,8,6,8,14,14,يَّشَآءُۖ,text-match-pending-rule-and-page-verification
+r14,يشاء,437,439,35,22,2,4,9,9,يَّشَآءُۖ,text-match-pending-rule-and-page-verification
+r14,يشاء,443,445,36,46,6,8,15,15,يَشَآءُ,text-match-pending-rule-and-page-verification
+r14,يشاء,458,460,39,5,11,12,10,10,يَشَآءُۖ,text-match-pending-rule-and-page-verification
+r14,يشاء,461,463,39,22,3,6,26,26,يَّشَآءُۖ,text-match-pending-rule-and-page-verification
+r14,يشاء,464,466,39,49,7,8,7,7,يَّشَآءُ,text-match-pending-rule-and-page-verification
+r14,يشاء,468,470,40,14,12,14,10,10,يَّشَآءُ,text-match-pending-rule-and-page-verification
+r14,يشاء,483,485,42,6,11,12,9,9,يَّشَآءُ,text-match-pending-rule-and-page-verification
+r14,يشاء,484,486,42,10,3,4,7,7,يَّشَآءُ,text-match-pending-rule-and-page-verification
+r14,يشاء,484,486,42,11,5,8,33,33,يَّشَآءُ,text-match-pending-rule-and-page-verification
+r14,يشاء,485,487,42,17,7,7,5,5,يَّشَآءُۖ,text-match-pending-rule-and-page-verification
+r14,يشاء,486,488,42,25,9,10,12,12,يَشَآءُۖ,text-match-pending-rule-and-page-verification
+r14,يشاء,486,488,42,27,12,13,14,14,يَشَآءُ,text-match-pending-rule-and-page-verification
+r14,يشاء,488,490,42,46,10,12,6,6,يَشَآءُۖ,text-match-pending-rule-and-page-verification
+r14,يشاء,488,490,42,46,10,12,9,9,يَّشَآءُ,text-match-pending-rule-and-page-verification
+r14,يشاء,488,490,42,46,10,12,13,13,يَّشَآءُ,text-match-pending-rule-and-page-verification
+r14,يشاء,488,490,42,47,12,13,6,6,يَّشَآءُ,text-match-pending-rule-and-page-verification
+r14,يشاء,488,490,42,48,13,15,18,18,يَشَآءُۖ,text-match-pending-rule-and-page-verification
+r14,يشاء,507,509,47,5,8,10,2,2,يَشَآءُ,text-match-pending-rule-and-page-verification
+r14,يشاء,512,514,48,14,11,12,6,6,يَّشَآءُ,text-match-pending-rule-and-page-verification
+r14,يشاء,512,514,48,14,11,12,9,9,يَّشَآءُۖ,text-match-pending-rule-and-page-verification
+r14,يشاء,514,516,48,25,3,7,31,31,يَّشَآءُۖ,text-match-pending-rule-and-page-verification
+r14,يشاء,526,528,53,26,14,15,16,16,يَّشَآءُ,text-match-pending-rule-and-page-verification
+r14,يشاء,540,542,57,20,7,10,20,20,يَّشَآءُۖ,text-match-pending-rule-and-page-verification
+r14,يشاء,541,543,57,28,13,15,17,17,يَّشَآءُۖ,text-match-pending-rule-and-page-verification
+r14,يشاء,546,548,59,6,3,5,19,19,يَّشَآءُۖ,text-match-pending-rule-and-page-verification
+r14,يشاء,553,555,62,4,7,8,5,5,يَّشَآءُۖ,text-match-pending-rule-and-page-verification
+r14,يشاء,576,578,74,31,4,10,42,42,يَّشَآءُ,text-match-pending-rule-and-page-verification
+r14,يشاء,576,578,74,31,4,10,45,45,يَّشَآءُۖ,text-match-pending-rule-and-page-verification
+r14,يشاء,577,579,74,55,4,5,4,4,يَّشَآءَ,text-match-pending-rule-and-page-verification
+r14,يشاء,580,582,76,30,4,5,4,4,يَّشَآءَ,text-match-pending-rule-and-page-verification
+r14,يشاء,580,582,76,31,5,6,2,2,يَّشَآءُ,text-match-pending-rule-and-page-verification
+r14,يشاء,586,588,81,29,15,15,4,4,يَّشَآءَ,text-match-pending-rule-and-page-verification
+r15,يا أيها,4,6,2,20,8,9,0,0,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,16,18,2,103,11,12,0,0,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,23,25,2,152,14,15,0,0,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,25,27,2,167,13,14,0,0,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,26,28,2,171,5,6,0,0,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,27,29,2,177,7,11,0,0,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,28,30,2,182,2,4,0,0,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,32,34,2,206,10,12,0,0,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,42,44,2,252,6,8,0,0,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,44,46,2,263,11,15,0,0,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,45,47,2,266,8,12,0,0,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,47,49,2,277,9,10,0,0,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,48,50,2,281,1,15,0,0,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,62,64,3,100,14,15,0,0,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,63,65,3,102,3,4,0,0,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,65,67,3,118,5,8,0,0,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,66,68,3,130,13,14,0,0,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,69,71,3,149,1,2,0,0,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,70,72,3,156,10,14,0,0,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,76,78,3,200,14,15,0,0,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,77,79,4,1,3,5,0,0,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,80,82,4,19,11,15,0,0,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,83,85,4,29,3,6,0,0,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,85,87,4,43,9,14,0,0,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,86,88,4,46,6,9,0,0,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,87,89,4,58,13,15,0,0,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,89,91,4,70,8,9,0,0,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,93,95,4,93,10,15,0,0,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,100,102,4,134,1,4,0,0,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,100,102,4,135,4,8,0,0,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,101,103,4,143,8,10,0,0,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,104,106,4,169,13,15,0,0,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,105,107,4,173,12,13,0,0,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,106,108,5,1,8,8,0,0,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,106,108,5,3,10,15,0,0,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,108,110,5,7,1,8,0,0,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,108,110,5,9,11,14,0,0,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,109,111,5,12,2,5,0,0,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,113,115,5,37,11,13,0,0,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,114,116,5,43,7,15,0,0,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,117,119,5,53,1,3,0,0,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,117,119,5,56,7,11,0,0,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,117,119,5,59,13,15,0,0,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,119,121,5,69,5,8,0,0,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,122,124,5,89,5,6,0,0,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,122,124,5,92,13,15,0,0,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,123,125,5,96,8,10,0,0,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,123,125,5,97,10,15,0,0,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,124,126,5,103,10,12,0,0,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,125,127,5,107,3,5,0,0,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,125,127,5,108,5,10,0,0,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,170,172,7,158,11,14,1,1,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,178,180,8,15,12,13,0,0,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,179,181,8,20,7,8,0,0,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,179,181,8,24,11,14,0,0,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,180,182,8,27,3,4,0,0,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,180,182,8,29,6,8,0,0,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,182,184,8,46,14,15,0,0,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,185,187,8,65,4,5,0,0,يَٰٓأَيُّهَا‏,text-match-pending-rule-and-page-verification
+r15,يا أيها,185,187,8,66,5,8,0,0,يَٰٓأَيُّهَا‏,text-match-pending-rule-and-page-verification
+r15,يا أيها,186,188,8,71,1,3,0,0,يَٰٓأَيُّهَا‏,text-match-pending-rule-and-page-verification
+r15,يا أيها,190,192,9,23,3,5,0,0,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,191,193,9,28,2,5,0,0,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,192,194,9,34,4,8,0,0,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,193,195,9,38,5,8,0,0,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,199,201,9,74,1,2,0,0,يَٰٓأَيُّهَا‏,text-match-pending-rule-and-page-verification
+r15,يا أيها,206,208,9,120,4,5,0,0,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,207,209,9,124,1,3,0,0,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,211,213,10,23,7,9,9,9,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,215,217,10,57,5,6,0,0,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,220,222,10,104,11,13,1,1,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,221,223,10,108,3,5,1,1,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,240,242,12,43,13,15,15,15,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,244,246,12,78,14,15,1,1,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,246,248,12,88,3,5,4,4,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,262,264,15,6,7,8,1,1,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,332,334,22,1,3,3,0,0,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,332,334,22,5,9,15,0,0,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,338,340,22,47,4,4,1,1,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,341,343,22,71,1,4,0,0,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,341,343,22,75,8,9,0,0,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,345,347,23,52,9,10,0,0,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,352,354,24,21,1,4,0,0,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,352,354,24,27,14,15,0,0,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,357,359,24,56,10,15,0,0,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,378,380,27,16,4,5,4,4,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,378,380,27,18,7,9,8,8,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,379,381,27,29,8,9,1,1,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,379,381,27,32,11,12,1,1,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,380,382,27,39,4,4,1,1,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,390,392,28,38,5,7,2,2,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,414,416,31,32,10,13,0,0,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,418,420,33,1,3,4,0,0,يَٰٓأَيُّهَا‏,text-match-pending-rule-and-page-verification
+r15,يا أيها,419,421,33,9,4,6,0,0,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,421,423,33,28,10,12,0,0,يَٰٓأَيُّهَا‏,text-match-pending-rule-and-page-verification
+r15,يا أيها,423,425,33,41,13,13,0,0,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,424,426,33,45,1,2,0,0,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,424,426,33,49,6,8,0,0,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,424,426,33,50,8,15,0,0,يَٰٓأَيُّهَا‏,text-match-pending-rule-and-page-verification
+r15,يا أيها,425,427,33,53,7,14,0,0,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,426,428,33,56,4,5,6,6,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,426,428,33,59,9,11,0,0,يَٰٓأَيُّهَا‏,text-match-pending-rule-and-page-verification
+r15,يا أيها,427,429,33,69,7,8,0,0,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,427,429,33,70,9,9,0,0,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,434,436,35,3,14,15,0,0,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,435,437,35,5,2,3,0,0,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,436,438,35,15,10,11,0,0,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,507,509,47,8,11,11,0,0,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,510,512,47,34,6,7,0,0,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,515,517,49,1,9,10,0,0,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,515,517,49,2,10,12,0,0,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,516,518,49,6,2,3,0,0,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,516,518,49,11,12,15,0,0,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,517,519,49,12,1,4,0,0,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,517,519,49,13,4,6,0,0,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,541,543,57,27,11,13,0,0,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,543,545,58,9,8,10,0,0,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,543,545,58,11,12,15,0,0,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,544,546,58,12,1,3,0,0,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,548,550,59,18,2,4,0,0,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,549,551,60,1,3,7,0,0,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,550,552,60,10,8,13,0,0,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,551,553,60,12,1,4,0,0,يَٰٓأَيُّهَا‏,text-match-pending-rule-and-page-verification
+r15,يا أيها,551,553,60,13,5,6,0,0,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,551,553,61,2,10,10,0,0,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,552,554,61,10,7,8,0,0,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,552,554,61,14,12,15,0,0,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,553,555,62,6,11,12,1,1,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,554,556,62,9,1,2,0,0,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,555,557,63,9,10,12,0,0,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,557,559,64,14,7,9,0,0,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,558,560,65,1,3,6,0,0,يَٰٓأَيُّهَا‏,text-match-pending-rule-and-page-verification
+r15,يا أيها,560,562,66,1,3,4,0,0,يَٰٓأَيُّهَا‏,text-match-pending-rule-and-page-verification
+r15,يا أيها,560,562,66,6,12,14,0,0,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,560,562,66,7,14,15,0,0,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,561,563,66,8,1,5,0,0,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,561,563,66,9,6,7,0,0,يَٰٓأَيُّهَا‏,text-match-pending-rule-and-page-verification
+r15,يا أيها,574,576,73,1,3,3,0,0,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,575,577,74,1,10,10,0,0,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,587,589,82,6,5,5,0,0,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,589,591,84,6,7,7,0,0,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r15,يا أيها,603,605,109,1,3,3,1,1,يَٰٓأَيُّهَا,text-match-pending-rule-and-page-verification
+r17,العالمين,1,3,1,1,3,3,3,3,اِ۬لْعَٰلَمِينَ,text-match-pending-rule-and-page-verification
+r17,العالمين,7,9,2,46,12,14,10,10,اَ۬لْعَٰلَمِينَۖ,text-match-pending-rule-and-page-verification
+r17,العالمين,19,21,2,121,5,6,10,10,اَ۬لْعَٰلَمِينَۖ,text-match-pending-rule-and-page-verification
+r17,العالمين,20,22,2,130,8,9,8,8,اِ۬لْعَٰلَمِينَۖ,text-match-pending-rule-and-page-verification
+r17,العالمين,41,43,2,249,10,14,26,26,اَ۬لْعَٰلَمِينَۖ,text-match-pending-rule-and-page-verification
+r17,العالمين,54,56,3,33,6,7,10,10,اَ۬لْعَٰلَمِينَ,text-match-pending-rule-and-page-verification
+r17,العالمين,55,57,3,42,8,10,11,11,اِ۬لْعَٰلَمِينَۖ,text-match-pending-rule-and-page-verification
+r17,العالمين,62,64,3,97,8,10,24,24,اِ۬لْعَٰلَمِينَۖ,text-match-pending-rule-and-page-verification
+r17,العالمين,111,113,5,22,7,9,21,21,اَ۬لْعَٰلَمِينَۖ,text-match-pending-rule-and-page-verification
+r17,العالمين,112,114,5,30,8,10,15,15,اَ۬لْعَٰلَمِينَۖ,text-match-pending-rule-and-page-verification
+r17,العالمين,127,129,5,117,3,4,16,16,اَ۬لْعَٰلَمِينَۖ,text-match-pending-rule-and-page-verification
+r17,العالمين,133,135,6,46,1,1,8,8,اِ۬لْعَٰلَمِينَۖ,text-match-pending-rule-and-page-verification
+r17,العالمين,136,138,6,71,7,11,38,38,اِ۬لْعَٰلَمِينَ,text-match-pending-rule-and-page-verification
+r17,العالمين,138,140,6,87,8,9,7,7,اَ۬لْعَٰلَمِينَۖ,text-match-pending-rule-and-page-verification
+r17,العالمين,150,152,6,164,9,10,8,8,اِ۬لْعَٰلَمِينَ,text-match-pending-rule-and-page-verification
+r17,العالمين,157,159,7,53,6,9,31,31,اُ۬لْعَٰلَمِينَۖ,text-match-pending-rule-and-page-verification
+r17,العالمين,158,160,7,60,5,6,9,9,اِ۬لْعَٰلَمِينَۖ,text-match-pending-rule-and-page-verification
+r17,العالمين,158,160,7,66,15,15,9,9,اِ۬لْعَٰلَمِينَۖ,text-match-pending-rule-and-page-verification
+r17,العالمين,160,162,7,79,13,14,12,12,اَ۬لْعَٰلَمِينَۖ,text-match-pending-rule-and-page-verification
+r17,العالمين,163,165,7,103,15,15,7,7,اِ۬لْعَٰلَمِينَ,text-match-pending-rule-and-page-verification
+r17,العالمين,165,167,7,120,1,1,3,3,اِ۬لْعَٰلَمِينَ,text-match-pending-rule-and-page-verification
+r17,العالمين,167,169,7,140,4,5,8,8,اَ۬لْعَٰلَمِينَۖ,text-match-pending-rule-and-page-verification
+r17,العالمين,209,211,10,10,5,7,13,13,اِ۬لْعَٰلَمِينَۖ,text-match-pending-rule-and-page-verification
+r17,العالمين,213,215,10,37,6,8,21,21,اِ۬لْعَٰلَمِينَۖ,text-match-pending-rule-and-page-verification
+r17,العالمين,265,267,15,70,15,15,4,4,اِ۬لْعَٰلَمِينَۖ,text-match-pending-rule-and-page-verification
+r17,العالمين,367,369,26,15,13,13,6,6,اِ۬لْعَٰلَمِينَ,text-match-pending-rule-and-page-verification
+r17,العالمين,368,370,26,22,3,3,4,4,اُ۬لْعَٰلَمِينَۖ,text-match-pending-rule-and-page-verification
+r17,العالمين,369,371,26,46,6,6,3,3,اِ۬لْعَٰلَمِينَۖ,text-match-pending-rule-and-page-verification
+r17,العالمين,370,372,26,77,11,12,5,5,اَ۬لْعَٰلَمِينَ,text-match-pending-rule-and-page-verification
+r17,العالمين,371,373,26,98,8,8,3,3,اِ۬لْعَٰلَمِينَۖ,text-match-pending-rule-and-page-verification
+r17,العالمين,371,373,26,109,13,14,10,10,اِ۬لْعَٰلَمِينَۖ,text-match-pending-rule-and-page-verification
+r17,العالمين,372,374,26,127,9,10,10,10,اِ۬لْعَٰلَمِينَۖ,text-match-pending-rule-and-page-verification
+r17,العالمين,373,375,26,145,5,6,10,10,اِ۬لْعَٰلَمِينَۖ,text-match-pending-rule-and-page-verification
+r17,العالمين,374,376,26,164,3,3,10,10,اِ۬لْعَٰلَمِينَۖ,text-match-pending-rule-and-page-verification
+r17,العالمين,374,376,26,165,4,4,3,3,اَ۬لْعَٰلَمِينَ,text-match-pending-rule-and-page-verification
+r17,العالمين,374,376,26,180,12,13,10,10,اِ۬لْعَٰلَمِينَۖ,text-match-pending-rule-and-page-verification
+r17,العالمين,375,377,26,192,7,7,3,3,اِ۬لْعَٰلَمِينَۖ,text-match-pending-rule-and-page-verification
+r17,العالمين,377,379,27,8,9,10,13,13,اِ۬لْعَٰلَمِينَۖ,text-match-pending-rule-and-page-verification
+r17,العالمين,380,382,27,46,14,15,10,10,اِ۬لْعَٰلَمِينَۖ,text-match-pending-rule-and-page-verification
+r17,العالمين,389,391,28,30,4,6,18,18,اُ۬لْعَٰلَمِينَ,text-match-pending-rule-and-page-verification
+r17,العالمين,396,398,29,5,15,15,9,9,اِ۬لْعَٰلَمِينَۖ,text-match-pending-rule-and-page-verification
+r17,العالمين,397,399,29,9,6,9,30,30,اِ۬لْعَٰلَمِينَۖ,text-match-pending-rule-and-page-verification
+r17,العالمين,399,401,29,27,10,12,13,13,اَ۬لْعَٰلَمِينَ,text-match-pending-rule-and-page-verification
+r17,العالمين,415,417,32,1,3,3,8,8,اِ۬لْعَٰلَمِينَۖ,text-match-pending-rule-and-page-verification
+r17,العالمين,449,451,37,79,2,2,4,4,اِ۬لْعَٰلَمِينَۖ,text-match-pending-rule-and-page-verification
+r17,العالمين,449,451,37,87,6,6,3,3,اِ۬لْعَٰلَمِينَۖ,text-match-pending-rule-and-page-verification
+r17,العالمين,452,454,37,182,15,15,3,3,اِ۬لْعَٰلَمِينَۖ,text-match-pending-rule-and-page-verification
+r17,العالمين,467,469,39,72,1,2,16,16,اِ۬لْعَٰلَمِينَۖ,text-match-pending-rule-and-page-verification
+r17,العالمين,474,476,40,64,9,12,20,20,اُ۬لْعَٰلَمِينَۖ,text-match-pending-rule-and-page-verification
+r17,العالمين,474,476,40,65,12,13,13,13,اِ۬لْعَٰلَمِينَۖ,text-match-pending-rule-and-page-verification
+r17,العالمين,474,476,40,66,13,15,19,19,اِ۬لْعَٰلَمِينَۖ,text-match-pending-rule-and-page-verification
+r17,العالمين,477,479,41,8,10,12,13,13,اُ۬لْعَٰلَمِينَۖ,text-match-pending-rule-and-page-verification
+r17,العالمين,492,494,43,45,13,15,11,11,اِ۬لْعَٰلَمِينَۖ,text-match-pending-rule-and-page-verification
+r17,العالمين,497,499,44,31,9,10,5,5,اَ۬لْعَٰلَمِينَ,text-match-pending-rule-and-page-verification
+r17,العالمين,500,502,45,15,3,5,12,12,اَ۬لْعَٰلَمِينَ,text-match-pending-rule-and-page-verification
+r17,العالمين,502,504,45,35,5,5,7,7,اِ۬لْعَٰلَمِينَۖ,text-match-pending-rule-and-page-verification
+r17,العالمين,537,539,56,83,2,2,3,3,اِ۬لْعَٰلَمِينَۖ,text-match-pending-rule-and-page-verification
+r17,العالمين,547,549,59,16,14,15,16,16,اَ۬لْعَٰلَمِينَۖ,text-match-pending-rule-and-page-verification
+r17,العالمين,568,570,69,43,4,4,3,3,اِ۬لْعَٰلَمِينَۖ,text-match-pending-rule-and-page-verification
+r17,العالمين,586,588,81,29,15,15,7,7,اُ۬لْعَٰلَمِينَۖ,text-match-pending-rule-and-page-verification
+r17,العالمين,588,590,83,6,1,1,4,4,اِ۬لْعَٰلَمِينَۖ,text-match-pending-rule-and-page-verification
+r18,خوف,7,9,2,37,1,2,12,12,خَوْفٌ,text-match-pending-rule-and-page-verification
+r18,خوف,10,12,2,61,1,3,19,19,خَوْفٌ,text-match-pending-rule-and-page-verification
+r18,خوف,17,19,2,111,14,15,12,12,خَوْفٌ,text-match-pending-rule-and-page-verification
+r18,خوف,44,46,2,261,7,10,19,19,خَوْفٌ,text-match-pending-rule-and-page-verification
+r18,خوف,46,48,2,273,13,15,12,12,خَوْفٌ,text-match-pending-rule-and-page-verification
+r18,خوف,47,49,2,276,7,9,14,14,خَوْفٌ,text-match-pending-rule-and-page-verification
+r18,خوف,72,74,3,170,8,10,14,14,خَوْفٌ,text-match-pending-rule-and-page-verification
+r18,خوف,119,121,5,71,11,13,15,15,خَوْفٌ,text-match-pending-rule-and-page-verification
+r18,خوف,133,135,6,49,5,7,10,10,خَوْفٌ,text-match-pending-rule-and-page-verification
+r18,خوف,154,156,7,33,9,10,13,13,خَوْفٌ,text-match-pending-rule-and-page-verification
+r18,خوف,156,158,7,48,10,11,10,10,خَوْفٌ,text-match-pending-rule-and-page-verification
+r18,خوف,216,218,10,62,1,1,5,5,خَوْفٌ,text-match-pending-rule-and-page-verification
+r18,خوف,218,220,10,83,5,7,8,8,خَوْفٖ,text-match-pending-rule-and-page-verification
+r18,خوف,494,496,43,68,9,10,2,2,خَوْفٌ,text-match-pending-rule-and-page-verification
+r18,خوف,503,505,46,12,13,14,8,8,خَوْفٌ,text-match-pending-rule-and-page-verification
+r18,خوف,602,604,106,5,5,5,2,2,خَوْفٍۖ,text-match-pending-rule-and-page-verification
+r20,أوتوا,15,17,2,100,13,15,13,13,أُوتُواْ,text-match-pending-rule-and-page-verification
+r20,أوتوا,22,24,2,143,8,12,22,22,أُوتُواْ,text-match-pending-rule-and-page-verification
+r20,أوتوا,22,24,2,144,12,15,3,3,أُوتُواْ,text-match-pending-rule-and-page-verification
+r20,أوتوا,52,54,3,19,5,8,8,8,أُوتُواْ,text-match-pending-rule-and-page-verification
+r20,أوتوا,52,54,3,20,8,11,10,10,أُوتُواْ,text-match-pending-rule-and-page-verification
+r20,أوتوا,53,55,3,23,1,2,4,4,أُوتُواْ,text-match-pending-rule-and-page-verification
+r20,أوتوا,62,64,3,100,14,15,8,8,أُوتُواْ,text-match-pending-rule-and-page-verification
+r20,أوتوا,74,76,3,186,12,15,7,7,أُوتُواْ,text-match-pending-rule-and-page-verification
+r20,أوتوا,75,77,3,187,1,3,5,5,أُوتُواْ,text-match-pending-rule-and-page-verification
+r20,أوتوا,85,87,4,44,,,4,4,أُوتُواْ,text-match-pending-rule-and-page-verification
+r20,أوتوا,86,88,4,46,6,9,2,2,أُوتُواْ,text-match-pending-rule-and-page-verification
+r20,أوتوا,86,88,4,50,13,15,4,4,أُوتُواْ,text-match-pending-rule-and-page-verification
+r20,أوتوا,99,101,4,130,8,11,10,10,أُوتُواْ,text-match-pending-rule-and-page-verification
+r20,أوتوا,107,109,5,6,11,15,6,6,أُوتُواْ,text-match-pending-rule-and-page-verification
+r20,أوتوا,107,109,5,6,11,15,19,19,أُوتُواْ,text-match-pending-rule-and-page-verification
+r20,أوتوا,117,119,5,59,13,15,12,12,أُوتُواْ,text-match-pending-rule-and-page-verification
+r20,أوتوا,132,134,6,45,13,15,14,14,أُوتُوٓاْ,text-match-pending-rule-and-page-verification
+r20,أوتوا,191,193,9,29,5,9,20,20,أُوتُواْ,text-match-pending-rule-and-page-verification
+r20,أوتوا,270,272,16,27,1,3,13,13,أُوتُواْ,text-match-pending-rule-and-page-verification
+r20,أوتوا,293,295,17,107,3,5,8,8,أُوتُواْ,text-match-pending-rule-and-page-verification
+r20,أوتوا,338,340,22,52,12,14,2,2,أُوتُواْ,text-match-pending-rule-and-page-verification
+r20,أوتوا,395,397,28,80,5,7,2,2,أُوتُواْ,text-match-pending-rule-and-page-verification
+r20,أوتوا,402,404,29,49,8,9,7,7,أُوتُواْ,text-match-pending-rule-and-page-verification
+r20,أوتوا,410,412,30,55,8,10,2,2,أُوتُواْ,text-match-pending-rule-and-page-verification
+r20,أوتوا,428,430,34,6,12,14,2,2,أُوتُواْ,text-match-pending-rule-and-page-verification
+r20,أوتوا,508,510,47,17,9,12,11,11,أُوتُواْ,text-match-pending-rule-and-page-verification
+r20,أوتوا,539,541,57,15,10,13,16,16,أُوتُواْ,text-match-pending-rule-and-page-verification
+r20,أوتوا,543,545,58,11,12,15,23,23,أُوتُواْ,text-match-pending-rule-and-page-verification
+r20,أوتوا,546,548,59,9,12,15,16,16,أُوتُواْ,text-match-pending-rule-and-page-verification
+r20,أوتوا,576,578,74,31,4,10,15,15,أُوتُواْ,text-match-pending-rule-and-page-verification
+r20,أوتوا,576,578,74,31,4,10,24,24,أُوتُواْ,text-match-pending-rule-and-page-verification
+r20,أوتوا,598,600,98,4,13,14,3,3,أُوتُواْ,text-match-pending-rule-and-page-verification
+r21,قالت طائفة,419,421,33,13,10,13,1,2,قَالَت طَّآئِفَةٞ,text-match-pending-rule-and-page-verification
+r21,يلهث ذلك,173,175,7,176,9,13,19,20,يَلْهَثْۖ ذَٰلِكَ,text-match-pending-rule-and-page-verification
+r22,قل رب,322,324,21,4,7,8,0,1,قُل رَّبِّے,text-match-pending-rule-and-page-verification
+r22,قل رب,331,333,21,111,14,15,0,1,قُل رَّبِّ,text-match-pending-rule-and-page-verification
+r22,قل رب,348,350,23,94,4,5,0,1,قُل رَّبِّ,text-match-pending-rule-and-page-verification
+r23,بل لا,345,347,23,57,13,14,4,5,بَل لَّا,text-match-pending-rule-and-page-verification
+r23,بل لا,525,527,52,31,1,2,3,4,بَل لَّا,text-match-pending-rule-and-page-verification
+r23,بل لا,525,527,52,34,4,4,4,5,بَل لَّا,text-match-pending-rule-and-page-verification
+r23,بل لا,577,579,74,52,3,4,1,2,بَل لَّا,text-match-pending-rule-and-page-verification
+r23,بل لا,593,595,89,19,12,13,1,2,بَل لَّا,text-match-pending-rule-and-page-verification
+r24,والأرض,6,8,2,32,6,9,15,15,وَالَارْضِ,text-match-pending-rule-and-page-verification
+r24,والأرض,17,19,2,106,2,4,7,7,وَالَارْضِ,text-match-pending-rule-and-page-verification
+r24,والأرض,18,20,2,115,9,10,10,10,وَالَارْضِۖ,text-match-pending-rule-and-page-verification
+r24,والأرض,18,20,2,116,10,11,2,2,وَالَارْضِۖ,text-match-pending-rule-and-page-verification
+r24,والأرض,25,27,2,163,1,5,4,4,وَالَارْضِ,text-match-pending-rule-and-page-verification
+r24,والأرض,25,27,2,163,1,5,39,39,وَالَارْضِ,text-match-pending-rule-and-page-verification
+r24,والأرض,42,44,2,254,9,13,36,36,وَالَارْضَۖ,text-match-pending-rule-and-page-verification
+r24,والأرض,60,62,3,82,14,15,9,9,وَالَارْضِ,text-match-pending-rule-and-page-verification
+r24,والأرض,67,69,3,133,1,2,8,8,وَالَارْضُ,text-match-pending-rule-and-page-verification
+r24,والأرض,73,75,3,180,12,15,25,25,وَالَارْضِۖ,text-match-pending-rule-and-page-verification
+r24,والأرض,75,77,3,189,5,6,3,3,وَالَارْضِۖ,text-match-pending-rule-and-page-verification
+r24,والأرض,75,77,3,190,6,8,4,4,وَالَارْضِ,text-match-pending-rule-and-page-verification
+r24,والأرض,75,77,3,191,8,10,11,11,وَالَارْضِۖ,text-match-pending-rule-and-page-verification
+r24,والأرض,104,106,4,169,13,15,18,18,وَالَارْضِۖ,text-match-pending-rule-and-page-verification
+r24,والأرض,110,112,5,19,10,15,31,31,وَالَارْضِ,text-match-pending-rule-and-page-verification
+r24,والأرض,111,113,5,20,1,4,25,25,وَالَارْضِ,text-match-pending-rule-and-page-verification
+r24,والأرض,114,116,5,42,5,7,7,7,وَالَارْضِۖ,text-match-pending-rule-and-page-verification
+r24,والأرض,127,129,5,122,14,15,3,3,وَالَارْضِ,text-match-pending-rule-and-page-verification
+r24,والأرض,128,130,6,1,3,4,5,5,وَالَارْضَ,text-match-pending-rule-and-page-verification
+r24,والأرض,129,131,6,13,5,7,5,5,وَالَارْضِ,text-match-pending-rule-and-page-verification
+r24,والأرض,129,131,6,15,8,11,7,7,وَالَارْضِۖ,text-match-pending-rule-and-page-verification
+r24,والأرض,136,138,6,73,13,14,4,4,وَالَارْضَ,text-match-pending-rule-and-page-verification
+r24,والأرض,137,139,6,76,2,3,5,5,وَالَارْضِ,text-match-pending-rule-and-page-verification
+r24,والأرض,137,139,6,80,9,10,6,6,وَالَارْضَ,text-match-pending-rule-and-page-verification
+r24,والأرض,140,142,6,102,14,15,2,2,وَالَارْضِۖ,text-match-pending-rule-and-page-verification
+r24,والأرض,157,159,7,53,6,9,6,6,وَالَارْضَ,text-match-pending-rule-and-page-verification
+r24,والأرض,163,165,7,95,1,3,11,11,وَالَارْضِۖ,text-match-pending-rule-and-page-verification
+r24,والأرض,170,172,7,158,11,14,12,12,وَالَارْضِۖ,text-match-pending-rule-and-page-verification
+r24,والأرض,174,176,7,185,9,11,5,5,وَالَارْضِ,text-match-pending-rule-and-page-verification
+r24,والأرض,174,176,7,187,12,15,18,18,وَالَارْضِۖ,text-match-pending-rule-and-page-verification
+r24,والأرض,192,194,9,36,11,15,14,14,وَالَارْضَۖ,text-match-pending-rule-and-page-verification
+r24,والأرض,205,207,9,117,11,12,5,5,وَالَارْضِۖ,text-match-pending-rule-and-page-verification
+r24,والأرض,208,210,10,3,6,8,6,6,وَالَارْضَ,text-match-pending-rule-and-page-verification
+r24,والأرض,208,210,10,6,14,15,10,10,وَالَارْضِ,text-match-pending-rule-and-page-verification
+r24,والأرض,212,214,10,31,10,13,5,5,وَالَارْضِۖ,text-match-pending-rule-and-page-verification
+r24,والأرض,215,217,10,55,3,4,6,6,وَالَارْضِۖ,text-match-pending-rule-and-page-verification
+r24,والأرض,220,222,10,101,6,7,5,5,وَالَارْضِ,text-match-pending-rule-and-page-verification
+r24,والأرض,222,224,11,7,2,6,4,4,وَالَارْضَ,text-match-pending-rule-and-page-verification
+r24,والأرض,233,235,11,107,12,13,5,5,وَالَارْضُ,text-match-pending-rule-and-page-verification
+r24,والأرض,233,235,11,108,14,15,10,10,وَالَارْضُ,text-match-pending-rule-and-page-verification
+r24,والأرض,235,237,11,121,7,8,3,3,وَالَارْضِۖ,text-match-pending-rule-and-page-verification
+r24,والأرض,247,249,12,101,10,13,11,11,وَالَارْضِ,text-match-pending-rule-and-page-verification
+r24,والأرض,248,250,12,105,2,3,5,5,وَالَارْضِ,text-match-pending-rule-and-page-verification
+r24,والأرض,251,253,13,16,3,4,5,5,وَالَارْضِ,text-match-pending-rule-and-page-verification
+r24,والأرض,251,253,13,17,4,7,4,4,وَالَارْضِ,text-match-pending-rule-and-page-verification
+r24,والأرض,256,258,14,13,12,15,7,7,وَالَارْضِ,text-match-pending-rule-and-page-verification
+r24,والأرض,258,260,14,22,1,2,6,6,وَالَارْضَ,text-match-pending-rule-and-page-verification
+r24,والأرض,259,261,14,34,11,14,4,4,وَالَارْضَ,text-match-pending-rule-and-page-verification
+r24,والأرض,263,265,15,19,3,4,0,0,وَالَارْضَ,text-match-pending-rule-and-page-verification
+r24,والأرض,266,268,15,85,10,11,3,3,وَالَارْضَ,text-match-pending-rule-and-page-verification
+r24,والأرض,267,269,16,3,11,12,2,2,وَالَارْضَ,text-match-pending-rule-and-page-verification
+r24,والأرض,272,274,16,52,12,13,4,4,وَالَارْضِۖ,text-match-pending-rule-and-page-verification
+r24,والأرض,275,277,16,73,1,2,11,11,وَالَارْضِ,text-match-pending-rule-and-page-verification
+r24,والأرض,275,277,16,77,9,11,3,3,وَالَارْضِۖ,text-match-pending-rule-and-page-verification
+r24,والأرض,286,288,17,44,6,8,4,4,وَالَارْضُ,text-match-pending-rule-and-page-verification
+r24,والأرض,287,289,17,55,8,10,5,5,وَالَارْضِۖ,text-match-pending-rule-and-page-verification
+r24,والأرض,292,294,17,99,5,7,7,7,وَالَارْضَ,text-match-pending-rule-and-page-verification
+r24,والأرض,292,294,17,102,11,13,9,9,وَالَارْضِ,text-match-pending-rule-and-page-verification
+r24,والأرض,294,296,18,14,12,13,9,9,وَالَارْضِ,text-match-pending-rule-and-page-verification
+r24,والأرض,296,298,18,26,12,14,8,8,وَالَارْضِۖ,text-match-pending-rule-and-page-verification
+r24,والأرض,299,301,18,50,11,12,4,4,وَالَارْضِ,text-match-pending-rule-and-page-verification
+r24,والأرض,310,312,19,65,1,2,2,2,وَالَارْضِ,text-match-pending-rule-and-page-verification
+r24,والأرض,311,313,19,94,13,14,5,5,وَالَارْضِ,text-match-pending-rule-and-page-verification
+r24,والأرض,322,324,21,4,7,8,6,6,وَالَارْضِۖ,text-match-pending-rule-and-page-verification
+r24,والأرض,323,325,21,16,5,6,3,3,وَالَارْضَ,text-match-pending-rule-and-page-verification
+r24,والأرض,323,325,21,19,9,10,4,4,وَالَارْضِۖ,text-match-pending-rule-and-page-verification
+r24,والأرض,324,326,21,30,7,9,6,6,وَالَارْضَ,text-match-pending-rule-and-page-verification
+r24,والأرض,326,328,21,56,13,14,5,5,وَالَارْضِ,text-match-pending-rule-and-page-verification
+r24,والأرض,340,342,22,68,9,10,8,8,وَالَارْضِۖ,text-match-pending-rule-and-page-verification
+r24,والأرض,346,348,23,72,11,13,6,6,وَالَارْضُ,text-match-pending-rule-and-page-verification
+r24,والأرض,354,356,24,35,9,14,3,3,وَالَارْضِۖ,text-match-pending-rule-and-page-verification
+r24,والأرض,355,357,24,40,9,11,9,9,وَالَارْضِ,text-match-pending-rule-and-page-verification
+r24,والأرض,355,357,24,41,11,12,3,3,وَالَارْضِۖ,text-match-pending-rule-and-page-verification
+r24,والأرض,359,361,24,62,8,10,6,6,وَالَارْضِۖ,text-match-pending-rule-and-page-verification
+r24,والأرض,359,361,25,2,14,15,4,4,وَالَارْضِ,text-match-pending-rule-and-page-verification
+r24,والأرض,360,362,25,6,6,7,7,7,وَالَارْضِۖ,text-match-pending-rule-and-page-verification
+r24,والأرض,365,367,25,59,4,6,3,3,وَالَارْضَ,text-match-pending-rule-and-page-verification
+r24,والأرض,368,370,26,23,4,4,3,3,وَالَارْضِ,text-match-pending-rule-and-page-verification
+r24,والأرض,379,381,27,25,4,5,8,8,وَالَارْضِ,text-match-pending-rule-and-page-verification
+r24,والأرض,382,384,27,62,6,8,3,3,وَالَارْضَ,text-match-pending-rule-and-page-verification
+r24,والأرض,383,385,27,66,1,2,9,9,وَالَارْضِۖ,text-match-pending-rule-and-page-verification
+r24,والأرض,383,385,27,67,2,4,6,6,وَالَارْضِ,text-match-pending-rule-and-page-verification
+r24,والأرض,383,385,27,77,13,14,5,5,وَالَارْضِ,text-match-pending-rule-and-page-verification
+r24,والأرض,401,403,29,44,12,13,3,3,وَالَارْضَ,text-match-pending-rule-and-page-verification
+r24,والأرض,402,404,29,52,13,15,10,10,وَالَارْضِۖ,text-match-pending-rule-and-page-verification
+r24,والأرض,403,405,29,61,10,12,5,5,وَالَارْضَ,text-match-pending-rule-and-page-verification
+r24,والأرض,405,407,30,7,3,5,8,8,وَالَارْضَ,text-match-pending-rule-and-page-verification
+r24,والأرض,406,408,30,17,3,4,4,4,وَالَارْضِ,text-match-pending-rule-and-page-verification
+r24,والأرض,406,408,30,21,9,11,4,4,وَالَارْضِ,text-match-pending-rule-and-page-verification
+r24,والأرض,407,409,30,24,1,2,5,5,وَالَارْضُ,text-match-pending-rule-and-page-verification
+r24,والأرض,407,409,30,25,2,3,4,4,وَالَارْضِۖ,text-match-pending-rule-and-page-verification
+r24,والأرض,407,409,30,26,3,5,14,14,وَالَارْضِۖ,text-match-pending-rule-and-page-verification
+r24,والأرض,413,415,31,24,10,11,5,5,وَالَارْضَ,text-match-pending-rule-and-page-verification
+r24,والأرض,413,415,31,25,11,12,4,4,وَالَارْضِۖ,text-match-pending-rule-and-page-verification
+r24,والأرض,415,417,32,3,5,7,4,4,وَالَارْضَ,text-match-pending-rule-and-page-verification
+r24,والأرض,427,429,33,72,11,13,5,5,وَالَارْضِ,text-match-pending-rule-and-page-verification
+r24,والأرض,429,431,34,9,2,5,10,10,وَالَارْضِۖ,text-match-pending-rule-and-page-verification
+r24,والأرض,431,433,34,24,3,4,5,5,وَالَارْضِ,text-match-pending-rule-and-page-verification
+r24,والأرض,434,436,35,1,10,12,4,4,وَالَارْضِ,text-match-pending-rule-and-page-verification
+r24,والأرض,434,436,35,3,14,15,14,14,وَالَارْضِۖ,text-match-pending-rule-and-page-verification
+r24,والأرض,438,440,35,38,14,15,5,5,وَالَارْضِۖ,text-match-pending-rule-and-page-verification
+r24,والأرض,439,441,35,41,6,8,4,4,وَالَارْضَ,text-match-pending-rule-and-page-verification
+r24,والأرض,445,447,36,80,12,13,4,4,وَالَارْضَ,text-match-pending-rule-and-page-verification
+r24,والأرض,446,448,37,5,4,4,2,2,وَالَارْضِ,text-match-pending-rule-and-page-verification
+r24,والأرض,453,455,38,9,10,11,4,4,وَالَارْضِ,text-match-pending-rule-and-page-verification
+r24,والأرض,455,457,38,26,1,2,3,3,وَالَارْضَ,text-match-pending-rule-and-page-verification
+r24,والأرض,457,459,38,65,4,4,2,2,وَالَارْضِ,text-match-pending-rule-and-page-verification
+r24,والأرض,458,460,39,6,13,15,2,2,وَالَارْضَ,text-match-pending-rule-and-page-verification
+r24,والأرض,462,464,39,36,9,13,5,5,وَالَارْضَ,text-match-pending-rule-and-page-verification
+r24,والأرض,463,465,39,41,7,9,7,7,وَالَارْضِۖ,text-match-pending-rule-and-page-verification
+r24,والأرض,463,465,39,43,11,13,4,4,وَالَارْضِ,text-match-pending-rule-and-page-verification
+r24,والأرض,465,467,39,60,8,9,3,3,وَالَارْضِۖ,text-match-pending-rule-and-page-verification
+r24,والأرض,465,467,39,64,13,15,5,5,وَالَارْضُ,text-match-pending-rule-and-page-verification
+r24,والأرض,473,475,40,56,12,13,2,2,وَالَارْضِ,text-match-pending-rule-and-page-verification
+r24,والأرض,484,486,42,9,1,3,2,2,وَالَارْضِ,text-match-pending-rule-and-page-verification
+r24,والأرض,484,486,42,10,3,4,3,3,وَالَارْضِۖ,text-match-pending-rule-and-page-verification
+r24,والأرض,486,488,42,27,12,13,4,4,وَالَارْضِ,text-match-pending-rule-and-page-verification
+r24,والأرض,488,490,42,46,10,12,3,3,وَالَارْضِۖ,text-match-pending-rule-and-page-verification
+r24,والأرض,489,491,43,8,13,14,5,5,وَالَارْضَ,text-match-pending-rule-and-page-verification
+r24,والأرض,495,497,43,82,7,8,3,3,وَالَارْضِ,text-match-pending-rule-and-page-verification
+r24,والأرض,495,497,43,85,10,11,5,5,وَالَارْضِ,text-match-pending-rule-and-page-verification
+r24,والأرض,496,498,44,6,6,7,2,2,وَالَارْضِ,text-match-pending-rule-and-page-verification
+r24,والأرض,497,499,44,28,6,7,4,4,وَالَارْضُ,text-match-pending-rule-and-page-verification
+r24,والأرض,497,499,44,36,14,14,3,3,وَالَارْضَ,text-match-pending-rule-and-page-verification
+r24,والأرض,499,501,45,2,3,4,3,3,وَالَارْضِ,text-match-pending-rule-and-page-verification
+r24,والأرض,500,502,45,21,14,15,3,3,وَالَارْضَ,text-match-pending-rule-and-page-verification
+r24,والأرض,501,503,45,26,7,8,3,3,وَالَارْضِۖ,text-match-pending-rule-and-page-verification
+r24,والأرض,502,504,45,36,6,6,4,4,وَالَارْضِۖ,text-match-pending-rule-and-page-verification
+r24,والأرض,502,504,46,2,9,11,3,3,وَالَارْضَ,text-match-pending-rule-and-page-verification
+r24,والأرض,506,508,46,32,8,10,7,7,وَالَارْضَ,text-match-pending-rule-and-page-verification
+r24,والأرض,511,513,48,4,5,7,14,14,وَالَارْضِۖ,text-match-pending-rule-and-page-verification
+r24,والأرض,511,513,48,7,12,13,3,3,وَالَارْضِۖ,text-match-pending-rule-and-page-verification
+r24,والأرض,512,514,48,14,11,12,3,3,وَالَارْضِۖ,text-match-pending-rule-and-page-verification
+r24,والأرض,517,519,49,18,14,15,5,5,وَالَارْضِۖ,text-match-pending-rule-and-page-verification
+r24,والأرض,518,520,50,7,8,9,0,0,وَالَارْضَ,text-match-pending-rule-and-page-verification
+r24,والأرض,520,522,50,38,3,5,3,3,وَالَارْضَ,text-match-pending-rule-and-page-verification
+r24,والأرض,521,523,51,23,9,10,2,2,وَالَارْضِ,text-match-pending-rule-and-page-verification
+r24,والأرض,522,524,51,48,12,13,0,0,وَالَارْضَ,text-match-pending-rule-and-page-verification
+r24,والأرض,525,527,52,34,4,4,3,3,وَالَارْضَۖ,text-match-pending-rule-and-page-verification
+r24,والأرض,531,533,55,8,10,11,0,0,وَالَارْضَ,text-match-pending-rule-and-page-verification
+r24,والأرض,532,534,55,27,6,6,4,4,وَالَارْضِ,text-match-pending-rule-and-page-verification
+r24,والأرض,532,534,55,31,8,10,10,10,وَالَارْضِ,text-match-pending-rule-and-page-verification
+r24,والأرض,537,539,57,1,13,13,5,5,وَالَارْضِۖ,text-match-pending-rule-and-page-verification
+r24,والأرض,537,539,57,2,13,14,3,3,وَالَارْضِ,text-match-pending-rule-and-page-verification
+r24,والأرض,538,540,57,4,1,4,4,4,وَالَارْضَ,text-match-pending-rule-and-page-verification
+r24,والأرض,538,540,57,5,4,4,3,3,وَالَارْضِۖ,text-match-pending-rule-and-page-verification
+r24,والأرض,538,540,57,10,11,14,10,10,وَالَارْضِۖ,text-match-pending-rule-and-page-verification
+r24,والأرض,540,542,57,20,7,10,9,9,وَالَارْضِ,text-match-pending-rule-and-page-verification
+r24,والأرض,548,550,59,24,13,15,13,13,وَالَارْضِۖ,text-match-pending-rule-and-page-verification
+r24,والأرض,555,557,63,7,5,7,15,15,وَالَارْضِۖ,text-match-pending-rule-and-page-verification
+r24,والأرض,556,558,64,3,5,6,2,2,وَالَارْضَ,text-match-pending-rule-and-page-verification
+r24,والأرض,556,558,64,4,6,7,4,4,وَالَارْضِ,text-match-pending-rule-and-page-verification
+r24,والأرض,583,585,78,37,3,4,2,2,وَالَارْضِ,text-match-pending-rule-and-page-verification
+r24,والأرض,584,586,79,30,7,7,0,0,وَالَارْضَ,text-match-pending-rule-and-page-verification
+r24,والأرض,590,592,85,9,7,8,4,4,وَالَارْضِۖ,text-match-pending-rule-and-page-verification
+r24,والأرض,591,593,86,12,7,7,0,0,وَالَارْضِ,text-match-pending-rule-and-page-verification
+r24,والأرض,595,597,91,6,5,6,0,0,وَالَارْضِ,text-match-pending-rule-and-page-verification
+r25,نصير,17,19,2,106,2,4,16,16,نَصِيرٍۖ,text-match-pending-rule-and-page-verification
+r25,نصير,19,21,2,119,1,3,30,30,نَصِيرٍۖ,text-match-pending-rule-and-page-verification
+r25,نصير,199,201,9,75,2,7,45,45,نَصِيرٖۖ,text-match-pending-rule-and-page-verification
+r25,نصير,205,207,9,117,11,12,16,16,نَصِيرٖۖ,text-match-pending-rule-and-page-verification
+r25,نصير,340,342,22,69,10,12,17,17,نَّصِيرٖۖ,text-match-pending-rule-and-page-verification
+r25,نصير,398,400,29,21,12,14,16,16,نَصِيرٖۖ,text-match-pending-rule-and-page-verification
+r25,نصير,438,440,35,37,11,14,24,24,نَّصِيرٍۖ,text-match-pending-rule-and-page-verification
+r25,نصير,483,485,42,6,11,12,18,18,نَصِيرٍۖ,text-match-pending-rule-and-page-verification
+r25,نصير,486,488,42,29,14,15,13,13,نَصِيرٖۖ,text-match-pending-rule-and-page-verification
+r26,إن الله,4,6,2,19,5,7,19,20,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,5,7,2,25,4,9,0,1,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,10,12,2,66,9,11,4,5,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,12,14,2,76,1,1,2,3,أَنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,17,19,2,105,1,2,13,14,اَنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,17,19,2,106,2,4,2,3,اَنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,17,19,2,108,6,10,27,28,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,17,19,2,109,10,12,12,13,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,18,20,2,114,7,8,8,9,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,20,22,2,131,9,11,6,7,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,22,24,2,142,3,8,40,41,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,23,25,2,147,3,5,13,14,اِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,23,25,2,152,14,15,6,7,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,26,28,2,172,7,9,21,22,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,27,29,2,180,14,15,10,11,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,28,30,2,181,1,2,12,13,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,29,31,2,189,14,15,8,9,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,30,32,2,193,5,8,18,19,أَنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,30,32,2,194,8,9,10,11,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,30,32,2,195,9,15,69,70,أَنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,31,33,2,198,8,9,8,9,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,32,34,2,207,12,13,8,9,أَنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,35,37,2,218,1,3,22,23,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,35,37,2,220,9,11,21,22,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,37,39,2,229,1,5,40,41,أَنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,37,39,2,231,9,15,59,60,أَنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,38,40,2,233,4,9,35,36,أَنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,38,40,2,233,4,9,43,44,أَنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,38,40,2,235,12,15,30,31,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,39,41,2,241,9,12,17,18,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,39,41,2,242,13,13,5,6,أَنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,40,42,2,245,6,11,3,4,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,40,42,2,245,6,11,26,27,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,41,43,2,247,1,8,5,6,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,43,45,2,258,8,15,61,62,أَنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,44,46,2,259,1,4,35,36,اَنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,45,47,2,266,8,12,25,26,أَنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,50,52,3,5,6,7,0,1,اِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,50,52,3,9,14,15,8,9,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,54,56,3,33,6,7,0,1,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,54,56,3,37,12,15,27,28,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,55,57,3,39,2,4,7,8,أَنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,55,57,3,42,8,10,4,5,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,55,57,3,45,13,15,4,5,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,56,58,3,50,12,13,0,1,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,65,67,3,119,9,12,22,23,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,65,67,3,120,12,14,16,17,اِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,70,72,3,155,8,10,17,18,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,71,73,3,159,1,4,26,27,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,71,73,3,165,14,15,14,15,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,74,76,3,181,1,3,6,7,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,74,76,3,183,4,7,2,3,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,76,78,3,199,10,14,26,27,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,77,79,4,1,3,5,23,24,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,78,80,4,11,8,15,66,67,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,80,82,4,16,4,5,9,10,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,81,83,4,23,7,15,49,50,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,82,84,4,24,1,6,37,38,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,83,85,4,29,3,6,18,19,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,83,85,4,32,10,13,21,22,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,83,85,4,33,13,15,12,13,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,84,86,4,34,1,6,35,36,اِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,84,86,4,35,6,9,17,18,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,84,86,4,36,9,13,24,25,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,85,87,4,40,4,6,0,1,اِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,85,87,4,43,9,14,43,44,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,86,88,4,47,9,10,0,1,اِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,87,89,4,55,6,8,15,16,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,87,89,4,57,10,13,0,1,اِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,87,89,4,57,10,13,15,16,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,87,89,4,57,10,13,20,21,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,91,93,4,85,14,15,8,9,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,93,95,4,93,10,15,33,34,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,95,97,4,101,1,8,56,57,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,96,98,4,105,1,1,2,3,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,96,98,4,106,1,3,6,7,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,97,99,4,115,6,8,0,1,اِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,100,102,4,139,12,15,25,26,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,106,108,5,2,8,10,13,14,اِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,106,108,5,3,10,15,48,49,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,107,109,5,5,8,11,27,28,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,108,110,5,8,9,11,14,15,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,108,110,5,9,11,14,21,22,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,109,111,5,14,11,15,28,29,اِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,110,112,5,19,10,15,4,5,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,113,115,5,36,10,11,9,10,أَنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,114,116,5,41,4,5,10,11,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,114,116,5,42,5,7,2,3,اَنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,115,117,5,44,1,4,22,23,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,117,119,5,53,1,3,16,17,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,119,121,5,69,5,8,18,19,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,120,122,5,74,3,6,4,5,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,120,122,5,75,6,8,4,5,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,122,124,5,89,5,6,12,13,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,124,126,5,99,3,6,13,14,أَنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,124,126,5,100,6,7,1,2,أَنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,132,134,6,38,2,3,8,9,اِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,140,142,6,96,1,2,0,1,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,147,149,6,145,4,8,34,35,اِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,148,150,6,151,7,10,5,6,أَنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,153,155,7,27,10,11,11,12,اِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,156,158,7,49,11,13,15,16,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,178,180,8,10,2,4,14,15,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,179,181,8,17,1,3,17,18,اِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,179,181,8,24,11,14,11,12,أَنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,179,181,8,25,14,15,9,10,أَنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,181,183,8,40,14,15,3,4,أَنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,183,185,8,47,1,2,9,10,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,183,185,8,53,14,15,12,13,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,184,186,8,59,8,9,9,10,اِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,185,187,8,70,14,15,7,8,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,186,188,8,76,13,15,17,18,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,187,189,9,3,4,7,9,10,أَنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,187,189,9,4,8,10,18,19,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,187,189,9,5,10,13,22,23,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,188,190,9,7,1,3,19,20,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,190,192,9,22,2,3,3,4,اِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,191,193,9,28,2,5,23,24,ا۪نَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,192,194,9,36,11,15,32,33,أَنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,193,195,9,40,10,15,20,21,اِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,197,199,9,64,4,6,12,13,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,198,200,9,72,9,12,20,21,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,199,201,9,79,12,13,2,3,أَنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,202,204,9,100,12,15,23,24,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,203,205,9,103,7,8,13,14,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,203,205,9,105,10,12,2,3,أَنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,204,206,9,112,11,15,0,1,اِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,205,207,9,116,9,11,13,14,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,205,207,9,117,11,12,0,1,اِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,206,208,9,119,1,4,26,27,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,206,208,9,121,5,10,46,47,اِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,207,209,9,124,1,3,12,13,أَنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,213,215,10,36,5,6,12,13,اِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,214,216,10,44,2,3,0,1,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,215,217,10,60,10,12,9,10,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,218,220,10,81,2,4,8,9,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,218,220,10,81,2,4,11,12,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,246,248,12,88,3,5,17,18,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,250,252,13,12,9,12,11,12,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,252,254,13,28,13,14,10,11,اِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,253,255,13,32,4,9,46,47,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,258,260,14,22,1,2,2,3,أَنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,258,260,14,24,6,12,5,6,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,261,263,14,49,8,10,6,7,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,261,263,14,53,13,14,6,7,اِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,269,271,16,18,3,4,6,7,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,269,271,16,23,9,10,2,3,أَنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,270,272,16,28,3,5,13,14,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,274,276,16,70,9,11,16,17,اِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,275,277,16,74,2,3,4,5,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,275,277,16,77,9,11,13,14,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,277,279,16,90,5,7,0,1,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,277,279,16,91,8,10,15,16,اِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,281,283,16,128,15,15,0,1,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,292,294,17,99,5,7,2,3,اَنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,333,335,22,14,11,13,0,1,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,333,335,22,14,11,13,12,13,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,334,336,22,17,2,4,10,11,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,334,336,22,17,2,4,16,17,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,334,336,22,18,4,8,2,3,أَنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,334,336,22,18,4,8,32,33,اِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,334,336,22,21,13,15,0,1,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,336,338,22,36,14,15,0,1,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,336,338,22,36,14,15,6,7,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,337,339,22,38,2,6,31,32,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,339,341,22,58,7,9,12,13,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,339,341,22,61,13,14,2,3,أَنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,339,341,22,61,13,14,11,12,اِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,340,342,22,63,1,3,2,3,أَنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,340,342,22,63,1,3,22,23,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,340,342,22,68,9,10,2,3,اَنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,341,343,22,72,4,5,5,6,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,341,343,22,73,5,6,7,8,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,352,354,24,25,10,11,6,7,أَنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,353,355,24,30,5,6,10,11,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,355,357,24,40,9,11,2,3,أَنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,355,357,24,42,,,2,3,أَنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,356,358,24,43,2,4,25,26,اِ۪نَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,356,358,24,51,14,15,12,13,اِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,359,361,24,60,1,5,35,36,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,391,393,28,50,13,15,17,18,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,394,396,28,76,10,13,24,25,اِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,394,396,28,77,13,15,21,22,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,395,397,28,78,1,3,8,9,اَنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,396,398,29,5,15,15,5,6,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,398,400,29,19,9,11,13,14,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,401,403,29,42,9,10,0,1,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,403,405,29,62,12,13,9,10,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,408,410,30,36,6,7,2,3,اَنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,412,414,31,15,9,11,20,21,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,412,414,31,17,13,14,9,10,اِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,413,415,31,19,1,3,2,3,اَنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,413,415,31,22,7,9,10,11,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,413,415,31,25,11,12,5,6,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,413,415,31,26,12,14,17,18,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,413,415,31,27,14,15,7,8,اِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,414,416,31,28,1,3,2,3,أَنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,414,416,31,33,13,15,0,1,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,414,416,31,33,13,15,23,24,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,418,420,33,1,3,4,8,9,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,418,420,33,2,4,5,6,7,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,421,423,33,24,2,4,11,12,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,422,424,33,34,8,9,9,10,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,426,428,33,55,1,3,23,24,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,426,428,33,56,4,5,0,1,اِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,427,429,33,64,2,3,0,1,اِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,434,436,35,1,10,12,18,19,اِ۪نَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,435,437,35,8,6,8,20,21,اِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,437,439,35,22,2,4,5,6,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,437,439,35,27,8,10,2,3,أَنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,437,439,35,28,11,12,13,14,اِ۪نَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,438,440,35,31,1,2,11,12,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,438,440,35,38,14,15,0,1,اِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,439,441,35,41,6,8,0,1,اِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,458,460,39,3,7,10,16,17,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,458,460,39,4,10,11,0,1,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,460,462,39,20,13,15,2,3,أَنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,464,466,39,49,7,8,2,3,أَنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,464,466,39,50,9,11,11,12,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,465,467,39,54,1,1,3,4,اَنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,469,471,40,16,1,2,9,10,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,469,471,40,20,4,6,10,11,اِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,470,472,40,28,4,8,31,32,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,472,474,40,44,6,7,8,9,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,472,474,40,48,12,14,6,7,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,474,476,40,61,4,6,9,10,اِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,478,480,41,14,6,8,14,15,اَنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,479,481,41,21,2,4,13,14,أَنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,483,485,42,3,5,7,14,15,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,486,488,42,21,1,3,25,26,اِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,494,496,43,64,5,5,0,1,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,503,505,46,9,7,9,18,19,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,506,508,46,32,8,10,2,3,اَنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,508,510,47,13,1,3,0,1,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,515,517,49,1,9,10,11,12,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,516,518,49,9,7,10,26,27,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,517,519,49,12,1,4,27,28,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,517,519,49,13,4,6,16,17,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,517,519,49,14,6,8,23,24,اِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,517,519,49,18,14,15,0,1,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,523,525,51,58,5,6,0,1,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,539,541,57,16,13,14,1,2,أَنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,541,543,57,24,1,4,24,25,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,542,544,58,1,3,4,14,15,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,543,545,58,7,1,4,2,3,أَنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,543,545,58,7,1,4,42,43,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,544,546,58,20,14,15,13,14,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,546,548,59,7,6,9,33,34,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,548,550,59,18,2,4,12,13,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,550,552,60,8,4,5,17,18,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,551,553,60,12,1,4,34,35,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,551,553,61,4,11,13,0,1,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,555,557,63,6,3,4,12,13,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,558,560,65,3,10,11,11,12,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,559,561,65,12,13,15,12,13,أَنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,575,577,73,18,1,7,74,75,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r26,إن الله,580,582,76,30,4,5,6,7,إِنَّ اَ۬للَّهَ,text-match-pending-rule-and-page-verification
+r27,حق,19,21,2,120,3,5,4,4,حَقَّ,text-match-pending-rule-and-page-verification
+r27,حق,52,54,3,21,12,14,8,8,حَقّٖ,text-match-pending-rule-and-page-verification
+r27,حق,61,63,3,85,5,8,10,10,حَقّٞ,text-match-pending-rule-and-page-verification
+r27,حق,63,65,3,102,3,4,5,5,حَقَّ,text-match-pending-rule-and-page-verification
+r27,حق,64,66,3,112,6,10,29,29,حَقّٖۖ,text-match-pending-rule-and-page-verification
+r27,حق,74,76,3,181,1,3,17,17,حَقّٖ,text-match-pending-rule-and-page-verification
+r27,حق,103,105,4,154,1,3,9,9,حَقّٖ,text-match-pending-rule-and-page-verification
+r27,حق,139,141,6,92,1,5,3,3,حَقَّ,text-match-pending-rule-and-page-verification
+r27,حق,153,155,7,28,12,15,19,19,حَقَّ,text-match-pending-rule-and-page-verification
+r27,حق,215,217,10,55,3,4,11,11,حَقّٞۖ,text-match-pending-rule-and-page-verification
+r27,حق,230,232,11,78,10,11,8,8,حَقّٖ,text-match-pending-rule-and-page-verification
+r27,حق,296,298,18,21,1,4,7,7,حَقّٞ,text-match-pending-rule-and-page-verification
+r27,حق,334,336,22,18,4,8,22,22,حَقَّ,text-match-pending-rule-and-page-verification
+r27,حق,337,339,22,38,2,6,5,5,حَقٍّ,text-match-pending-rule-and-page-verification
+r27,حق,341,343,22,72,4,5,3,3,حَقَّ,text-match-pending-rule-and-page-verification
+r27,حق,341,343,22,76,9,15,3,3,حَقَّ,text-match-pending-rule-and-page-verification
+r27,حق,386,388,28,12,14,15,12,12,حَقّٞۖ,text-match-pending-rule-and-page-verification
+r27,حق,393,395,28,63,5,7,2,2,حَقَّ,text-match-pending-rule-and-page-verification
+r27,حق,410,412,30,59,15,15,4,4,حَقّٞۖ,text-match-pending-rule-and-page-verification
+r27,حق,414,416,31,32,10,13,21,21,حَقّٞۖ,text-match-pending-rule-and-page-verification
+r27,حق,416,418,32,13,3,4,7,7,حَقَّ,text-match-pending-rule-and-page-verification
+r27,حق,435,437,35,5,2,3,5,5,حَقّٞۖ,text-match-pending-rule-and-page-verification
+r27,حق,440,442,36,6,8,9,1,1,حَقَّ,text-match-pending-rule-and-page-verification
+r27,حق,460,462,39,18,10,11,1,1,حَقَّ,text-match-pending-rule-and-page-verification
+r27,حق,465,467,39,64,13,15,3,3,حَقَّ,text-match-pending-rule-and-page-verification
+r27,حق,473,475,40,54,7,9,4,4,حَقّٞۖ,text-match-pending-rule-and-page-verification
+r27,حق,475,477,40,76,14,15,4,4,حَقّٞۖ,text-match-pending-rule-and-page-verification
+r27,حق,501,503,45,31,14,15,5,5,حَقّٞ,text-match-pending-rule-and-page-verification
+r27,حق,504,506,46,16,7,10,21,21,حَقّٞ,text-match-pending-rule-and-page-verification
+r27,حق,504,506,46,17,10,11,2,2,حَقَّ,text-match-pending-rule-and-page-verification
+r27,حق,521,523,51,19,7,7,2,2,حَقّٞ,text-match-pending-rule-and-page-verification
+r27,حق,537,539,56,98,10,10,3,3,حَقُّ,text-match-pending-rule-and-page-verification
+r27,حق,541,543,57,26,6,11,29,29,حَقَّ,text-match-pending-rule-and-page-verification
+r27,حق,569,571,70,24,6,6,3,3,حَقّٞ,text-match-pending-rule-and-page-verification
+r28,يقطعون,206,208,9,122,11,13,7,7,يَقْطَعُونَ,text-match-pending-rule-and-page-verification

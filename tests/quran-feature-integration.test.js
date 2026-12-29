@@ -63,10 +63,12 @@ for (const token of [
   '.quran-palette-given .qtj-grid',
   '.quran-palette-given .qtj-presets'
 ]) assert.ok(css.includes(token), 'Missing compact supplied Warsh palette layout: ' + token);
-assert.ok(reader.includes("state.tajweedPalette==='qte'||state.tajweedPalette==='given'||state.tajweedPalette==='dar'"),
-  'Dar palette must render the available Warsh location annotations instead of showing only a legend.');
-assert.ok(reader.includes("if(state.tajweedPalette==='dar'){") && reader.includes('warshTajweed&&warshTajweed.legend'),
-  'Dar palette legend must correspond to the eight Warsh annotation categories actually painted.');
+assert.ok(reader.includes("if(state.edition==='warsh'&&state.tajweedPalette==='dar')return renderDarAlMaarifahText(sourceText,text,surah,ayah);"),
+  'Dar palette must use the visually verified publisher glyph layer and not the QTE annotation ranges.');
+assert.ok(reader.includes('darFamilies.map') && reader.includes("['orange','#e68713','مد البدل — لون المثال المطبوع']"),
+  'Dar palette legend must expose publisher color families and orange madd-badal example color.');
+assert.ok(reader.includes("loc[8]===sourcePart") && reader.includes('darPublisherMap.verifiedGlyphSpanCount'),
+  'Dar palette must match exact original Quran words and disclose the verified evidence count.');
 assert.ok(reader.includes("base.indexOf('شيئا')>=0") && reader.includes("base.replace(/شيئا/g,'شئا')"),
   'Quran search must match the KFGQPC spelling variant شيئا/شئا.');
 const nativeBubble = fs.readFileSync('app/src/main/java/dz/alislah/app/FloatingBubbleService.kt', 'utf8');
