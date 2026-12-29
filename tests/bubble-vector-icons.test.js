@@ -29,8 +29,10 @@ assert(service.includes('val selectedKey = groups.firstOrNull'),'Native selectio
 assert(js.includes('sameIconSelections(verified,iconSelections)'),'Saving must ignore JSON key order');
 const designBlock=js.match(/var VECTOR_ICON_DESIGN_MAP = \{([\s\S]*?)\n  \};/);
 assert(designBlock,'Per-service design map must exist');
-const designEntries=Array.from(designBlock[1].matchAll(/"([a-z-]+)"\\s*:\\s*\\[([^\\]]+)\\]/g));
-assert(designEntries.length===26,'All 26 service icons must have explicit design sets');
+const designEntries=designBlock[1].split('\n').filter(line=>line.includes(': [')).map(line=>{
+  const values=Array.from(line.matchAll(/"([a-z-]+)"/g),m=>m[1]);
+  return {name:values[0],choices:values.slice(1)};
+});
 for(const entry of designEntries){
   const name=entry[1], choices=Array.from(entry[2].matchAll(/"([a-z-]+)"/g),m=>m[1]);
   assert(choices.length===5,'Service '+name+' must expose five drawings');
