@@ -1,0 +1,16 @@
+'use strict';
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+global.window={};
+require('../app/src/main/assets/js/dar-almaarifah-warsh-catalog.js');
+const catalog=global.window.NOOR_DAR_ALMAARIFAH_WARSH_CATALOG;
+assert.ok(catalog);
+assert.equal(catalog.rules.length,28);
+assert.equal(new Set(catalog.rules.map(rule=>rule.id)).size,28);
+assert.equal(catalog.occurrenceMapStatus,'reference_only_not_complete');
+assert.equal(catalog.verifiedLetterSpans,70);
+assert.ok(catalog.rules.every(rule=>rule.name&&/^#[0-9a-f]{6}$/i.test(rule.color)));
+const reader=fs.readFileSync('app/src/main/assets/js/quran-reader.js','utf8');
+assert.ok(reader.includes('darCatalog.rules.map'));
+assert.ok(reader.includes('renderDarAlMaarifahText'));
+console.log('Dar al-Maarifah UI catalogue: 28 rules; 70 visually verified glyph spans remain partial.');
