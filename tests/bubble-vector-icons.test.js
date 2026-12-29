@@ -33,9 +33,9 @@ assert(renderer.includes('Regex.escape(iconName)'),'Native renderer must safely 
 assert(renderer.includes('?:\\d*\\.?\\d+'),'Native path parser must parse floating point coordinates');
 assert(service.includes('val selectedKey = groups.firstOrNull'),'Native selection must use stable group IDs');
 assert(js.includes('sameIconSelections(verified,iconSelections)'),'Saving must ignore JSON key order');
-const variantBlock=js.match(/var NOOR_SERVICE_ICON_VARIANTS = \{([\\s\\S]*?)\\n  \};/);
+const variantBlock=js.match(/var NOOR_SERVICE_ICON_VARIANTS = \{([\s\S]*?)\n  \};/);
 assert(variantBlock,'Service-specific artwork map must exist');
-const variantEntries=Array.from(variantBlock[1].matchAll(/"(p[12]-\\d+-v[1-5])":(\\[[^\\n]*\\])/g),m=>({key:m[1],paths:JSON.parse(m[2])}));
+const variantEntries=Array.from(variantBlock[1].matchAll(/"(p[12]-\d+-v[1-5])":(\[[^\n]*\])/g),m=>({key:m[1],paths:JSON.parse(m[2])}));
 assert(variantEntries.length===180,'Exactly 180 service pictograms must be defined');
 for(let pack=1;pack<=2;pack++){
  const count=pack===1?12:24;
@@ -49,4 +49,4 @@ for(let pack=1;pack<=2;pack++){
 }
 assert(renderer.includes('val selectedName = "$safeName-v$variant"'),'Native overlay must use the selected service-specific design');
 assert(renderer.includes('it.matches(Regex("p[12]-\\\\d{1,2}"))'),'Native renderer must accept stable service slot keys');
-console.log('NOOR distinct pictogram coverage passed:',designEntries.length,'services × 5 designs');
+console.log('NOOR distinct pictogram coverage passed:',variantEntries.length,'pictograms (36 services × 5 designs)');
