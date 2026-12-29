@@ -54,14 +54,23 @@ internal object BubbleVectorIcons {
         val bitmap = Bitmap.createBitmap(144, 144, Bitmap.Config.ARGB_8888)
         val canvas = Canvas(bitmap)
         // Draw the exact pictogram chosen in the customization gallery.
-        val pathPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        val iconColor = tintColor ?: Color.rgb(23, 107, 91)
+        val fillPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            style = Paint.Style.FILL
+            color = iconColor
+        }
+        val linePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             style = Paint.Style.STROKE
-            color = tintColor ?: Color.rgb(23, 107, 91)
+            color = Color.WHITE
             strokeCap = Paint.Cap.ROUND
             strokeJoin = Paint.Join.ROUND
-            strokeWidth = 5.2f
+            strokeWidth = 3.8f
         }
-        paths.map { parsePath(it) }.filter { !it.isEmpty }.forEach { canvas.drawPath(it, pathPaint) }
+        val parsed = paths.map { parsePath(it) }.filter { !it.isEmpty }
+        parsed.forEachIndexed { index, path ->
+            if (index % 2 == 0) canvas.drawPath(path, fillPaint)
+            canvas.drawPath(path, linePaint)
+        }
         return bitmap
     }
     private fun parsePath(data: String): Path {
@@ -109,6 +118,21 @@ internal object BubbleVectorIcons {
                     val x1 = number(); val y1 = number()
                     currentX = number(); currentY = number()
                     path.quadTo(x1, y1, currentX, currentY)
+                }
+                'A' -> {
+                    val rx = number().coerceAtLeast(0.1f)
+                    val ry = number().coerceAtLeast(0.1f)
+                    number() // x-axis rotation; bubble pictograms use circular arcs
+                    val largeArc = number() != 0f
+                    val sweep = number() != 0f
+                    val endX = number(); val endY = number()
+                    val centerX = (currentX + endX) / 2f
+                    val centerY = (currentY + endY) / 2f
+                    val bounds = RectF(centerX - rx, centerY - ry, centerX + rx, centerY + ry)
+                    val startAngle = Math.toDegrees(kotlin.math.atan2((currentY - centerY).toDouble(), (currentX - centerX).toDouble())).toFloat()
+                    val endAngle = if (sweep) 180f else -180f
+                    path.arcTo(bounds, startAngle, if (largeArc) endAngle else endAngle / 2f, false)
+                    currentX = endX; currentY = endY
                 }
                 'Z' -> {
                     path.close()

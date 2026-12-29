@@ -16,7 +16,8 @@ assert(!js.includes('under=glyph.cloneNode(true)'),'Choices must not be simulate
 assert(!js.includes('var iconAliases='),'Each of the 36 gallery positions must keep an independent selection');
 assert(js.includes('iconSelections[b.dataset.group]=Number(b.dataset.option);'),'Selecting a design must save it only for the selected service position');
 assert(js.includes('setBubbleIconColor',0),'Gallery must send independent icon color changes to Android');
-assert(renderer.includes('val pathPaint = Paint'),'Native overlay must style the glyph itself');
+assert(renderer.includes('val fillPaint = Paint')&&renderer.includes('val linePaint = Paint'),'Native overlay must render bold filled pictograms with a crisp outline');
+assert(renderer.includes("'A' ->")&&renderer.includes('path.arcTo'),'Native renderer must support the circular arcs used by pictograms');
 assert(renderer.includes('val selectedName = "$safeName-v$variant"'),'Native renderer must resolve the exact slot and variant selected in the gallery');
 assert(!renderer.includes('val frameData = when (variant)'),'Native variants must not be outer frames');
 assert(service.includes('if (selectedKey == null) return loadBubbleIcon(fallbackFile, tintColor)'),'Legacy icon artwork must remain visible until the user explicitly chooses a new icon');
