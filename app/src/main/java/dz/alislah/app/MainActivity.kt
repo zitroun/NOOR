@@ -347,7 +347,7 @@ class MainActivity : Activity() {
             quranPreviousNavigationBarColor = window.navigationBarColor
             window.navigationBarColor = Color.TRANSPARENT
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-                window.setDecorFitsSystemWindows(false)
+                window.setDecorFitsSystemWindows(true)
                 window.insetsController?.let { controller ->
                     controller.systemBarsBehavior = android.view.WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
                     controller.hide(android.view.WindowInsets.Type.systemBars())
