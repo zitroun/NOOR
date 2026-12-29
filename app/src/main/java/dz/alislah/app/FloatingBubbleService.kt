@@ -405,6 +405,23 @@ class FloatingBubbleService : Service() {
      * is warmed while idle and handed to the first floating window, avoiding cold startup
      * work on the user's tap.
      */
+    /**
+     * Push a committed native data revision to every live floating page.
+     * Each page compares revisions before applying it, so this is safe for the
+     * source window too and prevents competing WebViews from silently diverging.
+     */
+    private fun notifyFloatingPagesDataChanged() {
+        val script = "window.__alislahSync&&window.__alislahSync();"
+        val targets = LinkedHashSet<WebView>()
+        miniWindows.values.forEach { targets.add(it.web) }
+        cachedMiniWindow?.let { targets.add(it.web) }
+        prewarmedMiniWebView?.let { targets.add(it) }
+        targets.forEach { web ->
+            try { web.post { try { web.evaluateJavascript(script, null) } catch (_: Exception) { } } }
+            catch (_: Exception) { }
+        }
+    }
+
     private fun createMiniOverlayWebView(closeAction: () -> Unit): WebView {
         return WebView(this).apply {
             setBackgroundColor(Color.rgb(243, 247, 245))
@@ -2867,7 +2884,7 @@ private class NoorSideIconDrawable(private val command: String, private val pack
         private val closeAction: (() -> Unit)? = null
     ) {
         @JavascriptInterface fun getAppDataJson(): String = prefs().getString("noor_app_data", "{}") ?: "{}"
-        @JavascriptInterface fun saveAppDataJson(json: String) { if (json.length <= 2_000_000) { prefs().edit().putString("noor_app_data", json).apply(); refreshBubbleIndicator() } }
+        @JavascriptInterface fun saveAppDataJson(json: String) { if (json.length <= 2_000_000) { prefs().edit().putString("noor_app_data", json).apply(); handler.post { refreshBubbleIndicator(); notifyFloatingPagesDataChanged() } } }
         @JavascriptInterface fun setBubbleState(state: String) { handler.post { this@FloatingBubbleService.setBubbleState(state) } }
         @JavascriptInterface fun getEyeBreakContentCache(): String = prefs().getString("eyeBreakContentCache", "{}") ?: "{}"
         @JavascriptInterface fun saveEyeBreakContentCache(json: String) { if (json.length <= 1_000_000) prefs().edit().putString("eyeBreakContentCache", json).apply() }
