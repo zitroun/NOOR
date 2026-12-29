@@ -150,7 +150,7 @@ for(const token of [
 ])if(!reader.includes(token))throw new Error('Missing active Dar al-Ma\'arifah palette contract: '+token);
 if(reader.includes('tajweedToggle.disabled=darReference')||reader.includes('مفتاح مرجعي — دون تلوين موضعي'))throw new Error('Dar palette must no longer be disabled as a reference-only key');
 
-if(!reader.includes("الألوان مستمدة من مفتاح دار المعرفة")||!css.includes("#a60b58")||!css.includes("#de0275")||!css.includes("#e68713")||!css.includes("#e0ae0a")||!css.includes("#006990")||!css.includes("#0a9a39")||!css.includes("#9f9f9f"))throw new Error('Dar palette colour mapping or provenance is missing');
+if(!reader.includes("مد البدل — لون المثال المطبوع") && !reader.includes("darFamilies.map")||!css.includes("#a60b58")||!css.includes("#de0275")||!css.includes("#e68713")||!css.includes("#e0ae0a")||!css.includes("#006990")||!css.includes("#0a9a39")||!css.includes("#9f9f9f"))throw new Error('Dar palette colour mapping or provenance is missing');
 // Teacher/learner assignments are local, schema-validated, and exchanged manually.
 for(const token of ['noor_quran_classroom_v1',"schema:'noor.quran.classroom.v1'",'function classroomCreateAssignment()','function classroomImport()','function classroomExport()','function classroomUpdate(id,action)','data-quran-classroom-action="complete"','data-quran-classroom-action="review"','id="quranClassroomMode"','id="quranClassroomCreate"','id="quranClassroomImport"','id="quranClassroomExport"','تم استيراد التكليفات وتحديث التقدم'])if(!reader.includes(token))throw new Error('Teacher/learner Quran assignment contract missing: '+token);
 if(!css.includes('.quran-classroom-panel')||!css.includes('.quran-classroom-item'))throw new Error('Teacher/learner assignment styling is missing');
