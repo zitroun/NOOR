@@ -29,7 +29,7 @@ internal object BubbleVectorIcons {
         "p1-9" to "audio", "p1-10" to "tafsir", "p1-11" to "themes", "p1-12" to "prayer-times"
     )
 
-    fun assetNameFor(selectionKey: String): String? = iconNames[selectionKey]
+    fun assetNameFor(selectionKey: String): String? = selectionKey.takeIf { it.matches(Regex("p[12]-\\d{1,2}")) }
 
     private fun pathsFor(context: Context, iconName: String): List<String> {
         pathCache[iconName]?.let { return it }
@@ -44,26 +44,10 @@ internal object BubbleVectorIcons {
         return paths
     }
 
-    private fun designNameFor(context: Context, iconName: String, variant: Int): String {
-        val source = sourceCache ?: synchronized(this) {
-            sourceCache ?: context.assets.open(VECTOR_SOURCE).bufferedReader(Charsets.UTF_8).use { it.readText() }
-                .also { sourceCache = it }
-        }
-        val marker = "var VECTOR_ICON_DESIGN_MAP ="
-        val start = source.indexOf(marker)
-        if (start < 0) return iconName
-        val end = source.indexOf("};", start).takeIf { it >= 0 } ?: return iconName
-        val block = source.substring(start, end)
-        val pattern = Regex("\\\"${Regex.escape(iconName)}\\\"\\s*:\\s*\\[([^\\]]*)\\]")
-        val entry = pattern.find(block)?.groupValues?.getOrNull(1) ?: return iconName
-        val names = Regex("\\\"([a-z-]+)\\\"").findAll(entry).map { it.groupValues[1] }.toList()
-        return names.getOrNull(variant.coerceIn(1, 5) - 1) ?: iconName
-    }
-
     fun render(context: Context, iconName: String, option: Int, tintColor: Int? = null): Bitmap? {
-        val safeName = iconName.takeIf { it.matches(Regex("[a-z-]{2,24}")) } ?: return null
+        val safeName = iconName.takeIf { it.matches(Regex("p[12]-\\d{1,2}")) } ?: return null
         val variant = option.coerceIn(1, 5)
-        val selectedName = try { designNameFor(context, safeName, variant) } catch (_: Exception) { safeName }
+        val selectedName = "$safeName-v$variant"
         val paths = try { pathsFor(context, selectedName) } catch (_: Exception) { emptyList() }
         if (paths.isEmpty()) return null
 
