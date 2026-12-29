@@ -1689,11 +1689,10 @@ private class NoorSideIconDrawable(private val command: String, private val pack
         val saved = try {
             org.json.JSONObject(prefs().getString("bubbleIconSelectionsJson", "{}") ?: "{}")
         } catch (_: Exception) { org.json.JSONObject() }
-        val selectedKey = groups.firstOrNull { saved.optInt(it, 0) in 1..5 }
-        // Keep the original NOOR artwork unless the user explicitly chose a gallery design.
+        // New semantic pictograms are the default; saved gallery choices override them per service.
+        val selectedKey = groups.firstOrNull { saved.optInt(it, 0) in 1..5 } ?: groups.firstOrNull()
         if (selectedKey == null) return loadBubbleIcon(fallbackFile, tintColor)
-        val iconKey = selectedKey
-        val option = saved.optInt(selectedKey, 1)
+        val option = saved.optInt(selectedKey, 1).coerceIn(1, 5)
         val iconName = BubbleVectorIcons.assetNameFor(iconKey)
         val selectedIconTint = try { Color.parseColor(prefs().getString("bubbleIconColor", "#176B5B")) } catch (_: Exception) { tintColor }
         if (iconName != null) BubbleVectorIcons.render(this, iconName, option, selectedIconTint ?: tintColor)?.let { return it }
