@@ -103,30 +103,46 @@
     "tafsir": ["M13 29 C26 24 39 27 50 36 C61 27 74 24 87 29 V76 C74 72 61 75 50 84 C39 75 26 72 13 76 Z","M50 36 V84","M68 40 C59 40 53 46 53 55 C53 64 59 70 68 70 C77 70 83 64 83 55 C83 46 77 40 68 40 Z","M78 66 L90 79"],
     "prayer-times": ["M50 13 C30 13 14 29 14 49 C14 69 30 85 50 85 C70 85 86 69 86 49 C86 29 70 13 50 13 Z","M50 28 V50 L67 60","M50 8 V14 M92 49 H86"]
   };
-  // Five distinct treatments of each service glyph: clean, bold, double-line,
-  // segmented and engraved. Variants alter the actual symbol strokes, not its frame.
-  function iconVariantFrame() { return []; }
-  function iconVariantPaths(iconName) { return (VECTOR_ICON_PATHS[iconName] || []).slice(); }
+  // Each service offers five genuinely different pictograms from the vector library.
+  var VECTOR_ICON_DESIGN_MAP = {
+    "prayer": ["prayer","prayer-times","qibla","adhkar","khatma"],
+    "quran": ["quran","tafsir","bookmark","audio","search"],
+    "qibla": ["qibla","prayer","prayer-times","events","settings"],
+    "adhkar": ["adhkar","wird","favorite","audio","prayer"],
+    "events": ["events","calendar","about","favorite","notes"],
+    "calendar": ["calendar","events","tasks","notes","analytics"],
+    "khatma": ["khatma","quran","wird","bookmark","audio"],
+    "wird": ["wird","adhkar","khatma","favorite","calendar"],
+    "bookmark": ["bookmark","favorite","notes","quran","search"],
+    "search": ["search","quran","tafsir","notes","assistant"],
+    "favorite": ["favorite","bookmark","adhkar","quran","events"],
+    "notes": ["notes","bookmark","tasks","tafsir","assistant"],
+    "tasks": ["tasks","calendar","analytics","notes","family"],
+    "family": ["family","favorite","tasks","adhkar","assistant"],
+    "analytics": ["analytics","calendar","tasks","about","settings"],
+    "assistant": ["assistant","search","notes","analytics","audio"],
+    "downloads": ["downloads","quran","audio","backup","bookmark"],
+    "audio": ["audio","quran","downloads","assistant","prayer"],
+    "customize": ["customize","themes","settings","analytics","more"],
+    "themes": ["themes","customize","favorite","settings","about"],
+    "backup": ["backup","downloads","quran","settings","notes"],
+    "settings": ["settings","customize","themes","analytics","more"],
+    "more": ["more","about","settings","customize","search"],
+    "about": ["about","more","assistant","events","settings"],
+    "tafsir": ["tafsir","quran","bookmark","search","notes"],
+    "prayer-times": ["prayer-times","prayer","calendar","qibla","events"]
+  };
+  function iconVariantPaths(iconName, choice) {
+    var designs = VECTOR_ICON_DESIGN_MAP[iconName] || [iconName];
+    var selected = designs[Math.max(1, Math.min(5, Number(choice) || 1)) - 1] || iconName;
+    return (VECTOR_ICON_PATHS[selected] || VECTOR_ICON_PATHS[iconName] || []).slice();
+  }
   function applyGalleryIconStyle(glyph, choice, color) {
-    var paths = glyph.querySelectorAll('path');
-    paths.forEach(function(p) {
+    glyph.querySelectorAll('path').forEach(function(p) {
       p.setAttribute('fill','none'); p.setAttribute('stroke',color);
-      p.setAttribute('stroke-linecap',choice===4?'square':'round');
-      p.setAttribute('stroke-linejoin',choice===4?'bevel':'round');
-      p.setAttribute('stroke-width',choice===1?'5.2':choice===2?'9.2':choice===3?'3.1':choice===4?'5.4':'4.4');
-      if(choice===4)p.setAttribute('stroke-dasharray','7 4');
-      if(choice===3)p.setAttribute('transform','translate(0 -2)');
-      if(choice===5)p.setAttribute('transform','translate(0 -1)');
+      p.setAttribute('stroke-linecap','round'); p.setAttribute('stroke-linejoin','round');
+      p.setAttribute('stroke-width','5.2');
     });
-    if(choice===3||choice===5){
-      var under=glyph.cloneNode(true);
-      under.setAttribute('transform',choice===3?'translate(0 4)':'translate(2 2)');
-      under.querySelectorAll('path').forEach(function(p){
-        p.setAttribute('stroke',choice===3?'#A8A8A8':'#D5B66C');
-        p.setAttribute('stroke-width',choice===3?'2.2':'3.2');p.removeAttribute('stroke-dasharray');
-      });
-      glyph.parentNode.insertBefore(under,glyph);
-    }
   }
   window.NOOR_BUBBLE_VECTORS = VECTOR_ICON_PATHS;
   window.NOOR_BUBBLE_ICON_VARIANTS = iconVariantPaths;
@@ -147,7 +163,7 @@
         var holder=document.createElement('span'); holder.className='atlas-icon-vector';
         var svg=document.createElementNS('http://www.w3.org/2000/svg','svg'); svg.setAttribute('viewBox','0 0 100 100'); svg.setAttribute('aria-hidden','true');
         var glyph=document.createElementNS('http://www.w3.org/2000/svg','g');
-        (VECTOR_ICON_PATHS[g.icon]||[]).forEach(function(d){var p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',d);glyph.appendChild(p);});
+        iconVariantPaths(g.icon,choice).forEach(function(d){var p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',d);glyph.appendChild(p);});
         svg.appendChild(glyph);
         applyGalleryIconStyle(glyph,choice,($('bubbleIconColor')&&$('bubbleIconColor').value)||'#176B5B');
         holder.appendChild(svg);
