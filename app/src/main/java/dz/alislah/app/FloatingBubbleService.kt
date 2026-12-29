@@ -399,216 +399,15 @@ class FloatingBubbleService : Service() {
 
     /** A compact independent preview window for each side bubble; it can be expanded,
      * moved, pinned, reordered, previewed, or opened as a full interactive section. */
+    /**
+     * Side-bubble windows must render the real NOOR page, not a detached text summary.
+     * Reuse the shared full-page WebView overlay so the page, controls and app data
+     * stay in sync with the main application. The overlay retains drag/resize/pin
+     * behavior in showAssistantOverlay().
+     */
     private fun openMiniWindow(command: String) {
-        if (bubble == null) showBubble()
-        if (bubble == null) { launchMainApp(); return }
-        val key = command.take(32)
-        miniWindows[key]?.let { existing ->
-            existing.root.visibility = View.VISIBLE
-            bringMiniWindowToFront(key)
-            return
-        }
-        if (miniWindows.size >= 6) {
-            android.widget.Toast.makeText(this, "يمكن فتح ست نوافذ عائمة في الوقت نفسه. أغلقي نافذة أولًا.", android.widget.Toast.LENGTH_SHORT).show()
-            return
-        }
-        val d = resources.displayMetrics.density
-        val width = (270*d).toInt().coerceAtMost((resources.displayMetrics.widthPixels-16*d).toInt())
-        val root = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            setPadding((10*d).toInt(), (8*d).toInt(), (10*d).toInt(), (9*d).toInt())
-            background = android.graphics.drawable.GradientDrawable().apply {
-                setColor(Color.WHITE)
-                cornerRadius = 16*d
-                setStroke((1.2f*d).toInt().coerceAtLeast(1), Color.rgb(190,219,207))
-            }
-            elevation = 28*d
-            setOnTouchListener { _, event ->
-                if (event.actionMasked == MotionEvent.ACTION_OUTSIDE) {
-                    val window = miniWindows[key]
-                    if (window != null && !window.pinned) closeMiniWindow(key)
-                    true
-                } else false
-            }
-        }
-        val header = LinearLayout(this).apply {
-            orientation = LinearLayout.HORIZONTAL
-            gravity = Gravity.CENTER_VERTICAL
-            setBackgroundColor(Color.rgb(23,107,91))
-            setPadding((6*d).toInt(), (3*d).toInt(), (4*d).toInt(), (3*d).toInt())
-        }
-        val title = TextView(this).apply {
-            text = "نور · ${miniWindowTitle(command)}"
-            textSize = 13f
-            typeface = Typeface.DEFAULT_BOLD
-            setTextColor(Color.WHITE)
-            gravity = Gravity.CENTER_VERTICAL
-            layoutParams = LinearLayout.LayoutParams(0, (38*d).toInt(), 1f)
-        }
-        val body = TextView(this).apply {
-            text = miniWindowSummary(command)
-            textSize = 13f
-            setTextColor(Color.rgb(38,55,48))
-            setPadding((5*d).toInt(), (10*d).toInt(), (5*d).toInt(), (8*d).toInt())
-            maxLines = 3
-            ellipsize = android.text.TextUtils.TruncateAt.END
-        }
-        val footer = LinearLayout(this).apply {
-            orientation = LinearLayout.HORIZONTAL
-            gravity = Gravity.CENTER
-        }
-        fun miniButton(label: String, color: Int, action: () -> Unit): TextView = TextView(this).apply {
-            text = label
-            textSize = 11f
-            gravity = Gravity.CENTER
-            setTextColor(Color.WHITE)
-            setPadding((7*d).toInt(), (7*d).toInt(), (7*d).toInt(), (7*d).toInt())
-            background = android.graphics.drawable.GradientDrawable().apply { cornerRadius = 9*d; setColor(color) }
-            setOnClickListener { action() }
-        }
-        lateinit var lp: WindowManager.LayoutParams
-        val expand = miniButton("توسيع", Color.rgb(76,107,95)) {
-            val item = miniWindows[key] ?: return@miniButton
-            item.expanded = !item.expanded
-            item.body.maxLines = if (item.expanded) 12 else 3
-            item.body.text = miniWindowSummary(command)
-            lp.height = if (item.expanded) (250*d).toInt() else (190*d).toInt()
-            (header.getChildAt(1) as? TextView)?.text = expandLabelPlaceholder(item.expanded)
-            try { windowManager.updateViewLayout(root, lp) } catch (_: Exception) { }
-            persistMiniWindowState()
-        }
-        val moveFront = miniButton("↑", Color.rgb(78,94,105)) { bringMiniWindowToFront(key) }
-        val moveBack = miniButton("↓", Color.rgb(78,94,105)) { sendMiniWindowToBack(key) }
-        val open = miniButton("فتح كامل", Color.rgb(23,107,91)) {
-            showAssistantOverlay(command)
-        }
-        val refresh = miniButton("تحديث", Color.rgb(76,107,95)) {
-            miniWindows[key]?.body?.text = miniWindowSummary(command)
-        }
-        val resize = miniButton("↘", Color.rgb(78,94,105)) { }
-        footer.addView(refresh, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f).apply { marginEnd = (4*d).toInt() })
-        footer.addView(open, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f).apply { marginStart = (4*d).toInt(); marginEnd = (4*d).toInt() })
-        footer.addView(resize, LinearLayout.LayoutParams((40*d).toInt(), ViewGroup.LayoutParams.WRAP_CONTENT))
-        val pin = miniButton("📍", Color.rgb(67,91,105)) {
-            val item = miniWindows[key] ?: return@miniButton
-            item.pinned = !item.pinned
-            (header.getChildAt(4) as? TextView)?.text = if (item.pinned) "📌" else "📍"
-            (header.getChildAt(4) as? TextView)?.contentDescription = if (item.pinned) "إلغاء تثبيت النافذة" else "تثبيت النافذة"
-            persistMiniWindowState()
-        }
-        val close = miniButton("×", Color.rgb(168,54,49)) { closeMiniWindow(key) }
-        header.addView(title)
-        header.addView(expand, LinearLayout.LayoutParams((49*d).toInt(), (38*d).toInt()))
-        header.addView(moveFront, LinearLayout.LayoutParams((28*d).toInt(), (38*d).toInt()))
-        header.addView(moveBack, LinearLayout.LayoutParams((28*d).toInt(), (38*d).toInt()))
-        header.addView(pin, LinearLayout.LayoutParams((38*d).toInt(), (38*d).toInt()))
-        header.addView(close, LinearLayout.LayoutParams((34*d).toInt(), (38*d).toInt()))
-        root.addView(header)
-        root.addView(body, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f))
-        root.addView(footer)
-
-        val type = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY else @Suppress("DEPRECATION") WindowManager.LayoutParams.TYPE_PHONE
-        val screenW = resources.displayMetrics.widthPixels
-        val screenH = resources.displayMetrics.heightPixels
-        val index = miniWindows.size
-        val savedWidth = prefs().getInt("miniWindow_${key}_w", width).coerceIn((210*d).toInt(), (screenW-16*d).toInt().coerceAtLeast((210*d).toInt()))
-        val savedHeight = prefs().getInt("miniWindow_${key}_h", (190*d).toInt()).coerceIn((145*d).toInt(), (screenH-50*d).toInt().coerceAtLeast((145*d).toInt()))
-        lp = WindowManager.LayoutParams(savedWidth, savedHeight, type,
-            WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL or WindowManager.LayoutParams.FLAG_WATCH_OUTSIDE_TOUCH or WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN,
-            PixelFormat.TRANSLUCENT).apply {
-            gravity = Gravity.TOP or Gravity.START
-            val savedX = prefs().getInt("miniWindow_${key}_x", -1)
-            val savedY = prefs().getInt("miniWindow_${key}_y", -1)
-            x = if (savedX >= 0) savedX.coerceIn(0,(screenW-savedWidth).coerceAtLeast(0)) else (screenW-savedWidth-(12*d).toInt()).coerceAtLeast(0)
-            y = if (savedY >= 0) savedY.coerceIn(0,(screenH-(170*d).toInt()).coerceAtLeast(0)) else ((90*d).toInt()+(index*(24*d).toInt())).coerceAtMost((screenH-(170*d).toInt()).coerceAtLeast(0))
-        }
-        val savedExpanded = prefs().getBoolean("miniWindow_${key}_expanded", false)
-        val savedPinned = prefs().getBoolean("miniWindow_${key}_pinned", false)
-        body.maxLines = if (savedExpanded) 12 else 3
-        val window = MiniOverlayWindow(key, command, root, lp, body, savedExpanded, savedPinned)
-        expand.text = expandLabelPlaceholder(savedExpanded)
-        pin.text = if (savedPinned) "📌" else "📍"
-        try {
-            windowManager.addView(root, lp)
-            miniWindows[key] = window
-            resize.setOnTouchListener(object : View.OnTouchListener {
-                var downX = 0f; var downY = 0f; var startW = 0; var startH = 0
-                override fun onTouch(v: View, event: MotionEvent): Boolean {
-                    when (event.actionMasked) {
-                        MotionEvent.ACTION_DOWN -> { downX=event.rawX; downY=event.rawY; startW=lp.width; startH=if(lp.height>0)lp.height else root.height; return true }
-                        MotionEvent.ACTION_MOVE -> {
-                            lp.width=(startW+event.rawX-downX).toInt().coerceIn((210*d).toInt(),(resources.displayMetrics.widthPixels-16*d).toInt().coerceAtLeast((210*d).toInt()))
-                            lp.height=(startH+event.rawY-downY).toInt().coerceIn((145*d).toInt(),(resources.displayMetrics.heightPixels-50*d).toInt().coerceAtLeast((145*d).toInt()))
-                            try { windowManager.updateViewLayout(root,lp) } catch (_: Exception) { }
-                            return true
-                        }
-                        MotionEvent.ACTION_UP -> {
-                            prefs().edit().putInt("miniWindow_${key}_w",lp.width).putInt("miniWindow_${key}_h",lp.height).apply()
-                            persistMiniWindowState(); return true
-                        }
-                        MotionEvent.ACTION_CANCEL -> return true
-                    }
-                    return false
-                }
-            })
-            title.setOnTouchListener(object : View.OnTouchListener {
-                var downX = 0f; var downY = 0f; var startX = 0; var startY = 0
-                override fun onTouch(v: View, event: MotionEvent): Boolean {
-                    when (event.actionMasked) {
-                        MotionEvent.ACTION_DOWN -> { downX=event.rawX; downY=event.rawY; startX=lp.x; startY=lp.y; return true }
-                        MotionEvent.ACTION_MOVE -> {
-                            lp.x=(startX+event.rawX-downX).toInt().coerceIn(0,(resources.displayMetrics.widthPixels-lp.width).coerceAtLeast(0))
-                            lp.y=(startY+event.rawY-downY).toInt().coerceIn(0,(resources.displayMetrics.heightPixels-(100*d).toInt()).coerceAtLeast(0))
-                            try { windowManager.updateViewLayout(root,lp) } catch (_: Exception) { }
-                            return true
-                        }
-                        MotionEvent.ACTION_UP -> { prefs().edit().putInt("miniWindow_${key}_x",lp.x).putInt("miniWindow_${key}_y",lp.y).apply(); persistMiniWindowState(); return true }
-                        MotionEvent.ACTION_CANCEL -> return true
-                    }
-                    return false
-                }
-            })
-            persistMiniWindowState()
-        } catch (_: Exception) {
-            miniWindows.remove(key)
-            persistMiniWindowState()
-            launchMainApp()
-        }
+        showAssistantOverlay(command)
     }
-
-    private fun persistMiniWindowState() {
-        val state = org.json.JSONArray()
-        miniWindows.values.forEach { item ->
-            state.put(org.json.JSONObject()
-                .put("command", item.command)
-                .put("expanded", item.expanded)
-                .put("pinned", item.pinned)
-                .put("x", item.params.x)
-                .put("y", item.params.y)
-                .put("width", item.params.width)
-                .put("height", item.params.height))
-            prefs().edit()
-                .putBoolean("miniWindow_${item.id}_expanded", item.expanded)
-                .putBoolean("miniWindow_${item.id}_pinned", item.pinned)
-                .putInt("miniWindow_${item.id}_w", item.params.width)
-                .putInt("miniWindow_${item.id}_h", item.params.height)
-                .putInt("miniWindow_${item.id}_x", item.params.x)
-                .putInt("miniWindow_${item.id}_y", item.params.y).apply()
-        }
-        prefs().edit().putString("miniWindowsOpen", state.toString()).apply()
-    }
-
-    private fun restoreMiniWindows() {
-        if (miniWindowsRestored || !prefs().getBoolean("overlayEnabled", false)) return
-        miniWindowsRestored = true
-        val saved = try { org.json.JSONArray(prefs().getString("miniWindowsOpen", "[]") ?: "[]") } catch (_: Exception) { org.json.JSONArray() }
-        for (i in 0 until minOf(saved.length(), 6)) {
-            val command = saved.optJSONObject(i)?.optString("command", "")?.take(32).orEmpty()
-            if (command.isNotBlank()) openMiniWindow(command)
-        }
-    }
-
-    private fun expandLabelPlaceholder(expanded: Boolean): String = if (expanded) "طي" else "توسيع"
 
     private fun miniWindowSummary(command: String): String {
         val data = try { org.json.JSONObject(prefs().getString("noor_app_data", "{}") ?: "{}") } catch (_: Exception) { org.json.JSONObject() }
@@ -3137,7 +2936,7 @@ private class NoorSideIconDrawable(private val command: String, private val pack
         val savedHeight = if (quranFullscreen) screenHeight else prefs().getInt("overlayPanelHeight", panelHeight).coerceIn(minPanelHeight, maxPanelHeight)
         val savedXRatio = prefs().getFloat("overlayPanelXRatio", -1f)
         val savedYRatio = prefs().getFloat("overlayPanelYRatio", -1f)
-        val lp = WindowManager.LayoutParams(savedWidth, savedHeight, type, WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL or WindowManager.LayoutParams.FLAG_WATCH_OUTSIDE_TOUCH or WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN or (if (quranFullscreen) WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS else 0), PixelFormat.TRANSLUCENT).apply {
+        val lp = WindowManager.LayoutParams(savedWidth, savedHeight, type, WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL or WindowManager.LayoutParams.FLAG_WATCH_OUTSIDE_TOUCH or WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN or (if (quranFullscreen) (WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS or WindowManager.LayoutParams.FLAG_FULLSCREEN) else 0), PixelFormat.TRANSLUCENT).apply {
             gravity = Gravity.TOP or Gravity.START
             x = if (quranFullscreen) 0 else if (savedXRatio in 0f..1f) (savedXRatio*screenWidth).toInt().coerceIn(0, (screenWidth-savedWidth).coerceAtLeast(0)) else (anchor?.x ?: 10).coerceIn(0, (screenWidth-savedWidth).coerceAtLeast(0))
             y = if (quranFullscreen) 0 else if (savedYRatio in 0f..1f) (savedYRatio*screenHeight).toInt().coerceIn(0, (screenHeight-savedHeight).coerceAtLeast(0)) else ((anchor?.y ?: (screenHeight/3)) + (70*density).toInt()).coerceIn(0, (screenHeight-savedHeight).coerceAtLeast(0))
