@@ -16,10 +16,10 @@ assert(!js.includes('under=glyph.cloneNode(true)'),'Choices must not be simulate
 assert(!js.includes('var iconAliases='),'Each of the 36 gallery positions must keep an independent selection');
 assert(js.includes('iconSelections[b.dataset.group]=Number(b.dataset.option);'),'Selecting a design must save it only for the selected service position');
 assert(js.includes('setBubbleIconColor',0),'Gallery must send independent icon color changes to Android');
-assert(renderer.includes('val fillPaint = Paint')&&renderer.includes('val linePaint = Paint'),'Native overlay must render bold filled pictograms with a crisp outline');
+assert(renderer.includes('Native NOOR artwork renderer')&&renderer.includes('BlurMaskFilter')&&renderer.includes('LinearGradient'),'Native overlay must render layered enamel artwork with depth, lighting and metallic trim');
 assert(renderer.includes("'A' ->")&&renderer.includes('path.arcTo'),'Native renderer must support the circular arcs used by pictograms');
-assert(renderer.includes('val selectedName = "$safeName-v$variant"'),'Native renderer must resolve the exact slot and variant selected in the gallery');
-assert(!renderer.includes('val frameData = when (variant)'),'Native variants must not be outer frames');
+assert(renderer.includes('pathsFor(context, "$iconName-v$variant")'),'Native renderer must resolve the exact slot and variant selected in the gallery');
+assert(renderer.includes('drawSemanticDetails(canvas, iconName, accent, gold)'),'Native renderer must add service-specific illustrative details');
 assert(service.includes('?: groups.firstOrNull()'),'New semantic pictograms must appear by default even before a gallery choice is saved');
 assert(service.includes('saved.optInt(selectedKey, 1).coerceIn(1, 5)'),'Each service must use its own default first design unless the user chooses another');
 assert(service.includes('if (reopenOrbit && anchor != null) showQuickMenu(anchor)'),'Changing a selection must refresh the open icon orbit immediately');
@@ -49,6 +49,6 @@ for(let pack=1;pack<=2;pack++){
   designs.forEach(d=>assert(d.paths.length>=2,'Service '+key+' pictogram must contain a composed drawing'));
  }
 }
-assert(renderer.includes('val selectedName = "$safeName-v$variant"'),'Native overlay must use the selected service-specific design');
+assert(renderer.includes('pathsFor(context, "$iconName-v$variant")'),'Native overlay must use the selected service-specific design');
 assert(renderer.includes('it.matches(Regex("p[12]-\\\\d{1,2}"))'),'Native renderer must accept stable service slot keys');
 console.log('NOOR distinct pictogram coverage passed:',variantEntries.length,'pictograms (36 services × 5 designs)');
