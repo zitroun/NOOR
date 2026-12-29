@@ -445,7 +445,7 @@ class FloatingBubbleService : Service() {
                 @JavascriptInterface fun saveAppDataJson(json: String) {
                     if (json.length <= 2_000_000) {
                         prefs().edit().putString("noor_app_data", json).apply()
-                        handler.post { refreshBubbleIndicator() }
+                        handler.post { refreshBubbleIndicator(); notifyFloatingPagesDataChanged() }
                     }
                 }
                 @JavascriptInterface fun setBubbleState(state: String) {
@@ -3537,7 +3537,7 @@ private class NoorSideIconDrawable(private val command: String, private val pack
             addJavascriptInterface(object {
                 @JavascriptInterface fun getAppDataJson(): String = prefs().getString("noor_app_data", "{}") ?: "{}"
                 @JavascriptInterface fun getEyeBreakContentCache(): String = prefs().getString("eyeBreakContentCache", "{}") ?: "{}"
-                @JavascriptInterface fun saveAppDataJson(json: String) { if (json.length <= 2_000_000) { prefs().edit().putString("noor_app_data", json).apply(); refreshBubbleIndicator() } }
+                @JavascriptInterface fun saveAppDataJson(json: String) { if (json.length <= 2_000_000) { prefs().edit().putString("noor_app_data", json).apply(); handler.post { refreshBubbleIndicator(); notifyFloatingPagesDataChanged() } } }
         @JavascriptInterface fun setBubbleState(state: String) { handler.post { this@FloatingBubbleService.setBubbleState(state) } }
                 @JavascriptInterface fun saveEyeBreakContentCache(json: String) { if (json.length <= 1_000_000) prefs().edit().putString("eyeBreakContentCache", json).apply() }
             }, "NOORStore")
