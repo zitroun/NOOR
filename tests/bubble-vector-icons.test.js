@@ -25,7 +25,7 @@ assert(html.includes('id="bubbleIconRestoreOriginal"')&&js.includes("setBubbleIc
 assert(html.includes('رسومات متجهية'),'Gallery should identify vector artwork');
 const groups=Array.from(js.matchAll(/"icon":"([a-z-]+)"/g),m=>m[1]);
 assert(groups.length===36,'Both gallery groups must preserve all 36 category options');
-const map=js.slice(js.indexOf('var VECTOR_ICON_PATHS'),js.indexOf('window.NOOR_BUBBLE_VECTORS'));
+const map=js.slice(js.indexOf('var VECTOR_ICON_PATHS'),js.indexOf('var VECTOR_ICON_DESIGN_MAP'));
 for(const name of new Set(groups)) assert(map.includes(JSON.stringify(name)+':'),'Missing vector path data for '+name);
 for(let i=1;i<=24;i++) assert(renderer.includes('"p2-'+i+'"'),'Native map missing p2-'+i);
 assert(renderer.includes('Regex.escape(iconName)'),'Native renderer must safely resolve quoted icon keys');
