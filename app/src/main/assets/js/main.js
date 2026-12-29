@@ -45,7 +45,7 @@ window.__alislahSync=function(){try{if(document.getElementById('settings').class
 function applyTabState(n){if(!document.getElementById(n))n='prayer';const prim=PRIMARY.includes(n)?n:'more';$$('.tab').forEach(b=>{const on=b.dataset.tab===prim&&!b.classList.contains('legacy');b.classList.toggle('active',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});$$('.view').forEach(v=>v.classList.toggle('active',v.id===n));document.body.dataset.view=n;if(n==='settings')renderNative();try{window.scrollTo({top:0})}catch(_){}document.dispatchEvent(new CustomEvent('alislah:tab',{detail:n}));return n}
 function tab(n){n=applyTabState(n);if(!OVERLAY_MODE)try{localStorage.setItem('noor_active_tab',n)}catch(_){} }
 let lastSyncedTab='';function syncActiveTab(){if(OVERLAY_MODE)return;try{window.__alislahSync&&window.__alislahSync();const n=localStorage.getItem('noor_active_tab');if(n&&n!==lastSyncedTab&&document.getElementById(n)){lastSyncedTab=n;if(document.body.dataset.view!==n)applyTabState(n)}else if(!n&&document.body.dataset.view)lastSyncedTab=document.body.dataset.view}catch(_){}}
-setInterval(syncActiveTab,650);document.addEventListener('alislah:tab',e=>{lastSyncedTab=e.detail});
+setInterval(syncActiveTab,300);document.addEventListener('alislah:tab',e=>{lastSyncedTab=e.detail});
 $$('.tab').forEach(b=>b.onclick=()=>{tab(b.dataset.tab);if(b.dataset.tab==='behavior')renderUsage()});
 // Basic horizontal swipe navigation between the four primary views.
 // Form controls and horizontal gestures beginning on interactive content are intentionally ignored.
