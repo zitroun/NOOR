@@ -316,7 +316,7 @@ class MainActivity : Activity() {
         window.decorView.post {
             if (!quranImmersive || isFinishing) return@post
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-                window.setDecorFitsSystemWindows(false)
+                window.setDecorFitsSystemWindows(true)
                 window.insetsController?.let { controller ->
                     controller.systemBarsBehavior = android.view.WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
                     controller.hide(android.view.WindowInsets.Type.systemBars())
@@ -325,8 +325,7 @@ class MainActivity : Activity() {
                 @Suppress("DEPRECATION")
                 window.decorView.systemUiVisibility = (
                     View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY or View.SYSTEM_UI_FLAG_FULLSCREEN or
-                    View.SYSTEM_UI_FLAG_HIDE_NAVIGATION or View.SYSTEM_UI_FLAG_LAYOUT_STABLE or
-                    View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN or View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
+                    View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
                 )
             }
         }
@@ -357,9 +356,7 @@ class MainActivity : Activity() {
                 @Suppress("DEPRECATION")
                 window.decorView.systemUiVisibility = (
                     View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY or View.SYSTEM_UI_FLAG_FULLSCREEN or
-                    View.SYSTEM_UI_FLAG_HIDE_NAVIGATION or View.SYSTEM_UI_FLAG_LAYOUT_STABLE or
-                    View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN or View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION or
-                    View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR
+                    View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
                 )
             }
         } else {
@@ -1237,7 +1234,7 @@ class MainActivity : Activity() {
             responsePrefs.edit().putString("pending", "[]").apply()
             return if (raw.length <= 20_000) raw else "[]"
         }
-        @JavascriptInterface fun saveAppDataJson(json: String) { if (json.length <= 2_000_000) { prefs.edit().putString("noor_app_data", json).apply(); FloatingBubbleService.refreshLiveIndicator() } }
+        @JavascriptInterface fun saveAppDataJson(json: String) { if (json.length <= 2_000_000) { prefs.edit().putString("noor_app_data", json).apply(); FloatingBubbleService.refreshLiveIndicator(); FloatingBubbleService.notifyFloatingPagesDataChanged() } }
         @JavascriptInterface fun setBubbleState(state: String) { FloatingBubbleService.setLiveBubbleState(state) }
         @JavascriptInterface fun getEyeBreakContentCache(): String = prefs.getString("eyeBreakContentCache", "{}") ?: "{}"
         @JavascriptInterface fun saveEyeBreakContentCache(json: String) { if (json.length <= 1_000_000) prefs.edit().putString("eyeBreakContentCache", json).apply() }
