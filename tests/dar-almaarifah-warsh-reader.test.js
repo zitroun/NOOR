@@ -11,7 +11,7 @@ assert.equal(map.status,"partial-verified-evidence");
 assert.equal(map.complete,false);
 assert.equal(map.verifiedGlyphSpanCount,70);
 assert.equal(map.locations.length,70);
-const badal=map.locations.find(x=>x[6]==="r20"&&x[0]===2&&x[1]===30);
+const badal=map.locations.find(x=>x[6]==="r20"&&x[0]===2&&x[1]===31);
 assert(badal,"Printed page-6 madd-badal example must be indexed");
 assert.deepEqual(badal.slice(2,6),[1,1,1,"orange"]);
 assert.equal(badal[8],"ءَادَمَ");
