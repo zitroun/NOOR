@@ -22,4 +22,7 @@ assert.match(bubble, /"quran"\s*->\s*\{[\s\S]{0,350}launchMainAppToTab\("quran"\
 assert.match(bubble, /private fun launchMainAppToTab\(tab: String\)[\s\S]{0,260}putExtra\("openTab", tab\)/,
   'The native Quran launcher must route the main activity to the requested real app tab.');
 
+assert.match(bubble, /val close = TextView\(this\)\.apply[\s\S]{0,700}GradientDrawable\.OVAL[\s\S]{0,700}closeMiniWindow\(key\)/,
+  'Floating service windows must expose a clear circular close control at the header edge.');
+
 console.log('NOOR review navigation tests passed.');
