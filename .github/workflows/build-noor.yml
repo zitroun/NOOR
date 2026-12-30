@@ -3,6 +3,8 @@ name: Build NOOR Android APK
 
 on:
   push:
+    # Build on the default branch after merge; feature branches are built by pull_request.
+    branches: [main]
     paths:
       - "app/**"
       - "scripts/**"
@@ -27,8 +29,9 @@ permissions:
   contents: read
 
 concurrency:
-  group: noor-android-build-${{ github.ref }}
-  cancel-in-progress: true
+  # A PR uses one stable group for its entire lifetime, avoiding duplicate branch/PR builds.
+  group: noor-android-build-${{ github.event.pull_request.number || github.ref }}
+  # Keep an active verification/build running; newer runs wait rather than cancelling it.
 
 jobs:
   build:
