@@ -24,5 +24,13 @@ assert.match(bubble, /private fun launchMainAppToTab\(tab: String\)[\s\S]{0,260}
 
 assert.match(bubble, /val close = TextView\(this\)\.apply[\s\S]{0,700}GradientDrawable\.OVAL[\s\S]{0,700}closeMiniWindow\(key\)/,
   'Floating service windows must expose a clear circular close control at the header edge.');
+assert.match(bubble, /header\.layoutDirection = View\.LAYOUT_DIRECTION_LTR[\s\S]{0,180}header\.addView\(close\); header\.addView\(title\)/,
+  'The close control must be the first physical-left header item in RTL Arabic UI.');
+
+const activity = fs.readFileSync('app/src/main/java/dz/alislah/app/MainActivity.kt', 'utf8');
+assert.match(activity, /"quran"[,\s\S]{0,100}"adhkar"/,
+  'The native intent router must allow opening the Quran tab.');
+assert.match(activity, /val tab = currentIntent\.getStringExtra\("openTab"\)[\s\S]{0,700}ALI\.tab\(/,
+  'The main activity must consume openTab intents and route them into the actual app view.');
 
 console.log('NOOR review navigation tests passed.');
