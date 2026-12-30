@@ -28,10 +28,28 @@ object PrayerScheduler {
     private val workQueue = Executors.newSingleThreadExecutor()
     private val KINDS = setOf("adhan", "before", "after")
 
+    // Cached sorted index: the home countdown asks for the next prayer repeatedly.
+    private class AdhanIndex(val at: LongArray, val names: Array<String>)
+    @Volatile private var adhanIndex: AdhanIndex? = null
+
+    private fun buildAdhanIndex(context: Context): AdhanIndex {
+        val plan = load(context, KEY_PLAN)
+        val byTime = HashMap<Long, String>()
+        for (i in 0 until plan.length()) {
+            val item = plan.optJSONObject(i) ?: continue
+            if (item.optString("k") != "adhan") continue
+            val at = item.optLong("at", 0L)
+            if (at > 0L && !byTime.containsKey(at)) byTime[at] = item.optString("n", "")
+        }
+        val times = byTime.keys.sorted()
+        return AdhanIndex(LongArray(times.size) { times[it] }, Array(times.size) { byTime[times[it]] ?: "" })
+    }
+
     private fun prefs(context: Context) = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
     private fun load(context: Context, key: String): JSONArray =
         try { JSONArray(prefs(context).getString(key, "[]") ?: "[]") } catch (_: Exception) { JSONArray() }
     private fun store(context: Context, key: String, items: JSONArray) {
+        if (key == KEY_PLAN) adhanIndex = null
         prefs(context).edit().putString(key, items.toString()).apply()
     }
     private fun pendingFor(context: Context, kind: String, name: String, at: Long, flags: Int, followup: Boolean = true): PendingIntent? {
@@ -132,18 +150,16 @@ object PrayerScheduler {
     /** Earliest upcoming adhan from the locally saved annual plan (used by the home widget). */
     fun nextAdhan(context: Context): Pair<String, Long>? {
         val now = System.currentTimeMillis()
-        val plan = load(context, KEY_PLAN)
-        var bestName = ""
-        var bestAt = Long.MAX_VALUE
-        for (i in 0 until plan.length()) {
-            val item = plan.optJSONObject(i) ?: continue
-            val at = item.optLong("at", 0L)
-            if (item.optString("k") == "adhan" && at > now && at < bestAt) {
-                bestAt = at
-                bestName = item.optString("n", "")
-            }
+        val index = adhanIndex ?: buildAdhanIndex(context).also { adhanIndex = it }
+        var lo = 0
+        var hi = index.at.size
+        while (lo < hi) {
+            val mid = (lo + hi) ushr 1
+            if (index.at[mid] > now) hi = mid else lo = mid + 1
         }
-        return if (bestName.isNotBlank() && bestAt != Long.MAX_VALUE) Pair(bestName, bestAt) else null
+        if (lo >= index.at.size) return null
+        val name = index.names[lo]
+        return if (name.isNotBlank()) Pair(name, index.at[lo]) else null
     }
 
     fun playAdhan(context: Context, name: String) {
