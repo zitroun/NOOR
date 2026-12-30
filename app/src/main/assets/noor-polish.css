@@ -1,5 +1,5 @@
 /* NOOR UI polish layer — additive; preserves app.css and theme tokens. */
-:root{--noor-radius:20px;--noor-tap:46px;--noor-ring:color-mix(in srgb,var(--brand) 55%,transparent)}
+:root{--noor-radius:20px;--noor-tap:46px;--noor-ring:rgba(23,107,91,.38)}
 body{line-height:1.7;-webkit-text-size-adjust:100%;text-rendering:optimizeLegibility}
 h1,h2,h3,h4,summary{text-wrap:balance}
 :where(button,a,input,select,textarea,summary,[tabindex]):focus-visible{outline:3px solid var(--noor-ring);outline-offset:2px;border-radius:12px}
