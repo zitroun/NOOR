@@ -3,12 +3,14 @@
 #noorPrivacySettings #autoShareUsageRow,#noorPrivacySettings #questionCloudRow,#noorReminderSettings #backupReminderRow {display:none!important}
 /* NOOR: floating-bubble-first shell. Legacy productivity views stay out of the product UI. */
 #tasks,#habits,#family,#dashboard,#report,#focustimer {display:none!important}
-.hero,.stats,.tabs,.top-actions {display:none!important}
-.app {padding-top:max(10px,env(safe-area-inset-top));padding-bottom:max(12px,env(safe-area-inset-bottom))}
+.hero,.stats,.top-actions {display:none!important}
+body[data-view="quran"] .tabs {display:none!important}
+.app {padding-top:max(10px,env(safe-area-inset-top));padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
+body[data-view="quran"] .app {padding-bottom:0!important}
 #more .more-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
 .brand .logo {background:linear-gradient(145deg,#0d765f,#19a982);color:#fff;border-radius:50%;display:grid;place-items:center;font-size:1.45rem}
 #alislahFloat {display:none!important}
-</style></head><body data-view="prayer"><div class="app">
+</style></head><body data-view="more"><div class="app">
 <header class="top">
   <div class="brand"><div class="logo" aria-hidden="true">☾</div><div><h1>نور | NOOR</h1><div class="sub">رفيقك للصلاة والذكر والقرآن</div></div></div>
   <button class="noor-center-launch" id="openNoorCenter" type="button" aria-label="مركز الوصول السريع لنور" title="ابحث عن خدمة">⌕</button><button class="noor-center-launch" id="openMore" type="button" aria-label="المزيد" title="المزيد">☰</button>
@@ -357,6 +359,7 @@
   <button class="tab" data-tab="calendar" type="button"><span class="ti">🌙</span><span class="tl">التقويم</span></button>
   <button class="tab" data-tab="qibla" type="button"><span class="ti">🧭</span><span class="tl">القبلة</span></button>
   <button class="tab" data-tab="assistant" type="button"><span class="ti">✨</span><span class="tl">المساعد</span></button>
+  <button class="tab active" data-tab="more" type="button"><span class="ti">☰</span><span class="tl">المزيد</span></button>
 </nav>
 
 <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
