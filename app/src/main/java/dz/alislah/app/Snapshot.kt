@@ -17,8 +17,20 @@ object Snapshot {
         } catch (_: Exception) { }
     }
 
-    fun read(context: Context): JSONObject =
-        try { JSONObject(context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString(KEY, "{}") ?: "{}") } catch (_: Exception) { JSONObject() }
+    @Volatile private var cachedRaw: String? = null
+    @Volatile private var cachedJson: JSONObject = JSONObject()
+
+    /** Reuse the parsed snapshot until its stored JSON text changes. */
+    fun read(context: Context): JSONObject {
+        val raw = try {
+            context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString(KEY, "{}") ?: "{}"
+        } catch (_: Exception) { "{}" }
+        if (raw == cachedRaw) return cachedJson
+        val parsed = try { JSONObject(raw) } catch (_: Exception) { JSONObject() }
+        cachedJson = parsed
+        cachedRaw = raw
+        return parsed
+    }
 
     fun todayKey(): String {
         val c = Calendar.getInstance()
