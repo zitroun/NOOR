@@ -830,8 +830,10 @@ class FloatingBubbleService : Service() {
             }
             setOnClickListener { closeMiniWindow(key) }
         }
-        header.addView(title); header.addView(expand); header.addView(toFront); header.addView(toBack)
-        header.addView(pin); header.addView(minimize); header.addView(close)
+        // Keep the close affordance at the physical top-left even in the Arabic RTL UI.
+        header.layoutDirection = View.LAYOUT_DIRECTION_LTR
+        header.addView(close); header.addView(title); header.addView(expand); header.addView(toFront)
+        header.addView(toBack); header.addView(pin); header.addView(minimize)
         root.addView(header)
         root.addView(web,LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,0,1f))
         root.addView(footer,LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,ViewGroup.LayoutParams.WRAP_CONTENT))
