@@ -4090,3 +4090,10 @@ input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea{bo
     grid-template-columns:minmax(0,1fr)!important;
   }
 }
+
+/* NOOR Mushaf layout mode: balanced word wrapping is opt-in and reversible. */
+#quranReader .quran-layout-mode-control{display:grid;gap:7px;margin:12px 0;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--soft-2)}
+#quranReader .quran-layout-mode-control select{width:100%;min-height:46px;border-radius:11px;padding:9px 12px;background:var(--card);color:var(--ink);border:1px solid var(--line)}
+#quranReader .quran-layout-mode-control small{color:var(--muted);line-height:1.6}
+#quranReader .quran-mushaf-flow[data-layout-mode="optimized"] .quran-mushaf-line{ text-align:justify; text-align-last:justify; }
+#quranReader .quran-mushaf-flow[data-layout-mode="current"] .quran-mushaf-line{ text-align:justify; text-align-last:justify; }
