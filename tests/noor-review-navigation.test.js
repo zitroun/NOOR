@@ -2,6 +2,7 @@ const fs = require('fs');
 const assert = require('assert');
 
 const html = fs.readFileSync('app/src/main/assets/index.html', 'utf8');
+const polish = fs.readFileSync('app/src/main/assets/noor-polish.css', 'utf8');
 const main = fs.readFileSync('app/src/main/assets/js/main.js', 'utf8');
 const bubble = fs.readFileSync('app/src/main/java/dz/alislah/app/FloatingBubbleService.kt', 'utf8');
 const tools = fs.readFileSync('app/src/main/assets/js/tools.js', 'utf8');
@@ -9,6 +10,9 @@ const tools = fs.readFileSync('app/src/main/assets/js/tools.js', 'utf8');
 assert.match(tools, /var setChecked=function\(sel,v\)\{var e=\$\(sel\);if\(e\)e\.checked=!!v\}/, 'Optional settings checkboxes must be null-safe.');
 assert.match(tools, /var setValue=function\(sel,v\)\{var e=\$\(sel\);if\(e\)e\.value=v\}/, 'Optional settings values must be null-safe.');
 assert.match(tools, /if\(!mOn\|\|!eOn\|\|!mT\|\|!eT\)return;/, 'Missing daily-digest controls must not crash settings initialization.');
+assert.match(html, /href="noor-polish\.css"/, 'The additive UI polish stylesheet must load after app.css.');
+assert.match(polish, /\.btn\{[^}]*min-height:48px/, 'Polished controls must retain accessible touch targets.');
+assert.match(polish, /backdrop-filter:none!important/, 'Fixed UI surfaces must avoid costly live blur effects.');
 assert.match(html, /<body data-view="more">/, 'The main app must start on More.');
 assert.match(html, /<section class="view active" id="more">/, 'More must be the initially visible view.');
 assert.match(html, /<section class="view" id="prayer">/, 'Prayer must not override the initial More view.');
