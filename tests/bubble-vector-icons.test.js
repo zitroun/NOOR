@@ -1,54 +1,42 @@
-const fs=require('fs');
-const path=require('path');
-const assert=require('assert');
-const root=path.resolve(__dirname,'..');
-const js=fs.readFileSync(path.join(root,'app/src/main/assets/js/bubble-customize.js'),'utf8');
-const html=fs.readFileSync(path.join(root,'app/src/main/assets/index.html'),'utf8');
-const service=fs.readFileSync(path.join(root,'app/src/main/java/dz/alislah/app/FloatingBubbleService.kt'),'utf8');
-const renderer=fs.readFileSync(path.join(root,'app/src/main/java/dz/alislah/app/BubbleVectorIcons.kt'),'utf8');
-assert(!js.includes('icon-pack-1.webp')&&!js.includes('icon-pack-2.webp')&&!html.includes('icon-pack-1.webp')&&!html.includes('icon-pack-2.webp')&&!service.includes('icon-pack-1.webp')&&!service.includes('icon-pack-2.webp'),'Old sprite sheets must not be referenced');
-assert(!fs.existsSync(path.join(root,'app/src/main/assets/bubble_icons/icon-pack-1.webp'))&&!fs.existsSync(path.join(root,'app/src/main/assets/bubble_icons/icon-pack-2.webp')),'Old low-resolution sprite sheets must be removed from the APK assets');
-assert(js.includes('window.NOOR_BUBBLE_VECTORS = VECTOR_ICON_PATHS'),'Vector paths must be exposed to the WebView');
-assert(js.includes('function applyGalleryIconStyle(glyph, choice, color)'),'Gallery must render distinct glyph artwork styles');
-assert(js.includes('var NOOR_SERVICE_ICON_VARIANTS ='),'Each service slot must own original pictogram data');
-assert(js.includes('iconVariantPaths(g.id,choice).forEach'),'Gallery must render artwork by independent service slot');
-assert(!js.includes('under=glyph.cloneNode(true)'),'Choices must not be simulated by duplicate stroke layers');
-assert(!js.includes('var iconAliases='),'Each of the 36 gallery positions must keep an independent selection');
-assert(js.includes('iconSelections[b.dataset.group]=Number(b.dataset.option);'),'Selecting a design must save it only for the selected service position');
-assert(js.includes('setBubbleIconColor',0),'Gallery must send independent icon color changes to Android');
-assert(renderer.includes('val fillPaint = Paint')&&renderer.includes('val linePaint = Paint'),'Native overlay must render bold filled pictograms with a crisp outline');
-assert(renderer.includes("'A' ->")&&renderer.includes('path.arcTo'),'Native renderer must support the circular arcs used by pictograms');
-assert(renderer.includes('val selectedName = "$safeName-v$variant"'),'Native renderer must resolve the exact slot and variant selected in the gallery');
-assert(!renderer.includes('val frameData = when (variant)'),'Native variants must not be outer frames');
-assert(service.includes('?: groups.firstOrNull()'),'New semantic pictograms must appear by default even before a gallery choice is saved');
-assert(service.includes('saved.optInt(selectedKey, 1).coerceIn(1, 5)'),'Each service must use its own default first design unless the user chooses another');
-assert(service.includes('if (reopenOrbit && anchor != null) showQuickMenu(anchor)'),'Changing a selection must refresh the open icon orbit immediately');
-assert(html.includes('id="bubbleIconColorChoices"'),'The icon picker must expose visible independent color choices');
-assert(html.includes('id="bubbleIconRestoreOriginal"')&&js.includes("setBubbleIconSelectionsJson','{}'"),'The icon picker must provide a way to reset gallery choices to the new defaults');
-assert(html.includes('رسومات متجهية'),'Gallery should identify vector artwork');
-const groups=Array.from(js.matchAll(/"icon":"([a-z-]+)"/g),m=>m[1]);
-assert(groups.length===36,'Both gallery groups must preserve all 36 category options');
-const map=js.slice(js.indexOf('var VECTOR_ICON_PATHS'),js.indexOf('var VECTOR_ICON_DESIGN_MAP'));
-for(const name of new Set(groups)) assert(map.includes(JSON.stringify(name)+':'),'Missing vector path data for '+name);
-for(let i=1;i<=24;i++) assert(renderer.includes('"p2-'+i+'"'),'Native map missing p2-'+i);
-assert(renderer.includes('Regex.escape(iconName)'),'Native renderer must safely resolve quoted icon keys');
-assert(renderer.includes('?:\\d*\\.?\\d+'),'Native path parser must parse floating point coordinates');
-assert(service.includes('val selectedKey = groups.firstOrNull'),'Native selection must use stable group IDs');
-assert(js.includes('sameIconSelections(verified,iconSelections)'),'Saving must ignore JSON key order');
-const variantBlock=js.match(/var NOOR_SERVICE_ICON_VARIANTS = \{([\s\S]*?)\n  \};/);
-assert(variantBlock,'Service-specific artwork map must exist');
-const variantEntries=Array.from(variantBlock[1].matchAll(/"(p[12]-\d+-v[1-5])":(\[[^\n]*\])/g),m=>({key:m[1],paths:JSON.parse(m[2])}));
-assert(variantEntries.length===180,'Exactly 180 service pictograms must be defined');
-for(let pack=1;pack<=2;pack++){
- const count=pack===1?12:24;
- for(let i=1;i<=count;i++){
-  const key='p'+pack+'-'+i;
-  const designs=variantEntries.filter(x=>x.key.startsWith(key+'-v'));
-  assert(designs.length===5,'Service '+key+' must have five pictograms');
-  assert(new Set(designs.map(x=>JSON.stringify(x.paths))).size===5,'Service '+key+' drawings must be structurally distinct');
-  designs.forEach(d=>assert(d.paths.length>=2,'Service '+key+' pictogram must contain a composed drawing'));
- }
+const fs = require('fs');
+const path = require('path');
+const assert = require('assert');
+const root = path.resolve(__dirname, '..');
+const js = fs.readFileSync(path.join(root, 'app/src/main/assets/js/bubble-customize.js'), 'utf8');
+const html = fs.readFileSync(path.join(root, 'app/src/main/assets/index.html'), 'utf8');
+const service = fs.readFileSync(path.join(root, 'app/src/main/java/dz/alislah/app/FloatingBubbleService.kt'), 'utf8');
+const renderer = fs.readFileSync(path.join(root, 'app/src/main/java/dz/alislah/app/BubbleVectorIcons.kt'), 'utf8');
+const gradle = fs.readFileSync(path.join(root, 'app/build.gradle'), 'utf8');
+const atlasPath = path.join(root, 'app/src/main/assets/bubble_icons/gallery/atlas.js');
+assert(fs.existsSync(atlasPath), 'Packaged static artwork atlas must be present');
+const atlasSource = fs.readFileSync(atlasPath, 'utf8');
+const match = atlasSource.match(/window\.NOOR_STATIC_ICON_ASSETS = (\{[\s\S]*\});\s*$/);
+assert(match, 'Static artwork atlas must expose a parseable map');
+const assets = JSON.parse(match[1]);
+assert.strictEqual(Object.keys(assets).length, 180, 'Exactly 180 prepared illustrations must be packaged');
+for (let pack=1; pack<=2; pack++) {
+  const count=pack===1?12:24;
+  for (let i=1;i<=count;i++) {
+    const id='p'+pack+'-'+i, designs=[];
+    for(let v=1;v<=5;v++) {
+      const key=id+'-v'+v, svg=assets[key];
+      assert(typeof svg==='string' && svg.startsWith('<svg'), 'Missing prepared image '+key);
+      assert(svg.includes('viewBox="0 0 256 256"') && svg.includes('__NOOR_ACCENT__'), 'Invalid artwork '+key);
+      designs.push(svg);
+    }
+    assert.strictEqual(new Set(designs).size,5,id+' needs five different designs');
+  }
 }
-assert(renderer.includes('val selectedName = "$safeName-v$variant"'),'Native overlay must use the selected service-specific design');
-assert(renderer.includes('it.matches(Regex("p[12]-\\\\d{1,2}"))'),'Native renderer must accept stable service slot keys');
-console.log('NOOR distinct pictogram coverage passed:',variantEntries.length,'pictograms (36 services × 5 designs)');
+assert(!js.includes('VECTOR_ICON_PATHS')&&!js.includes('iconVariantPaths')&&!js.includes('applyGalleryIconStyle')&&!js.includes('NOOR_BUBBLE_VECTORS'),'Old runtime vector drawing engine must be removed');
+assert(js.includes("window.NOOR_STATIC_ICON_ASSETS[g.id+'-v'+choice]"),'Gallery must read prepared assets');
+assert(js.includes('data:image/svg+xml;charset=utf-8,'),'Gallery preview uses the prepared image');
+assert(js.includes('iconSelections[b.dataset.group]=Number(b.dataset.option);'),'Selections remain independent by service');
+assert(js.includes('sameIconSelections(verified,iconSelections)'),'Selection save verification remains');
+assert(html.includes('bubble_icons/gallery/atlas.js')&&html.includes('.atlas-icon-vector img'),'The same atlas is loaded and displayed in gallery');
+assert(html.includes('معرض 180 أيقونة مصوّرة'),'Gallery title must reflect new assets');
+assert(renderer.includes('SVG.getFromString(artwork)')&&renderer.includes('parsed.renderToCanvas(Canvas(bitmap))'),'Android loads/rasterizes only the chosen prepared image');
+assert(renderer.includes('bubble_icons/gallery/atlas.js'),'Android uses the packaged static atlas');
+assert(gradle.includes('com.caverock:androidsvg-aar:1.4'),'SVG library is declared');
+assert(service.includes('?: groups.firstOrNull()')&&service.includes('saved.optInt(selectedKey, 1).coerceIn(1, 5)'),'Default and saved per-service choices remain supported');
+assert(service.includes('BubbleVectorIcons.render(this, iconName, option'),'Bubbles use selected gallery asset');
+console.log('NOOR static icon pack passed: 180 prepared illustrations, 36 service slots × 5 designs.');

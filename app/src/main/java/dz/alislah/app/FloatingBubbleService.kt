@@ -1656,7 +1656,7 @@ private class NoorSideIconDrawable(private val command: String, private val pack
         }
     }
 
-    /** Resolve saved category IDs to crisp, native-rendered vector artwork. */
+    /** Resolve saved category IDs to the selected pre-designed full-colour illustration asset. */
     private fun loadSelectedBubbleIcon(command: String, fallbackFile: String, tintColor: Int? = null): Bitmap {
         val groups = when (command) {
             "prayer" -> listOf("p2-1", "p1-1", "p1-12")
