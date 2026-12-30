@@ -1890,6 +1890,13 @@ private class NoorSideIconDrawable(private val command: String, private val pack
                 when (a.command) {
                     "closeWindows" -> { hideQuickMenu(); hideAssistantOverlay(); hideReminderViews(); closeAllMiniWindows() }
                     "ask" -> openMiniWindow("ask")
+                    "quran" -> {
+                        // The Quran bubble is a launcher for the real full-screen reader,
+                        // never a resizable service overlay.
+                        hideAssistantOverlay()
+                        closeAllMiniWindows()
+                        launchMainAppToTab("quran")
+                    }
                     else -> openMiniWindow(a.command)
                 }
             }
@@ -3214,6 +3221,14 @@ private class NoorSideIconDrawable(private val command: String, private val pack
                 .putExtra("overlayBridgeAction", action)
             try { startActivity(intent) } catch (_: Exception) { }
         }
+    }
+
+    private fun launchMainAppToTab(tab: String) {
+        val intent = Intent(this, MainActivity::class.java).apply {
+            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+            putExtra("openTab", tab)
+        }
+        try { startActivity(intent) } catch (_: Exception) { launchMainApp() }
     }
 
     private fun launchMainApp() {
