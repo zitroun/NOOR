@@ -8,6 +8,7 @@ const bubble = fs.readFileSync('app/src/main/java/dz/alislah/app/FloatingBubbleS
 const tools = fs.readFileSync('app/src/main/assets/js/tools.js', 'utf8');
 const prayerScheduler = fs.readFileSync('app/src/main/java/dz/alislah/app/PrayerScheduler.kt', 'utf8');
 const snapshot = fs.readFileSync('app/src/main/java/dz/alislah/app/Snapshot.kt', 'utf8');
+const foregroundTracker = fs.readFileSync('app/src/main/java/dz/alislah/app/ForegroundTracker.kt', 'utf8');
 
 assert.match(tools, /var setChecked=function\(sel,v\)\{var e=\$\(sel\);if\(e\)e\.checked=!!v\}/, 'Optional settings checkboxes must be null-safe.');
 assert.match(tools, /var setValue=function\(sel,v\)\{var e=\$\(sel\);if\(e\)e\.value=v\}/, 'Optional settings values must be null-safe.');
@@ -49,6 +50,7 @@ assert.match(prayerScheduler, /if \(key == KEY_PLAN\) adhanIndex = null/,
   'Updating the annual prayer plan must invalidate its cached index.');
 assert.match(prayerScheduler, /while \(lo < hi\)[\s\S]{0,220}index\.at\[mid\] > now/,
   'Next-prayer lookup must use binary search instead of scanning the full annual plan.');
+assert.match(foregroundTracker, /ConcurrentHashMap<String, Boolean>/, 'Foreground app category caching must be safe across worker threads.');
 assert.match(snapshot, /if \(raw == cachedRaw\) return cachedJson/,
   'Unchanged daily snapshots must reuse their parsed JSON.');
 assert.match(bubble, /foregroundQueryRunning = true[\s\S]{0,500}Thread \{[\s\S]{0,700}handler\.post \{/,
