@@ -43,22 +43,22 @@
     try{var raw=JSON.parse(localStorage.getItem('noor_v1')||'{}').settings||{};setValue('#eyeFilterLevel',Math.max(5,Math.min(60,Number(raw.eyeFilterLevel)||24)))}catch(e){}
   }
   function bind(){
-    on('#fontScale','onchange',function(e){S().fontScale=e.target.value;A.save();applyFont()};
-    on('#addressGender','onchange',function(e){var g=e.target.value==='female'?'female':'male';S().addressGender=g;A.save();if(window.ALI_G)window.ALI_G.set(g);A.toast(g==='female'?'تم اختيار صيغة المؤنث':'تم اختيار صيغة المذكر')};
+    on('#fontScale','onchange',function(e){S().fontScale=e.target.value;A.save();applyFont()});
+    on('#addressGender','onchange',function(e){var g=e.target.value==='female'?'female':'male';S().addressGender=g;A.save();if(window.ALI_G)window.ALI_G.set(g);A.toast(g==='female'?'تم اختيار صيغة المؤنث':'تم اختيار صيغة المذكر')});
     on('#appLockEnabled','onchange',function(e){
-      var on=e.target.checked;
+      var enabled=e.target.checked;
       if(!A.NATIVE){e.target.checked=false;A.toast('قفل التطبيق متاح في نسخة أندرويد');return}
-      var res=A.nat('setAppLock',on);
-      if(on&&res!=='ok'){e.target.checked=false;A.toast(res==='no-secure'?'فعّلي قفل الشاشة (بصمة أو رمز) في الهاتف أولًا':'تعذر تفعيل القفل');return}
-      S().appLock=on;A.save();A.toast(on?'تم تفعيل قفل التطبيق':'تم إيقاف قفل التطبيق');
+      var res=A.nat('setAppLock',enabled);
+      if(enabled&&res!=='ok'){e.target.checked=false;A.toast(res==='no-secure'?'فعّلي قفل الشاشة (بصمة أو رمز) في الهاتف أولًا':'تعذر تفعيل القفل');return}
+      S().appLock=enabled;A.save();A.toast(enabled?'تم تفعيل قفل التطبيق':'تم إيقاف قفل التطبيق');
     });
     ['#digestMorningOn','#digestEveningOn'].forEach(function(id){on(id,'onchange',function(e){saveDigest(e.target.checked)})});
     ['#digestMorningTime','#digestEveningTime'].forEach(function(id){on(id,'onchange',function(){saveDigest(false)})});
-    on('#backupReminder','onchange',function(e){S().backupReminder=e.target.checked;A.save();A.nat('setBackupReminder',e.target.checked);if(e.target.checked){ensureNotif();if(!A.NATIVE)A.toast('التذكير يعمل في نسخة أندرويد')}};
+    on('#backupReminder','onchange',function(e){S().backupReminder=e.target.checked;A.save();A.nat('setBackupReminder',e.target.checked);if(e.target.checked){ensureNotif();if(!A.NATIVE)A.toast('التذكير يعمل في نسخة أندرويد')}});
     on('#encryptBackup','onchange',function(e){
       if(e.target.checked&&!(A.NATIVE&&window.AndroidUsage&&typeof AndroidUsage.encryptBackup==='function')){e.target.checked=false;A.toast('التشفير متاح في نسخة أندرويد');return}
       S().encryptBackup=e.target.checked;A.save();
-    };
+    });
     on('#eyeFilterLevel','oninput',function(e){
       var n=Math.max(5,Math.min(60,Number(e.target.value)||24));
       try{var d=JSON.parse(localStorage.getItem('noor_v1')||'{}');d.settings=d.settings||{};d.settings.eyeFilterLevel=n;d._rev=(Number(d._rev)||0)+1;localStorage.setItem('noor_v1',JSON.stringify(d))}catch(x){}
