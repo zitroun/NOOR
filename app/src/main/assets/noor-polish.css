@@ -1,0 +1,37 @@
+/* NOOR UI polish layer — additive; preserves app.css and theme tokens. */
+:root{--noor-radius:20px;--noor-tap:46px;--noor-ring:color-mix(in srgb,var(--brand) 55%,transparent)}
+body{line-height:1.7;-webkit-text-size-adjust:100%;text-rendering:optimizeLegibility}
+h1,h2,h3,h4,summary{text-wrap:balance}
+:where(button,a,input,select,textarea,summary,[tabindex]):focus-visible{outline:3px solid var(--noor-ring);outline-offset:2px;border-radius:12px}
+.top{align-items:center;gap:10px}.brand .logo{width:48px;height:48px;flex:none}
+.panel{border-radius:var(--noor-radius)}.panel>h3,.panel .row>div>h3{line-height:1.35}
+.fold>summary{display:flex!important;align-items:center;gap:10px;min-height:52px;padding-block:6px!important;cursor:pointer;list-style:none}
+.fold>summary::-webkit-details-marker{display:none}.fold[open]>summary{color:var(--brand)}
+.chip,.badge,.pill,.tag,.np-in,#prayerNearbyMosques,#quran .chip,#quranReader .chip{white-space:nowrap;flex:none}
+.next-prayer{position:relative;overflow:hidden;padding-bottom:22px;border-radius:22px;display:flex!important;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 12px}
+.next-prayer>div:first-child{flex:1 1 180px;min-width:0}.next-prayer .np-name{font-size:1.35rem;line-height:1.3;font-weight:850;overflow-wrap:anywhere}
+.prayer-list{overflow:hidden}.prayer-row{position:relative;min-height:64px}.prayer-row+.prayer-row{border-top:1px solid var(--line)}
+.prayer-row.next{background:color-mix(in srgb,var(--brand) 9%,var(--card))!important}
+.segmented{display:flex!important;overflow-x:auto;scrollbar-width:none;gap:4px;padding:4px;-webkit-overflow-scrolling:touch}
+.segmented::-webkit-scrollbar{display:none}.segmented button{flex:1 1 0!important;min-width:0;white-space:normal;line-height:1.3;min-height:48px;padding:6px 3px;font-size:.82rem}
+select,input:not([type=checkbox]):not([type=radio]):not([type=color]):not([type=range]),textarea{min-height:46px;border-radius:14px}
+.fld>span{font-size:.9rem;font-weight:700;margin-bottom:5px;display:block}
+#bubbleCustomizationPanel .fld,#bubbleIconGallery .fld{display:grid!important;grid-template-columns:minmax(0,1fr);gap:6px}
+#bubbleCustomizationPanel .field{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:8px}
+#bubbleCustomizationPanel select{width:100%;max-width:none}
+.more-card{min-height:122px}.more-card strong{line-height:1.35}
+#quranReader .quran-settings,#quranReader .quran-sheet{inset-inline:8px!important;width:auto!important;max-width:none!important;box-sizing:border-box}
+#quranReader .quran-phone-tajweed:empty{display:none!important}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding-inline:20px;border-radius:15px;font-weight:750;line-height:1.2;background:var(--card);color:var(--ink);border:1.5px solid var(--line-strong);box-shadow:none;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .16s,border-color .16s,transform .1s}
+.btn:active{transform:scale(.975)}.btn.primary{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:var(--on-brand);border-color:transparent}
+.btn.soft{background:var(--soft);color:var(--brand);border-color:transparent}.btn.danger{background:var(--red-soft);color:var(--red)}
+.btn.block{width:100%}.btn:disabled{opacity:.5;box-shadow:none;transform:none}
+.sheet{position:relative;border-radius:28px 28px 0 0;padding:30px 20px calc(20px + env(safe-area-inset-bottom));border:1px solid var(--line);border-bottom:0;box-shadow:0 -18px 50px rgba(0,0,0,.28)}
+.sheet h2{font-size:1.28rem;line-height:1.35;margin:4px 0 8px;font-weight:850}.sheet .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.sheet .actions .btn{width:100%;min-width:0}.sheet .actions .btn:only-child{grid-column:1/-1}
+.toast{border-radius:999px;padding:12px 20px;font-weight:700;line-height:1.5;box-shadow:0 12px 32px rgba(0,0,0,.28)}
+.tabs,.sheet-backdrop,.toast,#quranReader .quran-topbar,#quranReader .quran-settings,#quranReader .quran-bottom-bar,#quranReader .quran-sheet{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.tabs{background:var(--card)!important}
+#quranReader .quran-topbar,#quranReader .quran-bottom-bar,#quranReader .quran-settings{background-color:color-mix(in srgb,var(--card) 97%,transparent)!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+@media(max-width:360px){.brand .sub{display:none}}
