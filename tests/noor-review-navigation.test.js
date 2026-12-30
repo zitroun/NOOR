@@ -6,6 +6,8 @@ const polish = fs.readFileSync('app/src/main/assets/noor-polish.css', 'utf8');
 const main = fs.readFileSync('app/src/main/assets/js/main.js', 'utf8');
 const bubble = fs.readFileSync('app/src/main/java/dz/alislah/app/FloatingBubbleService.kt', 'utf8');
 const tools = fs.readFileSync('app/src/main/assets/js/tools.js', 'utf8');
+const prayerScheduler = fs.readFileSync('app/src/main/java/dz/alislah/app/PrayerScheduler.kt', 'utf8');
+const snapshot = fs.readFileSync('app/src/main/java/dz/alislah/app/Snapshot.kt', 'utf8');
 
 assert.match(tools, /var setChecked=function\(sel,v\)\{var e=\$\(sel\);if\(e\)e\.checked=!!v\}/, 'Optional settings checkboxes must be null-safe.');
 assert.match(tools, /var setValue=function\(sel,v\)\{var e=\$\(sel\);if\(e\)e\.value=v\}/, 'Optional settings values must be null-safe.');
@@ -40,5 +42,16 @@ assert.match(activity, /"quran"[,\s\S]{0,100}"adhkar"/,
   'The native intent router must allow opening the Quran tab.');
 assert.match(activity, /val tab = currentIntent\.getStringExtra\("openTab"\)[\s\S]{0,700}ALI\.tab\(/,
   'The main activity must consume openTab intents and route them into the actual app view.');
+
+assert.match(prayerScheduler, /private class AdhanIndex\(val at: LongArray, val names: Array<String>\)/,
+  'The annual adhan plan must have a sorted in-memory index.');
+assert.match(prayerScheduler, /if \(key == KEY_PLAN\) adhanIndex = null/,
+  'Updating the annual prayer plan must invalidate its cached index.');
+assert.match(prayerScheduler, /while \(lo < hi\)[\s\S]{0,220}index\.at\[mid\] > now/,
+  'Next-prayer lookup must use binary search instead of scanning the full annual plan.');
+assert.match(snapshot, /if \(raw == cachedRaw\) return cachedJson/,
+  'Unchanged daily snapshots must reuse their parsed JSON.');
+assert.match(bubble, /foregroundQueryRunning = true[\s\S]{0,500}Thread \{[\s\S]{0,700}handler\.post \{/,
+  'UsageStats foreground checks must run off the UI thread and post results back safely.');
 
 console.log('NOOR review navigation tests passed.');
