@@ -812,7 +812,24 @@ class FloatingBubbleService : Service() {
             try { windowManager.updateViewLayout(root,lp) } catch (_:Exception) {}
             persistMiniWindowState()
         }
-        val close=miniButton("×","إغلاق النافذة",Color.rgb(168,54,49)) { closeMiniWindow(key) }
+        val close = TextView(this).apply {
+            text = "×"
+            textSize = 24f
+            gravity = Gravity.CENTER
+            setTextColor(Color.WHITE)
+            contentDescription = "إغلاق النافذة"
+            background = android.graphics.drawable.GradientDrawable().apply {
+                shape = android.graphics.drawable.GradientDrawable.OVAL
+                setColor(Color.rgb(180, 45, 42))
+                setStroke((1.5f * d).toInt().coerceAtLeast(1), Color.WHITE)
+            }
+            elevation = 8 * d
+            layoutParams = LinearLayout.LayoutParams((38 * d).toInt(), (38 * d).toInt()).apply {
+                marginStart = (3 * d).toInt()
+                marginEnd = (3 * d).toInt()
+            }
+            setOnClickListener { closeMiniWindow(key) }
+        }
         header.addView(title); header.addView(expand); header.addView(toFront); header.addView(toBack)
         header.addView(pin); header.addView(minimize); header.addView(close)
         root.addView(header)
