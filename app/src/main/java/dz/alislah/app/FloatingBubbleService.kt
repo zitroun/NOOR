@@ -118,6 +118,7 @@ class FloatingBubbleService : Service() {
     private var quickAskVoiceFail: ((String) -> Unit)? = null
     private var quickAskVoicePending = false
     private var bubbleHiddenByFullscreen = false
+    @Volatile private var foregroundQueryRunning = false
     private val fullscreenCheck = object : Runnable {
         override fun run() {
             try {
@@ -131,11 +132,24 @@ class FloatingBubbleService : Service() {
                     val allowed = hasUsageStatsPermission()
                     if (!enabled || !allowed) setBubbleHiddenByFullscreen(false)
                     else {
-                        val foreground = ForegroundTracker.currentPackage(this@FloatingBubbleService)
-                        if (foreground != null) {
-                            val hide = FullscreenRules.shouldHide(true, foreground, packageName,
-                                ForegroundTracker.isGameOrVideo(this@FloatingBubbleService, foreground))
-                            setBubbleHiddenByFullscreen(hide)
+                        // UsageStats is a binder call plus an event scan; never run it on the UI thread.
+                        if (!foregroundQueryRunning) {
+                            foregroundQueryRunning = true
+                            Thread {
+                                var hide: Boolean? = null
+                                try {
+                                    val foreground = ForegroundTracker.currentPackage(this@FloatingBubbleService)
+                                    if (foreground != null) {
+                                        hide = FullscreenRules.shouldHide(true, foreground, packageName,
+                                            ForegroundTracker.isGameOrVideo(this@FloatingBubbleService, foreground))
+                                    }
+                                } catch (_: Exception) { }
+                                handler.post {
+                                    foregroundQueryRunning = false
+                                    val result = hide
+                                    if (result != null && !serviceDestroying) setBubbleHiddenByFullscreen(result)
+                                }
+                            }.start()
                         }
                     }
                 }
