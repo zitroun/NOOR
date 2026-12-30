@@ -310,7 +310,7 @@ console.log('Classic illuminated-paper theme contract passed');
 // Responsiveness: reuse rendered page markup during adjacent-page navigation and cap synchronous layout probes.
 for(const feature of [
  'pageRenderCache=new Map()',
- 'var cacheKey=[state.edition,state.page,state.fontSize,state.fontReady?1:0,state.fontMode,state.tajweedEnabled?1:0,state.tajweedPalette,cacheWidth,rows.length].join(\'|\')',
+ 'var cacheKey=[state.edition,state.page,state.fontSize,state.fontReady?1:0,state.fontMode,state.tajweedEnabled?1:0,state.tajweedPalette,state.layoutMode,cacheWidth,rows.length].join(\'|\')',
  'pageRenderCache.get(cacheKey)',
  'pageRenderCache.set(cacheKey,text)',
  'pageRenderCache.size>24',
@@ -363,3 +363,22 @@ for(const feature of [
 ])if(!css.includes(feature))throw new Error('Missing Mushaf bar styling: '+feature);
 if(!reader.includes("host.querySelector('#quranBarAutoScroll').onclick")||!reader.includes("host.querySelector('#quranBarTafsir').onclick"))throw new Error('Quick toolbar actions are not wired');
 console.log('Full-screen Mushaf status metadata, Tajweed palette and quick toolbar contracts passed');
+
+
+// Two explicit Mushaf line-layout modes: optimized balancing and exact legacy wrapping.
+for (const feature of [
+  "noor_quran_layout_mode_v1",
+  "initialLayoutMode=readSetting('noor_quran_layout_mode_v1','optimized',['optimized','current'])",
+  "layoutMode:initialLayoutMode",
+  "function flush(){",
+  "state.layoutMode!=='optimized'",
+  "data-layout-mode=\"'+esc(state.layoutMode)+'\"",
+  "layoutModeSelect.addEventListener('change'",
+  "pageRenderCache.clear()"
+]) if (!reader.includes(feature)) throw new Error('Mushaf layout mode contract missing: '+feature);
+for (const feature of [
+  'quran-layout-mode-control',
+  'data-layout-mode="optimized"',
+  'data-layout-mode="current"'
+]) if (!css.includes(feature)) throw new Error('Mushaf layout mode style missing: '+feature);
+console.log('Mushaf optimized/current layout mode persistence and cache invalidation contracts passed');
