@@ -59,5 +59,7 @@ assert(renderer.includes('if (fitted !== source && !source.isRecycled) source.re
 assert(renderer.includes('val previous = bitmapCache.putIfAbsent(cacheKey, fitted)'), 'Concurrent icon renders must use an atomic cache insert');
 assert(renderer.includes('if (previous !== fitted && !fitted.isRecycled) fitted.recycle()'), 'Losing concurrent raster must be recycled instead of leaked');
 assert(renderer.includes('var sourceBitmap: Bitmap? = null')&&renderer.includes('var fittedBitmap: Bitmap? = null')&&renderer.includes('if (fittedBitmap != null && !fittedBitmap.isRecycled) fittedBitmap.recycle()')&&renderer.includes('if (sourceBitmap != null && sourceBitmap !== fittedBitmap && !sourceBitmap.isRecycled) sourceBitmap.recycle()'), 'Partially rendered SVG bitmaps must be released if parsing, rasterization or trimming fails');
+assert(renderer.includes('private const val MAX_CACHED_BITMAPS = 96')&&renderer.includes('private fun trimCache(protectedKey: String)')&&renderer.includes('trimCache(cacheKey)'), 'Tint changes must not grow the selected SVG bitmap cache without bound');
+assert(renderer.includes('if (key != protectedKey) bitmapCache.remove(key)'), 'Cache eviction must preserve the just-rendered entry and avoid recycling bitmaps still referenced by views');
 assert(service.includes('val prayerIconSize = (36*density).toInt()'), 'Prayer orbit icon must be enlarged consistently');
 assert(service.includes('c.scale(1.12f, 1.12f, 50f, 50f)'), 'Native vector glyphs must expand around their centre to reduce empty margins');
