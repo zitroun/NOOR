@@ -449,3 +449,8 @@ console.log('Mushaf full-page coverage and empty-page recovery contracts passed'
  if(validateEdition('warsh',{rows:invalidAyahRows,font:new Uint8Array(12000)}))throw new Error('An edition containing an empty ayah must be rejected');
  if(validateEdition('warsh',{rows:validRows,font:new Uint8Array(100)}))throw new Error('An incomplete font must be rejected');
  console.log('Mushaf validator behavior tests passed for full, missing-page, empty-ayah and truncated-font editions');
+
+
+// Renderer failures and empty markup must become visible recovery states, not silent blank pages.
+if(!reader.includes("if(typeof text!=='string'||!text.trim())throw new Error('empty page markup')")||!reader.includes('NOOR Quran page render failed')||!reader.includes('تعذر تجهيز محتوى هذه الصفحة للعرض'))throw new Error('Mushaf renderer must catch failures and expose a visible recovery message');
+console.log('Mushaf renderer exception recovery contract passed');
