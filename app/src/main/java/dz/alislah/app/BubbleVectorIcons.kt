@@ -60,7 +60,16 @@ internal object BubbleVectorIcons {
             val bitmap = Bitmap.createBitmap(256, 256, Bitmap.Config.ARGB_8888)
             parsed.renderToCanvas(Canvas(bitmap))
             val fitted = trimTransparent(bitmap, 0.025f)
-            bitmapCache.putIfAbsent(cacheKey, fitted) ?: fitted
+            // Keep only the cached crop. The uncropped 256px raster is no longer
+            // needed once trimTransparent has produced a tighter bitmap.
+            if (fitted !== bitmap && !bitmap.isRecycled) bitmap.recycle()
+            val previous = bitmapCache.putIfAbsent(cacheKey, fitted)
+            if (previous != null) {
+                // Concurrent first renders may race for the same cache key.
+                // Dispose of the losing bitmap rather than leaking another raster.
+                if (previous !== fitted && !fitted.isRecycled) fitted.recycle()
+                previous
+            } else fitted
         } catch (_: Exception) {
             null
         }
