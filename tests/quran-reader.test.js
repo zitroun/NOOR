@@ -8,6 +8,14 @@ const givenWarsh=fs.readFileSync('app/src/main/assets/js/given-warsh-tajweed-dat
 const nativeActivity=fs.readFileSync('app/src/main/java/dz/alislah/app/MainActivity.kt','utf8');
 const androidManifest=fs.readFileSync('app/src/main/AndroidManifest.xml','utf8');
 
+// Regression: Warsh visibility is shared by download completion and edition switching.
+const warshVisibilityFn=reader.indexOf('function updateWarshReciterVisibility()');
+const openEditionFn=reader.indexOf('async function openEdition(e)');
+if(warshVisibilityFn<0||openEditionFn<0||warshVisibilityFn>openEditionFn)throw new Error('Warsh reciter visibility helper must be in the reader IIFE scope before openEdition');
+if(!reader.includes('var quranAudioPanel=null,warshRecitersBox=null;')||!reader.includes('quranAudioPanel=host.querySelector(\'#quranAudioPanel\');')||!reader.includes('warshRecitersBox=document.createElement(\'section\');'))throw new Error('Warsh visibility targets must be shared safely with the reader-level helper');
+if(reader.indexOf('function updateWarshReciterVisibility()',openEditionFn)>0)throw new Error('Warsh visibility helper must not be block-scoped inside settings initialization');
+if(!reader.includes('updateWarshReciterVisibility();try{localStorage.setItem(\'noor_quran_edition_v1\',e)'))throw new Error('Edition switching must refresh Warsh reciter visibility before loading the saved edition');
+
 for(const feature of [
  'await openEdition(e)','quran-settings','quranPage','quranEditionLabel',
  'hafsData_v18.json','warshData_v10.json','hafs.18.woff2','warsh.10.woff2',
