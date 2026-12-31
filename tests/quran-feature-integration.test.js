@@ -80,7 +80,7 @@ assert.ok(reader.includes("data-hafs-preset=\"all\"") && reader.includes("data-h
   'Hafs rule controls must provide all/none presets.');
 assert.ok(reader.includes("DAR_RULE_SWITCH_KEY='noor_quran_dar_rule_switches_v1'") && reader.includes("data-dar-preset=\"all\"") && reader.includes("data-dar-preset=\"none\""),
   'Dar rule visibility preferences must persist independently and provide all/none presets.');
-assert.ok(reader.includes('darCatalog.rules.map') && reader.includes('NOOR_DAR_ALMAARIFAH_WARSH_CATALOG'),
+assert.ok(reader.includes('darLegendHtml(darCatalog)') && reader.includes('catalog.rules.map') && reader.includes('NOOR_DAR_ALMAARIFAH_WARSH_CATALOG'),
   'Dar palette legend must expose the publisher 28-rule catalogue.');
 const darCatalogSource = fs.readFileSync('app/src/main/assets/js/dar-almaarifah-warsh-catalog.js', 'utf8');
 assert.ok(darCatalogSource.includes('verifiedLetterSpans:70') && darCatalogSource.includes('wheel28'),
