@@ -390,3 +390,8 @@ for (const feature of [
   'data-layout-mode="current"'
 ]) if (!css.includes(feature)) throw new Error('Mushaf layout mode style missing: '+feature);
 console.log('Mushaf optimized/current layout mode persistence and cache invalidation contracts passed');
+
+// A completed edition is an open action, not a misleading second download button.
+if(!reader.includes("button.dataset.downloaded=ok?'true':'false'")||!reader.includes("button.textContent=ok?'فتح المصحف':'تحميل'"))throw new Error('Downloaded Quran edition must expose an explicit open action');
+if(!reader.includes("if(b.dataset.downloaded==='true')openEdition(b.dataset.download);else download(b.dataset.download)"))throw new Error('Downloaded edition button must open the stored edition instead of downloading it again');
+console.log('Downloaded-edition open-state regression tests passed');
