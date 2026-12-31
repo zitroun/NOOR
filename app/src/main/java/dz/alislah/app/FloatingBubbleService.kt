@@ -2019,7 +2019,7 @@ private class NoorSideIconDrawable(private val command: String, private val pack
             } else {
                 ImageView(this).apply {
                     scaleType = ImageView.ScaleType.FIT_CENTER
-                    val inset = (if (activeSideIconStyle == 2) 13 else 11)*d
+                    val inset = (if (activeSideIconStyle == 2) 7 else 4)*d
                     setPadding(inset.toInt(), inset.toInt(), inset.toInt(), inset.toInt())
                     if (activeSideIconStyle >= 6 && !userPickedGalleryIcon(a.command)) setImageDrawable(NoorSideIconDrawable(a.command, activeSideIconStyle))
                     else setImageBitmap(loadSelectedBubbleIcon(a.command, a.iconFile, themeIconTint))
