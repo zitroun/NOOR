@@ -42,6 +42,10 @@ assert(gradle.includes('com.caverock:androidsvg-aar:1.4'),'SVG library is declar
 assert(service.includes('?: groups.firstOrNull()')&&service.includes('saved.optInt(selectedKey, 1).coerceIn(1, 5)'),'Default and saved per-service choices remain supported');
 assert(service.includes('BubbleVectorIcons.render(this, iconName, option'),'Bubbles use selected gallery asset');
 const pickedResolver=service.slice(service.indexOf('private fun userPickedGalleryIcon'),service.indexOf('/** Live prayer timer'));
+const loadResolver=service.slice(service.indexOf('private fun loadSelectedBubbleIcon'),service.indexOf('/** True only'));
+const loadGroups=loadResolver.match(/val groups = when \(command\) \{[\s\S]*?\n        \}/);
+const pickedGroups=pickedResolver.match(/val groups = when \(command\) \{[\s\S]*?\n        \}/);
+assert(loadGroups&&pickedGroups&&loadGroups[0]===pickedGroups[0], 'Gallery display and saved-selection detection must resolve exactly the same service groups');
 for (const command of ['khatma','bookmark','search','favorite','notes','tasks','family','analytics','downloads','audio','themes','backup','more','about','tafsir']) {
   assert(pickedResolver.includes('"'+command+'"'), 'Saved gallery artwork must override native glyphs for '+command);
 }
