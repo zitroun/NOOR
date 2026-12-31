@@ -80,7 +80,7 @@ checks={
  'Quran calendar and Qibla bubbles':all(x in bubble for x in ['"worship"','"calendar"','"qibla"']),
  'no tasbih or rosary action':'مسبحة' not in bubble and 'مسبحة' not in html and 'عداد التسبيح' not in html,
  'no productivity orbit actions':all(x not in bubble[bubble.find('val baseActions'):bubble.find('val usage') ] for x in ['"plan"','"behavior"','"family"','"habits"','"quickComplete"','"testcenter"']),
- 'floating-bubble-first UI':'.tabs,.top-actions {display:none!important}' in html,
+ 'floating-bubble-first UI':'.hero,.stats,.top-actions {display:none!important}' in html and 'body[data-view="quran"] .tabs {display:none!important}' in html,
  'legacy productivity views hidden':all(x in html for x in ['#tasks','#habits','#family','#dashboard','#report','#focustimer']),
  'Islamic assistant source rules':'لا تختلق آية أو حديثًا' in js and 'بذكر الكتاب ورقم الحديث' in js,
  'assistant does not receive activity context':"'+getAutoContext()+'" not in js,
