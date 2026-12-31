@@ -206,8 +206,8 @@ body[data-view="quran"] .app {padding-bottom:0!important}
   <div class="panel" id="bubbleCustomizationPanel">
     <h3>🫧 تخصيص الفقاعة ووضع القيادة</h3>
     <div class="field" style="margin-top:8px"><label class="fld" style="margin:0"><span>نمط أيقونات الفقاعات الجانبية</span><select id="bubbleSideIconStyle" aria-label="نمط أيقونات الفقاعات الجانبية"><option value="0">الكلاسيكي — الألوان الأصلية</option><option value="1">الطابع الإسلامي — أخضر وزخارف ذهبية</option><option value="2">الطبيعة الهادئة — أخضر فاتح وأيقونات نباتية اللون</option><option value="3">الوضع الليلي — كحلي وتوهج سماوي</option><option value="4">الألوان المتدرجة — فقاعات متدرجة زاهية</option><option value="5">الفخامة الذهبية — أسود وذهبي</option><option value="6">الخطوط الملكية — رسومات خطية جديدة</option><option value="7">الأيقونات العصرية — رموز هندسية ممتلئة</option><option value="8">الزجاج الملوّن — أيقونات ثنائية اللون</option><option value="9">الفجر</option><option value="10">الزجاج الشفاف</option><option value="11">السداسي</option><option value="12">نجمة الرُّبع</option><option value="13">المربع الناعم</option><option value="14">الرمال</option><option value="15">الشفق</option><option value="16">الإطار الواضح</option></select></label><small class="muted">اختر من 17 نمطاً؛ الأنماط الجديدة تضيف أشكالاً ورسومات أصلية، وليس ألوانها فقط. تبقى التيمات الستة السابقة محفوظة.</small></div>
-<div class="bubble-icon-gallery" id="bubbleIconGallery">
-   <h4>معرض 180 أيقونة مصوّرة</h4>
+<details class="bubble-icon-gallery" id="bubbleIconGallery">
+   <summary class="bubble-icon-gallery-summary">معرض الأيقونات المصوّرة <span>180 تصميماً · 36 خدمة</span></summary>
    <label class="fld" style="display:flex;align-items:center;gap:10px;margin:8px 0"><span>لون الإطار الخارجي للأيقونة</span><input id="bubbleIconColor" type="color" value="#176B5B" aria-label="لون رسومات الأيقونات"></label>
    <div id="bubbleIconColorChoices" class="bubble-icon-color-choices" aria-label="ألوان الأيقونات">
      <button type="button" data-icon-color="#176B5B" aria-label="أخضر" style="--swatch:#176B5B"></button>
@@ -227,10 +227,10 @@ body[data-view="quran"] .app {padding-bottom:0!important}
    <button type="button" id="bubbleIconRestoreOriginal" class="bubble-icon-restore">استعادة التصاميم الافتراضية</button>
    <div id="bubbleIconGroups" class="bubble-icon-groups"></div>
    <p id="bubbleIconStatus" class="muted" aria-live="polite">تُحفظ الاختيارات على الهاتف وتُطبّق على الفقاعات.</p>
- </div>
+ </details>
  <style>
  .bubble-icon-gallery{margin:14px 0;padding:12px;border:1px solid var(--line,#d8e5df);border-radius:16px;background:var(--surface,#fff)}
- .bubble-icon-gallery h4{margin:0 0 6px}
+ .bubble-icon-gallery-summary{display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;font-weight:700;color:var(--brand,#176b5b);list-style:none}.bubble-icon-gallery-summary::-webkit-details-marker{display:none}.bubble-icon-gallery-summary:after{content:'⌄';font-size:1.1rem}.bubble-icon-gallery[open]>.bubble-icon-gallery-summary{margin-bottom:10px}.bubble-icon-gallery-summary span{font-size:.75rem;color:var(--muted);font-weight:400}
  .bubble-icon-color-choices{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0}
  .bubble-icon-color-choices button{width:27px;height:27px;min-width:27px;border:2px solid var(--line,#d8e5df);border-radius:50%;background:var(--swatch);box-shadow:inset 0 0 0 2px rgba(255,255,255,.55)}
  .bubble-icon-color-choices button.active{outline:2px solid var(--brand,#176b5b);outline-offset:2px}
