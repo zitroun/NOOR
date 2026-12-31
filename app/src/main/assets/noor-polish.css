@@ -37,7 +37,7 @@ select,input:not([type=checkbox]):not([type=radio]):not([type=color]):not([type=
 @media(max-width:360px){.brand .sub{display:none}}
 
 /* NOOR review: compact, touch-first settings and a clearer customization workspace. */
-#quranReader .quran-settings{max-height:min(78vh,720px);overflow:hidden;border:1px solid var(--line);border-radius:20px;box-shadow:0 14px 38px rgba(12,35,28,.18)}
+#quranReader .quran-settings{max-height:78vh;overflow:hidden;border:1px solid var(--line);border-radius:20px;box-shadow:0 14px 38px rgba(12,35,28,.18)}
 #quranReader .quran-settings>summary{position:sticky;top:0;z-index:4;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:50px;padding:10px 14px;font-weight:800;list-style:none;cursor:pointer}
 #quranReader .quran-settings>summary::-webkit-details-marker{display:none}
 #quranReader .quran-settings-body{max-height:calc(78vh - 52px);overflow-y:auto;overscroll-behavior:contain;padding:10px;scrollbar-width:thin}
@@ -50,7 +50,7 @@ select,input:not([type=checkbox]):not([type=radio]):not([type=color]):not([type=
 #quranReader .quran-edition-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px}
 #quranReader .quran-edition-actions .btn{min-height:42px;padding-inline:12px}
 #quranReader .quran-progress{grid-column:1/-1;min-width:0;overflow-wrap:anywhere}
-#bubbleCustomizationPanel{display:grid;gap:14px;padding:clamp(12px,3vw,20px)}
+#bubbleCustomizationPanel{display:grid;gap:14px;padding:12px}
 #bubbleCustomizationPanel>h3{margin:0;padding:4px 2px 12px;border-bottom:1px solid var(--line);font-size:1.12rem;line-height:1.4}
 #bubbleCustomizationPanel>.field,#bubbleCustomizationPanel .bubble-icon-gallery{min-width:0;margin:0;padding:13px;border:1px solid var(--line);border-radius:17px;background:var(--card)}
 #bubbleCustomizationPanel .bubble-icon-gallery h4{font-size:1rem;margin:0 0 10px}
@@ -60,7 +60,7 @@ select,input:not([type=checkbox]):not([type=radio]):not([type=color]):not([type=
 #bubbleCustomizationPanel .bubble-icon-group{min-width:0;padding:10px;border:1px solid var(--line);border-radius:14px;background:var(--surface,var(--card))}
 #bubbleCustomizationPanel .bubble-icon-options{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 #bubbleCustomizationPanel .bubble-icon-option{min-width:0;padding:2px;border-radius:12px}
-#bubbleCustomizationPanel .bubble-icon-option .atlas-icon-vector{width:100%;aspect-ratio:1;display:grid;place-items:center}
+#bubbleCustomizationPanel .bubble-icon-option .atlas-icon-vector{width:100%;height:auto;min-height:72px;display:grid;place-items:center}
 #bubbleCustomizationPanel .bubble-icon-option .atlas-icon-vector img{width:100%;height:100%;object-fit:contain;border-radius:10px}
 #bubbleCustomizationPanel .bubble-icon-option em{font-size:10px;min-height:2.2em;display:grid;place-items:center}
 #bubbleCustomizationPanel .bubble-icon-option.selected{outline:2px solid var(--brand);outline-offset:1px}
