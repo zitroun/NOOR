@@ -414,8 +414,10 @@ const suppliedPalette={
 for(const [rule,pair] of Object.entries(suppliedPalette)){
  const light='#quranReader.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-'+rule+'{color:'+pair[0]+'!important;-webkit-text-fill-color:'+pair[0]+'!important}';
  const dark='#quranReader.quran-dark.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-'+rule+'{color:'+pair[1]+'!important;-webkit-text-fill-color:'+pair[1]+'!important}';
+ const night='#quranReader.quran-theme-night.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-'+rule+'{color:'+pair[1]+'!important;-webkit-text-fill-color:'+pair[1]+'!important}';
  assert.ok(polish.includes(light),'Provided-file light color mismatch for '+rule);
  assert.ok(polish.includes(dark),'Provided-file dark color mismatch for '+rule);
+ assert.ok(polish.includes(night),'Provided-file night-theme color mismatch for '+rule);
 }
 assert.ok(reader.includes('المعطى — ألوان الملف المرفق')&&reader.includes('الاختلاف هنا في لوحة الألوان لا في مصدر الأحكام'),'Provided preset must be described honestly as the supplied color palette over QTE annotations');
 assert.ok(givenWarsh.includes('locations/rules match QTE')&&givenWarsh.includes('30 light/dark color tokens'),'Provided annotation provenance and separate color palette must remain explicit');
