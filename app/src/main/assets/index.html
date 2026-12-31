@@ -66,6 +66,7 @@ body[data-view="quran"] .app {padding-bottom:0!important}
   </details>
   <div class="panel"><h3>🔔 الأذان والتنبيهات</h3>
     <div class="toggle-row"><span><strong>تفعيل الأذان وتنبيهات الصلاة</strong><small>في نسخة أندرويد يُشغَّل تسجيل الأذان وتصل التنبيهات حتى والتطبيق مغلق، ويتجدد الجدول كلما فتحتِ التطبيق. يتبع الصوت مستوى صوت المنبّه.</small></span><input id="prayerAdhanEnabled" class="switch" type="checkbox" aria-label="تفعيل الأذان وتنبيهات الصلاة"></div>
+    <label class="fld adhan-volume-control"><span>مستوى صوت الأذان فقط <output id="prayerAdhanVolumeValue">100%</output></span><input id="prayerAdhanVolume" type="range" min="0" max="100" step="5" value="100" aria-label="مستوى صوت الأذان فقط"></label><small class="muted">هذا التحكم يغيّر مستوى الأذان دون تغيير مستوى صوت الموسيقى والوسائط. أزرار الصوت في الهاتف تتحكم في مستوى المنبّه، أو الوسائط عند اختيار الوضع الموحّد.</small>
     <div class="field" style="margin-top:8px"><button class="btn soft" id="prayerAdhanTest" type="button" style="flex:1">🔊 اختبار الأذان</button><button class="btn hidden" id="prayerAdhanStop" type="button" style="flex:1">⏹ إيقاف الأذان</button></div>
     <div class="field two"><button class="btn soft" id="prayerChooseAdhan" type="button">اختيار صوت أذان من الجهاز</button><button class="btn soft" id="prayerResetAdhan" type="button">استعادة صوت نور</button></div>
     <small class="muted" id="prayerAdhanFileStatus">يمكنك اختيار ملف صوتي تملكين حق استخدامه؛ يبقى محفوظاً على جهازك.</small>
