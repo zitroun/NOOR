@@ -20,6 +20,7 @@ checks = {
     'automatic prayer location has a manual wilaya fallback': 'prayerUseCurrentLocation' in prayer and 'navigator.geolocation.getCurrentPosition' in prayer and 'prayerWilaya' in prayer,
     'automatic location chooses nearest known wilaya and persists coordinates': 'distanceKm(' in prayer and 'persist(c);fillControls();render();scheduleSync()' in prayer,
     'Android WebView requests runtime location permission': 'onGeolocationPermissionsShowPrompt' in activity and 'GEOLOCATION_PERMISSION_REQUEST' in activity and 'setGeolocationEnabled(true)' in activity,
+    'WebView geolocation is restricted to bundled NOOR assets': 'file:///android_asset' in activity and 'callback?.invoke(safeOrigin, false, false)' in activity,
     'Android declares coarse and fine location permissions': 'android.permission.ACCESS_COARSE_LOCATION' in manifest and 'android.permission.ACCESS_FINE_LOCATION' in manifest,
 }
 failed=[]
