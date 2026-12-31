@@ -911,6 +911,7 @@ function onQuranPageShown(){try{localStorage.setItem('noor_quran_last_v2_'+state
   warshReciters.forEach(function(item){
    var link=document.createElement('a');
    link.href=item[1];link.target='_blank';link.rel='noopener noreferrer';
+   link.addEventListener('click',function(ev){if(window.AndroidUsage&&typeof window.AndroidUsage.openWarshReciter==='function'){ev.preventDefault();if(!window.AndroidUsage.openWarshReciter(item[1]))toast('تعذر فتح صفحة القارئ')}});
    link.textContent='▶ '+item[0];
    warshRecitersList.appendChild(link);
   });
