@@ -400,3 +400,7 @@ if(!reader.includes("host.querySelectorAll('[data-delete]')")||!reader.includes(
 if(!reader.includes("if(state.edition===e&&state.rows.length){toast('افتحي الرواية الأخرى قبل حذف هذه النسخة');return}"))throw new Error('The active Quran edition must be protected from accidental deletion');
 if(!reader.includes("data-delete=\"'+e+'\" hidden"))throw new Error('Delete action must remain hidden until the edition is confirmed downloaded');
 console.log('Per-edition Quran deletion safety tests passed');
+if(!reader.includes("active=active.filter(isHafsRuleOn)")||!reader.includes("hafsRuleSwitches[hafs.dataset.hafsToggle]"))throw new Error('Hafs rule toggles must filter rendered engine marks and persist each rule independently');
+if(!reader.includes("if(previousEdition&&previousEdition!==e)status(previousEdition)")||!reader.includes("renderReader();status(e);"))throw new Error('Active edition delete action must update when switching between Hafs and Warsh');
+if(!reader.includes("else if(data.type==='removed')"))throw new Error('Downloaded-edition deletion state must synchronize to other reader windows');
+console.log('Hafs independent-rule and cross-window edition-state tests passed');
