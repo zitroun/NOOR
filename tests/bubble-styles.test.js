@@ -1,8 +1,15 @@
 const fs=require('fs'),path=require('path'),assert=require('assert');
 const root=path.resolve(__dirname,'..'),read=p=>fs.readFileSync(path.join(root,p),'utf8');
-const html=read('app/src/main/assets/index.html'),picker=read('app/src/main/assets/js/bubble-styles.js'),main=read('app/src/main/java/dz/alislah/app/MainActivity.kt'),service=read('app/src/main/java/dz/alislah/app/FloatingBubbleService.kt'),css=read('app/src/main/assets/app.css');
+const html=read('app/src/main/assets/index.html'),picker=read('app/src/main/assets/js/bubble-styles.js'),main=read('app/src/main/java/dz/alislah/app/MainActivity.kt'),service=read('app/src/main/java/dz/alislah/app/FloatingBubbleService.kt'),css=read('app/src/main/assets/app.css'),atlas=read('app/src/main/assets/bubble_icons/gallery/atlas.js'),nativeIcons=read('app/src/main/java/dz/alislah/app/BubbleVectorIcons.kt'),customize=read('app/src/main/assets/js/bubble-customize.js');
 assert(html.includes('src="js/bubble-styles.js"'),'picker script must be loaded');
 assert(picker.includes('var names=')&&picker.includes('names.length'),'picker must expose the preset catalog');
+assert.strictEqual((html.match(/<option value="(?:[0-9]|1[0-6])">/g)||[]).length,17,'settings selector must expose all 17 style IDs');
+assert(customize.includes('NOORBubbleStyles.sync()'),'saved style must synchronize the visual picker');
+assert(nativeIcons.includes('ATLAS_ASSET = "bubble_icons/gallery/atlas.js"'),'native overlay must load the packaged icon atlas');
+assert(atlas.includes('window.NOOR_STATIC_ICON_ASSETS = '),'static atlas must expose the expected native marker');
+const atlasJson=JSON.parse(atlas.slice(atlas.indexOf('window.NOOR_STATIC_ICON_ASSETS = ')+'window.NOOR_STATIC_ICON_ASSETS = '.length).trim().replace(/;\s*$/,''));
+assert.strictEqual(Object.keys(atlasJson).length,180,'atlas must contain 36 services × 5 designs');
+for(const pack of [1,2]) for(let i=1;i<=(pack===1?12:24);i++) for(let v=1;v<=5;v++) assert(atlasJson['p'+pack+'-'+i+'-v'+v],'missing native icon '+pack+'-'+i+'-'+v);
 assert.strictEqual((picker.match(/'[^']+'/g)||[]).length>0,true);
 assert(main.includes('coerceIn(0, 16)'),'Android bridge must preserve all 17 style IDs');
 assert(service.includes('coerceIn(0, 16)'),'native bubble service must preserve all 17 style IDs');
