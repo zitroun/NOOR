@@ -5,7 +5,7 @@
   var $=function(s){return document.querySelector(s)};
   var NAMES={Fajr:'الفجر',Dhuhr:'الظهر',Asr:'العصر',Maghrib:'المغرب',Isha:'العشاء'};
   var ORDER=['Fajr','Dhuhr','Asr','Maghrib','Isha'];
-  var DEFAULTS={wilaya:'14',lat:35.37,lon:1.32,method:'algeria',adj:{Fajr:0,Dhuhr:0,Asr:0,Maghrib:0,Isha:0},before:10,after:20,followup:true,adhanEnabled:false};
+  var DEFAULTS={wilaya:'14',lat:35.37,lon:1.32,method:'algeria',adj:{Fajr:0,Dhuhr:0,Asr:0,Maghrib:0,Isha:0},before:10,after:20,followup:true,adhanEnabled:false,adhanVolume:100};
   var HORIZON_DAYS=365;
   var syncTimer=null,syncing=false,syncAgain=false,lastDayKey='',firedMinute='';
 
@@ -194,6 +194,7 @@
     ['#prayerLat','#prayerLon'].forEach(function(id){$(id).onchange=collect});
     $('#prayerMethod').onchange=collect;
     adj.querySelectorAll('input').forEach(function(i){i.onchange=collect});
+    var volumeInput=$('#prayerAdhanVolume'),volumeLabel=$('#prayerAdhanVolumeValue');if(volumeInput){volumeInput.oninput=function(){if(volumeLabel)volumeLabel.textContent=volumeInput.value+'%'};volumeInput.onchange=collect}
     ['#prayerBefore','#prayerAfter','#prayerFollowup','#prayerAdhanEnabled'].forEach(function(id){$(id).addEventListener('change',collect)});
     $('#prayerAdhanEnabled').addEventListener('change',function(e){
       if(!e.target.checked||!hasNative())return;
@@ -230,6 +231,8 @@
     document.querySelectorAll('#prayerAdj input').forEach(function(i){i.value=c.adj[i.dataset.k]||0});
     $('#prayerBefore').value=c.before;$('#prayerAfter').value=c.after;
     $('#prayerFollowup').checked=!!c.followup;$('#prayerAdhanEnabled').checked=!!c.adhanEnabled;
+    var volume=Math.round(clamp(c.adhanVolume,0,100,100));if(hasNative()&&typeof AndroidUsage.getAdhanVolume==='function'){try{volume=Math.round(clamp(AndroidUsage.getAdhanVolume(),0,100,volume))}catch(_){}}
+    var volumeInput=$('#prayerAdhanVolume'),volumeLabel=$('#prayerAdhanVolumeValue');if(volumeInput)volumeInput.value=volume;if(volumeLabel)volumeLabel.textContent=volume+'%';
   }
   function clamp(v,a,b,d){v=Number(v);return isFinite(v)?Math.min(b,Math.max(a,v)):d}
   function collect(){
@@ -240,6 +243,7 @@
     document.querySelectorAll('#prayerAdj input').forEach(function(i){c.adj[i.dataset.k]=Math.round(clamp(i.value,-30,30,0))});
     c.before=Math.round(clamp($('#prayerBefore').value,0,120,10));c.after=Math.round(clamp($('#prayerAfter').value,0,180,20));
     c.followup=$('#prayerFollowup').checked;c.adhanEnabled=$('#prayerAdhanEnabled').checked;
+    var volumeInput=$('#prayerAdhanVolume');if(volumeInput){c.adhanVolume=Math.round(clamp(volumeInput.value,0,100,100));try{if(hasNative()&&typeof AndroidUsage.setAdhanVolume==='function')AndroidUsage.setAdhanVolume(c.adhanVolume)}catch(_){}}
     persist(c);render();scheduleSync();
   }
 
