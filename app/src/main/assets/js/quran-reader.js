@@ -705,7 +705,7 @@ function renderReader(){
    var cacheWidth=quranContentWidth(container,host.querySelector('.quran-reading-area'));
   var cacheKey=[state.edition,state.page,state.fontSize,state.fontReady?1:0,state.fontMode,state.tajweedEnabled?1:0,state.tajweedPalette,state.layoutMode,cacheWidth,rows.length].join('|');
   var text=pageRenderCache.get(cacheKey);
-  if(!text){text=renderMushafLines(rows);pageRenderCache.set(cacheKey,text);if(pageRenderCache.size>24)pageRenderCache.delete(pageRenderCache.keys().next().value);}
+  if(!text){try{text=renderMushafLines(rows);if(typeof text!=='string'||!text.trim())throw new Error('empty page markup')}catch(renderError){if(window.console&&typeof console.error==='function')console.error('NOOR Quran page render failed',renderError);container.innerHTML='<div class="quran-empty">تعذر تجهيز محتوى هذه الصفحة للعرض. لم تُحذف بيانات المصحف؛ أعيدي فتح الرواية، وإذا تكرر الخطأ احذفي النسخة وأعيدي تنزيلها.</div>';var renderInfo=host.querySelector('#quranPageInfo');if(renderInfo)renderInfo.textContent='تعذر تجهيز الصفحة '+state.page;return false}pageRenderCache.set(cacheKey,text);if(pageRenderCache.size>24)pageRenderCache.delete(pageRenderCache.keys().next().value);}
   container.innerHTML='<div class="quran-page-head"><span>الجزء '+first.juz+'</span><span>الصفحة '+state.page+'</span></div><div class="quran-page-text" style="font-size:'+state.fontSize+'px;font-family:'+quranFontFamily()+'">'+text+'</div><div class="quran-page-foot">نور · رواية '+editions[state.edition].label+'</div>';var openingPage=first.surah===1&&first.ayah===1?'fatihah':(first.surah===2&&first.ayah===1?'baqarah':'');
   container.classList.toggle('quran-opening-page',!!openingPage);
   container.classList.toggle('quran-opening-fatiha',openingPage==='fatihah');
