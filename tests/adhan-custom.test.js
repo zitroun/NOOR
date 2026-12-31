@@ -7,7 +7,7 @@ const main=fs.readFileSync('app/src/main/java/dz/alislah/app/MainActivity.kt','u
 const service=fs.readFileSync('app/src/main/java/dz/alislah/app/PrayerVoiceService.kt','utf8');
 const manifest=fs.readFileSync('app/src/main/AndroidManifest.xml','utf8');
 for(const id of ['prayerChooseAdhan','prayerResetAdhan','prayerAdhanFileStatus','prayerNearbyMosques']) assert.ok(html.includes('id="'+id+'"'),'Missing prayer option '+id);
-for(const token of ['AndroidUsage.chooseAdhanAudio()','AndroidUsage.resetAdhanAudio()','AndroidUsage.openNearbyMosquesAt(35.7,1.3)','google.com/maps/search/?api=1&query=mosque+near+me']) assert.ok(prayer.includes(token),'Missing prayer action '+token);
+for(const token of ['AndroidUsage.chooseAdhanAudio()','AndroidUsage.resetAdhanAudio()','AndroidUsage.openNearbyMosquesAt(lat,lon)','google.com/maps/search/?api=1&query=mosque+near+me']) assert.ok(prayer.includes(token),'Missing prayer action '+token);
 for(const token of ['ADHAN_AUDIO_REQUEST','Intent.ACTION_OPEN_DOCUMENT','type = "audio/*"','takePersistableUriPermission','putString("customAdhanUri"','fun chooseAdhanAudio()','fun resetAdhanAudio()','fun openNearbyMosquesAt(latitude: Double, longitude: Double)']) assert.ok(main.includes(token),'Missing native Adhan/Maps bridge '+token);
 for(const token of ['fun getAdhanVolume()','fun setAdhanVolume(percent: Int)','AudioManager.STREAM_ALARM']) assert.ok(main.includes(token),'Missing independent Adhan volume bridge '+token);
 for(const token of ['import android.net.Uri','getString("customAdhanUri"','fun startCustomAdhan(','MediaPlayer()','prepareAsync()','fun playBundledAdhan(']) assert.ok(service.includes(token),'Missing custom Adhan playback path '+token);
