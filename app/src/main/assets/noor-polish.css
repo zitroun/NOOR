@@ -74,3 +74,7 @@ select,input:not([type=checkbox]):not([type=radio]):not([type=color]):not([type=
 
 #quranReader .quran-page{padding:12px}
 #quranReader .quran-page-text{line-height:2.15;padding:16px 5px}
+/* The full-screen Mushaf should not fade/blink every time its tab is restored. */
+#quran.view.active{animation:none}
+#quranReader .quran-bottom-bar{backdrop-filter:none;-webkit-backdrop-filter:none}
+#quranReader .quran-settings{backdrop-filter:none;-webkit-backdrop-filter:none}
