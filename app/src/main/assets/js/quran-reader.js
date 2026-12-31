@@ -120,6 +120,12 @@
  }
  // The uploaded palette is resolved from the full 33-rule palette table in quran-tajweed-extra.js.
  var tajweedRuleNames={lamShamsiyah:'لام شمسية',droppedLetter:'حرف غير منطوق',hamzatWaslSilent:'همزة وصل',idghamBilaGhunnah:'إدغام بلا غنة',idghamGhunnah:'إدغام بغنة',generalGhunnah:'غنة',ikhfaaLight:'إخفاء مرقق',ikhfaaHeavy:'إخفاء مفخم',iqlaab:'إقلاب',qalqalah:'قلقلة',tafkhim:'تفخيم',maddNatural:'مد طبيعي',maddNaturalMiniature:'مد طبيعي صغير',maddSukoon:'مد عارض للسكون',maddSeparated:'مد منفصل',maddConnected:'مد متصل',maddNecessary:'مد لازم'};
+ var hafsRuleSwitches=Object.create(null),HAFS_RULE_SWITCH_KEY='noor_quran_hafs_rule_switches_v1';
+ try{var savedHafsSwitches=JSON.parse(localStorage.getItem(HAFS_RULE_SWITCH_KEY)||'{}');if(savedHafsSwitches&&typeof savedHafsSwitches==='object')hafsRuleSwitches=savedHafsSwitches}catch(_){}
+ function isHafsRuleOn(rule){return !Object.prototype.hasOwnProperty.call(hafsRuleSwitches,rule)||hafsRuleSwitches[rule]!==false}
+ function saveHafsRuleSwitches(){try{localStorage.setItem(HAFS_RULE_SWITCH_KEY,JSON.stringify(hafsRuleSwitches))}catch(_){}}
+ function hafsLegendHtml(){return '<div class="qtj-presets"><button type="button" data-hafs-preset="all">الكل</button><button type="button" data-hafs-preset="none">بلا تلوين</button></div><div class="qtj-grid">'+Object.keys(tajweedRuleNames).map(function(rule){return '<button type="button" class="qtj-chip" data-hafs-toggle="'+esc(rule)+'" aria-pressed="'+isHafsRuleOn(rule)+'"><i class="quran-tajweed-swatch quran-tajweed-'+esc(rule)+'"></i>'+esc(tajweedRuleNames[rule])+'</button>'}).join('')+'</div>'};
+
  function tajweedLegendHtml(){
   if(state.edition==='warsh'){
    if(state.tajweedPalette==='qte'&&warshTajweed&&Array.isArray(warshTajweed.legend)&&window.NOOR_TAJWEED_EXTRA){
@@ -134,7 +140,7 @@
 
    return '';
   }
-  return Object.keys(tajweedRuleNames).map(function(rule){return '<span class="quran-tajweed-legend-item"><i class="quran-tajweed-swatch quran-tajweed-'+rule+'"></i>'+tajweedRuleNames[rule]+'</span>'}).join('');
+  return hafsLegendHtml();
  }
  function tajweedPhoneLegendHtml(){
   // The provided-file settings legend contains interactive group controls. The
@@ -228,7 +234,8 @@ function renderDarAlMaarifahText(sourceText,displayText,surah,ayah){
     if(active.length)marks[position]=active;else delete marks[position];
    });
   }
-  var out='',run='',runRule=null,offset=0;
+  if(state.edition==='hafs'){Object.keys(marks).forEach(function(position){var active=marks[position];if(!Array.isArray(active))active=[active];active=active.filter(isHafsRuleOn);if(active.length)marks[position]=active;else delete marks[position]})}
+   var out='',run='',runRule=null,offset=0;
   function flush(){if(!run)return;var label=(state.tajweedPalette==='given'&&window.NOOR_TAJWEED_EXTRA&&window.NOOR_TAJWEED_EXTRA.labels&&window.NOOR_TAJWEED_EXTRA.labels[runRule])||tajweedRuleNames[runRule]||((warshLegendByCode[Object.keys(warshLegendByCode).find(function(k){return warshLegendByCode[k].rule===runRule})]||{}).arabic)||runRule;var givenColor=state.tajweedPalette==='given'&&window.NOOR_TAJWEED_EXTRA?window.NOOR_TAJWEED_EXTRA.colorVar(runRule):null;var inlineColor=givenColor?' style="color:'+givenColor+'!important;-webkit-text-fill-color:'+givenColor+'!important"':'';out+=runRule?'<span class="quran-tajweed quran-tajweed-'+esc(runRule)+'"'+inlineColor+' title="'+esc(label)+'">'+esc(run)+'</span>':esc(run);run=''}
   function flushMulti(cluster,rules){flush();var colors=rules.map(tajweedRuleColor),step=100/rules.length,stops=[];colors.forEach(function(color,i){var a=(i*step).toFixed(4),b=((i+1)*step).toFixed(4);stops.push(color+' '+a+'%',color+' '+b+'%')});var labels=rules.map(function(r){return (state.tajweedPalette==='given'&&window.NOOR_TAJWEED_EXTRA&&window.NOOR_TAJWEED_EXTRA.labels&&window.NOOR_TAJWEED_EXTRA.labels[r])||tajweedRuleNames[r]||r});out+='<span class="quran-tajweed quran-tajweed-multi" data-tajweed-rules="'+esc(rules.join(','))+'" title="'+esc(labels.join(' + '))+'" style="background-image:linear-gradient(to left,'+stops.join(',')+');background-clip:text;-webkit-background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent!important">'+esc(cluster)+'</span>'}
   var chars=Array.from(text),cluster='',clusterStart=0;
@@ -1064,6 +1071,12 @@ function onQuranPageShown(){try{localStorage.setItem('noor_quran_last_v2_'+state
  quranPageGesture.addEventListener('touchcancel',function(){pinchStart=null;swipeStart=null;if(pinchFrame){if(window.cancelAnimationFrame)window.cancelAnimationFrame(pinchFrame);else window.clearTimeout(pinchFrame);pinchFrame=0}if(state.fontSize!==pinchBaseFont){saveQuranFontSize();renderReader()}},{passive:true});
  host.querySelector('#quranPage').addEventListener('click',function(e){var word=e.target.closest('.quran-word'),el=word||e.target.closest('[data-ayah]');if(!el)return;var x=state.rows.find(function(r){return r.surah===Number(el.dataset.surah)&&r.ayah===Number(el.dataset.ayah)});if(!x)return;if(host.querySelector('#quranPage').classList.contains('quran-memorize-hidden')){el.classList.toggle('memorize-revealed');return}host.querySelectorAll('.quran-verse.selected').forEach(function(v){v.classList.remove('selected')});host.querySelectorAll('.quran-verse[data-surah="'+x.surah+'"][data-ayah="'+x.ayah+'"]').forEach(function(v){v.classList.add('selected')});state.selectedAyah=x;var notes=ayahNotes(),note=notes[state.edition+':'+x.surah+':'+x.ayah];host.querySelector('#quranNoteText').value=note?note.note:'';loadAyahStudy();if(word)showWordTajweedBar(x,word);else showAyahBar(x,'')});
  host.addEventListener('click',function(e){
+  var hafs=e.target.closest('[data-hafs-toggle],[data-hafs-preset]');
+  if(hafs){
+   if(hafs.dataset.hafsToggle){hafsRuleSwitches[hafs.dataset.hafsToggle]=!isHafsRuleOn(hafs.dataset.hafsToggle);saveHafsRuleSwitches()}
+   else{var enableHafs=hafs.dataset.hafsPreset==='all';Object.keys(tajweedRuleNames).forEach(function(rule){hafsRuleSwitches[rule]=enableHafs});saveHafsRuleSwitches()}
+   renderReader();return;
+  }
   var dar=e.target.closest('[data-dar-toggle],[data-dar-preset]');
   if(dar){
    if(dar.dataset.darToggle){darRuleSwitches[dar.dataset.darToggle]=!isDarRuleOn(dar.dataset.darToggle);saveDarRuleSwitches()}
