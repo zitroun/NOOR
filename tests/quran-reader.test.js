@@ -431,6 +431,7 @@ for(const alias of ['--k-lamShamsiyah:#a3a8b3;','--k-droppedLetter:#b8a99a;','--
 // A downloaded edition must cover every printed page; partial page indexes must never masquerade as a valid download.
 if(!reader.includes('var pages=Object.create(null),validRows=0;')||!reader.includes('Object.keys(pages).length===604'))throw new Error('Downloaded Mushaf validation must reject missing/invalid page coverage');
 if(!reader.includes('لا توجد آيات مسجلة لهذه الصفحة في بيانات الرواية المحمّلة'))throw new Error('An empty page must display a recovery message instead of silently leaving a blank Mushaf');
+if(!reader.includes("Object.keys(index).forEach(function(page){index[page].sort(function(a,b){return (Number(a.surah)-Number(b.surah))||(Number(a.ayah)-Number(b.ayah))})})"))throw new Error('Mushaf page rows must be sorted by canonical surah and ayah order before rendering');
 console.log('Mushaf full-page coverage and empty-page recovery contracts passed');
 
 
