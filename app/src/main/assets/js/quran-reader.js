@@ -54,6 +54,7 @@
   else if(data.type==='progress'){progress(e,data.message||'جارٍ التحميل…',data.percent||0)}
   else if(data.type==='done'){var b=host.querySelector('[data-download="'+e+'"]');if(b)b.disabled=false;progress(e,data.message||'اكتمل التنزيل — متاح في التطبيق والفقاعة',100);status(e);if(document.visibilityState!=='hidden'&&host.querySelector('#quranEdition')&&host.querySelector('#quranEdition').value===e){openEdition(e)}}
   else if(data.type==='error'){var b=host.querySelector('[data-download="'+e+'"]');if(b)b.disabled=false;progress(e,data.message||'تعذّر التنزيل في النافذة الأخرى',0);status(e)}
+  else if(data.type==='removed'){var b=host.querySelector('[data-download="'+e+'"]');if(b)b.disabled=false;progress(e,data.message||'حُذفت النسخة من نافذة أخرى',0);status(e)}
  }
  window.addEventListener('storage',function(ev){if(ev.key==='noor_quran_sync_event'&&ev.newValue){try{receiveSync(JSON.parse(ev.newValue))}catch(_){}}});
  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'){Object.keys(editions).forEach(status)}});
@@ -61,7 +62,7 @@
  function db(){return new Promise(function(resolve,reject){var q=indexedDB.open(DB,1);q.onupgradeneeded=function(){q.result.createObjectStore(STORE)};q.onsuccess=function(){resolve(q.result)};q.onerror=function(){reject(q.error)}})}
  function get(key){return db().then(function(d){return new Promise(function(resolve,reject){var q=d.transaction(STORE).objectStore(STORE).get(key);q.onsuccess=function(){resolve(q.result||null);d.close()};q.onerror=function(){d.close();reject(q.error)}})})}
  function removeEditionData(key){return db().then(function(d){return new Promise(function(resolve,reject){var tx=d.transaction(STORE,'readwrite');tx.objectStore(STORE).delete(key);tx.oncomplete=function(){d.close();resolve()};tx.onerror=function(){d.close();reject(tx.error)}})})}
- function put(key,value){return db().then(function(d){return new Promise(function(resolve,reject){var tx=d.transaction(STORE,'readwrite');tx.objectStore(STORE).put(value,key);tx.oncomplete=resolve;tx.onerror=function(){reject(tx.error)}})})}
+ function put(key,value){return db().then(function(d){return new Promise(function(resolve,reject){var tx=d.transaction(STORE,'readwrite');tx.objectStore(STORE).put(value,key);tx.oncomplete=function(){d.close();resolve()};tx.onerror=function(){d.close();reject(tx.error)}})})}
  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
  function normalize(x,edition){return {id:Number(x.id)||0,surah:Number(x.sora||x.sura_no||x.sora_no)||1,surahName:String(x.sora_name_ar||x.sura_name_ar||''),ayah:Number(x.aya_no)||1,page:parseInt(String(x.page||'1'),10)||1,juz:Number(x.jozz)||1,lineStart:Number(x.line_start)||0,lineEnd:Number(x.line_end)||0,text:String(x.aya_text||''),search:String(x.aya_text_emlaey||x.aya_text||'').replace(/[ًٌٍَُِّْٰۭٓۡۢـ]/g,'')}}
 
