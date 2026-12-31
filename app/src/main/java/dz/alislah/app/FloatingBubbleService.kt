@@ -1713,6 +1713,8 @@ private class NoorSideIconDrawable(private val command: String, private val pack
     @Deprecated("Deprecated in Android") override fun getOpacity() = android.graphics.PixelFormat.TRANSLUCENT
     override fun draw(c: android.graphics.Canvas) {
         val b = bounds; val save = c.save(); c.translate(b.left.toFloat(), b.top.toFloat()); c.scale(b.width()/100f, b.height()/100f)
+        // Enlarge the glyph around its centre so the artwork fills the bubble instead of floating in a wide empty margin.
+        c.scale(1.12f, 1.12f, 50f, 50f)
         val strokeRgb = when (pack) {
             6, 9, 10, 16 -> android.graphics.Color.WHITE
             7, 8 -> android.graphics.Color.rgb(28,47,69)
@@ -1867,7 +1869,7 @@ private class NoorSideIconDrawable(private val command: String, private val pack
             typeface = Typeface.DEFAULT_BOLD
             setPadding((2*density).toInt(), (2*density).toInt(), (2*density).toInt(), (2*density).toInt())
             setLineSpacing(0f, 0.92f)
-            val prayerIconSize = (30*density).toInt()
+            val prayerIconSize = (36*density).toInt()
             val prayerDrawable: android.graphics.drawable.Drawable = if (iconStyle >= 6 && !userPickedGalleryIcon("prayer")) NoorSideIconDrawable("prayer", iconStyle)
                 else BitmapDrawable(resources, Bitmap.createScaledBitmap(loadSelectedBubbleIcon("prayer", "prayer.png", prayerTint), prayerIconSize, prayerIconSize, true))
             prayerDrawable.setBounds(0, 0, prayerIconSize, prayerIconSize)
