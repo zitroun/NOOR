@@ -177,6 +177,10 @@ class MainActivity : Activity() {
         webView.webChromeClient = object : WebChromeClient() {
             override fun onGeolocationPermissionsShowPrompt(origin: String?, callback: android.webkit.GeolocationPermissions.Callback?) {
                 val safeOrigin = origin ?: ""
+                if (!safeOrigin.startsWith("file:///android_asset")) {
+                    callback?.invoke(safeOrigin, false, false)
+                    return
+                }
                 if (Build.VERSION.SDK_INT < 23 || checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED || checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED) {
                     callback?.invoke(safeOrigin, true, false)
                 } else {
