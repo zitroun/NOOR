@@ -1829,9 +1829,8 @@ private class NoorSideIconDrawable(private val command: String, private val pack
     }
     /** True only when the user explicitly selected a gallery illustration for this service. */
     private fun userPickedGalleryIcon(command: String): Boolean {
-        // Keep this resolver in sync with loadSelectedBubbleIcon: a saved choice
-        // must win over native fallback glyphs for every gallery service, not
-        // just the handful of services that originally had bespoke mappings.
+        // The shared resolver ensures a saved choice wins over native fallback
+        // glyphs for every service represented in the icon gallery.
         val groups = galleryGroupsFor(command)
         if (groups.isEmpty()) return false
         val saved = try { org.json.JSONObject(prefs().getString("bubbleIconSelectionsJson", "{}") ?: "{}") }
