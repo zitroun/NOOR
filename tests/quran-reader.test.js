@@ -454,3 +454,6 @@ console.log('Mushaf full-page coverage and empty-page recovery contracts passed'
 // Renderer failures and empty markup must become visible recovery states, not silent blank pages.
 if(!reader.includes("if(typeof text!=='string'||!text.trim())throw new Error('empty page markup')")||!reader.includes('NOOR Quran page render failed')||!reader.includes('تعذر تجهيز محتوى هذه الصفحة للعرض'))throw new Error('Mushaf renderer must catch failures and expose a visible recovery message');
 console.log('Mushaf renderer exception recovery contract passed');
+
+if(!reader.includes("empty.style.display='block'")||!reader.includes("container.style.display='block';container.innerHTML='<div class=\"quran-empty\">تعذر تجهيز محتوى هذه الصفحة"))throw new Error('Mushaf recovery messages must force the page container visible');
+console.log('Mushaf recovery visibility contract passed');
