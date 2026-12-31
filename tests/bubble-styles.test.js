@@ -16,7 +16,6 @@ assert.strictEqual(Object.keys(atlasJson).length,180,'atlas must contain 36 serv
 for(const pack of [1,2]) for(let i=1;i<=(pack===1?12:24);i++) for(let v=1;v<=5;v++) assert(atlasJson['p'+pack+'-'+i+'-v'+v],'missing native icon '+pack+'-'+i+'-'+v);
 assert.strictEqual((picker.match(/'[^']+'/g)||[]).length>0,true);
 assert(main.includes('@JavascriptInterface fun setBubbleSideIconStyle(style: Int) {') && main.includes('prefs.edit().putInt("bubbleSideIconStyle", style.coerceIn(0, 16)).apply()'),'main Android bridge must persist all 17 style IDs in the actual setter');
-assert(styleSetter&&/style\\.coerceIn\\(0,\\s*16\\)/.test(styleSetter[1]),'main Android bridge must persist all 17 style IDs in the actual setter');
 assert(main.includes('@JavascriptInterface fun setBubbleSwipeAction(action: String)'),'main Android bridge must expose the swipe-action setting used by bubble customization');
 assert(service.includes('coerceIn(0, 16)'),'native bubble service must preserve all 17 style IDs');
 assert.strictEqual((picker.match(/\['#[0-9a-f]{3,8}'/gi)||[]).length,17,'picker must define 17 visual palettes');
