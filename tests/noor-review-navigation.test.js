@@ -58,3 +58,13 @@ assert.match(bubble, /foregroundQueryRunning = true[\s\S]{0,500}Thread \{[\s\S]{
   'UsageStats foreground checks must run off the UI thread and post results back safely.');
 
 console.log('NOOR review navigation tests passed.');
+
+
+// Each named side bubble must route to its matching real app section, not a generic More/settings page.
+const bubbleRoutes = { prayer:'prayer', adhkar:'adhkar', quran:'quran', worship:'worship', calendar:'calendar', qibla:'qibla', habits:'habits', family:'family', behavior:'behavior', plan:'tasks', bubbleCustomize:'bubbleCustomize', voice:'assistant' };
+for (const [command, tab] of Object.entries(bubbleRoutes)) {
+  assert.match(bubble, new RegExp('"'+command+'"\\s*->\\s*"'+tab+'"'), 'Bubble '+command+' must target '+tab);
+  if (command !== 'quran') assert.ok(bubble.includes("ALI.tab('"+tab+"')"), 'Bubble '+command+' must activate the real '+tab+' section');
+}
+assert.match(bubble, /"quran"\s*->\s*\{[\s\S]{0,350}launchMainAppToTab\("quran"\)/, 'Quran must open the full-screen reader, not a floating duplicate');
+console.log('NOOR side-bubble destination mapping contracts passed');
