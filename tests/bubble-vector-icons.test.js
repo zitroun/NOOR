@@ -44,5 +44,8 @@ assert(service.includes('val inset = (if (activeSideIconStyle == 2) 2.5f else 1.
 assert(service.includes('BubbleVectorIcons.trimTransparent(decoded ?: Bitmap.createBitmap(96, 96, Bitmap.Config.ARGB_8888), 0.025f)'), 'Transparent margins in PNG assets must be removed before scaling');
 assert(renderer.includes('internal fun trimTransparent(source: Bitmap, outerPadding: Float = 0.025f)'), 'Transparent margins in selected SVG artwork must be trimmed');
 assert(renderer.includes('val fitted = trimTransparent(bitmap, 0.025f)'), 'SVG rasterization must cache the tightly fitted artwork');
+assert(renderer.includes('if (fitted !== bitmap && !bitmap.isRecycled) bitmap.recycle()'), 'Uncropped SVG raster must be released after creating the fitted bitmap');
+assert(renderer.includes('val previous = bitmapCache.putIfAbsent(cacheKey, fitted)'), 'Concurrent icon renders must use an atomic cache insert');
+assert(renderer.includes('if (previous !== fitted && !fitted.isRecycled) fitted.recycle()'), 'Losing concurrent raster must be recycled instead of leaked');
 assert(service.includes('val prayerIconSize = (36*density).toInt()'), 'Prayer orbit icon must be enlarged consistently');
 assert(service.includes('c.scale(1.12f, 1.12f, 50f, 50f)'), 'Native vector glyphs must expand around their centre to reduce empty margins');
