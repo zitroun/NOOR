@@ -114,8 +114,8 @@
  var tajweedRuleNames={lamShamsiyah:'لام شمسية',droppedLetter:'حرف غير منطوق',hamzatWaslSilent:'همزة وصل',idghamBilaGhunnah:'إدغام بلا غنة',idghamGhunnah:'إدغام بغنة',generalGhunnah:'غنة',ikhfaaLight:'إخفاء مرقق',ikhfaaHeavy:'إخفاء مفخم',iqlaab:'إقلاب',qalqalah:'قلقلة',tafkhim:'تفخيم',maddNatural:'مد طبيعي',maddNaturalMiniature:'مد طبيعي صغير',maddSukoon:'مد عارض للسكون',maddSeparated:'مد منفصل',maddConnected:'مد متصل',maddNecessary:'مد لازم'};
  function tajweedLegendHtml(){
   if(state.edition==='warsh'){
-   if(state.tajweedPalette==='qte'&&warshTajweed&&Array.isArray(warshTajweed.legend)){
-    return warshTajweed.legend.map(function(entry){return '<span class="quran-tajweed-legend-item"><i class="quran-tajweed-swatch quran-tajweed-'+esc(entry.rule)+'"></i>'+esc(entry.arabic||entry.english||entry.rule)+'</span>'}).join('');
+   if(state.tajweedPalette==='qte'&&warshTajweed&&Array.isArray(warshTajweed.legend)&&window.NOOR_TAJWEED_EXTRA){
+    return window.NOOR_TAJWEED_EXTRA.legendHtml('qte');
    }
    if(state.tajweedPalette==='given'&&window.NOOR_TAJWEED_EXTRA)return window.NOOR_TAJWEED_EXTRA.legendHtml('warsh');
    if(state.tajweedPalette==='dar'){
@@ -213,7 +213,7 @@ function renderDarAlMaarifahText(sourceText,displayText,surah,ayah){
   }
   // Apply per-rule switches to every source (engine + imported Warsh map + extra detector).
   // Previously the imported engine spans bypassed the switches in NOOR_TAJWEED_EXTRA.
-  if(state.edition==='warsh'&&state.tajweedPalette==='given'&&window.NOOR_TAJWEED_EXTRA&&typeof window.NOOR_TAJWEED_EXTRA.isOn==='function'){
+  if(state.edition==='warsh'&&(state.tajweedPalette==='given'||state.tajweedPalette==='qte')&&window.NOOR_TAJWEED_EXTRA&&typeof window.NOOR_TAJWEED_EXTRA.isOn==='function'){
    Object.keys(marks).forEach(function(position){
     var active=marks[position];if(!Array.isArray(active))active=[active];
     active=active.filter(function(rule){return window.NOOR_TAJWEED_EXTRA.isOn(rule)});
