@@ -223,7 +223,7 @@
       navigator.geolocation.getCurrentPosition(function(position){
         nearbyMosques.disabled=false;
         var lat=Number(position.coords.latitude),lon=Number(position.coords.longitude);
-        if(!isFinite(lat)||!isFinite(lon)){say('تعذر قراءة إحداثيات موقعك.');return}
+        if(!isFinite(lat)||!isFinite(lon)||lat < -90||lat > 90||lon < -180||lon > 180){say('تعذر قراءة إحداثيات موقعك بدقة. تحققي من خدمة الموقع ثم حاولي مجدداً.');return}
         if(window.AndroidUsage&&typeof AndroidUsage.openNearbyMosquesAt==='function'){
           try{AndroidUsage.openNearbyMosquesAt(lat,lon)}catch(e){say('تعذر فتح الخرائط')}
           return;
