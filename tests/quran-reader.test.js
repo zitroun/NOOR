@@ -18,7 +18,7 @@ if(reader.indexOf('function updateWarshReciterVisibility()',openEditionFn)>0)thr
 if(!reader.includes('updateWarshReciterVisibility();try{localStorage.setItem(\'noor_quran_edition_v1\',e)'))throw new Error('Edition switching must refresh Warsh reciter visibility before loading the saved edition');
 
 for(const feature of [
- 'await openEdition(e)','quran-settings','quranPage','quranEditionLabel',
+ 'await openEdition(e)','quran-settings','quranPage','quranEditionLabel','function hasValidEditionData(e,x)','if(!hasValidEditionData(e,savedEdition))','بيانات هذه الرواية غير مكتملة أو تالفة',
  'hafsData_v18.json','warshData_v10.json','hafs.18.woff2','warsh.10.woff2',
  'indexedDB','noor_quran_bookmarks_v1','quranPageSelect','quranSearch',
  'quran-bottom-bar','quranBarIndex','quranBarBookmark','quranBarSearch',
