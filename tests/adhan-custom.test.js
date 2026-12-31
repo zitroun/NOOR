@@ -20,5 +20,7 @@ assert.ok(prayer.includes('AndroidUsage.setAdhanVolume(c.adhanVolume)')&&prayer.
 assert.ok(prayer.includes('getCurrentPosition(function(position)')&&prayer.includes('nearbyMosques.disabled=true'),'Nearby mosque lookup must request the current device location on demand');
 assert.ok(prayer.includes('AndroidUsage.openNearbyMosquesAt(lat,lon)'),'Nearby mosque lookup must pass measured coordinates to Android Maps');
 assert.ok(main.includes('latitude !in -90.0..90.0')&&main.includes('longitude !in -180.0..180.0'),'Native Maps bridge must validate coordinates');
+assert.ok(main.includes('pendingGeoCallbacks.add(safeOrigin to callback)')&&main.includes('geoPermissionRequestPending'),'Concurrent WebView location requests must share one Android permission prompt without losing callbacks');
+assert.ok(main.includes('callbacks.forEach { (origin, callback) -> callback.invoke(origin, granted, false) }')&&main.includes('pendingGeoCallbacks.clear()'),'Every queued geolocation callback must receive the permission result and be cleared');
 assert.ok(prayer.includes('lat < -90||lat > 90||lon < -180||lon > 180'),'Nearby mosque lookup must reject finite but geographically impossible coordinates before opening Maps');
 console.log('Custom Adhan, coordinate-based nearby mosque lookup, and permission-gated location contracts passed.');
