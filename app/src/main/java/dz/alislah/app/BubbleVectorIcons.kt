@@ -59,10 +59,33 @@ internal object BubbleVectorIcons {
             val parsed = SVG.getFromString(artwork)
             val bitmap = Bitmap.createBitmap(256, 256, Bitmap.Config.ARGB_8888)
             parsed.renderToCanvas(Canvas(bitmap))
-            bitmapCache.putIfAbsent(cacheKey, bitmap) ?: bitmap
+            val fitted = trimTransparent(bitmap, 0.025f)
+            bitmapCache.putIfAbsent(cacheKey, fitted) ?: fitted
         } catch (_: Exception) {
             null
         }
+    }
+
+    /** Remove transparent margins embedded in source artwork before FIT_CENTER. */
+    internal fun trimTransparent(source: Bitmap, outerPadding: Float = 0.025f): Bitmap {
+        if (source.width <= 2 || source.height <= 2) return source
+        val pixels = IntArray(source.width * source.height)
+        source.getPixels(pixels, 0, source.width, 0, 0, source.width, source.height)
+        var left = source.width; var top = source.height; var right = -1; var bottom = -1
+        for (y in 0 until source.height) {
+            val row = y * source.width
+            for (x in 0 until source.width) if ((pixels[row + x] ushr 24) > 12) {
+                if (x < left) left = x; if (x > right) right = x
+                if (y < top) top = y; if (y > bottom) bottom = y
+            }
+        }
+        if (right < left || bottom < top) return source
+        val padX = ((right - left + 1) * outerPadding).toInt().coerceAtLeast(1)
+        val padY = ((bottom - top + 1) * outerPadding).toInt().coerceAtLeast(1)
+        left = (left - padX).coerceAtLeast(0); top = (top - padY).coerceAtLeast(0)
+        right = (right + padX).coerceAtMost(source.width - 1); bottom = (bottom + padY).coerceAtMost(source.height - 1)
+        if (left == 0 && top == 0 && right == source.width - 1 && bottom == source.height - 1) return source
+        return Bitmap.createBitmap(source, left, top, right - left + 1, bottom - top + 1)
     }
 
     fun clearCache() {
