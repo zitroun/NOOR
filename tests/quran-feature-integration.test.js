@@ -72,6 +72,10 @@ assert.ok(reader.includes("typeof window.NOOR_TAJWEED_EXTRA.isOn==='function'") 
   'Provided-file per-rule switches must filter all marks, including spans from the imported Tajweed engine and Warsh annotation map.');
 assert.ok(reader.includes("if(state.edition==='warsh'&&state.tajweedPalette==='dar')return renderDarAlMaarifahText(sourceText,text,surah,ayah);"),
   'Dar palette must use the visually verified publisher glyph layer and not the QTE annotation ranges.');
+assert.ok(reader.includes('function darLegendHtml(catalog)') && reader.includes('data-dar-toggle=') && reader.includes('isDarRuleOn(String(loc[6]))'),
+  'Dar al-Maarifah must provide persistent independent switches for each of its 28 printed rules and apply them to verified glyph spans.');
+assert.ok(reader.includes("DAR_RULE_SWITCH_KEY='noor_quran_dar_rule_switches_v1'") && reader.includes("data-dar-preset=\"all\"") && reader.includes("data-dar-preset=\"none\""),
+  'Dar rule visibility preferences must persist independently and provide all/none presets.');
 assert.ok(reader.includes('darCatalog.rules.map') && reader.includes('NOOR_DAR_ALMAARIFAH_WARSH_CATALOG'),
   'Dar palette legend must expose the publisher 28-rule catalogue.');
 const darCatalogSource = fs.readFileSync('app/src/main/assets/js/dar-almaarifah-warsh-catalog.js', 'utf8');
