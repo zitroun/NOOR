@@ -63,6 +63,8 @@ for (const token of [
   '.quran-palette-given .qtj-grid',
   '.quran-palette-given .qtj-presets'
 ]) assert.ok(css.includes(token), 'Missing compact supplied Warsh palette layout: ' + token);
+assert.ok(reader.includes("typeof window.NOOR_TAJWEED_EXTRA.isOn==='function'") && reader.includes('active=active.filter(function(rule){return window.NOOR_TAJWEED_EXTRA.isOn(rule)})'),
+  'Provided-file per-rule switches must filter all marks, including spans from the imported Tajweed engine and Warsh annotation map.');
 assert.ok(reader.includes("if(state.edition==='warsh'&&state.tajweedPalette==='dar')return renderDarAlMaarifahText(sourceText,text,surah,ayah);"),
   'Dar palette must use the visually verified publisher glyph layer and not the QTE annotation ranges.');
 assert.ok(reader.includes('darCatalog.rules.map') && reader.includes('NOOR_DAR_ALMAARIFAH_WARSH_CATALOG'),
