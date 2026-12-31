@@ -51,26 +51,36 @@ internal object BubbleVectorIcons {
         val cacheKey = "$selectedName:$accent"
         bitmapCache[cacheKey]?.let { return it }
 
+        var sourceBitmap: Bitmap? = null
+        var fittedBitmap: Bitmap? = null
         return try {
             val artwork = loadAtlas(context)?.optString(selectedName, null)
                 ?.takeIf { it.startsWith("<svg") && it.endsWith("</svg>") }
                 ?.replace("__NOOR_ACCENT__", accent)
                 ?: return null
             val parsed = SVG.getFromString(artwork)
-            val bitmap = Bitmap.createBitmap(256, 256, Bitmap.Config.ARGB_8888)
-            parsed.renderToCanvas(Canvas(bitmap))
-            val fitted = trimTransparent(bitmap, 0.025f)
+            sourceBitmap = Bitmap.createBitmap(256, 256, Bitmap.Config.ARGB_8888)
+            parsed.renderToCanvas(Canvas(sourceBitmap))
+            fittedBitmap = trimTransparent(sourceBitmap, 0.025f)
             // Keep only the cached crop. The uncropped 256px raster is no longer
             // needed once trimTransparent has produced a tighter bitmap.
-            if (fitted !== bitmap && !bitmap.isRecycled) bitmap.recycle()
-            val previous = bitmapCache.putIfAbsent(cacheKey, fitted)
-            if (previous != null) {
+            if (fittedBitmap !== sourceBitmap && !sourceBitmap.isRecycled) sourceBitmap.recycle()
+            sourceBitmap = null
+            val previous = bitmapCache.putIfAbsent(cacheKey, fittedBitmap)
+            val result = if (previous != null) {
                 // Concurrent first renders may race for the same cache key.
                 // Dispose of the losing bitmap rather than leaking another raster.
-                if (previous !== fitted && !fitted.isRecycled) fitted.recycle()
+                if (previous !== fittedBitmap && !fittedBitmap.isRecycled) fittedBitmap.recycle()
                 previous
-            } else fitted
+            } else fittedBitmap
+            // Ownership has moved to the cache (or the existing cache entry).
+            fittedBitmap = null
+            result
         } catch (_: Exception) {
+            // Rendering or trimming may fail after allocation. Dispose of any
+            // bitmap whose ownership was not transferred to the shared cache.
+            if (fittedBitmap != null && !fittedBitmap.isRecycled) fittedBitmap.recycle()
+            if (sourceBitmap != null && sourceBitmap !== fittedBitmap && !sourceBitmap.isRecycled) sourceBitmap.recycle()
             null
         }
     }
