@@ -32,6 +32,8 @@ assert(js.includes("window.NOOR_STATIC_ICON_ASSETS[g.id+'-v'+choice]"),'Gallery 
 assert(js.includes('data:image/svg+xml;charset=utf-8,'),'Gallery preview uses the prepared image');
 assert(js.includes("image.loading='lazy'")&&js.includes("image.decoding='async'"),'Expanded gallery previews must load lazily and decode asynchronously');
 assert(js.includes('function renderIconGalleryIfOpen()')&&js.includes('if(gallery&&gallery.open)renderIconGallery();'), 'Gallery rerenders only while expanded');
+assert(js.includes('function scheduleIconGalleryPreview()')&&js.includes('setTimeout(function(){galleryPreviewTimer=0;renderIconGalleryIfOpen();},120)'), 'Color dragging must debounce expensive gallery SVG preview rebuilds');
+assert(js.includes('if(galleryPreviewTimer)clearTimeout(galleryPreviewTimer)'), 'Only the latest tint preview should be rendered');
 assert(js.includes('function loadIconSelections()')&&js.includes('renderIconGalleryIfOpen();'), 'Startup selection loading must not eagerly render the collapsed 180-image gallery');
 assert(js.includes('iconSelections[b.dataset.group]=Number(b.dataset.option);'),'Selections remain independent by service');
 assert(js.includes('sameIconSelections(verified,iconSelections)'),'Selection save verification remains');
