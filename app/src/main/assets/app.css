@@ -4128,3 +4128,12 @@ input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea{bo
 /* NOOR Quran settings navigation: compact icon-and-label tabs. */
 #quranReader .quran-settings-nav button{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:6px!important}
 #quranReader .quran-settings-nav button span[aria-hidden="true"]{font-size:1rem!important;line-height:1!important;flex:0 0 auto!important}
+
+/* Prevent WebView justification from creating oversized gaps between Quran words.
+   Each generated Mushaf line is its own block, so text-align:justify stretches its
+   final (and only) line. Keep natural word spacing and align the line to the RTL edge. */
+#quranReader .quran-mushaf-line:not(.quran-mushaf-special){
+ text-align:right!important;
+ text-align-last:right!important;
+ word-spacing:normal!important;
+}
