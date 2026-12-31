@@ -74,6 +74,10 @@ assert.ok(reader.includes("if(state.edition==='warsh'&&state.tajweedPalette==='d
   'Dar palette must use the visually verified publisher glyph layer and not the QTE annotation ranges.');
 assert.ok(reader.includes('function darLegendHtml(catalog)') && reader.includes('data-dar-toggle=') && reader.includes('isDarRuleOn(String(loc[6]))'),
   'Dar al-Maarifah must provide persistent independent switches for each of its 28 printed rules and apply them to verified glyph spans.');
+assert.ok(reader.includes("HAFS_RULE_SWITCH_KEY='noor_quran_hafs_rule_switches_v1'") && reader.includes('data-hafs-toggle=') && reader.includes('active=active.filter(isHafsRuleOn)'),
+  'Hafs must expose independent persistent rule switches and apply them to every engine mark.');
+assert.ok(reader.includes("data-hafs-preset=\"all\"") && reader.includes("data-hafs-preset=\"none\""),
+  'Hafs rule controls must provide all/none presets.');
 assert.ok(reader.includes("DAR_RULE_SWITCH_KEY='noor_quran_dar_rule_switches_v1'") && reader.includes("data-dar-preset=\"all\"") && reader.includes("data-dar-preset=\"none\""),
   'Dar rule visibility preferences must persist independently and provide all/none presets.');
 assert.ok(reader.includes('darCatalog.rules.map') && reader.includes('NOOR_DAR_ALMAARIFAH_WARSH_CATALOG'),
