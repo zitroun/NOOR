@@ -491,3 +491,5 @@ if(!reader.includes("get(e).then(function(savedEdition){var ok=hasValidEditionDa
 if(!reader.includes('remove.hidden=!exists;remove.disabled=exists&&state.edition===e&&state.rows.length>0'))throw new Error('The delete action must stay available for corrupt inactive/empty editions');
 if(!reader.includes("exists?'نسخة ناقصة — احذفيها':'غير محمّل'"))throw new Error('The user must be told when a saved Quran edition is incomplete');
 console.log('Mushaf corrupt-edition deletion recovery contract passed');
+
+if(!reader.includes("button.textContent=ok?'فتح المصحف':exists?'إعادة التنزيل':'تحميل'"))throw new Error('An incomplete saved edition must offer an explicit redownload action');
