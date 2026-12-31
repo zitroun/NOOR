@@ -146,8 +146,9 @@
     var system = $('bubbleSystemSettings');
     if (system) system.addEventListener('click', function () { call('openSystemBubbleSettings'); });
     document.addEventListener('alislah:tab', function (event) {
-      if (event.detail === 'bubbleCustomize') load();
+      if (event.detail === 'bubbleCustomize') { load(); var gallery=$('bubbleIconGallery'); if(gallery&&gallery.open)renderIconGallery(); }
     });
+    var iconGallery=$('bubbleIconGallery');if(iconGallery)iconGallery.addEventListener('toggle',function(){if(iconGallery.open)renderIconGallery()});
     loadIconSelections();
     load();
   }
