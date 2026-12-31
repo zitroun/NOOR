@@ -211,6 +211,15 @@ function renderDarAlMaarifahText(sourceText,displayText,surah,ayah){
   if(state.edition==='warsh'&&state.tajweedPalette==='given'&&window.NOOR_TAJWEED_EXTRA){
    window.NOOR_TAJWEED_EXTRA.apply(text,marks,warshClusters);
   }
+  // Apply per-rule switches to every source (engine + imported Warsh map + extra detector).
+  // Previously the imported engine spans bypassed the switches in NOOR_TAJWEED_EXTRA.
+  if(state.edition==='warsh'&&state.tajweedPalette==='given'&&window.NOOR_TAJWEED_EXTRA&&typeof window.NOOR_TAJWEED_EXTRA.isOn==='function'){
+   Object.keys(marks).forEach(function(position){
+    var active=marks[position];if(!Array.isArray(active))active=[active];
+    active=active.filter(function(rule){return window.NOOR_TAJWEED_EXTRA.isOn(rule)});
+    if(active.length)marks[position]=active;else delete marks[position];
+   });
+  }
   var out='',run='',runRule=null,offset=0;
   function flush(){if(!run)return;var label=(state.tajweedPalette==='given'&&window.NOOR_TAJWEED_EXTRA&&window.NOOR_TAJWEED_EXTRA.labels&&window.NOOR_TAJWEED_EXTRA.labels[runRule])||tajweedRuleNames[runRule]||((warshLegendByCode[Object.keys(warshLegendByCode).find(function(k){return warshLegendByCode[k].rule===runRule})]||{}).arabic)||runRule;var givenColor=state.tajweedPalette==='given'&&window.NOOR_TAJWEED_EXTRA?window.NOOR_TAJWEED_EXTRA.colorVar(runRule):null;var inlineColor=givenColor?' style="color:'+givenColor+'!important;-webkit-text-fill-color:'+givenColor+'!important"':'';out+=runRule?'<span class="quran-tajweed quran-tajweed-'+esc(runRule)+'"'+inlineColor+' title="'+esc(label)+'">'+esc(run)+'</span>':esc(run);run=''}
   function flushMulti(cluster,rules){flush();var colors=rules.map(tajweedRuleColor),step=100/rules.length,stops=[];colors.forEach(function(color,i){var a=(i*step).toFixed(4),b=((i+1)*step).toFixed(4);stops.push(color+' '+a+'%',color+' '+b+'%')});var labels=rules.map(function(r){return (state.tajweedPalette==='given'&&window.NOOR_TAJWEED_EXTRA&&window.NOOR_TAJWEED_EXTRA.labels&&window.NOOR_TAJWEED_EXTRA.labels[r])||tajweedRuleNames[r]||r});out+='<span class="quran-tajweed quran-tajweed-multi" data-tajweed-rules="'+esc(rules.join(','))+'" title="'+esc(labels.join(' + '))+'" style="background-image:linear-gradient(to left,'+stops.join(',')+');background-clip:text;-webkit-background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent!important">'+esc(cluster)+'</span>'}
