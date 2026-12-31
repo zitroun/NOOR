@@ -395,3 +395,8 @@ console.log('Mushaf optimized/current layout mode persistence and cache invalida
 if(!reader.includes("button.dataset.downloaded=ok?'true':'false'")||!reader.includes("button.textContent=ok?'فتح المصحف':'تحميل'"))throw new Error('Downloaded Quran edition must expose an explicit open action');
 if(!reader.includes("if(b.dataset.downloaded==='true')openEdition(b.dataset.download);else download(b.dataset.download)"))throw new Error('Downloaded edition button must open the stored edition instead of downloading it again');
 console.log('Downloaded-edition open-state regression tests passed');
+if(!reader.includes("function removeEditionData(key)")||!reader.includes("async function removeEdition(e)"))throw new Error('Quran edition removal must delete only the selected IndexedDB record');
+if(!reader.includes("host.querySelectorAll('[data-delete]')")||!reader.includes("removeEdition(b.dataset.delete)"))throw new Error('Each downloaded edition must expose a working delete action');
+if(!reader.includes("if(state.edition===e&&state.rows.length){toast('افتحي الرواية الأخرى قبل حذف هذه النسخة');return}"))throw new Error('The active Quran edition must be protected from accidental deletion');
+if(!reader.includes("data-delete=\"'+e+'\" hidden"))throw new Error('Delete action must remain hidden until the edition is confirmed downloaded');
+console.log('Per-edition Quran deletion safety tests passed');
