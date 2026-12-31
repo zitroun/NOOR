@@ -30,6 +30,8 @@ for (let pack=1; pack<=2; pack++) {
 assert(!js.includes('VECTOR_ICON_PATHS')&&!js.includes('iconVariantPaths')&&!js.includes('applyGalleryIconStyle')&&!js.includes('NOOR_BUBBLE_VECTORS'),'Old runtime vector drawing engine must be removed');
 assert(js.includes("window.NOOR_STATIC_ICON_ASSETS[g.id+'-v'+choice]"),'Gallery must read prepared assets');
 assert(js.includes('data:image/svg+xml;charset=utf-8,'),'Gallery preview uses the prepared image');
+assert(js.includes('function renderIconGalleryIfOpen()')&&js.includes('if(gallery&&gallery.open)renderIconGallery();'), 'Gallery rerenders only while expanded');
+assert(js.includes('function loadIconSelections()')&&js.includes('renderIconGalleryIfOpen();'), 'Startup selection loading must not eagerly render the collapsed 180-image gallery');
 assert(js.includes('iconSelections[b.dataset.group]=Number(b.dataset.option);'),'Selections remain independent by service');
 assert(js.includes('sameIconSelections(verified,iconSelections)'),'Selection save verification remains');
 assert(html.includes('bubble_icons/gallery/atlas.js')&&html.includes('.atlas-icon-vector img'),'The same atlas is loaded and displayed in gallery');
