@@ -62,6 +62,8 @@ if(suppliedSpans!==14139)throw new Error('Supplied Warsh map coverage changed un
 if(!reader.includes("return window.NOOR_TAJWEED_EXTRA.legendHtml('warsh')"))throw new Error('Supplied palette must show its own rule key');
 if(!reader.includes("window.NOOR_TAJWEED_EXTRA.legendHtml('qte')")||!extra.includes("if(ed==='qte')")||!extra.includes('WARSH_ONLY.indexOf(rule[0])>=0'))throw new Error('QTE must show its own eight-rule key and independent switches');
 if(!reader.includes("['qte','given','dar'].indexOf(savedPalette)>=0"))throw new Error('Palette persistence must accept the three distinct Warsh display modes');
+if(!reader.includes("var initialWarshDar=true;try{initialWarshDar=localStorage.getItem('noor_quran_warsh_dar_v1')!=='0'}catch(_){}")||reader.includes("if(initialPalette==='dar')initialWarshQte=true"))throw new Error('Dar enable state must persist independently from QTE');
+if(!reader.includes("state.tajweedPalette==='dar'?'noor_quran_warsh_dar_v1':'noor_quran_warsh_qte_v1'"))throw new Error('Warsh palette toggle must save its own independent enable state');
 if(!reader.includes("if(['qte','given','dar'].indexOf(v)<0)return;"))throw new Error('UI must expose QTE, supplied and Dar reference modes');
 if(!reader.includes('value="dar"')||reader.includes('darAlMaarifahKeyHtml()'))throw new Error('Dar reference mode must be explicitly selectable without invented letter mappings');
 if(!reader.includes("state.tajweedPalette==='dar'?'ألوان دار المعرفة — مواضع ورش المتاحة'"))throw new Error('Dar palette legend heading must identify the active colour mode');
