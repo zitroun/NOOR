@@ -272,7 +272,7 @@ function renderDarAlMaarifahText(sourceText,displayText,surah,ayah){
  }
  function totalPages(){return Math.max(1,Number(state.maxPage)||604)}
  function pageRows(){return pageRowsIndex[state.page]||[]}
- function buildPageRowsIndex(){var index=Object.create(null);state.rows.forEach(function(row){var key=Number(row.page)||1;(index[key]||(index[key]=[])).push(row)});pageRowsIndex=index;pageRenderCache.clear()}
+ function buildPageRowsIndex(){var index=Object.create(null);state.rows.forEach(function(row){var key=Number(row.page)||1;(index[key]||(index[key]=[])).push(row)});Object.keys(index).forEach(function(page){index[page].sort(function(a,b){return (Number(a.surah)-Number(b.surah))||(Number(a.ayah)-Number(b.ayah))})});pageRowsIndex=index;pageRenderCache.clear()}
  function saved(){try{return JSON.parse(localStorage.getItem('noor_quran_bookmarks_v1')||'{}')}catch(_){return {}}}
  function bookmarkList(edition){var value=saved()[edition];if(Array.isArray(value))return value;if(value&&value.surah&&value.ayah)return [value];return []}
  var BOOKMARK_GROUPS_KEY='noor_quran_bookmark_groups_v1';
