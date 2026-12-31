@@ -23,7 +23,7 @@ assert.match(html, /<section class="view" id="prayer">/, 'Prayer must not overri
 assert.match(html, /data-tab="more"/, 'The bottom navigation must include More.');
 assert.match(html, /body\[data-view="quran"\] \.tabs\s*\{display:none!important\}/, 'The global bottom navigation must hide during full-screen Quran reading.');
 assert.doesNotMatch(html, /\.hero,\.stats,\.tabs,\.top-actions\s*\{display:none!important\}/, 'The shell must not globally hide the bottom navigation.');
-assert.match(html, /\.tabs\s*\{[^}]*position:fixed[^}]*bottom:0/s, 'The bottom navigation must remain fixed at the bottom.');
+assert.match(appCss, /\.tabs\s*\{[^}]*position:fixed[^}]*bottom:0/s, 'The bottom navigation must remain fixed at the bottom.');
 
 assert.match(main, /if\(!OVERLAY_MODE\)\{try\{localStorage\.setItem\('noor_active_tab','more'\)\}catch\(_\)\{\}\}/,
   'Only the main app WebView should reset the launch destination to More.');
