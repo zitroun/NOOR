@@ -145,7 +145,7 @@ class MainActivity : Activity() {
     }
 
     private fun applyAudioControlMode() {
-        val stream = if (prefs.getString("audioControlMode", "current") == "unified") AudioManager.STREAM_MUSIC else AudioManager.USE_DEFAULT_STREAM_TYPE
+        val stream = if (prefs.getString("audioControlMode", "current") == "unified") AudioManager.STREAM_MUSIC else AudioManager.STREAM_ALARM
         setVolumeControlStream(stream)
     }
 
@@ -1315,6 +1315,8 @@ class MainActivity : Activity() {
         @JavascriptInterface fun setAssistantVoiceMode(mode: String) { prefs.edit().putString("voiceMode", if (mode == "text" || mode == "voice" || mode == "both") mode else "both").apply() }
         @JavascriptInterface fun testAssistantVoice() { runOnUiThread { if (prefs.getString("assistantVoiceEngine", "old") == "neural") speakWithMixerTts("مرحبًا بك في الإصلاح. أنا مساعدك العربي الجديد، وأعمل محليًا دون اتصال بالإنترنت.") else { val i = Intent(this@MainActivity, FloatingBubbleService::class.java).apply { action = FloatingBubbleService.ACTION_SPEAK_TEST }; if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) startForegroundService(i) else startService(i) } } }
         @JavascriptInterface fun playAdhanTest() { runOnUiThread { PrayerScheduler.playAdhan(this@MainActivity, "اختبار") } }
+        @JavascriptInterface fun getAdhanVolume(): Int = PrayerVoiceService.getAdhanVolume(this@MainActivity)
+        @JavascriptInterface fun setAdhanVolume(percent: Int) { PrayerVoiceService.setAdhanVolume(this@MainActivity, percent) }
         @JavascriptInterface fun chooseAdhanAudio() {
             runOnUiThread {
                 val picker = Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
