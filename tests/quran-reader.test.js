@@ -462,3 +462,10 @@ console.log('Mushaf recovery visibility contract passed');
 // A missing/corrupt edition must explicitly reveal its recovery message even if the page was hidden before opening it.
 if(!reader.includes("if(emptyPage){emptyPage.style.display='block';emptyPage.innerHTML='<div class=\"quran-empty\">'"))throw new Error('openEdition invalid-data recovery must force quranPage visible');
 console.log('Mushaf unavailable-edition visibility contract passed');
+
+
+// Asynchronous edition/font loads must not let an older request overwrite the latest selected Mushaf.
+if(!reader.includes('var editionOpenRequest=0;')||!reader.includes('var requestId=++editionOpenRequest,previousEdition=state.edition;'))throw new Error('Mushaf edition switching must sequence asynchronous requests');
+if(!reader.includes('if(requestId!==editionOpenRequest||state.edition!==e)return;'))throw new Error('A stale Mushaf edition request must stop after each asynchronous boundary');
+if(!reader.includes('var editionRows=savedEdition.rows,fontReady=await loadFont(e,savedEdition.font);if(requestId!==editionOpenRequest||state.edition!==e)return;state.rows=editionRows;'))throw new Error('Mushaf rows must be committed only after the latest font request succeeds or fails');
+console.log('Mushaf rapid-edition-switch race contract passed');
