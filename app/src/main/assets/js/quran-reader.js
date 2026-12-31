@@ -497,7 +497,7 @@ function renderDarAlMaarifahText(sourceText,displayText,surah,ayah){
  }
  function quranRichWords(html,row){
   var root=document.createElement('span');root.innerHTML=html;
-  var plain=root.textContent||'',matches=Array.from(plain.matchAll(/\S+/gu)),out=[];
+  var plain=root.textContent||'',matches=[],tokenPattern=/\S+/gu,tokenMatch,out=[];\n  // Android 8.1 devices may ship an older System WebView without String.prototype.matchAll.\n  // Use RegExp.exec so downloaded ayat remain renderable on those devices.\n  while((tokenMatch=tokenPattern.exec(plain))!==null){matches.push({0:tokenMatch[0],index:tokenMatch.index})}
   matches.forEach(function(match){
    var start=quranTextPoint(root,match.index),end=quranTextPoint(root,match.index+match[0].length);if(!start||!end)return;
    var range=document.createRange();range.setStart(start.node,start.offset);range.setEnd(end.node,end.offset);
