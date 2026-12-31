@@ -88,6 +88,13 @@ if(!reader.includes('noor_quran_tajweed_color_recovery_v1')||!reader.includes("l
 if(!html.includes('src="js/warsh-tajweed-data.js"')||!html.includes('src="js/quran-tajweed-extra.js"'))throw new Error('Both independent annotation sources must be loaded');
 
 
+// Viewport fitting must happen only after the page is visible and the active palette/theme are applied.
+const pageMarkupAt=reader.indexOf("container.innerHTML='<div class=\"quran-page-head\">");
+const visibleAt=reader.indexOf("container.style.display='block';",pageMarkupAt);
+const paletteAt=reader.indexOf("host.classList.add('quran-palette-'+state.tajweedPalette)",pageMarkupAt);
+const themeAt=reader.indexOf('applyPageTheme();',pageMarkupAt);
+const fitAt=reader.indexOf('fitMushafWordsToPage(container);',pageMarkupAt);
+if(pageMarkupAt<0||visibleAt<pageMarkupAt||paletteAt<visibleAt||themeAt<paletteAt||fitAt<themeAt)throw new Error('Mushaf fitting must run after visible page, palette and theme initialization');
 // Mushaf compositor must preserve printed line spans and use natural, unexpanded Arabic word spacing.
 // The current compositor uses at most three bounded viewport measurements and records fit metadata without changing the saved font preference.
 if(!reader.includes('for(var pass=0;pass<3;pass++)')||!reader.includes('data-viewport-fit-scale')||!reader.includes("setAttribute('data-viewport-overflow'"))throw new Error('Mushaf page must use bounded measured viewport fitting without changing saved font preference');
