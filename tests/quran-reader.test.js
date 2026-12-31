@@ -95,10 +95,10 @@ const paletteAt=reader.indexOf("host.classList.add('quran-palette-'+state.tajwee
 const themeAt=reader.indexOf('applyPageTheme();',pageMarkupAt);
 const fitAt=reader.indexOf('fitMushafWordsToPage(container);',pageMarkupAt);
 if(pageMarkupAt<0||visibleAt<pageMarkupAt||paletteAt<visibleAt||themeAt<paletteAt||fitAt<themeAt)throw new Error('Mushaf fitting must run after visible page, palette and theme initialization');
-// Mushaf compositor must preserve printed line spans and use natural, unexpanded Arabic word spacing.
+// The active Mushaf compositor creates viewport-width word groups; it does not currently honor source line_start/line_end metadata. Keep its viewport-fit contract bounded and its Arabic spacing natural.
 // The current compositor uses at most three bounded viewport measurements and records fit metadata without changing the saved font preference.
 if(!reader.includes('for(var pass=0;pass<3;pass++)')||!reader.includes('data-viewport-fit-scale')||!reader.includes("setAttribute('data-viewport-overflow'"))throw new Error('Mushaf page must use bounded measured viewport fitting without changing saved font preference');
-if(!reader.includes('function quranContentWidth(')||reader.includes('availableWidth*.16'))throw new Error('Mushaf line width must derive from the actual page and text gutters');
+if(!reader.includes('function quranContentWidth(')||reader.includes('availableWidth*.16'))throw new Error('Mushaf word-group width must derive from the actual page and text gutters');
 if(reader.includes('quranSplitWords(')||reader.includes('lineWidths[absoluteLine-1]'))throw new Error('Unused legacy line-partition helper must not be mistaken for the active continuous-flow renderer');
 if(!reader.includes("data-layout=\"continuous\"")||!reader.includes("function quranRichWords(")||!reader.includes("function quranWordWidth("))throw new Error('Mushaf must use continuous word-flow composition without brittle line metadata');
 if(!reader.includes("addBlock('<span class=\"quran-surah-heading\">")||!reader.includes("addBlock('<span class=\"quran-basmala\">")||!reader.includes('if(x.surah!==9)'))throw new Error('Surah title and basmala must be composed as independent opening blocks');
