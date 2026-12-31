@@ -23,3 +23,10 @@ assert.strictEqual((picker.match(/\['#[0-9a-f]{3,8}'/gi)||[]).length,17,'picker 
 assert(service.includes('NoorSideIconDrawable(a.command, activeSideIconStyle)'),'styles 6-16 must use native vector glyphs');
 assert(css.includes('.noor-bubble-style-grid')&&css.includes('.noor-bubble-preview.shape-12'),'picker preview styling must exist');
 console.log('NOOR 17 bubble styles contract PASS');
+
+// The 180-artwork icon atlas is rendered only after the user expands its collapsed gallery.
+const customize = fs.readFileSync(path.join(__dirname, '..', 'app/src/main/assets/js/bubble-customize.js'), 'utf8');
+assert.match(customize, /iconGallery\.addEventListener\('toggle',function\(\)\{if\(iconGallery\.open\)renderIconGallery\(\)\}\)/, 'Opening the icon gallery must populate its designs on demand.');
+assert.match(customize, /event\.detail === 'bubbleCustomize'[\s\S]{0,180}if\(gallery&&gallery\.open\)renderIconGallery\(\)/, 'Re-entering customization must refresh an already expanded gallery.');
+assert.ok(!/loadIconSelections\(\);\s*renderIconGallery\(\);\s*load\(\)/.test(customize), 'The icon gallery must not render all artwork during app startup.');
+console.log('Bubble icon gallery lazy-render contracts passed');
