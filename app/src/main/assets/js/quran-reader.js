@@ -14,7 +14,7 @@
  var initialEdition='hafs';try{var savedEdition=localStorage.getItem('noor_quran_edition_v1');if(savedEdition==='warsh'||savedEdition==='hafs')initialEdition=savedEdition}catch(_){}
  var initialPageTheme='paper';try{var storedPageTheme=localStorage.getItem('noor_quran_page_theme_v1');if(['paper','white','green','night','classic'].indexOf(storedPageTheme)>=0)initialPageTheme=storedPageTheme}catch(_){}
  var initialPalette='given';try{var savedPalette=localStorage.getItem('noor_quran_tajweed_palette_v1');if(['qte','given','dar'].indexOf(savedPalette)>=0)initialPalette=savedPalette}catch(_){}
- if(initialPalette==='dar')initialWarshQte=true;
+ var initialWarshDar=true;try{initialWarshDar=localStorage.getItem('noor_quran_warsh_dar_v1')!=='0'}catch(_){}
  function readSetting(key,fallback,allowed){try{var v=localStorage.getItem(key);return allowed.indexOf(v)>=0?v:fallback}catch(_){return fallback}}
  var initialFontSize=Number(readSetting('noor_quran_font_size_v1','25',['18','19','20','21','22','23','24','25','26','27','28','29','30','31','32','33','34','35','36','37','38','39','40','41','42']))||25;
  var initialReciter=readSetting('noor_quran_reciter_v1','ar.alafasy',['ar.alafasy','ar.husary','ar.minshawi','ar.sudais','ar.shuraim','ar.abdulbasit']);
@@ -22,7 +22,7 @@
  var initialAudioSpeed=readSetting('noor_quran_audio_speed_v1','1',['0.75','1','1.25','1.5']);
  var initialFontMode=readSetting('noor_quran_font_mode_v1','mushaf',['mushaf','system']);
  var initialLayoutMode=readSetting('noor_quran_layout_mode_v1','optimized',['optimized','current']);
- var state={edition:initialEdition,page:1,maxPage:604,fontSize:initialFontSize,dark:false,pageTheme:initialPageTheme,fontMode:initialFontMode,rows:[],fontReady:false,selectedAyah:null,tajweedEnabled:initialEdition==='warsh'?initialWarshQte:initialTajweed,tajweedPalette:initialPalette,layoutMode:initialLayoutMode};
+ var state={edition:initialEdition,page:1,maxPage:604,fontSize:initialFontSize,dark:false,pageTheme:initialPageTheme,fontMode:initialFontMode,rows:[],fontReady:false,selectedAyah:null,tajweedEnabled:initialEdition==='warsh'?(initialPalette==='dar'?initialWarshDar:initialWarshQte):initialTajweed,tajweedPalette:initialPalette,layoutMode:initialLayoutMode};
  var quranAudioPanel=null,warshRecitersBox=null;
  function updateWarshReciterVisibility(){var isWarsh=state.edition==='warsh';if(quranAudioPanel)quranAudioPanel.hidden=isWarsh;if(warshRecitersBox)warshRecitersBox.hidden=!isWarsh}
  var lastReaderWidth=0,responsiveLayoutFrame=0,pageRenderCache=new Map(),wordWidthCache=new Map(),pageRowsIndex=Object.create(null);
@@ -731,7 +731,7 @@ function renderReader(){
   onQuranPageShown();
  }
  async function openEdition(e){
-  if(!editions[e])return;var previousEdition=state.edition;state.edition=e;if(previousEdition&&previousEdition!==e)status(previousEdition);updateWarshReciterVisibility();try{localStorage.setItem('noor_quran_edition_v1',e)}catch(_){}try{state.tajweedEnabled=e==='warsh'?(state.tajweedPalette==='dar'?true:(localStorage.getItem('noor_quran_warsh_qte_v1')!=='0')):(localStorage.getItem('noor_quran_tajweed_v1')!=='0')}catch(_){state.tajweedEnabled=true}host.querySelector('#quranEdition').value=e;host.querySelector('#quranReadTools').hidden=true;var savedEdition=await get(e);
+  if(!editions[e])return;var previousEdition=state.edition;state.edition=e;if(previousEdition&&previousEdition!==e)status(previousEdition);updateWarshReciterVisibility();try{localStorage.setItem('noor_quran_edition_v1',e)}catch(_){}try{state.tajweedEnabled=e==='warsh'?(localStorage.getItem(state.tajweedPalette==='dar'?'noor_quran_warsh_dar_v1':'noor_quran_warsh_qte_v1')!=='0'):(localStorage.getItem('noor_quran_tajweed_v1')!=='0')}catch(_){state.tajweedEnabled=true}host.querySelector('#quranEdition').value=e;host.querySelector('#quranReadTools').hidden=true;var savedEdition=await get(e);
   if(!savedEdition){progress(e,'حمّلي هذه الرواية أولًا لتفعيل القراءة دون إنترنت',0);return}
   state.rows=savedEdition.rows;buildPageRowsIndex();state.maxPage=Math.max.apply(null,state.rows.map(function(x){return Number(x.page)||1}));state.fontReady=await loadFont(e,savedEdition.font);
   var bm=saved()[e],last=0;try{last=parseInt(localStorage.getItem('noor_quran_last_v2_'+e),10)||0}catch(_){}state.page=last>0&&last<=totalPages()?last:(bm&&bm.page&&bm.page<=totalPages()?bm.page:1);
@@ -1027,8 +1027,8 @@ function onQuranPageShown(){try{localStorage.setItem('noor_quran_last_v2_'+state
  host.querySelector('#quranBarMarks').onclick=function(){openSheet('marks')};
  wireQuranSheets();
  host.querySelector('#quranBarSettings').onclick=function(){host.querySelector('#quranSettings').open=!host.querySelector('#quranSettings').open};
- var tajweedToggle=host.querySelector('#quranTajweedToggle');if(tajweedToggle){tajweedToggle.checked=state.tajweedEnabled;tajweedToggle.onchange=function(){state.tajweedEnabled=!!this.checked;try{localStorage.setItem(state.edition==='warsh'?'noor_quran_warsh_qte_v1':'noor_quran_tajweed_v1',state.tajweedEnabled?'1':'0')}catch(_){}renderReader()}}
- var paletteSelect=host.querySelector('#quranTajweedPalette');if(paletteSelect){paletteSelect.value=state.tajweedPalette;paletteSelect.onchange=function(){var v=this.value;if(['qte','given','dar'].indexOf(v)<0)return;if(v==='dar'&&state.edition!=='warsh'){toast('مفتاح دار المعرفة مخصص لمرجع ورش');this.value=state.tajweedPalette;return}state.tajweedPalette=v;if((v==='given'||v==='dar')&&state.edition==='warsh'){state.tajweedEnabled=true;try{localStorage.setItem('noor_quran_warsh_qte_v1','1')}catch(_){}if(v==='given'&&window.NOOR_TAJWEED_EXTRA&&typeof window.NOOR_TAJWEED_EXTRA.ensureEnabled==='function')window.NOOR_TAJWEED_EXTRA.ensureEnabled()}try{localStorage.setItem('noor_quran_tajweed_palette_v1',v)}catch(_){}renderReader()}}
+ var tajweedToggle=host.querySelector('#quranTajweedToggle');if(tajweedToggle){tajweedToggle.checked=state.tajweedEnabled;tajweedToggle.onchange=function(){state.tajweedEnabled=!!this.checked;try{var tajweedKey=state.edition==='warsh'?(state.tajweedPalette==='dar'?'noor_quran_warsh_dar_v1':'noor_quran_warsh_qte_v1'):'noor_quran_tajweed_v1';localStorage.setItem(tajweedKey,state.tajweedEnabled?'1':'0')}catch(_){}renderReader()}}
+ var paletteSelect=host.querySelector('#quranTajweedPalette');if(paletteSelect){paletteSelect.value=state.tajweedPalette;paletteSelect.onchange=function(){var v=this.value;if(['qte','given','dar'].indexOf(v)<0)return;if(v==='dar'&&state.edition!=='warsh'){toast('مفتاح دار المعرفة مخصص لمرجع ورش');this.value=state.tajweedPalette;return}state.tajweedPalette=v;if((v==='given'||v==='dar')&&state.edition==='warsh'){state.tajweedEnabled=true;try{localStorage.setItem(v==='dar'?'noor_quran_warsh_dar_v1':'noor_quran_warsh_qte_v1','1')}catch(_){}if(v==='given'&&window.NOOR_TAJWEED_EXTRA&&typeof window.NOOR_TAJWEED_EXTRA.ensureEnabled==='function')window.NOOR_TAJWEED_EXTRA.ensureEnabled()}else if(v==='qte'&&state.edition==='warsh'){try{state.tajweedEnabled=localStorage.getItem('noor_quran_warsh_qte_v1')!=='0'}catch(_){state.tajweedEnabled=true}}try{localStorage.setItem('noor_quran_tajweed_palette_v1',v)}catch(_){}renderReader()}}
  host.querySelector('#quranPrev').onclick=function(){if(state.page>1){state.page--;renderReader()}};
  host.querySelector('#quranNext').onclick=function(){if(state.page<totalPages()){state.page++;renderReader()}};
  host.querySelector('#quranPageSelect').onchange=function(){state.page=Number(this.value);renderReader()};
