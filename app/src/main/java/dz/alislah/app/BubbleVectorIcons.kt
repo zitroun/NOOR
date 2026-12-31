@@ -17,6 +17,16 @@ internal object BubbleVectorIcons {
     private const val ATLAS_ASSET = "bubble_icons/gallery/atlas.js"
     private const val ATLAS_MARKER = "window.NOOR_STATIC_ICON_ASSETS = "
     private val bitmapCache = ConcurrentHashMap<String, Bitmap>()
+    private const val MAX_CACHED_BITMAPS = 96
+
+    /** Bound tint/variant cache growth while leaving in-use Bitmap references valid. */
+    private fun trimCache(protectedKey: String) {
+        if (bitmapCache.size <= MAX_CACHED_BITMAPS) return
+        for (key in bitmapCache.keys) {
+            if (bitmapCache.size <= MAX_CACHED_BITMAPS) break
+            if (key != protectedKey) bitmapCache.remove(key)
+        }
+    }
 
     @Volatile private var atlasCache: JSONObject? = null
 
@@ -76,6 +86,9 @@ internal object BubbleVectorIcons {
                 previous
             } else fitted
             // Ownership has moved to the cache (or the existing cache entry).
+            // A user dragging the tint slider can create many color variants;
+            // cap retained entries without recycling bitmaps still held by views.
+            trimCache(cacheKey)
             fittedBitmap = null
             result
         } catch (_: Exception) {
