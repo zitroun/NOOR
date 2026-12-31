@@ -474,3 +474,8 @@ console.log('Mushaf rapid-edition-switch race contract passed');
 // Never persist an incomplete or malformed Mushaf payload as a successful download.
 if(!reader.includes("if(!hasValidEditionData(e,{rows:normalized,font:font}))throw new Error('بيانات الرواية لا تغطي صفحات المصحف الـ604 كاملة أو تحتوي سجلات غير صالحة؛ لم تُحفظ النسخة')"))throw new Error('Mushaf downloads must pass the shared full-edition validator before IndexedDB persistence');
 console.log('Mushaf pre-persistence download validation contract passed');
+
+
+// Duplicate surah/ayah rows must not make a damaged download look complete.
+if(!reader.includes("var ayahKey=surah+':'+ayah;if(seenAyat[ayahKey])return false;seenAyat[ayahKey]=true")||!reader.includes('return validRows===editions[e].expected&&Object.keys(seenAyat).length===editions[e].expected&&Object.keys(pages).length===604'))throw new Error('Mushaf validation must reject duplicate ayah records and enforce exact row counts');
+console.log('Mushaf duplicate-ayah validation contract passed');
