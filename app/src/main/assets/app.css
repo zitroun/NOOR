@@ -4108,3 +4108,20 @@ input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea{bo
 #quranReader .quran-warsh-reciter-links a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:9px 11px;border:1px solid var(--line);border-radius:11px;background:var(--card);color:var(--brand);font-weight:800;text-decoration:none;text-align:center}
 #quranReader .quran-warsh-reciter-links a:focus-visible{outline:3px solid var(--brand-2);outline-offset:2px}
 @media(max-width:480px){#quranReader .quran-warsh-reciter-links{grid-template-columns:minmax(0,1fr)}}
+
+
+/* NOOR 17-style bubble picker */
+.noor-bubble-style-picker{margin:12px 0 16px;padding:12px;border:1px solid var(--line,#d9e6df);border-radius:16px;background:var(--card,#fff)}
+.noor-bubble-style-heading{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.noor-bubble-style-heading span{font-size:.78rem;color:var(--muted,#687b73)}
+.noor-bubble-style-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.noor-bubble-style{min-width:0;min-height:92px;padding:8px 4px;border:1.5px solid var(--line,#d9e6df);border-radius:13px;background:var(--soft,#f5f8f6);color:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.noor-bubble-style.selected{border:2px solid var(--accent,#176b5b);background:rgba(23,107,91,.09);box-shadow:0 0 0 2px rgba(23,107,91,.1)}
+.noor-bubble-preview{width:42px;height:42px;border:3px solid var(--bubble-line);border-radius:50%;background:var(--bubble-fill);display:grid;place-items:center;color:var(--bubble-icon);font-size:21px;box-shadow:0 2px 5px rgba(0,0,0,.12)}
+.noor-bubble-preview.shape-4,.noor-bubble-preview.shape-13{border-radius:13px}
+.noor-bubble-preview.shape-10,.noor-bubble-preview.shape-16{box-shadow:inset 0 0 0 2px rgba(255,255,255,.16),0 2px 5px rgba(0,0,0,.12)}
+.noor-bubble-preview.shape-11{clip-path:polygon(25% 4%,75% 4%,100% 50%,75% 96%,25% 96%,0 50%);border-radius:0}
+.noor-bubble-preview.shape-12{clip-path:polygon(50% 0,61% 29%,85% 15%,71% 39%,100% 50%,71% 61%,85% 85%,61% 71%,50% 100%,39% 71%,15% 85%,29% 61%,0 50%,29% 39%,15% 15%,39% 29%);border-radius:0}
+.noor-bubble-preview.shape-14{border-radius:50%;box-shadow:0 2px 7px rgba(176,92,28,.25)}
+.noor-bubble-style-name{font-size:.75rem;line-height:1.3;text-align:center}
+@media(max-width:380px){.noor-bubble-style-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.noor-bubble-style{min-height:84px;padding:5px 2px}.noor-bubble-style-name{font-size:.68rem}}
