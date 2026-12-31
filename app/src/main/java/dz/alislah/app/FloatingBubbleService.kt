@@ -1832,34 +1832,7 @@ private class NoorSideIconDrawable(private val command: String, private val pack
         // Keep this resolver in sync with loadSelectedBubbleIcon: a saved choice
         // must win over native fallback glyphs for every gallery service, not
         // just the handful of services that originally had bespoke mappings.
-        val groups = when (command) {
-            "prayer" -> listOf("p2-1", "p1-1", "p1-12")
-            "quran" -> listOf("p2-2", "p1-2", "p1-8")
-            "qibla" -> listOf("p2-3", "p1-5")
-            "adhkar" -> listOf("p2-4", "p1-3")
-            "content", "events" -> listOf("p2-5")
-            "calendar" -> listOf("p2-6", "p1-4")
-            "khatma" -> listOf("p2-7")
-            "wird", "worship" -> listOf("p2-8", "p2-7", "p1-9")
-            "bookmark" -> listOf("p2-9")
-            "search" -> listOf("p2-10")
-            "favorite", "favorites" -> listOf("p2-11")
-            "notes" -> listOf("p2-12")
-            "tasks" -> listOf("p2-13")
-            "family" -> listOf("p2-14")
-            "analytics" -> listOf("p2-15")
-            "ask", "assistant" -> listOf("p2-16")
-            "downloads", "download" -> listOf("p2-17")
-            "audio", "recitation" -> listOf("p2-18", "p1-9")
-            "bubbleCustomize" -> listOf("p2-19", "p1-7")
-            "themes" -> listOf("p2-20", "p1-11")
-            "backup" -> listOf("p2-21")
-            "settings" -> listOf("p2-22", "p1-6")
-            "more" -> listOf("p2-23", "p1-7")
-            "about" -> listOf("p2-24")
-            "tafsir" -> listOf("p1-10")
-            else -> emptyList()
-        }
+        val groups = galleryGroupsFor(command)
         if (groups.isEmpty()) return false
         val saved = try { org.json.JSONObject(prefs().getString("bubbleIconSelectionsJson", "{}") ?: "{}") }
             catch (_: Exception) { org.json.JSONObject() }
