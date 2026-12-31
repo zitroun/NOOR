@@ -484,3 +484,10 @@ console.log('Mushaf duplicate-ayah validation contract passed');
 // Switching editions must not leave the previous edition's content visible under the new label.
 if(!reader.includes("if(previousEdition&&previousEdition!==e){status(previousEdition);state.rows=[];pageRowsIndex=Object.create(null);pageRenderCache.clear();state.fontReady=false;state.page=1;state.selectedAyah=null;var switchingPage=host.querySelector('#quranPage');if(switchingPage){switchingPage.style.display='block';switchingPage.innerHTML='<div class=\"quran-empty\">جارٍ فتح رواية '"))throw new Error('Mushaf edition changes must clear stale rows and show a loading state');
 console.log('Mushaf edition-switch loading state contract passed');
+
+
+// A corrupt saved edition must remain deletable so the user can recover without clearing app data.
+if(!reader.includes("get(e).then(function(savedEdition){var ok=hasValidEditionData(e,savedEdition),exists=!!savedEdition"))throw new Error('Edition status must distinguish absent data from a corrupt saved record');
+if(!reader.includes('remove.hidden=!exists;remove.disabled=exists&&state.edition===e&&state.rows.length>0'))throw new Error('The delete action must stay available for corrupt inactive/empty editions');
+if(!reader.includes("exists?'نسخة ناقصة — احذفيها':'غير محمّل'"))throw new Error('The user must be told when a saved Quran edition is incomplete');
+console.log('Mushaf corrupt-edition deletion recovery contract passed');
