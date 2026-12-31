@@ -1643,9 +1643,30 @@ private class NoorSideIconDrawable(private val command: String, private val pack
     @Deprecated("Deprecated in Android") override fun getOpacity() = android.graphics.PixelFormat.TRANSLUCENT
     override fun draw(c: android.graphics.Canvas) {
         val b = bounds; val save = c.save(); c.translate(b.left.toFloat(), b.top.toFloat()); c.scale(b.width()/100f, b.height()/100f)
-        p.color = if (pack == 6) android.graphics.Color.WHITE else android.graphics.Color.rgb(28,47,69)
-        p.strokeWidth = if (pack == 7) 11f else 6f
-        a.color = if (pack == 6) android.graphics.Color.rgb(255,211,112) else android.graphics.Color.rgb(255,178,74)
+        val strokeRgb = when (pack) {
+            6, 9, 10, 16 -> android.graphics.Color.WHITE
+            7, 8 -> android.graphics.Color.rgb(28,47,69)
+            11, 12 -> android.graphics.Color.rgb(245,211,117)
+            13 -> android.graphics.Color.rgb(18,92,72)
+            14 -> android.graphics.Color.rgb(88,56,18)
+            15 -> android.graphics.Color.rgb(186,255,235)
+            else -> android.graphics.Color.WHITE
+        }
+        val accentRgb = when (pack) {
+            6 -> android.graphics.Color.rgb(255,211,112)
+            7, 8 -> android.graphics.Color.rgb(255,178,74)
+            9 -> android.graphics.Color.rgb(255,236,179)
+            10 -> android.graphics.Color.rgb(125,235,255)
+            11, 12 -> android.graphics.Color.WHITE
+            13 -> android.graphics.Color.rgb(232,168,56)
+            14 -> android.graphics.Color.rgb(176,92,28)
+            15 -> android.graphics.Color.rgb(255,160,235)
+            16 -> android.graphics.Color.rgb(255,214,102)
+            else -> android.graphics.Color.rgb(255,211,112)
+        }
+        p.color = strokeRgb
+        p.strokeWidth = when (pack) { 7 -> 11f; 9 -> 7f; 10, 11, 15 -> 6.5f; 13 -> 8.5f; 14 -> 9f; 16 -> 7.5f; else -> 6f }
+        a.color = accentRgb
         if (pack == 8) { c.drawCircle(50f,50f,44f,a); p.color = android.graphics.Color.rgb(28,47,69) }
         fun line(x:Float,y:Float,x2:Float,y2:Float) { c.drawLine(x,y,x2,y2,p) }
         fun circle(x:Float,y:Float,r:Float,paint:android.graphics.Paint=p) { c.drawCircle(x,y,r,paint) }
@@ -1844,7 +1865,7 @@ private class NoorSideIconDrawable(private val command: String, private val pack
         val order = BubbleOrbitRules.order(baseActions.map { it.command }, usage, prayerSoon)
         val actions = baseActions.sortedBy { order.indexOf(it.command).let { index -> if (index < 0) Int.MAX_VALUE else index } }
         val buttons = mutableListOf<View>()
-        activeSideIconStyle = prefs().getInt("bubbleSideIconStyle", 0).coerceIn(0, 8)
+        activeSideIconStyle = prefs().getInt("bubbleSideIconStyle", 0).coerceIn(0, 16)
         actions.forEach { a ->
             val themeIconTint = when (activeSideIconStyle) {
                 1 -> Color.rgb(245, 211, 117)       // Islamic emerald + gold
@@ -1855,6 +1876,11 @@ private class NoorSideIconDrawable(private val command: String, private val pack
                 6 -> Color.WHITE
                 7 -> Color.rgb(16, 76, 88)
                 8 -> Color.rgb(28, 47, 69)
+                9, 10, 16 -> Color.WHITE
+                11, 12 -> Color.rgb(245, 211, 117)
+                13 -> Color.rgb(18, 92, 72)
+                14 -> Color.rgb(88, 56, 18)
+                15 -> Color.rgb(186, 255, 235)
                 else -> null
             }
             val themeFill = when (activeSideIconStyle) {
@@ -1866,6 +1892,13 @@ private class NoorSideIconDrawable(private val command: String, private val pack
                 6 -> Color.rgb(28, 35, 61)
                 7 -> Color.rgb(235, 248, 245)
                 8 -> Color.rgb(255, 245, 224)
+                9 -> Color.rgb(226, 80, 120)
+                10 -> Color.argb(174, 15, 23, 42)
+                11, 12 -> Color.rgb(16, 128, 98)
+                13 -> Color.rgb(220, 239, 227)
+                14 -> Color.rgb(250, 232, 184)
+                15 -> Color.rgb(24, 24, 72)
+                16 -> Color.argb(140, 6, 24, 22)
                 else -> a.color
             }
             val themeStroke = when (activeSideIconStyle) {
@@ -1877,6 +1910,13 @@ private class NoorSideIconDrawable(private val command: String, private val pack
                 6 -> Color.rgb(255, 211, 112)
                 7 -> Color.rgb(19, 153, 126)
                 8 -> Color.rgb(255, 178, 74)
+                9 -> Color.rgb(255, 214, 170)
+                10 -> Color.argb(153, 255, 255, 255)
+                11, 12 -> Color.rgb(239, 197, 92)
+                13 -> Color.rgb(150, 200, 170)
+                14 -> Color.rgb(184, 128, 44)
+                15 -> Color.rgb(120, 230, 214)
+                16 -> Color.WHITE
                 else -> Color.WHITE
             }
             val b: View = if (a.command == "prayer") {
@@ -1890,20 +1930,33 @@ private class NoorSideIconDrawable(private val command: String, private val pack
                     scaleType = ImageView.ScaleType.FIT_CENTER
                     val inset = (if (activeSideIconStyle == 2) 13 else 11)*d
                     setPadding(inset.toInt(), inset.toInt(), inset.toInt(), inset.toInt())
-                    setImageBitmap(loadSelectedBubbleIcon(a.command, a.iconFile, themeIconTint))
+                    if (activeSideIconStyle >= 6) setImageDrawable(NoorSideIconDrawable(a.command, activeSideIconStyle))
+                    else setImageBitmap(loadSelectedBubbleIcon(a.command, a.iconFile, themeIconTint))
                 }
             }
             b.contentDescription = a.label
             b.isClickable = true
             b.isFocusable = true
             val circle = android.graphics.drawable.GradientDrawable().apply {
-                shape = if (activeSideIconStyle == 4) android.graphics.drawable.GradientDrawable.RECTANGLE else android.graphics.drawable.GradientDrawable.OVAL
-                cornerRadius = if (activeSideIconStyle == 4) 24*d else 0f
+                shape = if (activeSideIconStyle == 4 || activeSideIconStyle == 13) android.graphics.drawable.GradientDrawable.RECTANGLE else android.graphics.drawable.GradientDrawable.OVAL
+                cornerRadius = if (activeSideIconStyle == 4 || activeSideIconStyle == 13) 24*d else 0f
                 if (activeSideIconStyle == 4) {
                     orientation = android.graphics.drawable.GradientDrawable.Orientation.TL_BR
                     colors = intArrayOf(Color.rgb(255, 92, 151), Color.rgb(105, 76, 235), Color.rgb(24, 190, 190))
+                } else if (activeSideIconStyle == 9) {
+                    orientation = android.graphics.drawable.GradientDrawable.Orientation.TL_BR
+                    colors = intArrayOf(Color.rgb(255,176,92), Color.rgb(226,80,120), Color.rgb(96,62,178))
+                } else if (activeSideIconStyle == 11 || activeSideIconStyle == 12) {
+                    orientation = android.graphics.drawable.GradientDrawable.Orientation.TL_BR
+                    colors = intArrayOf(Color.rgb(16,128,98), Color.rgb(8,92,72))
+                } else if (activeSideIconStyle == 14) {
+                    orientation = android.graphics.drawable.GradientDrawable.Orientation.TL_BR
+                    colors = intArrayOf(Color.rgb(250,232,184), Color.rgb(222,170,80))
+                } else if (activeSideIconStyle == 15) {
+                    orientation = android.graphics.drawable.GradientDrawable.Orientation.TL_BR
+                    colors = intArrayOf(Color.rgb(24,24,72), Color.rgb(98,52,168), Color.rgb(14,130,140))
                 } else setColor(themeFill)
-                setStroke((if (activeSideIconStyle == 1 || activeSideIconStyle == 5) 3f else 2f).times(d).toInt().coerceAtLeast(1), themeStroke)
+                setStroke((if (activeSideIconStyle == 1 || activeSideIconStyle == 5 || activeSideIconStyle == 16) 4f else 2f).times(d).toInt().coerceAtLeast(1), themeStroke)
             }
             val mask = android.graphics.drawable.GradientDrawable().apply {
                 shape = android.graphics.drawable.GradientDrawable.OVAL
