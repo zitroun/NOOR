@@ -40,4 +40,8 @@ assert(gradle.includes('com.caverock:androidsvg-aar:1.4'),'SVG library is declar
 assert(service.includes('?: groups.firstOrNull()')&&service.includes('saved.optInt(selectedKey, 1).coerceIn(1, 5)'),'Default and saved per-service choices remain supported');
 assert(service.includes('BubbleVectorIcons.render(this, iconName, option'),'Bubbles use selected gallery asset');
 console.log('NOOR static icon pack passed: 180 prepared illustrations, 36 service slots × 5 designs.');
-assert(service.includes('val inset = (if (activeSideIconStyle == 2) 7 else 4)*d'), 'Prepared icons must use the larger drawable area inside each floating bubble');
+assert(service.includes('val inset = (if (activeSideIconStyle == 2) 2.5f else 1.5f)*d'), 'Bubble artwork must use nearly the full available tile area');
+assert(service.includes('BubbleVectorIcons.trimTransparent(decoded ?: Bitmap.createBitmap(96, 96, Bitmap.Config.ARGB_8888), 0.025f)'), 'Transparent margins in PNG assets must be removed before scaling');
+assert(renderer.includes('internal fun trimTransparent(source: Bitmap, outerPadding: Float = 0.025f)'), 'Transparent margins in selected SVG artwork must be trimmed');
+assert(renderer.includes('val fitted = trimTransparent(bitmap, 0.025f)'), 'SVG rasterization must cache the tightly fitted artwork');
+assert(service.includes('val prayerIconSize = (30*density).toInt()'), 'Prayer orbit icon must be enlarged consistently');
