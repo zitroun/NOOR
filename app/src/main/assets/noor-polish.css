@@ -178,3 +178,75 @@ select,input:not([type=checkbox]):not([type=radio]):not([type=color]):not([type=
 #quranReader.quran-theme-night.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-maddIwad{color:#ffd9b3!important;-webkit-text-fill-color:#ffd9b3!important}
 #quranReader.quran-theme-night.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-madd_badal{color:#e3c7ff!important;-webkit-text-fill-color:#e3c7ff!important}
 #quranReader.quran-theme-night.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-idghamMutamathilayn{color:#b8f0d8!important;-webkit-text-fill-color:#b8f0d8!important}
+/* Original supplied-file tokens used by the legend swatches and rule details. */
+#quranReader.quran-palette-given{
+  --k-maddNatural:#e0a800;
+  --k-maddNaturalMiniature:#a07c00;
+  --k-madd_leen:#f28c1c;
+  --k-maddSukoon:#d4500c;
+  --k-maddSeparated:#f0455f;
+  --k-maddConnected:#e5198a;
+  --k-silah_meem:#bf3fc4;
+  --k-maddNecessary:#8e0f4d;
+  --k-idghamGhunnah:#0b9f55;
+  --k-generalGhunnah:#55b82a;
+  --k-ikhfaaLight:#12a69a;
+  --k-ikhfaaHeavy:#0b6b3f;
+  --k-iqlaab:#b7c92a;
+  --k-tafkhim:#0b6aa2;
+  --k-lam_mughallazah:#3b4fc9;
+  --k-qalqalah:#19b0f0;
+  --k-khilaf_harf:#8e3fc7;
+  --k-taqlil:#8a3f26;
+  --k-lamShamsiyyah:#a3a8b3;
+  --k-alifTafriq:#b8a99a;
+  --k-idghamBilaGhunnah:#7d8494;
+  --k-idgham:#7d8494;
+  --k-idghamMutajanisayn:#8fa3ad;
+  --k-idghamMutaqaribayn:#b0a3c0;
+  --k-hamzatWasl:#c4c8d0;
+  --k-raa_muraqqaqah:#000000;
+  --k-izhar:#0d2a73;
+  --k-maddIwad:#5a2a0a;
+  --k-madd_badal:#3a0f5c;
+  --k-idghamMutamathilayn:#0b4a3a;
+  --k-lamShamsiyah:#a3a8b3;
+  --k-droppedLetter:#b8a99a;
+  --k-hamzatWaslSilent:#c4c8d0;
+}
+#quranReader.quran-dark.quran-palette-given,
+#quranReader.quran-theme-night.quran-palette-given{
+  --k-maddNatural:#ffd23f;
+  --k-maddNaturalMiniature:#b5a642;
+  --k-madd_leen:#ffa24a;
+  --k-maddSukoon:#ff7a3d;
+  --k-maddSeparated:#ff7388;
+  --k-maddConnected:#ff5cb3;
+  --k-silah_meem:#e080ea;
+  --k-maddNecessary:#d63a86;
+  --k-idghamGhunnah:#34d98a;
+  --k-generalGhunnah:#8fe05a;
+  --k-ikhfaaLight:#4fe0d0;
+  --k-ikhfaaHeavy:#2fa86a;
+  --k-iqlaab:#dcec5e;
+  --k-tafkhim:#4aa8e8;
+  --k-lam_mughallazah:#8da0ff;
+  --k-qalqalah:#7fd8ff;
+  --k-khilaf_harf:#c49cf5;
+  --k-taqlil:#d99a7a;
+  --k-lamShamsiyyah:#8c93a6;
+  --k-alifTafriq:#b3a592;
+  --k-idghamBilaGhunnah:#6f778c;
+  --k-idgham:#6f778c;
+  --k-idghamMutajanisayn:#7fa0ad;
+  --k-idghamMutaqaribayn:#a79bc2;
+  --k-hamzatWasl:#5f6680;
+  --k-raa_muraqqaqah:#ffffff;
+  --k-izhar:#9ec5ff;
+  --k-maddIwad:#ffd9b3;
+  --k-madd_badal:#e3c7ff;
+  --k-idghamMutamathilayn:#b8f0d8;
+  --k-lamShamsiyah:#8c93a6;
+  --k-droppedLetter:#b3a592;
+  --k-hamzatWaslSilent:#5f6680;
+}
