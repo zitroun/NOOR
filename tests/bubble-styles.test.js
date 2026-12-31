@@ -6,7 +6,7 @@ assert(picker.includes('var names=')&&picker.includes('names.length'),'picker mu
 assert.strictEqual((picker.match(/'[^']+'/g)||[]).length>0,true);
 assert(main.includes('coerceIn(0, 16)'),'Android bridge must preserve all 17 style IDs');
 assert(service.includes('coerceIn(0, 16)'),'native bubble service must preserve all 17 style IDs');
-for(let id=9;id<=16;id++)assert(picker.includes('shape-'+id)||picker.includes('names=['),'picker must cover newer presets');
+assert.strictEqual((picker.match(/\['#[0-9a-f]{3,8}'/gi)||[]).length,17,'picker must define 17 visual palettes');
 assert(service.includes('NoorSideIconDrawable(a.command, activeSideIconStyle)'),'styles 6-16 must use native vector glyphs');
 assert(css.includes('.noor-bubble-style-grid')&&css.includes('.noor-bubble-preview.shape-12'),'picker preview styling must exist');
 console.log('NOOR 17 bubble styles contract PASS');
