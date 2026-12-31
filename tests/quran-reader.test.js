@@ -51,7 +51,7 @@ for(const verses of Object.values(warshMap.rules))for(const words of Object.valu
 if(suppliedSpans!==14139)throw new Error('Supplied Warsh map coverage changed unexpectedly: '+suppliedSpans);
 
 if(!reader.includes("return window.NOOR_TAJWEED_EXTRA.legendHtml('warsh')"))throw new Error('Supplied palette must show its own rule key');
-if(!reader.includes('warshTajweed.legend.map'))throw new Error('QTE must show its own eight-rule key');
+if(!reader.includes("window.NOOR_TAJWEED_EXTRA.legendHtml('qte')")||!extra.includes("if(ed==='qte')")||!extra.includes('WARSH_ONLY.indexOf(rule[0])>=0'))throw new Error('QTE must show its own eight-rule key and independent switches');
 if(!reader.includes("['qte','given','dar'].indexOf(savedPalette)>=0"))throw new Error('Palette persistence must accept the three distinct Warsh display modes');
 if(!reader.includes("if(['qte','given','dar'].indexOf(v)<0)return;"))throw new Error('UI must expose QTE, supplied and Dar reference modes');
 if(!reader.includes('value="dar"')||reader.includes('darAlMaarifahKeyHtml()'))throw new Error('Dar reference mode must be explicitly selectable without invented letter mappings');
