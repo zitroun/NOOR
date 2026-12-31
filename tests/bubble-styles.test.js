@@ -9,6 +9,7 @@ assert.strictEqual((styleSelect[1].match(/<option value="/g)||[]).length,17,'set
 assert(html.includes('اختر من 17 نمطاً'),'helper text must describe the full 17-style catalog');
 assert(!html.includes('اختر من 9 تيمات'),'stale 9-style helper text must not return');
 assert(customize.includes('NOORBubbleStyles.sync()'),'saved style must synchronize the visual picker');
+assert(customize.includes("styleSelect.addEventListener('change'") && customize.includes("call('setBubbleSideIconStyle',style)"),'selecting any bubble preset must immediately persist it to Android without requiring the separate Save button');
 assert(nativeIcons.includes('ATLAS_ASSET = "bubble_icons/gallery/atlas.js"'),'native overlay must load the packaged icon atlas');
 assert(atlas.includes('window.NOOR_STATIC_ICON_ASSETS = '),'static atlas must expose the expected native marker');
 const atlasJson=JSON.parse(atlas.slice(atlas.indexOf('window.NOOR_STATIC_ICON_ASSETS = ')+'window.NOOR_STATIC_ICON_ASSETS = '.length).trim().replace(/;\s*$/,''));
