@@ -264,7 +264,7 @@ function renderDarAlMaarifahText(sourceText,displayText,surah,ayah){
    else buffer=await response.arrayBuffer();
    var rows=JSON.parse(new TextDecoder('utf-8').decode(buffer));if(!Array.isArray(rows)||rows.length<def.expected)throw new Error('عدد الآيات لا يطابق الإصدار المتوقع');
    var fontResponse=await fetch(def.font,{cache:'no-store'});if(!fontResponse.ok)throw new Error('تعذر تنزيل خط الرواية');var font=await fontResponse.arrayBuffer();if(font.byteLength<10000)throw new Error('ملف الخط غير مكتمل');
-   var normalized=rows.map(function(x){return normalize(x,e)});if(normalized.some(function(x){return !x.text||!x.page||!x.surah||!x.ayah}))throw new Error('بيانات المصحف غير مكتملة');
+   var normalized=rows.map(function(x){return normalize(x,e)});if(normalized.some(function(x){return !x.text||!x.page||!x.surah||!x.ayah}))throw new Error('بيانات المصحف غير مكتملة');if(!hasValidEditionData(e,{rows:normalized,font:font}))throw new Error('بيانات الرواية لا تغطي صفحات المصحف الـ604 كاملة أو تحتوي سجلات غير صالحة؛ لم تُحفظ النسخة');
    await put(e,{rows:normalized,font:font,source:'KFGQPC',version:e==='hafs'?'18':'10',savedAt:Date.now()});
    await loadFont(e,font);var doneMessage='اكتمل التنزيل — '+(loaded/1024/1024).toFixed(1)+' MB بيانات · متاح في التطبيق والفقاعة';progress(e,doneMessage,100);publishSync({type:'done',edition:e,message:doneMessage,percent:100});status(e);await openEdition(e);host.querySelector('#quranSettings').open=false;
   }catch(err){progress(e,'تعذّر التنزيل: '+(err&&err.message?err.message:'تحققي من الاتصال')+' — أعيدي المحاولة',0)}
