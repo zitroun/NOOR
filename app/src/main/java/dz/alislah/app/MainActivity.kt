@@ -1131,6 +1131,18 @@ class MainActivity : Activity() {
     }
 
     inner class NativeBridge {
+        @JavascriptInterface fun openWarshReciter(url: String): Boolean {
+            val uri = try { Uri.parse(url) } catch (_: Exception) { return false }
+            if (uri.scheme != "https" || uri.host != "www.assajda.com" || !uri.path.orEmpty().startsWith("/ar/")) return false
+            runOnUiThread {
+                try {
+                    startActivity(Intent(Intent.ACTION_VIEW, uri))
+                } catch (_: Exception) {
+                    jsToast("تعذر فتح صفحة القارئ؛ تحققي من وجود متصفح")
+                }
+            }
+            return true
+        }
         @JavascriptInterface fun setQuranImmersive(enabled: Boolean) { runOnUiThread { this@MainActivity.setQuranImmersive(enabled) } }
         @JavascriptInterface fun launchBubbleForTest(): String {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M && !Settings.canDrawOverlays(this@MainActivity)) {
