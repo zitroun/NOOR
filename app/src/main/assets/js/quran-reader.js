@@ -23,6 +23,8 @@
  var initialFontMode=readSetting('noor_quran_font_mode_v1','mushaf',['mushaf','system']);
  var initialLayoutMode=readSetting('noor_quran_layout_mode_v1','optimized',['optimized','current']);
  var state={edition:initialEdition,page:1,maxPage:604,fontSize:initialFontSize,dark:false,pageTheme:initialPageTheme,fontMode:initialFontMode,rows:[],fontReady:false,selectedAyah:null,tajweedEnabled:initialEdition==='warsh'?initialWarshQte:initialTajweed,tajweedPalette:initialPalette,layoutMode:initialLayoutMode};
+ var quranAudioPanel=null,warshRecitersBox=null;
+ function updateWarshReciterVisibility(){var isWarsh=state.edition==='warsh';if(quranAudioPanel)quranAudioPanel.hidden=isWarsh;if(warshRecitersBox)warshRecitersBox.hidden=!isWarsh}
  var lastReaderWidth=0,responsiveLayoutFrame=0,pageRenderCache=new Map(),pageRowsIndex=Object.create(null);
  var quranAudio=null,audioRepeatRemaining=1,audioSurahRepeatRemaining=1,audioQueue=[],audioQueueIndex=0,audioMode='idle',studyEditionsLoaded=false,mediaSessionAudioBound=false,mediaSessionCurrentRow=null,mediaSessionCurrentReciter='';
  var autoScrollFrame=0,autoScrollLast=0,autoScrollEndSince=0,autoScrollActive=false,autoScrollWakeLock=null,quranSleepTimeout=0,quranSleepDeadline=0;
@@ -915,8 +917,8 @@ function onQuranPageShown(){try{localStorage.setItem('noor_quran_last_v2_'+state
 
   // Warsh audio is offered through explicitly identified external full-mushaf
   // recordings only. Never route these links through the Hafs ayah player.
-  var quranAudioPanel=host.querySelector('#quranAudioPanel');
-  var warshRecitersBox=document.createElement('section');
+  quranAudioPanel=host.querySelector('#quranAudioPanel');
+  warshRecitersBox=document.createElement('section');
   warshRecitersBox.className='quran-warsh-reciter-list';
   warshRecitersBox.setAttribute('aria-label','قراء رواية ورش عن نافع');
   var warshRecitersTitle=document.createElement('b');
@@ -944,11 +946,6 @@ function onQuranPageShown(){try{localStorage.setItem('noor_quran_last_v2_'+state
   });
   warshRecitersBox.appendChild(warshRecitersList);
   audioPanel.appendChild(warshRecitersBox);
-  function updateWarshReciterVisibility(){
-   var isWarsh=state.edition==='warsh';
-   if(quranAudioPanel)quranAudioPanel.hidden=isWarsh;
-   warshRecitersBox.hidden=!isWarsh;
-  }
   updateWarshReciterVisibility();
 
   moveQuranSetting('#quranBookmarkInfo',memorizationPanel);
