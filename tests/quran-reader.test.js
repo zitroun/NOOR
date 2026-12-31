@@ -469,3 +469,8 @@ if(!reader.includes('var editionOpenRequest=0;')||!reader.includes('var requestI
 if(!reader.includes('if(requestId!==editionOpenRequest||state.edition!==e)return;'))throw new Error('A stale Mushaf edition request must stop after each asynchronous boundary');
 if(!reader.includes('var editionRows=savedEdition.rows,fontReady=await loadFont(e,savedEdition.font);if(requestId!==editionOpenRequest||state.edition!==e)return;state.rows=editionRows;'))throw new Error('Mushaf rows must be committed only after the latest font request succeeds or fails');
 console.log('Mushaf rapid-edition-switch race contract passed');
+
+
+// Never persist an incomplete or malformed Mushaf payload as a successful download.
+if(!reader.includes("if(!hasValidEditionData(e,{rows:normalized,font:font}))throw new Error('بيانات الرواية لا تغطي صفحات المصحف الـ604 كاملة أو تحتوي سجلات غير صالحة؛ لم تُحفظ النسخة')"))throw new Error('Mushaf downloads must pass the shared full-edition validator before IndexedDB persistence');
+console.log('Mushaf pre-persistence download validation contract passed');
