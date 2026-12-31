@@ -29,7 +29,7 @@ function ensureEnabled(){var any=false;for(var k in ON)if(ON[k]){any=true;break}
 function ul(){try{return localStorage.getItem(KUL)==='1'}catch(_){return false}}
 function setUl(v){try{localStorage.setItem(KUL,v?'1':'0')}catch(_){}}
 function inEd(c,ed){return c[6].indexOf(ed==='warsh'?'w':'h')>=0}
-function legendHtml(ed){ed=ed==='warsh'?'warsh':'hafs';
+function legendHtml(ed){if(ed==='qte'){return '<div class="qtj-presets"><button type="button" data-qtj-preset="all">الكل</button><button type="button" data-qtj-preset="none">بلا تلوين</button></div><h4>أحكام ورش — QTE</h4><div class="qtj-grid">'+C.filter(function(rule){return WARSH_ONLY.indexOf(rule[0])>=0}).map(function(rule){return '<button type="button" class="qtj-chip" data-qtj="'+rule[0]+'" aria-pressed="'+ON[rule[0]]+'"><i style="background:var(--k-'+rule[0]+')"></i>'+rule[1]+'</button>'}).join('')+'</div>'}ed=ed==='warsh'?'warsh':'hafs';
  var h='<div class="qtj-presets"><button type="button" data-qtj-preset="all">الكل</button>'+(ed==='warsh'?'<button type="button" data-qtj-preset="warsh">أحكام ورش فقط</button>':'')+'<button type="button" data-qtj-preset="none">بلا تلوين</button><button type="button" data-qtj-ul="1" aria-pressed="'+ul()+'">تسطير</button></div>';
  G.forEach(function(g){var it=C.filter(function(c){return c[2]===g[0]&&inEd(c,ed)});if(!it.length)return;
   h+='<h4>'+g[1]+'</h4><div class="qtj-grid">'+it.map(function(c){return '<button type="button" class="qtj-chip" data-qtj="'+c[0]+'" aria-pressed="'+ON[c[0]]+'"><i style="background:var(--k-'+c[0]+')"></i>'+c[1]+'</button>'}).join('')+'</div>'});
