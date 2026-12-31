@@ -6,6 +6,8 @@ assert(picker.includes('var names=')&&picker.includes('names.length'),'picker mu
 const styleSelect=html.match(/<select id="bubbleSideIconStyle"[^>]*>([\s\S]*?)<\/select>/);
 assert(styleSelect,'bubble style selector must exist');
 assert.strictEqual((styleSelect[1].match(/<option value="/g)||[]).length,17,'settings selector must expose all 17 style IDs');
+assert(html.includes('اختر من 17 نمطاً'),'helper text must describe the full 17-style catalog');
+assert(!html.includes('اختر من 9 تيمات'),'stale 9-style helper text must not return');
 assert(customize.includes('NOORBubbleStyles.sync()'),'saved style must synchronize the visual picker');
 assert(nativeIcons.includes('ATLAS_ASSET = "bubble_icons/gallery/atlas.js"'),'native overlay must load the packaged icon atlas');
 assert(atlas.includes('window.NOOR_STATIC_ICON_ASSETS = '),'static atlas must expose the expected native marker');
