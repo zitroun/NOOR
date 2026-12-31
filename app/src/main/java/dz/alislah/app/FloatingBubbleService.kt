@@ -3812,10 +3812,13 @@ private class NoorSideIconDrawable(private val command: String, private val pack
         if (!quranFullscreen) root.addView(resizeHandle, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, (28*density).toInt()))
         val type = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY else @Suppress("DEPRECATION") WindowManager.LayoutParams.TYPE_PHONE
         val anchor = params
-        val minPanelWidth = (250*density).toInt()
-        val minPanelHeight = (300*density).toInt()
-        val maxPanelWidth = (screenWidth - 16*density).toInt().coerceAtLeast(minPanelWidth)
-        val maxPanelHeight = (screenHeight - 24*density).toInt().coerceAtLeast(minPanelHeight)
+        // Never let the minimum overlay size exceed the actual usable display area.
+        // This matters on compact phones and in landscape, where a fixed 300dp height
+        // can be taller than the whole available screen.
+        val maxPanelWidth = (screenWidth - 16*density).toInt().coerceAtLeast(1)
+        val maxPanelHeight = (screenHeight - 24*density).toInt().coerceAtLeast(1)
+        val minPanelWidth = (250*density).toInt().coerceAtLeast(1).coerceAtMost(maxPanelWidth)
+        val minPanelHeight = (300*density).toInt().coerceAtLeast(1).coerceAtMost(maxPanelHeight)
         val savedWidth = if (quranFullscreen) screenWidth else prefs().getInt("overlayPanelWidth", panelWidth).coerceIn(minPanelWidth, maxPanelWidth)
         val savedHeight = if (quranFullscreen) screenHeight else prefs().getInt("overlayPanelHeight", panelHeight).coerceIn(minPanelHeight, maxPanelHeight)
         val savedXRatio = prefs().getFloat("overlayPanelXRatio", -1f)
@@ -3861,8 +3864,8 @@ private class NoorSideIconDrawable(private val command: String, private val pack
             when (event.actionMasked) {
                 MotionEvent.ACTION_DOWN -> { startX=lp.width; startY=lp.height; touchX=event.rawX; touchY=event.rawY; true }
                 MotionEvent.ACTION_MOVE -> {
-                    val maxW=(resources.displayMetrics.widthPixels-16*density).toInt().coerceAtLeast(minPanelWidth)
-                    val maxH=(resources.displayMetrics.heightPixels-24*density).toInt().coerceAtLeast(minPanelHeight)
+                    val maxW=(resources.displayMetrics.widthPixels-16*density).toInt().coerceAtLeast(1)
+                    val maxH=(resources.displayMetrics.heightPixels-24*density).toInt().coerceAtLeast(1)
                     lp.width=(startX+event.rawX-touchX).toInt().coerceIn(minPanelWidth,maxW)
                     lp.height=(startY+event.rawY-touchY).toInt().coerceIn(minPanelHeight,maxH)
                     lp.x=lp.x.coerceIn(0,(resources.displayMetrics.widthPixels-lp.width).coerceAtLeast(0))
