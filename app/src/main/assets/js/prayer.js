@@ -214,9 +214,27 @@
       say('استعادة الصوت الافتراضي متاحة في تطبيق أندرويد.');
     };
     if(nearbyMosques)nearbyMosques.onclick=function(){
-      var url='https://www.google.com/maps/search/?api=1&query=mosque+near+me';
-      if(window.AndroidUsage&&typeof AndroidUsage.openNearbyMosques==='function'){try{AndroidUsage.openNearbyMosques()}catch(e){say('تعذر فتح الخرائط')}return}
-      try{window.open(url,'_blank','noopener')}catch(e){say('تعذر فتح الخرائط')}
+      if(!navigator.geolocation||typeof navigator.geolocation.getCurrentPosition!=='function'){
+        say('تعذر تحديد موقعك. تحققي من تفعيل خدمة الموقع في الهاتف.');
+        return;
+      }
+      nearbyMosques.disabled=true;
+      say('جارٍ تحديد موقعك للعثور على المساجد القريبة…');
+      navigator.geolocation.getCurrentPosition(function(position){
+        nearbyMosques.disabled=false;
+        var lat=Number(position.coords.latitude),lon=Number(position.coords.longitude);
+        if(!isFinite(lat)||!isFinite(lon)){say('تعذر قراءة إحداثيات موقعك.');return}
+        if(window.AndroidUsage&&typeof AndroidUsage.openNearbyMosquesAt==='function'){
+          try{AndroidUsage.openNearbyMosquesAt(lat,lon)}catch(e){say('تعذر فتح الخرائط')}
+          return;
+        }
+        var url='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('mosques near '+lat+','+lon);
+        try{window.open(url,'_blank','noopener')}catch(e){say('تعذر فتح الخرائط')}
+      },function(error){
+        nearbyMosques.disabled=false;
+        var message=error&&error.code===1?'يجب السماح لنور بالوصول إلى الموقع لعرض المساجد القريبة.':error&&error.code===3?'انتهت مهلة تحديد الموقع. حاولي مرة أخرى.':'تعذر تحديد موقعك. تحققي من تفعيل خدمة الموقع.';
+        say(message);
+      },{enableHighAccuracy:false,timeout:15000,maximumAge:120000});
     };
     var stop=$('#prayerAdhanStop');
     if(hasNative()){stop.classList.remove('hidden');stop.onclick=function(){try{AndroidUsage.stopAdhan()}catch(e){}}}
