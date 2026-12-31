@@ -50,6 +50,8 @@ class PrayerVoiceService : Service() {
         return START_NOT_STICKY
     }
 
+    private fun adhanGain(): Float = (getSharedPreferences("noor_native", MODE_PRIVATE).getInt("adhanVolumePercent", 100).coerceIn(0, 100) / 100f)
+
     private fun updateFloatingBubbleAdhanState(active: Boolean) {
         val nativePrefs = getSharedPreferences("noor_native", Context.MODE_PRIVATE)
         nativePrefs.edit().putBoolean("adhanPlaying", active).apply()
@@ -125,6 +127,8 @@ class PrayerVoiceService : Service() {
                 if (ended) {
                     try { media.release() } catch (_: Exception) { }
                 } else {
+                    val gain = adhanGain()
+                    media.setVolume(gain, gain)
                     media.start()
                     updateFloatingBubbleAdhanState(true)
                     handler.postDelayed({ endAdhan() }, 5 * 60 * 1000L)
@@ -148,6 +152,8 @@ class PrayerVoiceService : Service() {
         try { bundled.setWakeMode(applicationContext, PowerManager.PARTIAL_WAKE_LOCK) } catch (_: Exception) { }
         bundled.setOnCompletionListener { endAdhan() }
         bundled.setOnErrorListener { _, _, _ -> endAdhan(); true }
+        val gain = adhanGain()
+        bundled.setVolume(gain, gain)
         bundled.start()
         updateFloatingBubbleAdhanState(true)
         handler.postDelayed({ endAdhan() }, 5 * 60 * 1000L)
@@ -182,6 +188,21 @@ class PrayerVoiceService : Service() {
         @Volatile private var liveInstance: PrayerVoiceService? = null
         const val EXTRA_NAME = "prayer_name"
         const val ACTION_STOP = "dz.alislah.app.ACTION_STOP_ADHAN"
+
+        /** Per-Adhan gain is independent from the media/music stream. */
+        fun setAdhanVolume(context: Context, percent: Int) {
+            val safe = percent.coerceIn(0, 100)
+            context.getSharedPreferences("noor_native", Context.MODE_PRIVATE).edit().putInt("adhanVolumePercent", safe).apply()
+            liveInstance?.let { service ->
+                service.handler.post {
+                    val gain = safe / 100f
+                    try { service.player?.setVolume(gain, gain) } catch (_: Exception) { }
+                }
+            }
+        }
+
+        fun getAdhanVolume(context: Context): Int =
+            context.getSharedPreferences("noor_native", Context.MODE_PRIVATE).getInt("adhanVolumePercent", 100).coerceIn(0, 100)
         private const val CHANNEL = "noor_adhan_playing"
         private const val NOTIF_ID = 4108
 
