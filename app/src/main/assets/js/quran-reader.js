@@ -696,7 +696,7 @@ function renderReader(){
   onQuranPageShown();
  }
  async function openEdition(e){
-  if(!editions[e])return;state.edition=e;try{localStorage.setItem('noor_quran_edition_v1',e)}catch(_){}try{state.tajweedEnabled=e==='warsh'?(state.tajweedPalette==='dar'?true:(localStorage.getItem('noor_quran_warsh_qte_v1')!=='0')):(localStorage.getItem('noor_quran_tajweed_v1')!=='0')}catch(_){state.tajweedEnabled=true}host.querySelector('#quranEdition').value=e;host.querySelector('#quranReadTools').hidden=true;var savedEdition=await get(e);
+  if(!editions[e])return;state.edition=e;updateWarshReciterVisibility();try{localStorage.setItem('noor_quran_edition_v1',e)}catch(_){}try{state.tajweedEnabled=e==='warsh'?(state.tajweedPalette==='dar'?true:(localStorage.getItem('noor_quran_warsh_qte_v1')!=='0')):(localStorage.getItem('noor_quran_tajweed_v1')!=='0')}catch(_){state.tajweedEnabled=true}host.querySelector('#quranEdition').value=e;host.querySelector('#quranReadTools').hidden=true;var savedEdition=await get(e);
   if(!savedEdition){progress(e,'حمّلي هذه الرواية أولًا لتفعيل القراءة دون إنترنت',0);return}
   state.rows=savedEdition.rows;buildPageRowsIndex();state.maxPage=Math.max.apply(null,state.rows.map(function(x){return Number(x.page)||1}));state.fontReady=await loadFont(e,savedEdition.font);
   var bm=saved()[e],last=0;try{last=parseInt(localStorage.getItem('noor_quran_last_v2_'+e),10)||0}catch(_){}state.page=last>0&&last<=totalPages()?last:(bm&&bm.page&&bm.page<=totalPages()?bm.page:1);
@@ -885,6 +885,43 @@ function onQuranPageShown(){try{localStorage.setItem('noor_quran_last_v2_'+state
   moveQuranSetting('#quranTajweedPanel',tajweedPanel);
   moveQuranSetting('#quranStudyPanel',tafsirPanel);
   moveQuranSetting('#quranAudioPanel',audioPanel);
+
+  // Warsh audio is offered through explicitly identified external full-mushaf
+  // recordings only. Never route these links through the Hafs ayah player.
+  var quranAudioPanel=host.querySelector('#quranAudioPanel');
+  var warshRecitersBox=document.createElement('section');
+  warshRecitersBox.className='quran-warsh-reciter-list';
+  warshRecitersBox.setAttribute('aria-label','قراء رواية ورش عن نافع');
+  var warshRecitersTitle=document.createElement('b');
+  warshRecitersTitle.textContent='قراء المصحف المرتل برواية ورش عن نافع';
+  var warshRecitersNote=document.createElement('p');
+  warshRecitersNote.textContent='اختاري قارئاً لفتح تسجيل المصحف الكامل برواية ورش عبر مصدر خارجي. هذه الروابط للاستماع عبر الإنترنت، ولا تستخدم مشغل حفص الداخلي.';
+  warshRecitersBox.appendChild(warshRecitersTitle);
+  warshRecitersBox.appendChild(warshRecitersNote);
+  var warshReciters=[
+   ['عبد الباسط عبد الصمد','https://www.assajda.com/ar/abdelbasset-abdessamad-2/collection/al-mus-haf-al-murattal-warsh-241'],
+   ['محمود خليل الحصري','https://www.assajda.com/ar/mahmoud-khalil-al-hussary-27/collection/al-mus-haf-al-murattal-warsh-213'],
+   ['ياسين الجزائري','https://www.assajda.com/ar/yassen-al-jazairi-37.html'],
+   ['العيون الكوشي','https://www.assajda.com/ar/laayoun-el-kouchi-22.html'],
+   ['مصطفى غربي','https://www.assajda.com/ar/mustapha-gharbi-101.html'],
+   ['رشيد بلعالية','https://www.assajda.com/ar/rachid-belalia-219.html']
+  ];
+  var warshRecitersList=document.createElement('div');
+  warshRecitersList.className='quran-warsh-reciter-links';
+  warshReciters.forEach(function(item){
+   var link=document.createElement('a');
+   link.href=item[1];link.target='_blank';link.rel='noopener noreferrer';
+   link.textContent='▶ '+item[0];
+   warshRecitersList.appendChild(link);
+  });
+  warshRecitersBox.appendChild(warshRecitersList);
+  audioPanel.appendChild(warshRecitersBox);
+  function updateWarshReciterVisibility(){
+   var isWarsh=state.edition==='warsh';
+   if(quranAudioPanel)quranAudioPanel.hidden=isWarsh;
+   warshRecitersBox.hidden=!isWarsh;
+  }
+  updateWarshReciterVisibility();
 
   moveQuranSetting('#quranBookmarkInfo',memorizationPanel);
   var bookmarkTools=quranSettingsReadTools.querySelector('.quran-extra-tools:not(.quran-backup-tools)');
