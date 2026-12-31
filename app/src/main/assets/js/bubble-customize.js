@@ -97,7 +97,7 @@
         var holder=document.createElement('span'); holder.className='atlas-icon-vector';
         var image=document.createElement('img');
         var artwork=window.NOOR_STATIC_ICON_ASSETS && window.NOOR_STATIC_ICON_ASSETS[g.id+'-v'+choice];
-        image.alt=g.name+' — تصميم '+choice; image.loading='eager'; image.decoding='async';
+        image.alt=g.name+' — تصميم '+choice; image.loading='lazy'; image.decoding='async';
         if (artwork) image.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(artwork.replace(/__NOOR_ACCENT__/g,accent));
         else image.alt='تعذر تحميل تصميم '+choice+' لخدمة '+g.name;
         holder.appendChild(image);
