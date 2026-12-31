@@ -11,6 +11,6 @@ assert.equal(catalog.occurrenceMapStatus,'reference_only_not_complete');
 assert.equal(catalog.verifiedLetterSpans,70);
 assert.ok(catalog.rules.every(rule=>rule.name&&/^#[0-9a-f]{6}$/i.test(rule.color)));
 const reader=fs.readFileSync('app/src/main/assets/js/quran-reader.js','utf8');
-assert.ok(reader.includes('darCatalog.rules.map'));
+assert.ok(reader.includes('function darLegendHtml(catalog)') && reader.includes('data-dar-toggle='));
 assert.ok(reader.includes('renderDarAlMaarifahText'));
 console.log('Dar al-Maarifah UI catalogue: 28 rules; 70 visually verified glyph spans remain partial.');
