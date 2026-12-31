@@ -59,20 +59,22 @@ internal object BubbleVectorIcons {
                 ?.replace("__NOOR_ACCENT__", accent)
                 ?: return null
             val parsed = SVG.getFromString(artwork)
-            sourceBitmap = Bitmap.createBitmap(256, 256, Bitmap.Config.ARGB_8888)
-            parsed.renderToCanvas(Canvas(sourceBitmap))
-            fittedBitmap = trimTransparent(sourceBitmap, 0.025f)
+            val source = Bitmap.createBitmap(256, 256, Bitmap.Config.ARGB_8888)
+            sourceBitmap = source
+            parsed.renderToCanvas(Canvas(source))
+            val fitted = trimTransparent(source, 0.025f)
+            fittedBitmap = fitted
             // Keep only the cached crop. The uncropped 256px raster is no longer
             // needed once trimTransparent has produced a tighter bitmap.
-            if (fittedBitmap !== sourceBitmap && !sourceBitmap.isRecycled) sourceBitmap.recycle()
+            if (fitted !== source && !source.isRecycled) source.recycle()
             sourceBitmap = null
-            val previous = bitmapCache.putIfAbsent(cacheKey, fittedBitmap)
+            val previous = bitmapCache.putIfAbsent(cacheKey, fitted)
             val result = if (previous != null) {
                 // Concurrent first renders may race for the same cache key.
                 // Dispose of the losing bitmap rather than leaking another raster.
-                if (previous !== fittedBitmap && !fittedBitmap.isRecycled) fittedBitmap.recycle()
+                if (previous !== fitted && !fitted.isRecycled) fitted.recycle()
                 previous
-            } else fittedBitmap
+            } else fitted
             // Ownership has moved to the cache (or the existing cache entry).
             fittedBitmap = null
             result
