@@ -3295,15 +3295,15 @@ input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea{bo
 
 /* Dar al-Ma'arifah verified glyph spans; only manually approved letters are colored. */
 #quranReader .quran-dar-letter{font-weight:800;-webkit-text-fill-color:currentColor!important;forced-color-adjust:none}
-#quranReader .quran-dar-deep_magenta{color:#a60b58!important}
-#quranReader .quran-dar-pink{color:#de0275!important}
-#quranReader .quran-dar-orange{color:#e68713!important}
-#quranReader .quran-dar-yellow{color:#e0ae0a!important}
-#quranReader .quran-dar-green{color:#0a9a39!important}
-#quranReader .quran-dar-gray{color:#9f9f9f!important}
-#quranReader .quran-dar-light_gray{color:#b7b7b7!important}
-#quranReader .quran-dar-dark_blue{color:#006990!important}
-#quranReader .quran-dar-light_blue{color:#05aadb!important}
+#quranReader .quran-dar-deep_magenta{color:#E00070!important}
+#quranReader .quran-dar-pink{color:#E00070!important}
+#quranReader .quran-dar-orange{color:#E08000!important}
+#quranReader .quran-dar-yellow{color:#D0B000!important}
+#quranReader .quran-dar-green{color:#00A050!important}
+#quranReader .quran-dar-gray{color:#A0A0A0!important}
+#quranReader .quran-dar-light_gray{color:#A0A0A0!important}
+#quranReader .quran-dar-dark_blue{color:#006090!important}
+#quranReader .quran-dar-light_blue{color:#00A0E0!important}
 #quranReader .quran-dar-black{color:#171717!important}
 
 
