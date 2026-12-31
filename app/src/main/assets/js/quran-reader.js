@@ -525,50 +525,6 @@ function renderDarAlMaarifahText(sourceText,displayText,surah,ayah){
   return width;
  }
 
- function quranSplitWords(words,firstLine,lastLine,lineWidths,maxWidth,ctx){
-  // Keep printed line boundaries and account for text already placed by
-  // preceding ayat on every affected line, not only the first one.
-  var total=words.length,space=ctx.measureText(' ').width;
-  var lineCount=Math.max(1,Math.min(Math.max(1,lastLine-firstLine+1),total));
-  var widths=words.map(function(w){return quranWordWidth(w,ctx)}),prefix=[0];
-  widths.forEach(function(w){prefix.push(prefix[prefix.length-1]+w)});
-  var dp=Array.from({length:lineCount+1},function(){return Array(total+1).fill(Infinity)});
-  var prev=Array.from({length:lineCount+1},function(){return Array(total+1).fill(-1)});
-  dp[0][0]=0;
-  for(var line=0;line<lineCount;line++){
-   var absoluteLine=firstLine+line,occupied=Number(lineWidths[absoluteLine-1])||0;
-   var separator=occupied>0?space:0,capacity=Math.max(1,maxWidth-occupied-separator);
-   var remainingLines=lineCount-line;
-   for(var from=line;from<=total-remainingLines;from++){
-    if(!isFinite(dp[line][from]))continue;
-    var remaining=total-from;
-    var remainingWidth=prefix[total]-prefix[from]+Math.max(0,remaining-1)*space;
-    var target=Math.min(capacity,remainingWidth/remainingLines);
-    var lastTo=total-(remainingLines-1);
-    for(var to=from+1;to<=lastTo;to++){
-     var segmentWidth=prefix[to]-prefix[from]+(to-from-1)*space;
-     var overflow=Math.max(0,segmentWidth-capacity),delta=segmentWidth-target;
-     var cost=dp[line][from]+delta*delta+overflow*(overflow+maxWidth)*1200;
-     if(cost<dp[line+1][to]){dp[line+1][to]=cost;prev[line+1][to]=from}
-    }
-   }
-  }
-  var groups=[],cursor=total;
-  for(var n=lineCount;n>0;n--){
-   var from=prev[n][cursor];
-   if(from<0){groups=[];break}
-   groups.unshift(words.slice(from,cursor));cursor=from;
-  }
-  if(groups.length===lineCount&&cursor===0)return groups;
-  // Defensive fallback: no word is ever dropped if a page has dense metadata.
-  var fallback=[],at=0;
-  for(var k=0;k<lineCount&&at<total;k++){
-   var left=total-at,slots=lineCount-k,take=Math.max(1,Math.ceil(left/slots));
-   fallback.push(words.slice(at,at+take));at+=take;
-  }
-  while(at<total){fallback[fallback.length-1].push(words[at++])}
-  return fallback;
- }
  function quranContentWidth(page,reading){
   var base=(page&&page.clientWidth)||(reading&&reading.clientWidth)||window.innerWidth;
   var pageGutter=0,textGutter=8;
