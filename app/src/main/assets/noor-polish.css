@@ -35,3 +35,39 @@ select,input:not([type=checkbox]):not([type=radio]):not([type=color]):not([type=
 #quranReader .quran-topbar,#quranReader .quran-bottom-bar,#quranReader .quran-settings{background-color:color-mix(in srgb,var(--card) 97%,transparent)!important}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 @media(max-width:360px){.brand .sub{display:none}}
+
+/* NOOR review: compact, touch-first settings and a clearer customization workspace. */
+#quranReader .quran-settings{max-height:min(78vh,720px);overflow:hidden;border:1px solid var(--line-strong);border-radius:20px;box-shadow:0 14px 38px rgba(12,35,28,.18)}
+#quranReader .quran-settings>summary{position:sticky;top:0;z-index:4;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:50px;padding:10px 14px;font-weight:800;list-style:none;cursor:pointer}
+#quranReader .quran-settings>summary::-webkit-details-marker{display:none}
+#quranReader .quran-settings-body{max-height:calc(78vh - 52px);overflow-y:auto;overscroll-behavior:contain;padding:10px;scrollbar-width:thin}
+#quranReader .quran-settings-head{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 4px;background:var(--card)}
+#quranReader .quran-settings-nav{display:flex;gap:7px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;padding:8px 2px 10px;position:sticky;top:42px;z-index:2;background:var(--card)}
+#quranReader .quran-settings-nav button{flex:0 0 auto;min-width:82px;min-height:42px;padding:8px 12px;border:1px solid var(--line);border-radius:13px;background:var(--soft);color:var(--ink);font-weight:750;white-space:nowrap}
+#quranReader .quran-settings-nav button.is-active{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
+#quranReader .quran-edition{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+#quranReader .quran-edition>div:first-child{min-width:0;display:grid;gap:5px}
+#quranReader .quran-edition-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px}
+#quranReader .quran-edition-actions .btn{min-height:42px;padding-inline:12px}
+#quranReader .quran-progress{grid-column:1/-1;min-width:0;overflow-wrap:anywhere}
+#bubbleCustomizationPanel{display:grid;gap:14px;padding:clamp(12px,3vw,20px)}
+#bubbleCustomizationPanel>h3{margin:0;padding:4px 2px 12px;border-bottom:1px solid var(--line);font-size:1.12rem;line-height:1.4}
+#bubbleCustomizationPanel>.field,#bubbleCustomizationPanel .bubble-icon-gallery{min-width:0;margin:0;padding:13px;border:1px solid var(--line);border-radius:17px;background:var(--card)}
+#bubbleCustomizationPanel .bubble-icon-gallery h4{font-size:1rem;margin:0 0 10px}
+#bubbleCustomizationPanel .bubble-icon-pack-tabs{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+#bubbleCustomizationPanel .bubble-icon-pack-tabs button{min-width:0;min-height:44px;line-height:1.3;font-weight:750}
+#bubbleCustomizationPanel .bubble-icon-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#bubbleCustomizationPanel .bubble-icon-group{min-width:0;padding:10px;border:1px solid var(--line);border-radius:14px;background:var(--surface,var(--card))}
+#bubbleCustomizationPanel .bubble-icon-options{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#bubbleCustomizationPanel .bubble-icon-option{min-width:0;padding:2px;border-radius:12px}
+#bubbleCustomizationPanel .bubble-icon-option .atlas-icon-vector{width:100%;aspect-ratio:1;display:grid;place-items:center}
+#bubbleCustomizationPanel .bubble-icon-option .atlas-icon-vector img{width:100%;height:100%;object-fit:contain;border-radius:10px}
+#bubbleCustomizationPanel .bubble-icon-option em{font-size:10px;min-height:2.2em;display:grid;place-items:center}
+#bubbleCustomizationPanel .bubble-icon-option.selected{outline:2px solid var(--brand);outline-offset:1px}
+#noorBubbleStylePicker{margin:12px 0;padding:12px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+#noorBubbleStylePicker .noor-bubble-style-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#noorBubbleStylePicker .noor-bubble-style{min-width:0;min-height:90px;padding:8px 4px;border:1px solid var(--line);border-radius:13px;background:var(--surface,var(--card));color:var(--ink)}
+#noorBubbleStylePicker .noor-bubble-style.selected{border:2px solid var(--brand);background:var(--soft)}
+#noorBubbleStylePicker .noor-bubble-preview{width:44px;height:44px;margin:0 auto 6px;display:grid;place-items:center}
+@media(max-width:380px){#bubbleCustomizationPanel .bubble-icon-groups{grid-template-columns:minmax(0,1fr)}#noorBubbleStylePicker .noor-bubble-style-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#quranReader .quran-edition{grid-template-columns:minmax(0,1fr)}#quranReader .quran-edition-actions{justify-content:stretch}#quranReader .quran-edition-actions .btn{flex:1}}
+@media(prefers-reduced-motion:reduce){#quranReader .quran-settings-body{scroll-behavior:auto}}
