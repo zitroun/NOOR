@@ -1468,6 +1468,14 @@ class MainActivity : Activity() {
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) startForegroundService(i) else startService(i)
             } catch (_: Exception) { }
         }
+        @JavascriptInterface fun setBubbleSwipeAction(action: String) {
+            val selected = if (action in listOf("menu", "dashboard", "none")) action else "menu"
+            prefs.edit().putString("bubbleSwipeAction", selected).apply()
+            try {
+                val i = Intent(this@MainActivity, FloatingBubbleService::class.java).apply { action = FloatingBubbleService.ACTION_REFRESH_BUBBLE_CONFIG }
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) startForegroundService(i) else startService(i)
+            } catch (_: Exception) { }
+        }
         @JavascriptInterface fun setBubbleHintsEnabled(enabled: Boolean) {
             prefs.edit().putBoolean("bubbleHintsEnabled", enabled).apply()
         }
