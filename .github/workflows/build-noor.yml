@@ -4,7 +4,7 @@ name: Build NOOR Android APK
 on:
   push:
     # Build on the default branch after merge; feature branches are built by pull_request.
-    branches: [main]
+    branches: [main, work/review-56-cloud-integration-20261230]
     paths:
       - "app/**"
       - "scripts/**"
