@@ -44,7 +44,8 @@ for (const selector of ['#quranReader .quran-page:before','#quranReader .quran-p
 console.log('NOOR UI upgrade integration tests passed.');
 const polish = read('app/src/main/assets/noor-polish.css');
 assert.ok(html.includes('href="noor-polish.css"'), 'Polish stylesheet must load after the base stylesheet');
-for (const selector of ['#quranReader .quran-settings-body','#quranReader .quran-settings-nav','#quranReader .quran-edition-actions','#bubbleCustomizationPanel .bubble-icon-groups','#bubbleCustomizationPanel .bubble-icon-option .atlas-icon-vector img','#noorBubbleStylePicker .noor-bubble-style-grid']) {
+for (const selector of ['#quranReader .quran-settings-body','#quranReader .quran-settings-nav','#quranReader .quran-edition-actions','#bubbleCustomizationPanel .bubble-icon-groups','#bubbleCustomizationPanel .bubble-icon-option .atlas-icon-vector img','#bubbleCustomizationPanel .bubble-icon-option>svg','#bubbleCustomizationPanel .bubble-icon-option em','#noorBubbleStylePicker .noor-bubble-style-grid']) {
  assert.ok(polish.includes(selector), 'Missing responsive settings/customization selector: '+selector);
 }
 assert.ok(polish.includes('@media(max-width:380px)'), 'Settings and icon gallery must adapt to narrow Android screens');
+assert.ok(polish.includes('max-width:76px;max-height:76px;object-fit:contain'), 'Bubble icon artwork must scale up within its tile without cropping');
