@@ -37,14 +37,14 @@ select,input:not([type=checkbox]):not([type=radio]):not([type=color]):not([type=
 @media(max-width:360px){.brand .sub{display:none}}
 
 /* NOOR review: compact, touch-first settings and a clearer customization workspace. */
-#quranReader .quran-settings{max-height:min(78vh,720px);overflow:hidden;border:1px solid var(--line-strong);border-radius:20px;box-shadow:0 14px 38px rgba(12,35,28,.18)}
+#quranReader .quran-settings{max-height:min(78vh,720px);overflow:hidden;border:1px solid var(--line);border-radius:20px;box-shadow:0 14px 38px rgba(12,35,28,.18)}
 #quranReader .quran-settings>summary{position:sticky;top:0;z-index:4;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:50px;padding:10px 14px;font-weight:800;list-style:none;cursor:pointer}
 #quranReader .quran-settings>summary::-webkit-details-marker{display:none}
 #quranReader .quran-settings-body{max-height:calc(78vh - 52px);overflow-y:auto;overscroll-behavior:contain;padding:10px;scrollbar-width:thin}
 #quranReader .quran-settings-head{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 4px;background:var(--card)}
 #quranReader .quran-settings-nav{display:flex;gap:7px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;padding:8px 2px 10px;position:sticky;top:42px;z-index:2;background:var(--card)}
 #quranReader .quran-settings-nav button{flex:0 0 auto;min-width:82px;min-height:42px;padding:8px 12px;border:1px solid var(--line);border-radius:13px;background:var(--soft);color:var(--ink);font-weight:750;white-space:nowrap}
-#quranReader .quran-settings-nav button.is-active{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
+#quranReader .quran-settings-nav button.is-active{background:var(--brand);border-color:var(--brand);color:#fff}
 #quranReader .quran-edition{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
 #quranReader .quran-edition>div:first-child{min-width:0;display:grid;gap:5px}
 #quranReader .quran-edition-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px}
