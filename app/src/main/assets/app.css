@@ -4097,3 +4097,14 @@ input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea{bo
 #quranReader .quran-layout-mode-control small{color:var(--muted);line-height:1.6}
 #quranReader .quran-mushaf-flow[data-layout-mode="optimized"] .quran-mushaf-line{ text-align:justify; text-align-last:justify; }
 #quranReader .quran-mushaf-flow[data-layout-mode="current"] .quran-mushaf-line{ text-align:justify; text-align-last:justify; }
+
+
+/* Warsh reciter directory: external full-mushaf recordings, never mixed with Hafs audio. */
+#quranReader .quran-warsh-reciter-list{display:grid;gap:10px;margin:12px 0;padding:13px;border:1px solid var(--line);border-radius:15px;background:var(--soft-2)}
+#quranReader .quran-warsh-reciter-list[hidden],#quranReader #quranAudioPanel[hidden]{display:none!important}
+#quranReader .quran-warsh-reciter-list>b{font-weight:900;color:var(--ink)}
+#quranReader .quran-warsh-reciter-list>p{margin:0;color:var(--muted);font-size:.84rem;line-height:1.7}
+#quranReader .quran-warsh-reciter-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#quranReader .quran-warsh-reciter-links a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:9px 11px;border:1px solid var(--line);border-radius:11px;background:var(--card);color:var(--brand);font-weight:800;text-decoration:none;text-align:center}
+#quranReader .quran-warsh-reciter-links a:focus-visible{outline:3px solid var(--brand-2);outline-offset:2px}
+@media(max-width:480px){#quranReader .quran-warsh-reciter-links{grid-template-columns:minmax(0,1fr)}}
