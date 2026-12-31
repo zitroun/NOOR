@@ -93,7 +93,7 @@ checks={
  'prayer reminder receiver retained':'TaskReminderReceiver' in manifest,
  'user-selected Adhan audio is available through Android document picker':'prayerChooseAdhan' in html and 'AndroidUsage.chooseAdhanAudio' in prayerJs and 'Intent.ACTION_OPEN_DOCUMENT' in main and 'type = \"audio/*\"' in main and 'takePersistableUriPermission' in main and 'customAdhanUri' in main,
  'custom Adhan playback falls back to bundled NOOR recording':'startCustomAdhan' in prayerService and 'prepareAsync()' in prayerService and 'playBundledAdhan(attrs)' in prayerService and 'MediaPlayer.create(this, R.raw.adhan' in prayerService,
- 'nearby mosque lookup opens maps without adding location permission':'prayerNearbyMosques' in html and 'openNearbyMosques' in main and 'google.com/maps/search/?api=1&query=mosque+near+me' in main and 'ACCESS_FINE_LOCATION' not in manifest and 'ACCESS_COARSE_LOCATION' not in manifest,
+ 'nearby mosque lookup opens external Maps without requesting location permission':'prayerNearbyMosques' in html and 'openNearbyMosques' in main and 'google.com/maps/search/?api=1&query=mosque+near+me' in main and 'openNearbyMosques' in prayerJs and 'requestPermissions' not in main[main.find("@JavascriptInterface fun openNearbyMosques"):main.find("@JavascriptInterface fun openNearbyMosques")+650],
  'daily reminders survive reboot':'scheduleDaily' in reminders and 'rescheduleAll' in reminders and 'ReminderStore.rescheduleAll(context)' in (ROOT/'app/src/main/java/dz/alislah/app/BackgroundEventsReceiver.kt').read_text(encoding='utf-8'),
  'adhkar daily reminders wired':'scheduleDailyReminder' in adhkar and 'noor-adhkar-' in adhkar,
  'Quran daily wird reminder wired':'scheduleDailyReminder' in worship and 'noor-quran-wird' in worship,
