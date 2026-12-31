@@ -408,3 +408,12 @@ console.log('Hafs independent-rule and cross-window edition-state tests passed')
 if(!reader.includes('wordWidthCache=new Map()')||!reader.includes("key=ctx.font+'|'+(state.fontReady?'ready':'fallback')+'|'+plain+'|'+(isNumber?'number':'word'),cached=wordWidthCache.get(key)")||!reader.includes('wordWidthCache.size>12000'))throw new Error('Quran page layout must cache word measurements with a bounded memory limit');
 console.log('Quran word-measurement cache performance contract passed');
 if(!polish.includes('#quran.view.active{animation:none}')||!polish.includes('#quranReader .quran-bottom-bar{backdrop-filter:none;-webkit-backdrop-filter:none}'))throw new Error('Mushaf navigation must avoid unnecessary fade and fixed-bar blur');
+const suppliedPalette={
+ maddNatural:['#e0a800','#ffd23f'],maddNaturalMiniature:['#a07c00','#b5a642'],madd_leen:['#f28c1c','#ffa24a'],maddSukoon:['#d4500c','#ff7a3d'],maddSeparated:['#f0455f','#ff7388'],maddConnected:['#e5198a','#ff5cb3'],silah_meem:['#bf3fc4','#e080ea'],maddNecessary:['#8e0f4d','#d63a86'],idghamGhunnah:['#0b9f55','#34d98a'],generalGhunnah:['#55b82a','#8fe05a'],ikhfaaLight:['#12a69a','#4fe0d0'],ikhfaaHeavy:['#0b6b3f','#2fa86a'],iqlaab:['#b7c92a','#dcec5e'],tafkhim:['#0b6aa2','#4aa8e8'],lam_mughallazah:['#3b4fc9','#8da0ff'],qalqalah:['#19b0f0','#7fd8ff'],khilaf_harf:['#8e3fc7','#c49cf5'],taqlil:['#8a3f26','#d99a7a'],lamShamsiyah:['#a3a8b3','#8c93a6'],alifTafriq:['#b8a99a','#b3a592'],idghamBilaGhunnah:['#7d8494','#6f778c'],idgham:['#7d8494','#6f778c'],idghamMutajanisayn:['#8fa3ad','#7fa0ad'],idghamMutaqaribayn:['#b0a3c0','#a79bc2'],hamzatWasl:['#c4c8d0','#5f6680'],raa_muraqqaqah:['#000000','#ffffff'],izhar:['#0d2a73','#9ec5ff'],maddIwad:['#5a2a0a','#ffd9b3'],madd_badal:['#3a0f5c','#e3c7ff'],idghamMutamathilayn:['#0b4a3a','#b8f0d8']
+};
+for(const [rule,pair] of Object.entries(suppliedPalette)){
+ const light='#quranReader.quran-palette-given .quran-page-text .quran-tajweed-'+rule+'{color:'+pair[0]+'!important;-webkit-text-fill-color:'+pair[0]+'!important}';
+ const dark='#quranReader.quran-dark.quran-palette-given .quran-page-text .quran-tajweed-'+rule+'{color:'+pair[1]+'!important;-webkit-text-fill-color:'+pair[1]+'!important}';
+ assert.ok(polish.includes(light),'Provided-file light color mismatch for '+rule);
+ assert.ok(polish.includes(dark),'Provided-file dark color mismatch for '+rule);
+}
