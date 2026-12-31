@@ -473,6 +473,7 @@ const fallbackRender=reader.indexOf('renderReader();status(e);',rowsReady);
 const fontWait=reader.indexOf('var fontReady=await loadFont(e,savedEdition.font);',rowsReady);
 if(rowsReady<0||fallbackRender<rowsReady||fontWait<fallbackRender)throw new Error('Verified Mushaf text must render with the system-font fallback before waiting for the embedded font');
 if(!reader.includes('if(fontReady){state.fontReady=true;pageRenderCache.clear();renderReader()}'))throw new Error('The embedded Mushaf font must upgrade the already visible page when it finishes loading');
+if(!reader.includes('Promise.race([loading,new Promise(function(resolve){timer=setTimeout(function(){resolve(null)},8000)})])')||!reader.includes('if(!loaded)return false;document.fonts.add(loaded);return true'))throw new Error('Mushaf font loading must time out safely and retain the already rendered system-font page');
 if(!reader.includes('if(requestId!==editionOpenRequest||state.edition!==e)return;'))throw new Error('A stale font request must not overwrite the latest selected Mushaf edition');
 console.log('Mushaf rapid-edition-switch race contract passed');
 
