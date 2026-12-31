@@ -187,12 +187,12 @@
 function renderDarAlMaarifahText(sourceText,displayText,surah,ayah){
   var locations=darMapByAyah[String(surah)+':'+String(ayah)]||[];
   if(!locations.length)return esc(displayText);
-  var sourceParts=String(sourceText).split(/(\\s+)/u),displayParts=String(displayText).split(/(\\s+)/u);
+  var sourceParts=String(sourceText).split(/(\s+)/u),displayParts=String(displayText).split(/(\s+)/u);
   if(sourceParts.length!==displayParts.length)return esc(displayText);
   var wordIndex=0;
   return sourceParts.map(function(sourcePart,partIndex){
    var shownPart=displayParts[partIndex]||sourcePart;
-   if(!sourcePart||/^\\s+$/u.test(sourcePart))return esc(shownPart);
+   if(!sourcePart||/^\s+$/u.test(sourcePart))return esc(shownPart);
    if(/^[٠-٩۰-۹0-9]+$/u.test(sourcePart))return esc(shownPart);
    var hits=locations.filter(function(loc){return Number(loc[2])===wordIndex&&loc[8]===sourcePart&&isDarRuleOn(String(loc[6]));});
    wordIndex++;
