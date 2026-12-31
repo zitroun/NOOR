@@ -426,3 +426,9 @@ for(const [rule,pair] of Object.entries(suppliedPalette)){
 assert.ok(reader.includes('المعطى — ألوان الملف المرفق')&&reader.includes('الاختلاف هنا في لوحة الألوان لا في مصدر الأحكام'),'Provided preset must be described honestly as the supplied color palette over QTE annotations');
 assert.ok(givenWarsh.includes('locations/rules match QTE')&&givenWarsh.includes('30 light/dark color tokens'),'Provided annotation provenance and separate color palette must remain explicit');
 for(const alias of ['--k-lamShamsiyah:#a3a8b3;','--k-droppedLetter:#b8a99a;','--k-hamzatWaslSilent:#c4c8d0;'])assert.ok(polish.includes(alias),'Missing supplied-file compatibility alias '+alias);
+
+
+// A downloaded edition must cover every printed page; partial page indexes must never masquerade as a valid download.
+if(!reader.includes('var pages=Object.create(null),validRows=0;')||!reader.includes('Object.keys(pages).length===604'))throw new Error('Downloaded Mushaf validation must reject missing/invalid page coverage');
+if(!reader.includes('لا توجد آيات مسجلة لهذه الصفحة في بيانات الرواية المحمّلة'))throw new Error('An empty page must display a recovery message instead of silently leaving a blank Mushaf');
+console.log('Mushaf full-page coverage and empty-page recovery contracts passed');
