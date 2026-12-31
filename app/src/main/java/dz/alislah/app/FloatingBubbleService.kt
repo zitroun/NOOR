@@ -1782,9 +1782,8 @@ private class NoorSideIconDrawable(private val command: String, private val pack
         }
     }
 
-    /** Resolve saved category IDs to the selected pre-designed full-colour illustration asset. */
-    private fun loadSelectedBubbleIcon(command: String, fallbackFile: String, tintColor: Int? = null): Bitmap {
-        val groups = when (command) {
+    /** Shared service-to-gallery mapping used by both rendering and selection precedence. */
+    private fun galleryGroupsFor(command: String): List<String> = when (command) {
             "prayer" -> listOf("p2-1", "p1-1", "p1-12")
             "quran" -> listOf("p2-2", "p1-2", "p1-8")
             "qibla" -> listOf("p2-3", "p1-5")
@@ -1812,6 +1811,10 @@ private class NoorSideIconDrawable(private val command: String, private val pack
             "tafsir" -> listOf("p1-10")
             else -> emptyList()
         }
+
+    /** Resolve saved category IDs to the selected pre-designed full-colour illustration asset. */
+    private fun loadSelectedBubbleIcon(command: String, fallbackFile: String, tintColor: Int? = null): Bitmap {
+        val groups = galleryGroupsFor(command)
         val saved = try {
             org.json.JSONObject(prefs().getString("bubbleIconSelectionsJson", "{}") ?: "{}")
         } catch (_: Exception) { org.json.JSONObject() }
