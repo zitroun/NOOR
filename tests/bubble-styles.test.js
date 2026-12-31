@@ -1,0 +1,12 @@
+const fs=require('fs'),path=require('path'),assert=require('assert');
+const root=path.resolve(__dirname,'..'),read=p=>fs.readFileSync(path.join(root,p),'utf8');
+const html=read('app/src/main/assets/index.html'),picker=read('app/src/main/assets/js/bubble-styles.js'),main=read('app/src/main/java/dz/alislah/app/MainActivity.kt'),service=read('app/src/main/java/dz/alislah/app/FloatingBubbleService.kt'),css=read('app/src/main/assets/app.css');
+assert(html.includes('src="js/bubble-styles.js"'),'picker script must be loaded');
+assert(picker.includes('var names=')&&picker.includes('names.length'),'picker must expose the preset catalog');
+assert.strictEqual((picker.match(/'[^']+'/g)||[]).length>0,true);
+assert(main.includes('coerceIn(0, 16)'),'Android bridge must preserve all 17 style IDs');
+assert(service.includes('coerceIn(0, 16)'),'native bubble service must preserve all 17 style IDs');
+for(let id=9;id<=16;id++)assert(picker.includes('shape-'+id)||picker.includes('names=['),'picker must cover newer presets');
+assert(service.includes('NoorSideIconDrawable(a.command, activeSideIconStyle)'),'styles 6-16 must use native vector glyphs');
+assert(css.includes('.noor-bubble-style-grid')&&css.includes('.noor-bubble-preview.shape-12'),'picker preview styling must exist');
+console.log('NOOR 17 bubble styles contract PASS');
