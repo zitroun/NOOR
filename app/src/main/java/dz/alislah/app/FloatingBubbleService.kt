@@ -2015,10 +2015,11 @@ private class NoorSideIconDrawable(private val command: String, private val pack
             } else {
                 ImageView(this).apply {
                     val useNativeGlyph = activeSideIconStyle >= 6 && !userPickedGalleryIcon(a.command)
-                    // Prepared gallery artwork is already alpha-trimmed; center-crop lets
-                    // its visible drawing occupy the circular tile instead of leaving
-                    // letterbox gaps when the illustration's trimmed bounds are not square.
-                    scaleType = if (useNativeGlyph) ImageView.ScaleType.FIT_CENTER else ImageView.ScaleType.CENTER_CROP
+                    // Gallery SVG/PNG artwork is alpha-trimmed before it reaches this view.
+                    // Fit-center preserves the complete illustration (including tall/wide
+                    // designs) while the removed transparent margins keep it visually large.
+                    // Center-crop is unsafe here because it can cut meaningful icon details.
+                    scaleType = ImageView.ScaleType.FIT_CENTER
                     val inset = if (useNativeGlyph) (1.5f*d).toInt() else 0
                     setPadding(inset, inset, inset, inset)
                     if (useNativeGlyph) setImageDrawable(NoorSideIconDrawable(a.command, activeSideIconStyle))
