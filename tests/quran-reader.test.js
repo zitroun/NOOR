@@ -467,7 +467,12 @@ console.log('Mushaf unavailable-edition visibility contract passed');
 // Asynchronous edition/font loads must not let an older request overwrite the latest selected Mushaf.
 if(!reader.includes('var editionOpenRequest=0;')||!reader.includes('var requestId=++editionOpenRequest,previousEdition=state.edition;'))throw new Error('Mushaf edition switching must sequence asynchronous requests');
 if(!reader.includes('if(requestId!==editionOpenRequest||state.edition!==e)return;'))throw new Error('A stale Mushaf edition request must stop after each asynchronous boundary');
-if(!reader.includes('var editionRows=savedEdition.rows,fontReady=await loadFont(e,savedEdition.font);if(requestId!==editionOpenRequest||state.edition!==e)return;state.rows=editionRows;'))throw new Error('Mushaf rows must be committed only after the latest font request succeeds or fails');
+const rowsReady=reader.indexOf('var editionRows=savedEdition.rows;state.rows=editionRows;buildPageRowsIndex();');
+const fallbackRender=reader.indexOf('renderReader();status(e);',rowsReady);
+const fontWait=reader.indexOf('var fontReady=await loadFont(e,savedEdition.font);',rowsReady);
+if(rowsReady<0||fallbackRender<rowsReady||fontWait<fallbackRender)throw new Error('Verified Mushaf text must render with the system-font fallback before waiting for the embedded font');
+if(!reader.includes('if(fontReady){state.fontReady=true;pageRenderCache.clear();renderReader()}'))throw new Error('The embedded Mushaf font must upgrade the already visible page when it finishes loading');
+if(!reader.includes('if(requestId!==editionOpenRequest||state.edition!==e)return;'))throw new Error('A stale font request must not overwrite the latest selected Mushaf edition');
 console.log('Mushaf rapid-edition-switch race contract passed');
 
 
