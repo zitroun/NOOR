@@ -71,3 +71,6 @@ select,input:not([type=checkbox]):not([type=radio]):not([type=color]):not([type=
 #noorBubbleStylePicker .noor-bubble-preview{width:44px;height:44px;margin:0 auto 6px;display:grid;place-items:center}
 @media(max-width:380px){#bubbleCustomizationPanel .bubble-icon-groups{grid-template-columns:minmax(0,1fr)}#noorBubbleStylePicker .noor-bubble-style-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#quranReader .quran-edition{grid-template-columns:minmax(0,1fr)}#quranReader .quran-edition-actions{justify-content:stretch}#quranReader .quran-edition-actions .btn{flex:1}}
 @media(prefers-reduced-motion:reduce){#quranReader .quran-settings-body{scroll-behavior:auto}}
+
+#quranReader .quran-page{padding:12px}
+#quranReader .quran-page-text{line-height:2.15;padding:16px 5px}
