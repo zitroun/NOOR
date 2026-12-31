@@ -65,8 +65,8 @@ class MainActivity : Activity() {
     private var quranPreviousNavigationBarColor = Color.BLACK
     private val prefs by lazy { getSharedPreferences("noor_native", Context.MODE_PRIVATE) }
     private var pendingWebPermission: PermissionRequest? = null
-    private var pendingGeoCallback: android.webkit.GeolocationPermissions.Callback? = null
-    private var pendingGeoOrigin: String? = null
+    private val pendingGeoCallbacks = mutableListOf<Pair<String, android.webkit.GeolocationPermissions.Callback>>()
+    private var geoPermissionRequestPending = false
     private val GEOLOCATION_PERMISSION_REQUEST = 7809
     private val AUDIO_PERMISSION_REQUEST = 7801
     private val NOTIFICATION_PERMISSION_REQUEST = 7802
@@ -184,9 +184,13 @@ class MainActivity : Activity() {
                 if (Build.VERSION.SDK_INT < 23 || checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED || checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED) {
                     callback?.invoke(safeOrigin, true, false)
                 } else {
-                    pendingGeoOrigin = safeOrigin
-                    pendingGeoCallback = callback
-                    requestPermissions(arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION), GEOLOCATION_PERMISSION_REQUEST)
+                    if (callback != null) pendingGeoCallbacks.add(safeOrigin to callback)
+                    // Several WebView geolocation calls can arrive before the Android permission dialog closes.
+                    // Keep every callback and request the runtime permission only once.
+                    if (!geoPermissionRequestPending) {
+                        geoPermissionRequestPending = true
+                        requestPermissions(arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION), GEOLOCATION_PERMISSION_REQUEST)
+                    }
                 }
             }
             // Without this the <input type="file"> used by "restore backup" never opens in a WebView.
@@ -1013,11 +1017,10 @@ class MainActivity : Activity() {
         }
         if (requestCode == GEOLOCATION_PERMISSION_REQUEST) {
             val granted = grantResults.indices.any { grantResults[it] == PackageManager.PERMISSION_GRANTED }
-            val origin = pendingGeoOrigin ?: ""
-            val callback = pendingGeoCallback
-            pendingGeoOrigin = null
-            pendingGeoCallback = null
-            callback?.invoke(origin, granted, false)
+            geoPermissionRequestPending = false
+            val callbacks = pendingGeoCallbacks.toList()
+            pendingGeoCallbacks.clear()
+            callbacks.forEach { (origin, callback) -> callback.invoke(origin, granted, false) }
             if (!granted) android.widget.Toast.makeText(this, "لم يُمنح إذن الموقع؛ يمكنك اختيار الولاية يدوياً.", android.widget.Toast.LENGTH_LONG).show()
             return
         }
