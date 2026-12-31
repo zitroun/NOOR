@@ -432,3 +432,20 @@ for(const alias of ['--k-lamShamsiyah:#a3a8b3;','--k-droppedLetter:#b8a99a;','--
 if(!reader.includes('var pages=Object.create(null),validRows=0;')||!reader.includes('Object.keys(pages).length===604'))throw new Error('Downloaded Mushaf validation must reject missing/invalid page coverage');
 if(!reader.includes('لا توجد آيات مسجلة لهذه الصفحة في بيانات الرواية المحمّلة'))throw new Error('An empty page must display a recovery message instead of silently leaving a blank Mushaf');
 console.log('Mushaf full-page coverage and empty-page recovery contracts passed');
+
+
+ // Execute the real edition validator with representative full and damaged editions.
+ const validatorStart=reader.indexOf('function hasValidEditionData(e,x)');
+ const validatorEnd=reader.indexOf('\\n function isDownloaded(e)',validatorStart);
+ if(validatorStart<0||validatorEnd<0)throw new Error('Cannot isolate the real Mushaf edition validator for behavior tests');
+ const validatorSource=reader.slice(validatorStart,validatorEnd).trim();
+ const validateEdition=Function('editions','return '+validatorSource)({hafs:{expected:6214},warsh:{expected:6214}});
+ const validRows=Array.from({length:6214},(_,i)=>({text:'آية',page:(i%604)+1,surah:Math.floor(i/55)+1,ayah:(i%55)+1}));
+ const validEdition={rows:validRows,font:new Uint8Array(12000)};
+ if(!validateEdition('warsh',validEdition))throw new Error('A complete 604-page Warsh edition must pass validation');
+ const missingPageRows=validRows.map(row=>Object.assign({},row,{page:row.page===604?603:row.page}));
+ if(validateEdition('warsh',{rows:missingPageRows,font:new Uint8Array(12000)}))throw new Error('An edition missing page 604 must be rejected');
+ const invalidAyahRows=validRows.map((row,i)=>i===20?Object.assign({},row,{text:''}):row);
+ if(validateEdition('warsh',{rows:invalidAyahRows,font:new Uint8Array(12000)}))throw new Error('An edition containing an empty ayah must be rejected');
+ if(validateEdition('warsh',{rows:validRows,font:new Uint8Array(100)}))throw new Error('An incomplete font must be rejected');
+ console.log('Mushaf validator behavior tests passed for full, missing-page, empty-ayah and truncated-font editions');
