@@ -31,6 +31,14 @@
  var pinnedSurahs=[];try{var savedPins=JSON.parse(localStorage.getItem('noor_quran_pinned_surahs_v1')||'[]');if(Array.isArray(savedPins))pinnedSurahs=savedPins.map(Number).filter(function(n){return Number.isInteger(n)&&n>=1&&n<=114}).filter(function(n,i,a){return a.indexOf(n)===i})}catch(_){}
  var warshTajweed=window.NOOR_WARSH_TAJWEED||null,givenWarshTajweed=window.NOOR_GIVEN_WARSH_TAJWEED||null,warshLegendByCode={},givenWarshLegendByCode={};
  var darPublisherMap=window.NOOR_DAR_ALMAARIFAH_WARSH_MAP||null,darMapByAyah=Object.create(null),darMapCountsByPage=Object.create(null);
+ var darRuleSwitches=Object.create(null),DAR_RULE_SWITCH_KEY='noor_quran_dar_rule_switches_v1';
+ try{var savedDarSwitches=JSON.parse(localStorage.getItem(DAR_RULE_SWITCH_KEY)||'{}');if(savedDarSwitches&&typeof savedDarSwitches==='object')darRuleSwitches=savedDarSwitches}catch(_){}
+ function isDarRuleOn(rule){return !Object.prototype.hasOwnProperty.call(darRuleSwitches,rule)||darRuleSwitches[rule]!==false}
+ function saveDarRuleSwitches(){try{localStorage.setItem(DAR_RULE_SWITCH_KEY,JSON.stringify(darRuleSwitches))}catch(_){}}
+ function darLegendHtml(catalog){
+  if(!catalog||!Array.isArray(catalog.rules))return '<span class="quran-tajweed-legend-item">تعذر تحميل فهرس دار المعرفة</span>';
+  return '<div class="qtj-presets"><button type="button" data-dar-preset="all">الكل</button><button type="button" data-dar-preset="none">بلا تلوين</button></div><div class="qtj-grid">'+catalog.rules.map(function(rule){return '<button type="button" class="qtj-chip" data-dar-toggle="'+esc(rule.id)+'" aria-pressed="'+isDarRuleOn(rule.id)+'"><i style="background:'+esc(rule.color)+'"></i>'+esc(rule.name)+'</button>'}).join('')+'</div>';
+ }
  if(darPublisherMap&&Array.isArray(darPublisherMap.locations)){darPublisherMap.locations.forEach(function(loc){var key=String(loc[0])+':'+String(loc[1]);(darMapByAyah[key]||(darMapByAyah[key]=[])).push(loc);var page=Number(loc[10])||0;if(page)darMapCountsByPage[page]=(darMapCountsByPage[page]||0)+1})}
  var warshLetterMap=window.NOOR_WARSH_LETTER_MAP||null,warshMapCountsByPage=Object.create(null);if(warshLetterMap&&Array.isArray(warshLetterMap.locations)){warshLetterMap.locations.forEach(function(loc){var first=Number(loc[0])||0,last=Number(loc[1])||first;if(first)for(var p=first;p<=last;p++)warshMapCountsByPage[p]=(warshMapCountsByPage[p]||0)+1})}
  if(warshTajweed&&Array.isArray(warshTajweed.legend)){warshTajweed.legend.forEach(function(entry){warshLegendByCode[entry.code]=entry})}
@@ -120,7 +128,7 @@
    if(state.tajweedPalette==='given'&&window.NOOR_TAJWEED_EXTRA)return window.NOOR_TAJWEED_EXTRA.legendHtml('warsh');
    if(state.tajweedPalette==='dar'){
     var darCatalog=window.NOOR_DAR_ALMAARIFAH_WARSH_CATALOG;
-    if(darCatalog&&Array.isArray(darCatalog.rules))return darCatalog.rules.map(function(rule){return '<span class="quran-tajweed-legend-item" title="'+esc(rule.colorLabel)+'"><i class="quran-tajweed-swatch dar-swatch quran-dar-swatch" style="background:'+esc(rule.color)+'"></i>'+esc(rule.name)+'</span>'}).join('');
+    if(darCatalog&&Array.isArray(darCatalog.rules))return darLegendHtml(darCatalog);
     return '<span class="quran-tajweed-legend-item">تعذر تحميل فهرس دار المعرفة</span>';
    }
 
@@ -175,7 +183,7 @@ function renderDarAlMaarifahText(sourceText,displayText,surah,ayah){
    var shownPart=displayParts[partIndex]||sourcePart;
    if(!sourcePart||/^\\s+$/u.test(sourcePart))return esc(shownPart);
    if(/^[٠-٩۰-۹0-9]+$/u.test(sourcePart))return esc(shownPart);
-   var hits=locations.filter(function(loc){return Number(loc[2])===wordIndex&&loc[8]===sourcePart;});
+   var hits=locations.filter(function(loc){return Number(loc[2])===wordIndex&&loc[8]===sourcePart&&isDarRuleOn(String(loc[6]));});
    wordIndex++;
    if(!hits.length)return esc(shownPart);
    var originalCount=warshClusters(sourcePart).filter(function(x){return x.letter}).length;
@@ -1056,6 +1064,12 @@ function onQuranPageShown(){try{localStorage.setItem('noor_quran_last_v2_'+state
  quranPageGesture.addEventListener('touchcancel',function(){pinchStart=null;swipeStart=null;if(pinchFrame){if(window.cancelAnimationFrame)window.cancelAnimationFrame(pinchFrame);else window.clearTimeout(pinchFrame);pinchFrame=0}if(state.fontSize!==pinchBaseFont){saveQuranFontSize();renderReader()}},{passive:true});
  host.querySelector('#quranPage').addEventListener('click',function(e){var word=e.target.closest('.quran-word'),el=word||e.target.closest('[data-ayah]');if(!el)return;var x=state.rows.find(function(r){return r.surah===Number(el.dataset.surah)&&r.ayah===Number(el.dataset.ayah)});if(!x)return;if(host.querySelector('#quranPage').classList.contains('quran-memorize-hidden')){el.classList.toggle('memorize-revealed');return}host.querySelectorAll('.quran-verse.selected').forEach(function(v){v.classList.remove('selected')});host.querySelectorAll('.quran-verse[data-surah="'+x.surah+'"][data-ayah="'+x.ayah+'"]').forEach(function(v){v.classList.add('selected')});state.selectedAyah=x;var notes=ayahNotes(),note=notes[state.edition+':'+x.surah+':'+x.ayah];host.querySelector('#quranNoteText').value=note?note.note:'';loadAyahStudy();if(word)showWordTajweedBar(x,word);else showAyahBar(x,'')});
  host.addEventListener('click',function(e){
+  var dar=e.target.closest('[data-dar-toggle],[data-dar-preset]');
+  if(dar){
+   if(dar.dataset.darToggle){darRuleSwitches[dar.dataset.darToggle]=!isDarRuleOn(dar.dataset.darToggle);saveDarRuleSwitches()}
+   else{var enable=dar.dataset.darPreset==='all';var catalog=window.NOOR_DAR_ALMAARIFAH_WARSH_CATALOG;if(catalog&&Array.isArray(catalog.rules))catalog.rules.forEach(function(rule){darRuleSwitches[rule.id]=enable});saveDarRuleSwitches()}
+   renderReader();return;
+  }
   var b=e.target.closest('[data-qtj],[data-qtj-preset],[data-qtj-ul]'),E=window.NOOR_TAJWEED_EXTRA;
   if(!b||!E)return;
   if(b.dataset.qtj)E.toggle(b.dataset.qtj);
