@@ -1334,9 +1334,14 @@ class MainActivity : Activity() {
                 jsToast("تمت استعادة صوت الأذان الافتراضي في نور")
             }
         }
-        @JavascriptInterface fun openNearbyMosques() {
+        @JavascriptInterface fun openNearbyMosquesAt(latitude: Double, longitude: Double) {
             runOnUiThread {
-                val maps = Uri.parse("https://www.google.com/maps/search/?api=1&query=mosque+near+me")
+                if (!latitude.isFinite() || !longitude.isFinite() || latitude !in -90.0..90.0 || longitude !in -180.0..180.0) {
+                    jsToast("تعذر تحديد موقعك بدقة. حاولي مرة أخرى.")
+                    return@runOnUiThread
+                }
+                val query = Uri.encode("mosques near $latitude,$longitude")
+                val maps = Uri.parse("https://www.google.com/maps/search/?api=1&query=$query")
                 try { startActivity(Intent(Intent.ACTION_VIEW, maps)) }
                 catch (_: Exception) { jsToast("تعذر فتح الخرائط") }
             }
