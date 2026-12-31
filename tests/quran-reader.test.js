@@ -404,3 +404,5 @@ if(!reader.includes("active=active.filter(isHafsRuleOn)")||!reader.includes("haf
 if(!reader.includes("if(previousEdition&&previousEdition!==e)status(previousEdition)")||!reader.includes("renderReader();status(e);"))throw new Error('Active edition delete action must update when switching between Hafs and Warsh');
 if(!reader.includes("else if(data.type==='removed')"))throw new Error('Downloaded-edition deletion state must synchronize to other reader windows');
 console.log('Hafs independent-rule and cross-window edition-state tests passed');
+if(!reader.includes('wordWidthCache=new Map()')||!reader.includes("var key=ctx.font+'|'+html,cached=wordWidthCache.get(key)")||!reader.includes('wordWidthCache.size>12000'))throw new Error('Quran page layout must cache word measurements with a bounded memory limit');
+console.log('Quran word-measurement cache performance contract passed');
