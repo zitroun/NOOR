@@ -25,7 +25,7 @@
  var state={edition:initialEdition,page:1,maxPage:604,fontSize:initialFontSize,dark:false,pageTheme:initialPageTheme,fontMode:initialFontMode,rows:[],fontReady:false,selectedAyah:null,tajweedEnabled:initialEdition==='warsh'?initialWarshQte:initialTajweed,tajweedPalette:initialPalette,layoutMode:initialLayoutMode};
  var quranAudioPanel=null,warshRecitersBox=null;
  function updateWarshReciterVisibility(){var isWarsh=state.edition==='warsh';if(quranAudioPanel)quranAudioPanel.hidden=isWarsh;if(warshRecitersBox)warshRecitersBox.hidden=!isWarsh}
- var lastReaderWidth=0,responsiveLayoutFrame=0,pageRenderCache=new Map(),pageRowsIndex=Object.create(null);
+ var lastReaderWidth=0,responsiveLayoutFrame=0,pageRenderCache=new Map(),wordWidthCache=new Map(),pageRowsIndex=Object.create(null);
  var quranAudio=null,audioRepeatRemaining=1,audioSurahRepeatRemaining=1,audioQueue=[],audioQueueIndex=0,audioMode='idle',studyEditionsLoaded=false,mediaSessionAudioBound=false,mediaSessionCurrentRow=null,mediaSessionCurrentReciter='';
  var autoScrollFrame=0,autoScrollLast=0,autoScrollEndSince=0,autoScrollActive=false,autoScrollWakeLock=null,quranSleepTimeout=0,quranSleepDeadline=0;
  var sheetMode='index',sheetTab={index:'s',marks:'b'},shownPage=0,dwellTimer=null,KEY_KHATMA='noor_quran_khatma_v1';
@@ -514,9 +514,11 @@ function renderDarAlMaarifahText(sourceText,displayText,surah,ayah){
   return out;
  }
  function quranWordWidth(html,ctx){
+  var key=ctx.font+'|'+html,cached=wordWidthCache.get(key);if(cached!==undefined)return cached;
   var root=document.createElement('span');root.innerHTML=html;
   var width=ctx.measureText(root.textContent||'').width;
   if(html.indexOf('quran-ayah-number')>=0)width=width*.62+4;
+  wordWidthCache.set(key,width);if(wordWidthCache.size>12000)wordWidthCache.delete(wordWidthCache.keys().next().value);
   return width;
  }
 
