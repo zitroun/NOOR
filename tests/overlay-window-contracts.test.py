@@ -8,6 +8,7 @@ checks = {
     "overlay has a resize handle": 'اسحب لتغيير حجم النافذة' in bubble and 'resizeHandle.setOnTouchListener' in bubble,
     "overlay geometry persists": 'overlayPanelWidth' in bubble and 'overlayPanelHeight' in bubble and 'overlayPanelXRatio' in bubble and 'overlayPanelYRatio' in bubble,
     "overlay resizing is bounded": 'coerceIn(minPanelWidth,maxW)' in bubble and 'coerceIn(minPanelHeight,maxH)' in bubble,
+    "overlay minimum dimensions never exceed usable screen bounds": 'coerceAtMost(maxPanelWidth)' in bubble and 'coerceAtMost(maxPanelHeight)' in bubble and 'coerceAtLeast(minPanelWidth)' not in bubble and 'coerceAtLeast(minPanelHeight)' not in bubble,
     "existing separate portrait and landscape bubble anchors remain": 'bubblePortraitXRatio' in bubble and 'bubbleLandscapeXRatio' in bubble,
 }
 failed=[]
