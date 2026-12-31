@@ -55,8 +55,8 @@ for (const token of [
 for (const token of ['.qab-letters{','.qab-letter{','.qab-letter-rule{','.qab-rule-explanation{']) assert.ok(css.includes(token), 'Missing per-letter Tajweed inspector style: '+token);
 // Android 8.1 commonly ships an older Chromium WebView; optional chaining is a parse-time
 // syntax error there and prevents the entire Quran reader script from loading.
-assert.ok(!/\\?\\./.test(reader), 'Quran reader must not use optional chaining unsupported by Android 8.1 WebView.');
-assert.ok(reader.includes("var probeText=probe.textContent||'',probeWords=probeText.match(/\\\\S+/g);if(probeWords)probeWords.forEach("),
+assert.ok(!reader.includes('?.'), 'Quran reader must not use optional chaining unsupported by Android 8.1 WebView.');
+assert.ok(reader.includes("var probeText=probe.textContent||'',probeWords=probeText.match(/\\S+/g);if(probeWords)probeWords.forEach("),
   'Mushaf metadata word scanning must use syntax supported by Android 8.1 WebView.');
 new Function(reader); // Parse the complete reader script in the Node test runtime.
 console.log('Quran reader enhancements passed: accessible font option, audio ayah follow and layout regression guard.');
