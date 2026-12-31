@@ -53,7 +53,7 @@ for (const command of ['khatma','bookmark','search','favorite','notes','tasks','
   assert(pickedResolver.includes('"'+command+'"'), 'Saved gallery artwork must override native glyphs for '+command);
 }
 console.log('NOOR static icon pack passed: 180 prepared illustrations, 36 service slots × 5 designs.');
-assert(service.includes('scaleType = if (useNativeGlyph) ImageView.ScaleType.FIT_CENTER else ImageView.ScaleType.CENTER_CROP'), 'Prepared gallery artwork must fill the bubble tile without letterbox gaps');
+assert(service.includes('scaleType = ImageView.ScaleType.FIT_CENTER'), 'Trimmed gallery artwork must preserve its complete illustration without center-cropping details');
 assert(service.includes('val inset = if (useNativeGlyph) (1.5f*d).toInt() else 0'), 'Gallery artwork must not lose tile area to unnecessary padding');
 assert(service.includes('val useNativeGlyph = activeSideIconStyle >= 6 && !userPickedGalleryIcon(a.command)'), 'Native glyphs must retain their safe fit-center behavior');
 assert(service.includes('BubbleVectorIcons.trimTransparent(decoded ?: Bitmap.createBitmap(96, 96, Bitmap.Config.ARGB_8888), 0.025f)'), 'Transparent margins in PNG assets must be removed before scaling');
