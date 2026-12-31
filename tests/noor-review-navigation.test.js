@@ -2,6 +2,7 @@ const fs = require('fs');
 const assert = require('assert');
 
 const html = fs.readFileSync('app/src/main/assets/index.html', 'utf8');
+const appCss = fs.readFileSync('app/src/main/assets/app.css', 'utf8');
 const polish = fs.readFileSync('app/src/main/assets/noor-polish.css', 'utf8');
 const main = fs.readFileSync('app/src/main/assets/js/main.js', 'utf8');
 const bubble = fs.readFileSync('app/src/main/java/dz/alislah/app/FloatingBubbleService.kt', 'utf8');
