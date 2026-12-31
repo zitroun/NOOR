@@ -2,27 +2,8 @@ name: Build NOOR Android APK
 # 1.5.6: preserve NOOR 1.5.4 features and integrate verified Dar al-Ma'arifah Warsh glyph spans.
 
 on:
-  push:
-    # Build on the default branch after merge; feature branches are built by pull_request.
-    branches: [main, work/review-56-cloud-integration-20261230]
-    paths:
-      - "app/**"
-      - "scripts/**"
-      - "*.gradle"
-      - "settings.gradle"
-      - "gradle.properties"
-      - "tests/**"
-      - ".github/workflows/build-noor.yml"
-  pull_request:
-    types: [opened, synchronize, reopened, ready_for_review]
-    paths:
-      - "app/**"
-      - "scripts/**"
-      - "*.gradle"
-      - "settings.gradle"
-      - "gradle.properties"
-      - "tests/**"
-      - ".github/workflows/build-noor.yml"
+  # Temporarily manual-only while the 56-item source review is still being edited.
+  # Restore push + pull_request triggers only after the user approves the final build gate.
   workflow_dispatch:
 
 permissions:
