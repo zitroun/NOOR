@@ -457,3 +457,8 @@ console.log('Mushaf renderer exception recovery contract passed');
 
 if(!reader.includes("empty.style.display='block'")||!reader.includes("container.style.display='block';container.innerHTML='<div class=\"quran-empty\">تعذر تجهيز محتوى هذه الصفحة"))throw new Error('Mushaf recovery messages must force the page container visible');
 console.log('Mushaf recovery visibility contract passed');
+
+
+// A missing/corrupt edition must explicitly reveal its recovery message even if the page was hidden before opening it.
+if(!reader.includes("if(emptyPage){emptyPage.style.display='block';emptyPage.innerHTML='<div class=\"quran-empty\">'"))throw new Error('openEdition invalid-data recovery must force quranPage visible');
+console.log('Mushaf unavailable-edition visibility contract passed');
