@@ -37,6 +37,7 @@ for (const token of [
   "highlightQuranAudioAyah(row);setQuranMediaSession(row,reciter)",
   "clearQuranAudioHighlight();clearQuranSleepTimer(false);toast('تم إيقاف التلاوة')"
 ]) assert.ok(reader.includes(token), 'Missing Quran enhancement contract: '+token);
+for (const token of ['<span aria-hidden="true">⬇</span> الروايات','<span aria-hidden="true">📖</span> القراءة','<span aria-hidden="true">🎨</span> المظهر','<span aria-hidden="true">📚</span> التفسير','<span aria-hidden="true">🔊</span> الصوت','<span aria-hidden="true">🔖</span> الحفظ والبيانات']) assert.ok(reader.includes(token), 'Quran settings navigation must retain its compact visual tab labels: '+token);
 assert.ok(css.includes('.quran-word.quran-audio-current'));
 assert.ok(css.includes('.quran-theme-night .quran-page-text .quran-word.quran-audio-current'));
 assert.ok(css.includes('.quran-auto-scroll'));
