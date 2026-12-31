@@ -1283,7 +1283,7 @@
       "printedPage": 6,
       "pdfPage": 8,
       "surah": 2,
-      "ayah": 30,
+      "ayah": 31,
       "lineNumber": 4,
       "wordIndex0": 1,
       "wordText": "ءَادَمَ",
@@ -1293,15 +1293,15 @@
       "colorFamily": "orange",
       "publisherColorVerified": true,
       "letterSpanVerified": true,
-      "verification": "600dpi visual crop of printed page 6: the madd-bearing alif in وَعَلَّمَ ءَادَمَ is printed orange. KFGQPC Warsh verse row 2:30 places ءَادَمَ at word index 1 and the alif at base-letter index 1."
+      "verification": "600dpi visual crop of printed page 6: the madd-bearing alif in وَعَلَّمَ ءَادَمَ is printed orange. KFGQPC Warsh verse row 2:31 places ءَادَمَ at word index 1 and the alif at base-letter index 1."
     }
   ],
   "limitations": [
-    "This file now verifies forty-four exact glyph/attached-mark spans on eighteen printed pages; it does not verify every occurrence of these rules.",
+    "This file now verifies seventy exact glyph/attached-mark spans on eighteen printed pages; it does not verify every occurrence of these rules.",
     "The visual review was made from 600dpi crops of the supplied Dar Al-Ma'arifah PDF. Row numbers on pages 367 and 385 were checked against the source page layout and verse start positions.",
     "The remaining 28-rule map is not approved for production until all occurrences and exact colored glyph boundaries are verified across all 604 printed pages.",
-    "Black-family rule samples are recorded as black publisher text, not as contrasting highlights; these spans should not be recoloured in the reader. The madd-badal black example (r20) remains unresolved at letter-level.",
-    "Two madd-badal examples (آدم and إيمانكم) are retained in disputedCandidates because orange marks on the page conflict with the publisher table's black swatch. They are excluded from locations and from verifiedGlyphSpanCount until the conflict is resolved."
+    "Black-family rule samples are recorded as black publisher text, not as contrasting highlights; these spans should not be recoloured in the reader. The orange madd-badal example on printed page 6 is verified as a letter-level span; the page-14 example remains unverified because its exact base-letter boundary is unclear.",
+    "The page-6 Adam example is verified and included in locations with its orange alif span. The page-14 Iman example remains in disputedCandidates because its exact base-letter boundary cannot yet be established; it is excluded from verifiedGlyphSpanCount."
   ],
   "disputedCandidates": [
     {
