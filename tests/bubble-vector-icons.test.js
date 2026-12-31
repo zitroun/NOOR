@@ -41,6 +41,10 @@ assert(renderer.includes('bubble_icons/gallery/atlas.js'),'Android uses the pack
 assert(gradle.includes('com.caverock:androidsvg-aar:1.4'),'SVG library is declared');
 assert(service.includes('?: groups.firstOrNull()')&&service.includes('saved.optInt(selectedKey, 1).coerceIn(1, 5)'),'Default and saved per-service choices remain supported');
 assert(service.includes('BubbleVectorIcons.render(this, iconName, option'),'Bubbles use selected gallery asset');
+const pickedResolver=service.slice(service.indexOf('private fun userPickedGalleryIcon'),service.indexOf('/** Live prayer timer'));
+for (const command of ['khatma','bookmark','search','favorite','notes','tasks','family','analytics','downloads','audio','themes','backup','more','about','tafsir']) {
+  assert(pickedResolver.includes('"'+command+'"'), 'Saved gallery artwork must override native glyphs for '+command);
+}
 console.log('NOOR static icon pack passed: 180 prepared illustrations, 36 service slots × 5 designs.');
 assert(service.includes('val inset = (if (activeSideIconStyle == 2) 2.5f else 1.5f)*d'), 'Bubble artwork must use nearly the full available tile area');
 assert(service.includes('BubbleVectorIcons.trimTransparent(decoded ?: Bitmap.createBitmap(96, 96, Bitmap.Config.ARGB_8888), 0.025f)'), 'Transparent margins in PNG assets must be removed before scaling');
