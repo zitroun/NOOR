@@ -1633,6 +1633,76 @@ class FloatingBubbleService : Service() {
         quickAskRecognizer = null
     }
 
+/** Hexagon and eight-point star backgrounds for the corresponding bubble presets. */
+private class NoorPolygonDrawable(
+    private val kind: Int,
+    private val fillTop: Int,
+    private val fillBottom: Int,
+    private val strokeColor: Int,
+    private val strokeWidthPx: Float
+) : android.graphics.drawable.Drawable() {
+    private val fillPaint = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply {
+        style = android.graphics.Paint.Style.FILL
+        pathEffect = android.graphics.CornerPathEffect(if (kind == 0) 10f else 5f)
+    }
+    private val linePaint = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply {
+        style = android.graphics.Paint.Style.STROKE
+        strokeJoin = android.graphics.Paint.Join.ROUND
+        pathEffect = android.graphics.CornerPathEffect(if (kind == 0) 10f else 5f)
+    }
+    private val path = android.graphics.Path()
+    private fun rebuild() {
+        path.reset()
+        val b = bounds
+        val cx = b.exactCenterX()
+        val cy = b.exactCenterY()
+        val radius = kotlin.math.min(b.width(), b.height()) / 2f - strokeWidthPx
+        if (radius <= 0f) return
+        if (kind == 0) {
+            for (i in 0 until 6) {
+                val angle = Math.toRadians(-90.0 + 60.0 * i)
+                val x = (cx + radius * kotlin.math.cos(angle)).toFloat()
+                val y = (cy + radius * kotlin.math.sin(angle)).toFloat()
+                if (i == 0) path.moveTo(x, y) else path.lineTo(x, y)
+            }
+        } else {
+            val inner = radius * 0.765f
+            for (i in 0 until 16) {
+                val r = if (i % 2 == 0) radius else inner
+                val angle = Math.toRadians(-90.0 + 22.5 * i)
+                val x = (cx + r * kotlin.math.cos(angle)).toFloat()
+                val y = (cy + r * kotlin.math.sin(angle)).toFloat()
+                if (i == 0) path.moveTo(x, y) else path.lineTo(x, y)
+            }
+        }
+        path.close()
+        fillPaint.shader = android.graphics.LinearGradient(
+            0f, b.top.toFloat(), 0f, b.bottom.toFloat(),
+            fillTop, fillBottom, android.graphics.Shader.TileMode.CLAMP
+        )
+    }
+    override fun onBoundsChange(bounds: android.graphics.Rect) { super.onBoundsChange(bounds); rebuild() }
+    override fun draw(canvas: android.graphics.Canvas) {
+        if (path.isEmpty) rebuild()
+        canvas.drawPath(path, fillPaint)
+        if (strokeWidthPx > 0f) {
+            linePaint.color = strokeColor
+            linePaint.strokeWidth = strokeWidthPx
+            canvas.drawPath(path, linePaint)
+        }
+    }
+    override fun getOutline(outline: android.graphics.Outline) {
+        val b = bounds
+        if (kind == 0 && !path.isEmpty && android.os.Build.VERSION.SDK_INT >= 21) {
+            try { outline.setConvexPath(path); return } catch (_: Exception) { }
+        }
+        outline.setOval(b.left, b.top, b.right, b.bottom)
+    }
+    override fun setAlpha(alpha: Int) { fillPaint.alpha = alpha; linePaint.alpha = alpha }
+    override fun setColorFilter(filter: android.graphics.ColorFilter?) { fillPaint.colorFilter = filter; linePaint.colorFilter = filter }
+    @Deprecated("Deprecated in Android") override fun getOpacity() = android.graphics.PixelFormat.TRANSLUCENT
+}
+
 private class NoorSideIconDrawable(private val command: String, private val pack: Int) : android.graphics.drawable.Drawable() {
     private val p = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply { style = android.graphics.Paint.Style.STROKE; strokeCap = android.graphics.Paint.Cap.ROUND; strokeJoin = android.graphics.Paint.Join.ROUND }
     private val a = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply { style = android.graphics.Paint.Style.FILL }
@@ -1752,6 +1822,27 @@ private class NoorSideIconDrawable(private val command: String, private val pack
         if (iconName != null) BubbleVectorIcons.render(this, iconName, option, selectedIconTint ?: tintColor)?.let { return it }
         return loadBubbleIcon(fallbackFile, tintColor)
     }
+    /** True only when the user explicitly selected a gallery illustration for this service. */
+    private fun userPickedGalleryIcon(command: String): Boolean {
+        val groups = when (command) {
+            "prayer" -> listOf("p2-1", "p1-1", "p1-12")
+            "quran" -> listOf("p2-2", "p1-2", "p1-8")
+            "qibla" -> listOf("p2-3", "p1-5")
+            "adhkar" -> listOf("p2-4", "p1-3")
+            "content", "events" -> listOf("p2-5")
+            "calendar" -> listOf("p2-6", "p1-4")
+            "wird", "worship" -> listOf("p2-8", "p2-7", "p1-9")
+            "ask", "assistant" -> listOf("p2-16")
+            "settings" -> listOf("p2-22", "p1-6")
+            "bubbleCustomize" -> listOf("p2-19", "p1-7")
+            else -> emptyList()
+        }
+        if (groups.isEmpty()) return false
+        val saved = try { org.json.JSONObject(prefs().getString("bubbleIconSelectionsJson", "{}") ?: "{}") }
+            catch (_: Exception) { org.json.JSONObject() }
+        return groups.any { saved.optInt(it, 0) in 1..5 }
+    }
+
     /** Live prayer timer and shrinking ring inside the prayer orbit bubble. */
     private inner class PrayerOrbitBubbleView(context: android.content.Context, iconStyle: Int = 0) : TextView(context) {
         private val density = resources.displayMetrics.density
@@ -1776,7 +1867,7 @@ private class NoorSideIconDrawable(private val command: String, private val pack
             typeface = Typeface.DEFAULT_BOLD
             setPadding((2*density).toInt(), (2*density).toInt(), (2*density).toInt(), (2*density).toInt())
             setLineSpacing(0f, 0.92f)
-            val prayerDrawable: android.graphics.drawable.Drawable = if (iconStyle >= 6) NoorSideIconDrawable("prayer", iconStyle)
+            val prayerDrawable: android.graphics.drawable.Drawable = if (iconStyle >= 6 && !userPickedGalleryIcon("prayer")) NoorSideIconDrawable("prayer", iconStyle)
                 else BitmapDrawable(resources, Bitmap.createScaledBitmap(loadSelectedBubbleIcon("prayer", "prayer.png", prayerTint), (22*density).toInt(), (22*density).toInt(), true))
             prayerDrawable.setBounds(0, 0, (22*density).toInt(), (22*density).toInt())
             setCompoundDrawables(null, prayerDrawable, null, null)
@@ -1930,33 +2021,34 @@ private class NoorSideIconDrawable(private val command: String, private val pack
                     scaleType = ImageView.ScaleType.FIT_CENTER
                     val inset = (if (activeSideIconStyle == 2) 13 else 11)*d
                     setPadding(inset.toInt(), inset.toInt(), inset.toInt(), inset.toInt())
-                    if (activeSideIconStyle >= 6) setImageDrawable(NoorSideIconDrawable(a.command, activeSideIconStyle))
+                    if (activeSideIconStyle >= 6 && !userPickedGalleryIcon(a.command)) setImageDrawable(NoorSideIconDrawable(a.command, activeSideIconStyle))
                     else setImageBitmap(loadSelectedBubbleIcon(a.command, a.iconFile, themeIconTint))
                 }
             }
             b.contentDescription = a.label
             b.isClickable = true
             b.isFocusable = true
-            val circle = android.graphics.drawable.GradientDrawable().apply {
-                shape = if (activeSideIconStyle == 4 || activeSideIconStyle == 13) android.graphics.drawable.GradientDrawable.RECTANGLE else android.graphics.drawable.GradientDrawable.OVAL
-                cornerRadius = if (activeSideIconStyle == 4 || activeSideIconStyle == 13) 24*d else 0f
-                if (activeSideIconStyle == 4) {
-                    orientation = android.graphics.drawable.GradientDrawable.Orientation.TL_BR
-                    colors = intArrayOf(Color.rgb(255, 92, 151), Color.rgb(105, 76, 235), Color.rgb(24, 190, 190))
-                } else if (activeSideIconStyle == 9) {
-                    orientation = android.graphics.drawable.GradientDrawable.Orientation.TL_BR
-                    colors = intArrayOf(Color.rgb(255,176,92), Color.rgb(226,80,120), Color.rgb(96,62,178))
-                } else if (activeSideIconStyle == 11 || activeSideIconStyle == 12) {
-                    orientation = android.graphics.drawable.GradientDrawable.Orientation.TL_BR
-                    colors = intArrayOf(Color.rgb(16,128,98), Color.rgb(8,92,72))
-                } else if (activeSideIconStyle == 14) {
-                    orientation = android.graphics.drawable.GradientDrawable.Orientation.TL_BR
-                    colors = intArrayOf(Color.rgb(250,232,184), Color.rgb(222,170,80))
-                } else if (activeSideIconStyle == 15) {
-                    orientation = android.graphics.drawable.GradientDrawable.Orientation.TL_BR
-                    colors = intArrayOf(Color.rgb(24,24,72), Color.rgb(98,52,168), Color.rgb(14,130,140))
-                } else setColor(themeFill)
-                setStroke((if (activeSideIconStyle == 1 || activeSideIconStyle == 5 || activeSideIconStyle == 16) 4f else 2f).times(d).toInt().coerceAtLeast(1), themeStroke)
+            val circle: android.graphics.drawable.Drawable = when (activeSideIconStyle) {
+                11 -> NoorPolygonDrawable(0, Color.rgb(16,128,98), Color.rgb(8,92,72), themeStroke, 3f*d)
+                12 -> NoorPolygonDrawable(1, Color.rgb(20,118,88), Color.rgb(10,78,60), themeStroke, 2.5f*d)
+                else -> android.graphics.drawable.GradientDrawable().apply {
+                    shape = if (activeSideIconStyle == 4 || activeSideIconStyle == 13) android.graphics.drawable.GradientDrawable.RECTANGLE else android.graphics.drawable.GradientDrawable.OVAL
+                    cornerRadius = if (activeSideIconStyle == 4 || activeSideIconStyle == 13) 24*d else 0f
+                    if (activeSideIconStyle == 4) {
+                        orientation = android.graphics.drawable.GradientDrawable.Orientation.TL_BR
+                        colors = intArrayOf(Color.rgb(255, 92, 151), Color.rgb(105, 76, 235), Color.rgb(24, 190, 190))
+                    } else if (activeSideIconStyle == 9) {
+                        orientation = android.graphics.drawable.GradientDrawable.Orientation.TL_BR
+                        colors = intArrayOf(Color.rgb(255,176,92), Color.rgb(226,80,120), Color.rgb(96,62,178))
+                    } else if (activeSideIconStyle == 14) {
+                        orientation = android.graphics.drawable.GradientDrawable.Orientation.TL_BR
+                        colors = intArrayOf(Color.rgb(250,232,184), Color.rgb(222,170,80))
+                    } else if (activeSideIconStyle == 15) {
+                        orientation = android.graphics.drawable.GradientDrawable.Orientation.TL_BR
+                        colors = intArrayOf(Color.rgb(24,24,72), Color.rgb(98,52,168), Color.rgb(14,130,140))
+                    } else setColor(themeFill)
+                    setStroke((if (activeSideIconStyle == 1 || activeSideIconStyle == 5 || activeSideIconStyle == 16) 4f else 2f).times(d).toInt().coerceAtLeast(1), themeStroke)
+                }
             }
             val mask = android.graphics.drawable.GradientDrawable().apply {
                 shape = android.graphics.drawable.GradientDrawable.OVAL
