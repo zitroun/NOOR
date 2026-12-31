@@ -3,7 +3,9 @@ const root=path.resolve(__dirname,'..'),read=p=>fs.readFileSync(path.join(root,p
 const html=read('app/src/main/assets/index.html'),picker=read('app/src/main/assets/js/bubble-styles.js'),main=read('app/src/main/java/dz/alislah/app/MainActivity.kt'),service=read('app/src/main/java/dz/alislah/app/FloatingBubbleService.kt'),css=read('app/src/main/assets/app.css'),atlas=read('app/src/main/assets/bubble_icons/gallery/atlas.js'),nativeIcons=read('app/src/main/java/dz/alislah/app/BubbleVectorIcons.kt'),customize=read('app/src/main/assets/js/bubble-customize.js');
 assert(html.includes('src="js/bubble-styles.js"'),'picker script must be loaded');
 assert(picker.includes('var names=')&&picker.includes('names.length'),'picker must expose the preset catalog');
-assert.strictEqual((html.match(/<option value="(?:[0-9]|1[0-6])">/g)||[]).length,17,'settings selector must expose all 17 style IDs');
+const styleSelect=html.match(/<select id="bubbleSideIconStyle"[^>]*>([\s\S]*?)<\/select>/);
+assert(styleSelect,'bubble style selector must exist');
+assert.strictEqual((styleSelect[1].match(/<option value="/g)||[]).length,17,'settings selector must expose all 17 style IDs');
 assert(customize.includes('NOORBubbleStyles.sync()'),'saved style must synchronize the visual picker');
 assert(nativeIcons.includes('ATLAS_ASSET = "bubble_icons/gallery/atlas.js"'),'native overlay must load the packaged icon atlas');
 assert(atlas.includes('window.NOOR_STATIC_ICON_ASSETS = '),'static atlas must expose the expected native marker');
