@@ -514,10 +514,11 @@ function renderDarAlMaarifahText(sourceText,displayText,surah,ayah){
   return out;
  }
  function quranWordWidth(html,ctx){
-  var key=ctx.font+'|'+html,cached=wordWidthCache.get(key);if(cached!==undefined)return cached;
   var root=document.createElement('span');root.innerHTML=html;
-  var width=ctx.measureText(root.textContent||'').width;
-  if(html.indexOf('quran-ayah-number')>=0)width=width*.62+4;
+  var plain=root.textContent||'',isNumber=html.indexOf('quran-ayah-number')>=0,key=ctx.font+'|'+plain+'|'+(isNumber?'number':'word'),cached=wordWidthCache.get(key);
+  if(cached!==undefined)return cached;
+  var width=ctx.measureText(plain).width;
+  if(isNumber)width=width*.62+4;
   wordWidthCache.set(key,width);if(wordWidthCache.size>12000)wordWidthCache.delete(wordWidthCache.keys().next().value);
   return width;
  }
