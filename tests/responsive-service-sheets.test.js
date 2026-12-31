@@ -6,7 +6,9 @@ const html = fs.readFileSync(path.join(__dirname, '../app/src/main/assets/index.
 
 // The product uses these shared sheet classes for task, voice and confirmation dialogs.
 assert(css.includes('.sheet-backdrop>.sheet'));
-assert(css.includes('max-height:min(88dvh,760px)'));
+assert(css.includes('max-height:88vh!important'));
+assert(css.includes('max-width:680px!important'));
+assert(!css.includes('dvh')&&!css.includes('width:min('), 'Sheet sizing must remain compatible with the Android 8 WebView baseline');
 assert(css.includes('overflow-y:auto!important'));
 assert(css.includes('env(safe-area-inset-bottom,0px)'));
 assert(css.includes('.sheet .actions>.btn'));
