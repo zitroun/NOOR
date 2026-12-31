@@ -503,8 +503,8 @@ if(!reader.includes("button.textContent=ok?'فتح المصحف':exists?'إعا�
 
 // The viewport fitter must be executed for each freshly rendered Mushaf page, not merely defined.
 const fitCall=reader.indexOf('fitMushafWordsToPage(container);');
-const pageMarkup=reader.indexOf("container.innerHTML='<div class=\\\"quran-page-head\\\">");
+const pageMarkup=reader.indexOf('var openingPage=first.surah===1&&first.ayah===1');
 const themeApply=reader.indexOf('applyPageTheme();',pageMarkup);
-if(fitCall<pageMarkup||fitCall<themeApply)throw new Error('Mushaf viewport fitting must run after page markup is inserted and page theme is applied');
+if(pageMarkup<0||themeApply<0||fitCall<=pageMarkup||fitCall<=themeApply)throw new Error('Mushaf viewport fitting must run after page markup is inserted and page theme is applied');
 if(!reader.includes("flow.setAttribute('data-viewport-fit-scale',(size/initial).toFixed(3))")||!reader.includes("flow.setAttribute('data-viewport-overflow',overflow?'true':'false')"))throw new Error('Mushaf viewport fitting must expose scale and remaining-overflow diagnostics');
 console.log('Mushaf viewport word-fit invocation and diagnostics contracts passed');
