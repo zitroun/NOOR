@@ -2,6 +2,7 @@ const fs=require('fs');
 const reader=fs.readFileSync('app/src/main/assets/js/quran-reader.js','utf8');
 const html=fs.readFileSync('app/src/main/assets/index.html','utf8');
 const css=fs.readFileSync('app/src/main/assets/app.css','utf8');
+const polish=fs.readFileSync('app/src/main/assets/noor-polish.css','utf8');
 const extra=fs.readFileSync('app/src/main/assets/js/quran-tajweed-extra.js','utf8');
 const warsh=fs.readFileSync('app/src/main/assets/js/warsh-tajweed-data.js','utf8');
 const givenWarsh=fs.readFileSync('app/src/main/assets/js/given-warsh-tajweed-data.js','utf8');
@@ -406,3 +407,4 @@ if(!reader.includes("else if(data.type==='removed')"))throw new Error('Downloade
 console.log('Hafs independent-rule and cross-window edition-state tests passed');
 if(!reader.includes('wordWidthCache=new Map()')||!reader.includes("key=ctx.font+'|'+(state.fontReady?'ready':'fallback')+'|'+plain+'|'+(isNumber?'number':'word'),cached=wordWidthCache.get(key)")||!reader.includes('wordWidthCache.size>12000'))throw new Error('Quran page layout must cache word measurements with a bounded memory limit');
 console.log('Quran word-measurement cache performance contract passed');
+if(!polish.includes('#quran.view.active{animation:none}')||!polish.includes('#quranReader .quran-bottom-bar{backdrop-filter:none;-webkit-backdrop-filter:none}'))throw new Error('Mushaf navigation must avoid unnecessary fade and fixed-bar blur');
