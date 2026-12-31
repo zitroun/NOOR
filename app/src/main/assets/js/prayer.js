@@ -33,6 +33,8 @@
   function persist(c){
     try{var st=readState();st.settings=st.settings||{};st.settings.prayer=c;st._rev=(Number(st._rev)||0)+1;localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}
   }
+  function distanceKm(a,b,c,d){var rad=Math.PI/180,lat1=a*rad,lat2=c*rad,dl=(c-a)*rad,dg=(d-b)*rad,x=Math.sin(dl/2)*Math.sin(dl/2)+Math.cos(lat1)*Math.cos(lat2)*Math.sin(dg/2)*Math.sin(dg/2);return 6371*2*Math.atan2(Math.sqrt(x),Math.sqrt(Math.max(0,1-x)))}
+  function useCurrentLocation(){var button=$('#prayerUseCurrentLocation');if(!navigator.geolocation){say('تحديد الموقع غير مدعوم في هذا الجهاز. يمكنك اختيار الولاية يدوياً.');return}if(button){button.disabled=true;button.textContent='جارٍ تحديد الموقع…'}navigator.geolocation.getCurrentPosition(function(pos){var lat=Number(pos.coords.latitude),lon=Number(pos.coords.longitude);if(!isFinite(lat)||!isFinite(lon)||Math.abs(lat)>90||Math.abs(lon)>180){say('تعذر قراءة إحداثيات الموقع. اختاري الولاية يدوياً.');return}var c=cfg();c.lat=lat;c.lon=lon;c.wilaya='0';var nearest=null,best=Infinity;P.WILAYAS.forEach(function(w){var d=distanceKm(lat,lon,Number(w.lat),Number(w.lon));if(d<best){best=d;nearest=w}});if(nearest&&best<=80)c.wilaya=String(nearest.id);persist(c);fillControls();render();scheduleSync();say('تم تحديث مواقيت الصلاة حسب موقعك الحالي'+(nearest&&best<=80?' — '+nearest.ar:'')+'. يمكنك تغيير الولاية يدوياً في أي وقت.')},function(err){var msg=err&&err.code===1?'لم يُسمح بالوصول إلى الموقع. فعّلي إذن الموقع من إعدادات التطبيق أو اختاري الولاية يدوياً.':err&&err.code===3?'انتهت مهلة تحديد الموقع. حاولي قرب نافذة أو في مكان مفتوح.':'تعذر تحديد الموقع حالياً. تحققي من تشغيل خدمة الموقع أو اختاري الولاية يدوياً.';say(msg)}, {enableHighAccuracy:false,timeout:15000,maximumAge:300000});if(button){setTimeout(function(){button.disabled=false;button.textContent='استخدام موقعي الحالي'},1000);setTimeout(function(){button.disabled=false;button.textContent='استخدام موقعي الحالي'},16000)}}
   function timesFor(date,c){return P.compute(date,c.lat,c.lon,c.method,c.adj)}
 
   // Allows voice-task parsing to use the exact saved Algerian prayer-time settings.
@@ -158,7 +160,7 @@
 
   /* ---------- settings UI ---------- */
   function buildControls(){
-    var sel=$('#prayerWilaya');if(!sel)return;
+    var sel=$('#prayerWilaya');if(!sel)return;var locate=$('#prayerUseCurrentLocation');if(locate)locate.onclick=useCurrentLocation;
     sel.innerHTML=P.WILAYAS.map(function(w){return '<option value="'+w.id+'">'+w.id+' - '+w.ar+'</option>'}).join('')+'<option value="0">إحداثيات مخصصة…</option>';
     var adj=$('#prayerAdj');
     adj.innerHTML=ORDER.map(function(k){return '<label class="fld" style="margin:0"><span>'+NAMES[k]+'</span><input type="number" inputmode="numeric" step="1" min="-30" max="30" data-k="'+k+'" aria-label="تصحيح '+NAMES[k]+' بالدقائق" dir="ltr"></label>'}).join('');
