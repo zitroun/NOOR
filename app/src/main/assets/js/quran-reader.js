@@ -625,7 +625,7 @@ function renderDarAlMaarifahText(sourceText,displayText,surah,ayah){
   });
   flush();
   var firstWord='',lastWord='',wordCount=0;
-  lines.forEach(function(parts){parts.forEach(function(part){var probe=document.createElement('span');probe.innerHTML=part;var probeText=probe.textContent||'',probeWords=probeText.match(/\\S+/g);if(probeWords)probeWords.forEach(function(value){if(!firstWord)firstWord=value;lastWord=value;wordCount++})})});
+  lines.forEach(function(parts){parts.forEach(function(part){var probe=document.createElement('span');probe.innerHTML=part;var probeText=probe.textContent||'',probeWords=probeText.match(/\S+/g);if(probeWords)probeWords.forEach(function(value){if(!firstWord)firstWord=value;lastWord=value;wordCount++})})});
   var pageStart=rows[0].surah+':'+rows[0].ayah,pageEnd=rows[rows.length-1].surah+':'+rows[rows.length-1].ayah;
   var lineHtml=lines.map(function(parts,index){
    var special=parts.length===1&&/<span class="quran-(surah-heading|basmala)"/.test(parts[0]);
