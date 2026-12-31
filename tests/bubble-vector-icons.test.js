@@ -40,3 +40,4 @@ assert(gradle.includes('com.caverock:androidsvg-aar:1.4'),'SVG library is declar
 assert(service.includes('?: groups.firstOrNull()')&&service.includes('saved.optInt(selectedKey, 1).coerceIn(1, 5)'),'Default and saved per-service choices remain supported');
 assert(service.includes('BubbleVectorIcons.render(this, iconName, option'),'Bubbles use selected gallery asset');
 console.log('NOOR static icon pack passed: 180 prepared illustrations, 36 service slots × 5 designs.');
+assert(service.includes('val inset = (if (activeSideIconStyle == 2) 7 else 4)*d'), 'Prepared icons must use the larger drawable area inside each floating bubble');
