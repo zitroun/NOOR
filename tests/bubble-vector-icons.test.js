@@ -37,7 +37,7 @@ assert(js.includes('iconSelections[b.dataset.group]=Number(b.dataset.option);'),
 assert(js.includes('sameIconSelections(verified,iconSelections)'),'Selection save verification remains');
 assert(html.includes('bubble_icons/gallery/atlas.js')&&html.includes('.atlas-icon-vector img'),'The same atlas is loaded and displayed in gallery');
 assert(html.includes('معرض 180 أيقونة مصوّرة'),'Gallery title must reflect new assets');
-assert(renderer.includes('SVG.getFromString(artwork)')&&renderer.includes('parsed.renderToCanvas(Canvas(bitmap))'),'Android loads/rasterizes only the chosen prepared image');
+assert(renderer.includes('SVG.getFromString(artwork)')&&renderer.includes('parsed.renderToCanvas(Canvas(source))'),'Android loads/rasterizes only the chosen prepared image');
 assert(renderer.includes('bubble_icons/gallery/atlas.js'),'Android uses the packaged static atlas');
 assert(gradle.includes('com.caverock:androidsvg-aar:1.4'),'SVG library is declared');
 assert(service.includes('?: groups.firstOrNull()')&&service.includes('saved.optInt(selectedKey, 1).coerceIn(1, 5)'),'Default and saved per-service choices remain supported');
@@ -54,9 +54,10 @@ console.log('NOOR static icon pack passed: 180 prepared illustrations, 36 servic
 assert(service.includes('val inset = (if (activeSideIconStyle == 2) 2.5f else 1.5f)*d'), 'Bubble artwork must use nearly the full available tile area');
 assert(service.includes('BubbleVectorIcons.trimTransparent(decoded ?: Bitmap.createBitmap(96, 96, Bitmap.Config.ARGB_8888), 0.025f)'), 'Transparent margins in PNG assets must be removed before scaling');
 assert(renderer.includes('internal fun trimTransparent(source: Bitmap, outerPadding: Float = 0.025f)'), 'Transparent margins in selected SVG artwork must be trimmed');
-assert(renderer.includes('val fitted = trimTransparent(bitmap, 0.025f)'), 'SVG rasterization must cache the tightly fitted artwork');
-assert(renderer.includes('if (fitted !== bitmap && !bitmap.isRecycled) bitmap.recycle()'), 'Uncropped SVG raster must be released after creating the fitted bitmap');
+assert(renderer.includes('val fitted = trimTransparent(source, 0.025f)'), 'SVG rasterization must cache the tightly fitted artwork');
+assert(renderer.includes('if (fitted !== source && !source.isRecycled) source.recycle()'), 'Uncropped SVG raster must be released after creating the fitted bitmap');
 assert(renderer.includes('val previous = bitmapCache.putIfAbsent(cacheKey, fitted)'), 'Concurrent icon renders must use an atomic cache insert');
 assert(renderer.includes('if (previous !== fitted && !fitted.isRecycled) fitted.recycle()'), 'Losing concurrent raster must be recycled instead of leaked');
+assert(renderer.includes('var sourceBitmap: Bitmap? = null')&&renderer.includes('var fittedBitmap: Bitmap? = null')&&renderer.includes('if (fittedBitmap != null && !fittedBitmap.isRecycled) fittedBitmap.recycle()')&&renderer.includes('if (sourceBitmap != null && sourceBitmap !== fittedBitmap && !sourceBitmap.isRecycled) sourceBitmap.recycle()'), 'Partially rendered SVG bitmaps must be released if parsing, rasterization or trimming fails');
 assert(service.includes('val prayerIconSize = (36*density).toInt()'), 'Prayer orbit icon must be enlarged consistently');
 assert(service.includes('c.scale(1.12f, 1.12f, 50f, 50f)'), 'Native vector glyphs must expand around their centre to reduce empty margins');
