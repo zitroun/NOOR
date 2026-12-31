@@ -515,3 +515,8 @@ const themeApply=reader.indexOf('applyPageTheme();',pageMarkup);
 if(pageMarkup<0||themeApply<0||fitCall<=pageMarkup||fitCall<=themeApply)throw new Error('Mushaf viewport fitting must run after page markup is inserted and page theme is applied');
 if(!reader.includes("flow.setAttribute('data-viewport-fit-scale',(size/initial).toFixed(3))")||!reader.includes("flow.setAttribute('data-viewport-overflow',overflow?'true':'false')"))throw new Error('Mushaf viewport fitting must expose scale and remaining-overflow diagnostics');
 console.log('Mushaf viewport word-fit invocation and diagnostics contracts passed');
+
+// Avoid browser/WebView full justification on each single-block Quran line;
+// it stretches the only line and creates unnatural gaps between words.
+if(!css.includes('#quranReader .quran-mushaf-line:not(.quran-mushaf-special)')||!css.includes('text-align-last:right!important')||!css.includes('word-spacing:normal!important'))throw new Error('Mushaf lines must preserve natural RTL word spacing instead of stretching every line');
+console.log('Mushaf natural word-spacing contract passed');
