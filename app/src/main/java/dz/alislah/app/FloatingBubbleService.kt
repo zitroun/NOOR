@@ -1765,7 +1765,7 @@ private class NoorSideIconDrawable(private val command: String, private val pack
         val cacheKey = safeName + ":" + (tintColor?.toString() ?: "original")
         return bubbleIconCache[cacheKey] ?: run {
             val decoded = try { assets.open("bubble_icons/$safeName").use { BitmapFactory.decodeStream(it) } } catch (_: Exception) { null }
-            val source = decoded ?: Bitmap.createBitmap(96, 96, Bitmap.Config.ARGB_8888)
+            val source = BubbleVectorIcons.trimTransparent(decoded ?: Bitmap.createBitmap(96, 96, Bitmap.Config.ARGB_8888), 0.025f)
             val bitmap = if (tintColor == null) source else {
                 val output = Bitmap.createBitmap(source.width, source.height, Bitmap.Config.ARGB_8888)
                 val canvas = android.graphics.Canvas(output)
@@ -1867,9 +1867,10 @@ private class NoorSideIconDrawable(private val command: String, private val pack
             typeface = Typeface.DEFAULT_BOLD
             setPadding((2*density).toInt(), (2*density).toInt(), (2*density).toInt(), (2*density).toInt())
             setLineSpacing(0f, 0.92f)
+            val prayerIconSize = (30*density).toInt()
             val prayerDrawable: android.graphics.drawable.Drawable = if (iconStyle >= 6 && !userPickedGalleryIcon("prayer")) NoorSideIconDrawable("prayer", iconStyle)
-                else BitmapDrawable(resources, Bitmap.createScaledBitmap(loadSelectedBubbleIcon("prayer", "prayer.png", prayerTint), (22*density).toInt(), (22*density).toInt(), true))
-            prayerDrawable.setBounds(0, 0, (22*density).toInt(), (22*density).toInt())
+                else BitmapDrawable(resources, Bitmap.createScaledBitmap(loadSelectedBubbleIcon("prayer", "prayer.png", prayerTint), prayerIconSize, prayerIconSize, true))
+            prayerDrawable.setBounds(0, 0, prayerIconSize, prayerIconSize)
             setCompoundDrawables(null, prayerDrawable, null, null)
             compoundDrawablePadding = (1*density).toInt()
         }
@@ -2019,7 +2020,8 @@ private class NoorSideIconDrawable(private val command: String, private val pack
             } else {
                 ImageView(this).apply {
                     scaleType = ImageView.ScaleType.FIT_CENTER
-                    val inset = (if (activeSideIconStyle == 2) 7 else 4)*d
+                    // Crop transparent source margins and use nearly the full orbit tile.
+                    val inset = (if (activeSideIconStyle == 2) 2.5f else 1.5f)*d
                     setPadding(inset.toInt(), inset.toInt(), inset.toInt(), inset.toInt())
                     if (activeSideIconStyle >= 6 && !userPickedGalleryIcon(a.command)) setImageDrawable(NoorSideIconDrawable(a.command, activeSideIconStyle))
                     else setImageBitmap(loadSelectedBubbleIcon(a.command, a.iconFile, themeIconTint))
