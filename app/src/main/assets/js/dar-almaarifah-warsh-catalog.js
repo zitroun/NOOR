@@ -6,15 +6,15 @@
 (function(){
  'use strict';
  var colors={
-  madd_6_lazim:{label:'مد 6 حركات لزوماً',color:'#A60B58'},
-  madd_wajib_4_5:{label:'مد واجب 4 أو 5 حركات',color:'#DE0275'},
-  madd_2_4_6_jaiz:{label:'مد 2 أو 4 أو 6 جوازاً',color:'#E68713'},
-  madd_2:{label:'مد حركتان',color:'#E0AE0A'},
-  ikhfa_ghunna:{label:'إخفاء ومواقع الغنة (حركتان)',color:'#0A9A39'},
-  idgham_silent:{label:'إدغام، وما لا يلفظ',color:'#9F9F9F'},
-  tafkhim:{label:'تفخيم',color:'#006990'},
-  qalqalah:{label:'قلقلة',color:'#05AADB'},
-  default_ink:{label:'لون الحبر الأصلي',color:'#202020'}
+  madd_6_lazim:{label:'مد 6 حركات لزوماً',color:'#E00070'},
+  madd_wajib_4_5:{label:'مد واجب 4 أو 5 حركات',color:'#E00070'},
+  madd_2_4_6_jaiz:{label:'مد 2 أو 4 أو 6 جوازاً',color:'#E08000'},
+  madd_2:{label:'مد حركتان',color:'#D0B000'},
+  ikhfa_ghunna:{label:'إخفاء ومواقع الغنة (حركتان)',color:'#00A050'},
+  idgham_silent:{label:'إدغام، وما لا يلفظ',color:'#A0A0A0'},
+  tafkhim:{label:'تفخيم',color:'#006090'},
+  qalqalah:{label:'قلقلة',color:'#00A0E0'},
+  default_ink:{label:'لون الحبر الأصلي',color:'#171717'}
  };
  var rules=[
   ['wheel01','مد اللين','madd_2_4_6_jaiz'],
