@@ -65,6 +65,9 @@ class MainActivity : Activity() {
     private var quranPreviousNavigationBarColor = Color.BLACK
     private val prefs by lazy { getSharedPreferences("noor_native", Context.MODE_PRIVATE) }
     private var pendingWebPermission: PermissionRequest? = null
+    private var pendingGeoCallback: android.webkit.GeolocationPermissions.Callback? = null
+    private var pendingGeoOrigin: String? = null
+    private val GEOLOCATION_PERMISSION_REQUEST = 7809
     private val AUDIO_PERMISSION_REQUEST = 7801
     private val NOTIFICATION_PERMISSION_REQUEST = 7802
     private val ASSISTANT_OVERLAY_MIC_PERMISSION_REQUEST = 7806
@@ -165,12 +168,23 @@ class MainActivity : Activity() {
         webView.setBackgroundColor(bg)
         webView.settings.javaScriptEnabled = true
         webView.settings.domStorageEnabled = true
+        webView.settings.setGeolocationEnabled(true)
         webView.settings.safeBrowsingEnabled = true
         webView.settings.mixedContentMode = android.webkit.WebSettings.MIXED_CONTENT_NEVER_ALLOW
         // The page is loaded from file:///android_asset, which stays readable with these disabled.
         webView.settings.allowFileAccess = false
         webView.settings.allowContentAccess = false
         webView.webChromeClient = object : WebChromeClient() {
+            override fun onGeolocationPermissionsShowPrompt(origin: String?, callback: android.webkit.GeolocationPermissions.Callback?) {
+                val safeOrigin = origin ?: ""
+                if (Build.VERSION.SDK_INT < 23 || checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED || checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED) {
+                    callback?.invoke(safeOrigin, true, false)
+                } else {
+                    pendingGeoOrigin = safeOrigin
+                    pendingGeoCallback = callback
+                    requestPermissions(arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION), GEOLOCATION_PERMISSION_REQUEST)
+                }
+            }
             // Without this the <input type="file"> used by "restore backup" never opens in a WebView.
             override fun onShowFileChooser(view: WebView?, callback: ValueCallback<Array<Uri>>?, params: FileChooserParams?): Boolean {
                 fileCallback?.onReceiveValue(null)
@@ -991,6 +1005,16 @@ class MainActivity : Activity() {
                 putExtra(FloatingBubbleService.EXTRA_ASSISTANT_MIC_GRANTED, granted)
             }
             try { if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) startForegroundService(i) else startService(i) } catch (_: Exception) { }
+            return
+        }
+        if (requestCode == GEOLOCATION_PERMISSION_REQUEST) {
+            val granted = grantResults.indices.any { grantResults[it] == PackageManager.PERMISSION_GRANTED }
+            val origin = pendingGeoOrigin ?: ""
+            val callback = pendingGeoCallback
+            pendingGeoOrigin = null
+            pendingGeoCallback = null
+            callback?.invoke(origin, granted, false)
+            if (!granted) android.widget.Toast.makeText(this, "لم يُمنح إذن الموقع؛ يمكنك اختيار الولاية يدوياً.", android.widget.Toast.LENGTH_LONG).show()
             return
         }
         if (requestCode == AUDIO_PERMISSION_REQUEST) {
