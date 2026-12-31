@@ -479,3 +479,8 @@ console.log('Mushaf pre-persistence download validation contract passed');
 // Duplicate surah/ayah rows must not make a damaged download look complete.
 if(!reader.includes("var ayahKey=surah+':'+ayah;if(seenAyat[ayahKey])return false;seenAyat[ayahKey]=true")||!reader.includes('return validRows===editions[e].expected&&Object.keys(seenAyat).length===editions[e].expected&&Object.keys(pages).length===604'))throw new Error('Mushaf validation must reject duplicate ayah records and enforce exact row counts');
 console.log('Mushaf duplicate-ayah validation contract passed');
+
+
+// Switching editions must not leave the previous edition's content visible under the new label.
+if(!reader.includes("if(previousEdition&&previousEdition!==e){status(previousEdition);state.rows=[];pageRowsIndex=Object.create(null);pageRenderCache.clear();state.fontReady=false;state.page=1;state.selectedAyah=null;var switchingPage=host.querySelector('#quranPage');if(switchingPage){switchingPage.style.display='block';switchingPage.innerHTML='<div class=\"quran-empty\">جارٍ فتح رواية '"))throw new Error('Mushaf edition changes must clear stale rows and show a loading state');
+console.log('Mushaf edition-switch loading state contract passed');
