@@ -17,6 +17,10 @@ checks = {
     'floating orbit exposes complete and postpone task actions': 'quickComplete' in bubble and 'quickPostpone' in bubble and 'showTaskQuickAction' in bubble,
     'task picker completes or postpones real records locally': '__alislahShowQuickTaskAction' in main and 'completeTask(current,true)' in main and 'findPostponeSlot' in main,
     'new task planner is included': (root / 'app/src/main/assets/js/task-planner.js').is_file(),
+    'automatic prayer location has a manual wilaya fallback': 'prayerUseCurrentLocation' in prayer and 'navigator.geolocation.getCurrentPosition' in prayer and 'prayerWilaya' in prayer,
+    'automatic location chooses nearest known wilaya and persists coordinates': 'distanceKm(' in prayer and 'persist(c);fillControls();render();scheduleSync()' in prayer,
+    'Android WebView requests runtime location permission': 'onGeolocationPermissionsShowPrompt' in activity and 'GEOLOCATION_PERMISSION_REQUEST' in activity and 'setGeolocationEnabled(true)' in activity,
+    'Android declares coarse and fine location permissions': 'android.permission.ACCESS_COARSE_LOCATION' in manifest and 'android.permission.ACCESS_FINE_LOCATION' in manifest,
 }
 failed=[]
 for name, ok in checks.items():
