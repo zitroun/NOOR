@@ -247,7 +247,7 @@ function renderDarAlMaarifahText(sourceText,displayText,surah,ayah){
  function loadFont(edition,buffer){try{var def=editions[edition];if(!buffer||!window.FontFace)return Promise.resolve(false);var face=new FontFace(def.fontName,buffer);return face.load().then(function(f){document.fonts.add(f);state.fontReady=true;return true}).catch(function(){return false})}catch(_){return Promise.resolve(false)}}
  function quranFontFamily(){if(state.fontMode==='system')return 'sans-serif';return state.fontReady?'"'+editions[state.edition].fontName+'"':'serif'}
  function isDownloaded(e){return get(e).then(function(x){return !!(x&&Array.isArray(x.rows)&&x.rows.length>=editions[e].expected&&x.font)})}
- function status(e){var el=host.querySelector('[data-status="'+e+'"]');if(!el)return;isDownloaded(e).then(function(ok){el.textContent=ok?'محمّل وجاهز دون إنترنت':'غير محمّل';el.className='chip '+(ok?'qdl-done':'gray')})}
+ function status(e){var el=host.querySelector('[data-status="'+e+'"]'),button=host.querySelector('[data-download="'+e+'"]');isDownloaded(e).then(function(ok){if(el){el.textContent=ok?'محمّل وجاهز دون إنترنت':'غير محمّل';el.className='chip '+(ok?'qdl-done':'gray')}if(button){button.dataset.downloaded=ok?'true':'false';button.textContent=ok?'فتح المصحف':'تحميل';button.setAttribute('aria-label',(ok?'فتح':'تحميل')+' رواية '+(e==='warsh'?'ورش عن نافع':'حفص عن عاصم'))}}).catch(function(){if(button){button.dataset.downloaded='false';button.textContent='تحميل'}})}
  function progress(e,msg,pct){var p=host.querySelector('[data-progress="'+e+'"]');if(p){p.textContent=msg;p.style.setProperty('--quran-progress',Math.max(0,Math.min(100,pct||0))+'%')}}
  async function download(e){
   var def=editions[e],button=host.querySelector('[data-download="'+e+'"]');if(!def||!button)return;
@@ -998,7 +998,7 @@ function onQuranPageShown(){try{localStorage.setItem('noor_quran_last_v2_'+state
  Object.keys(editions).forEach(status);
  var closeButton=host.querySelector('#quranClose');
  if(closeButton){closeButton.style.display=(window.AndroidUsage&&typeof AndroidUsage.isBubbleOverlay==='function'&&AndroidUsage.isBubbleOverlay())?'grid':'none';closeButton.onclick=function(){if(window.AndroidUsage&&typeof AndroidUsage.closeQuranReader==='function')AndroidUsage.closeQuranReader();else document.dispatchEvent(new CustomEvent('alislah:tab',{detail:'more'}))}}
- host.querySelectorAll('[data-download]').forEach(function(b){b.onclick=function(){download(b.dataset.download)}});
+ host.querySelectorAll('[data-download]').forEach(function(b){b.onclick=function(){if(b.dataset.downloaded==='true')openEdition(b.dataset.download);else download(b.dataset.download)}});
  host.querySelector('#quranEdition').onchange=function(){openEdition(this.value);host.querySelector('#quranSettings').open=false};
  host.querySelector('#quranReciter').value=initialReciter;host.querySelector('#quranAudioRepeat').value=initialRepeat;host.querySelector('#quranAudioSpeed').value=initialAudioSpeed;
  host.querySelector('#quranReciter').onchange=function(){try{localStorage.setItem('noor_quran_reciter_v1',this.value)}catch(_){}};
