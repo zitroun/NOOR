@@ -272,4 +272,4 @@ select,input:not([type=checkbox]):not([type=radio]):not([type=color]):not([type=
 .sheet .actions>*:only-child{grid-column:1/-1!important}
 .sheet .actions>*:nth-child(odd):last-child{grid-column:1/-1!important}
 @media(max-width:360px){.sheet-backdrop>.sheet{padding-inline:12px!important}.sheet .actions{gap:7px!important}.sheet .actions>.btn,.sheet .actions>button,.sheet .actions>a{font-size:.88rem!important;padding-inline:7px!important}}
-@media(min-width:700px){.sheet-backdrop{align-items:center!important;padding:20px!important}.sheet-backdrop>.sheet{border-radius:24px!important;border-bottom:1px solid var(--line)!important;max-height:84dvh!important}}
+@media(min-width:700px){.sheet-backdrop{align-items:center!important;padding:20px!important}.sheet-backdrop>.sheet{border-radius:24px!important;border-bottom:1px solid var(--line)!important;max-height:84vh!important}}
