@@ -86,6 +86,16 @@ assert.equal(active.rows.filter(row => row.classList.contains('next')).length, 1
 assert.equal(active.rows.find(row => row.dataset.key === 'Asr').classList.contains('next'), true);
 console.log('Next-prayer highlight recovery tests passed.');
 
+// WebView must retain its origin-level geolocation grant after Android runtime permission is granted.
+const activitySource = fs.readFileSync(require.resolve('../app/src/main/java/dz/alislah/app/MainActivity.kt'), 'utf8');
+assert.match(activitySource, /callback\?\.invoke\(safeOrigin, true, true\)/,
+  'WebView geolocation permission must be retained to prevent repeated prompts');
+assert.match(activitySource, /\.put\("locationPermission",[\s\S]*?ACCESS_FINE_LOCATION/,
+  'native status must expose whether location permission is already granted');
+assert.match(sourceText, /nativeStatus\.locationPermission&&\!cfg\(\)\.locationAutoResolved/,
+  'prayer screen must auto-resolve location when permission is already granted and no location has been saved');
+
+
 // The render fallback must also clear the next-prayer card when the calculation itself fails.
 assert.match(sourceText, /if\(!t\)\{[^}]*updateNext\(\);return\}/,
   'failed prayer-time calculation must refresh and clear next-prayer state');
