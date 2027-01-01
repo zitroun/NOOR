@@ -1827,8 +1827,11 @@ private class NoorSideIconDrawable(private val command: String, private val pack
 
     /** Resolve saved category IDs to the selected pre-designed full-colour illustration asset. */
     /** Render the first orbit icons off the UI thread so the first bubble open stays smooth. */
-    private fun prewarmBubbleIconCache() {
-        if (bubbleIconWarmupRunning) return
+    private fun prewarmBubbleIconCache(onComplete: (() -> Unit)? = null) {
+        if (bubbleIconWarmupRunning) {
+            if (onComplete != null) handler.postDelayed({ prewarmBubbleIconCache(onComplete) }, 100)
+            return
+        }
         if (!prefs().getBoolean("bubbleIconSemanticMigrationV2", false)) {
             try {
                 val icons = org.json.JSONObject(prefs().getString("bubbleIconSelectionsJson", "{}") ?: "{}")
@@ -1854,6 +1857,7 @@ private class NoorSideIconDrawable(private val command: String, private val pack
                 // A failed warm-up must never prevent the native bubble from opening.
             } finally {
                 bubbleIconWarmupRunning = false
+                onComplete?.let { handler.post(it) }
             }
         }, "NoorBubbleIconWarmup").start()
     }
@@ -3029,7 +3033,9 @@ private class NoorSideIconDrawable(private val command: String, private val pack
         hideQuickMenu()
         bubble?.invalidate()
         refreshBubbleIndicator()
-        if (reopenOrbit && anchor != null) showQuickMenu(anchor)
+        if (reopenOrbit && anchor != null) {
+            prewarmBubbleIconCache { if (quickMenu == null) showQuickMenu(anchor) }
+        }
     }
 
     private fun refreshBubbleIndicator() {
