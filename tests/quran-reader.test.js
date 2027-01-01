@@ -382,7 +382,7 @@ if(!reader.includes("host.querySelector('#quranBarAutoScroll').onclick")||!reade
 console.log('Full-screen Mushaf status metadata, Tajweed palette and quick toolbar contracts passed');
 
 
-// Two explicit Mushaf line-layout modes: optimized balancing and exact legacy wrapping.
+// Printed Mushaf lines plus two flexible layouts remain selectable.
 for (const feature of [
   "noor_quran_layout_mode_v1",
   "initialLayoutMode=readSetting('noor_quran_layout_mode_v1','printed',['printed','optimized','current'])",
@@ -402,7 +402,7 @@ for (const feature of [
   'data-layout-mode="current"',
   'data-layout-mode="printed"'
 ]) if (!css.includes(feature)) throw new Error('Mushaf layout mode style missing: '+feature);
-console.log('Mushaf optimized/current layout mode persistence and cache invalidation contracts passed');
+console.log('Mushaf printed/optimized/current layout mode persistence and cache invalidation contracts passed');
 
 // A completed edition is an open action, not a misleading second download button.
 if(!reader.includes("button.dataset.downloaded=ok?'true':'false'")||!reader.includes("button.textContent=ok?'فتح المصحف':'تحميل'"))throw new Error('Downloaded Quran edition must expose an explicit open action');
@@ -439,7 +439,7 @@ for(const alias of ['--k-lamShamsiyah:#a3a8b3;','--k-droppedLetter:#b8a99a;','--
 
 
 // A downloaded edition must cover every printed page; partial page indexes must never masquerade as a valid download.
-if(!reader.includes('var pages=Object.create(null),validRows=0;')||!reader.includes('Object.keys(pages).length===604'))throw new Error('Downloaded Mushaf validation must reject missing/invalid page coverage');
+if(!reader.includes('var pages=Object.create(null),seenAyat=Object.create(null),validRows=0;')||!reader.includes('Object.keys(pages).length===604')||!reader.includes('var pageEnd=Number(row&&row.pageEnd)||page'))throw new Error('Downloaded Mushaf validation must reject missing/invalid page and ayah coverage, including ranges');
 if(!reader.includes('لا توجد آيات مسجلة لهذه الصفحة في بيانات الرواية المحمّلة'))throw new Error('An empty page must display a recovery message instead of silently leaving a blank Mushaf');
 if(!reader.includes("Object.keys(index).forEach(function(page){index[page].sort(function(a,b){return (Number(a.surah)-Number(b.surah))||(Number(a.ayah)-Number(b.ayah))})})"))throw new Error('Mushaf page rows must be sorted by canonical surah and ayah order before rendering');
 console.log('Mushaf full-page coverage and empty-page recovery contracts passed');
