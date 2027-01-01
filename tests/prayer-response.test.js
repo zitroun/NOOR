@@ -88,6 +88,8 @@ console.log('Next-prayer highlight recovery tests passed.');
 
 // WebView must retain its origin-level geolocation grant after Android runtime permission is granted.
 const activitySource = fs.readFileSync(require.resolve('../app/src/main/java/dz/alislah/app/MainActivity.kt'), 'utf8');
+assert.match(activitySource, /callback\.invoke\(origin, granted, granted\)/,
+  'runtime permission result must be retained by WebView when granted');
 assert.match(activitySource, /callback\?\.invoke\(safeOrigin, true, true\)/,
   'WebView geolocation permission must be retained to prevent repeated prompts');
 assert.match(activitySource, /\.put\("locationPermission",[\s\S]*?ACCESS_FINE_LOCATION/,
