@@ -14,7 +14,7 @@ checks = {
     'native bridge consumes queued prayer answers': 'consumePrayerResponsesJson' in activity,
     'web prayer log accepts native responses idempotently': 'ALI_PRAYER_RECORD_NATIVE' in prayer and 'consumeNativePrayerResponses' in prayer,
     'adhan mute bubble adapts to top and bottom edges': 'bottomDocked' in bubble and 'edge == "top"' in bubble,
-    'floating orbit exposes complete and postpone task actions': 'quickComplete' in bubble and 'quickPostpone' in bubble and 'showTaskQuickAction' in bubble,
+    'floating orbit excludes legacy task actions from visible service shortcuts': 'val baseActions' in bubble and 'val usage' in bubble and all(x not in bubble[bubble.find('val baseActions'):bubble.find('val usage')] for x in ['\"quickComplete\"', '\"quickPostpone\"', '\"task\"']),
     'task picker completes or postpones real records locally': '__alislahShowQuickTaskAction' in main and 'completeTask(current,true)' in main and 'findPostponeSlot' in main,
     'new task planner is included': (root / 'app/src/main/assets/js/task-planner.js').is_file(),
     'automatic prayer location has a manual wilaya fallback': 'prayerUseCurrentLocation' in prayer and 'navigator.geolocation.getCurrentPosition' in prayer and 'prayerWilaya' in prayer,
