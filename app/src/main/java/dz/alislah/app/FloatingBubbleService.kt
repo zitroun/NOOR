@@ -700,7 +700,7 @@ class FloatingBubbleService : Service() {
                 val script = """
                     (function(){
                       var target=__NOOR_TARGET__;
-                      window.__alislahOverlayTarget=target;
+                      var requestedTarget=target;
                       document.querySelectorAll('header.top,.hero,.stats,.tabs,.top-actions,.footer,#alislahFloat,#alislahCheckin,#nativeOverlayControls').forEach(function(el){el.style.setProperty('display','none','important');});
                       var app=document.querySelector('.app');
                       if(app)app.style.cssText='width:100%;max-width:none;height:100%;min-height:0;margin:0;padding:0;overflow:hidden;';
@@ -709,6 +709,8 @@ class FloatingBubbleService : Service() {
                       if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab(target);
                       else document.querySelectorAll('.view').forEach(function(x){x.classList.toggle('active',x.id===target);});
                       var panel=document.getElementById(target);
+                      if(!panel){target='more';panel=document.getElementById('more');}
+                      window.__alislahOverlayTarget=target;
                       if(panel){panel.style.setProperty('display','block','important');panel.style.setProperty('height','100%','important');panel.style.setProperty('min-height','0','important');panel.style.setProperty('max-height','100%','important');panel.style.setProperty('overflow-y','auto','important');panel.style.setProperty('overflow-x','hidden','important');panel.style.setProperty('margin','0','important');panel.style.setProperty('padding','7px','important');panel.style.setProperty('box-sizing','border-box','important');}
                       if(target==='quran'){
                         var q=document.getElementById('quran'),r=document.getElementById('quranReader');
@@ -3943,24 +3945,27 @@ private class NoorSideIconDrawable(private val command: String, private val pack
     }
 
     private fun overlayTargetFor(command: String): String = when (command) {
-        "settings", "eye" -> "settings"
+        "settings", "eye", "themes", "backup" -> "settings"
         "bubbleCustomize" -> "bubbleCustomize"
         "behavior" -> "behavior"
-        "plan" -> "tasks"
+        "plan", "tasks" -> "tasks"
         "miniDashboard" -> "dashboard"
         "testcenter" -> "testcenter"
         "family" -> "family"
         "prayer" -> "prayer"
         "adhkar" -> "adhkar"
-        "quran" -> "quran"
-        "worship" -> "worship"
+        "quran", "tafsir", "bookmark", "search", "favorite", "favorites", "notes" -> "quran"
+        "worship", "wird", "khatma" -> "worship"
         "calendar" -> "calendar"
         "qibla" -> "qibla"
         "habits" -> "habits"
-        "voice", "question", "followup", "ask" -> "assistant"
-        "content" -> "content"
+        "voice", "question", "followup", "ask", "assistant" -> "assistant"
+        "content", "events" -> "content"
+        "audio", "recitation", "downloads", "download" -> "worship"
+        "analytics", "report" -> "report"
+        "more", "about" -> "more"
         "closeWindows" -> "bubbleAction"
-        else -> "bubbleAction"
+        else -> "more"
     }
 
     private fun selectOverlaySection(command: String) {
