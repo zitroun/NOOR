@@ -116,7 +116,7 @@
         else image.alt='تعذر تحميل الشكل '+choice+' لخدمة '+g.name;
         holder.appendChild(image);
         var ck=document.createElement('span'); ck.className='chosen'; ck.textContent='✓';
-        var num=document.createElement('em'); num.textContent=String(choice);
+        var num=document.createElement('em'); num.textContent=['دائري','ماسي','سداسي','زخرفي','أصلي'][choice-1];
         btn.appendChild(ck); btn.appendChild(holder); btn.appendChild(num);
         if(iconSelections[g.id]===choice)btn.classList.add('selected'); opts.appendChild(btn);
       }
