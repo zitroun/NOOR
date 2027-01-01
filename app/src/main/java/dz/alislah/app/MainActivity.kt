@@ -1509,7 +1509,10 @@ class MainActivity : Activity() {
             try { val i = Intent(this@MainActivity, FloatingBubbleService::class.java).apply { action = FloatingBubbleService.ACTION_REFRESH_BUBBLE_CONFIG }; if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) startForegroundService(i) else startService(i) } catch (_: Exception) { }
         }
         @JavascriptInterface fun setBubbleSideIconStyle(style: Int) {
-            prefs.edit().putInt("bubbleSideIconStyle", style.coerceIn(0, 16)).apply()
+            val selected = style.coerceIn(0, 16)
+            val editor = prefs.edit().putInt("bubbleSideIconStyle", selected)
+            if (selected in 6..8) editor.putInt("bubbleIconArtStyle", selected - 6)
+            editor.apply()
             try { val i = Intent(this@MainActivity, FloatingBubbleService::class.java).apply { action = FloatingBubbleService.ACTION_REFRESH_BUBBLE_CONFIG }; if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) startForegroundService(i) else startService(i) } catch (_: Exception) { }
         }
         @JavascriptInterface fun setBubbleAppearance(scalePercent: Int, alphaPercent: Int, freeMove: Boolean) {
