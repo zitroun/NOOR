@@ -129,7 +129,7 @@
     if(galleryPreviewTimer)clearTimeout(galleryPreviewTimer);
     galleryPreviewTimer=setTimeout(function(){galleryPreviewTimer=0;renderIconGalleryIfOpen();},120);
   }
-  function loadIconSelections(){var saved=readJson('getBubbleIconSelectionsJson');if(saved&&typeof saved==='object')iconSelections=saved;try{iconSelections=Object.assign({},JSON.parse(localStorage.getItem('noorBubbleIconSelections')||'{}'),iconSelections);}catch(_){}renderIconGalleryIfOpen();}
+  function loadIconSelections(){var saved=readJson('getBubbleIconSelectionsJson');if(saved&&typeof saved==='object')iconSelections=saved;try{iconSelections=Object.assign({},JSON.parse(localStorage.getItem('noorBubbleIconSelections')||'{}'),iconSelections);}catch(_){}delete iconSelections['p1-7'];delete iconSelections['p1-8'];delete iconSelections['p1-12'];try{localStorage.setItem('noorBubbleIconSelections',JSON.stringify(iconSelections));}catch(_){}renderIconGalleryIfOpen();}
   function sameIconSelections(a,b){var ak=Object.keys(a||{}).sort(),bk=Object.keys(b||{}).sort();if(ak.length!==bk.length)return false;for(var i=0;i<ak.length;i++){if(ak[i]!==bk[i]||Number(a[ak[i]])!==Number(b[bk[i]]))return false;}return true;}
   function saveIconSelections(){
     var payload=JSON.stringify(iconSelections), result=call('setBubbleIconSelectionsJson',payload), e=$('bubbleIconStatus');
