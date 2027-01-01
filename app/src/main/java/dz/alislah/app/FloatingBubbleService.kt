@@ -1829,17 +1829,17 @@ private class NoorSideIconDrawable(private val command: String, private val pack
     /** Render the first orbit icons off the UI thread so the first bubble open stays smooth. */
     private fun prewarmBubbleIconCache() {
         if (bubbleIconWarmupRunning) return
+        if (!prefs().getBoolean("bubbleIconSemanticMigrationV2", false)) {
+            try {
+                val icons = org.json.JSONObject(prefs().getString("bubbleIconSelectionsJson", "{}") ?: "{}")
+                icons.remove("p1-7"); icons.remove("p1-8"); icons.remove("p1-12")
+                prefs().edit().putString("bubbleIconSelectionsJson", icons.toString())
+                    .putBoolean("bubbleIconSemanticMigrationV2", true).apply()
+            } catch (_: Exception) { prefs().edit().putBoolean("bubbleIconSemanticMigrationV2", true).apply() }
+        }
         bubbleIconWarmupRunning = true
         Thread({
             try {
-                if (!prefs().getBoolean("bubbleIconSemanticMigrationV2", false)) {
-                    try {
-                        val old = org.json.JSONObject(prefs().getString("bubbleIconSelectionsJson", "{}") ?: "{}")
-                        old.remove("p1-7"); old.remove("p1-8"); old.remove("p1-12")
-                        prefs().edit().putString("bubbleIconSelectionsJson", old.toString())
-                            .putBoolean("bubbleIconSemanticMigrationV2", true).apply()
-                    } catch (_: Exception) { prefs().edit().putBoolean("bubbleIconSemanticMigrationV2", true).apply() }
-                }
                 val saved = try { org.json.JSONObject(prefs().getString("bubbleIconSelectionsJson", "{}") ?: "{}") } catch (_: Exception) { org.json.JSONObject() }
                 val style = prefs().getInt("bubbleIconArtStyle", 1).coerceIn(0, 2)
                 val tint = try { Color.parseColor(prefs().getString("bubbleIconColor", "#176B5B")) } catch (_: Exception) { Color.rgb(23, 107, 91) }
