@@ -332,7 +332,7 @@ for(const feature of [
  'pageRenderCache.get(cacheKey)',
  'pageRenderCache.set(cacheKey,text)',
  'pageRenderCache.size>24',
- 'for(var pass=0;pass<3;pass++)'
+ 'for(var pass=0;pass<10;pass++)'
 ])if(!reader.includes(feature))throw new Error('Mushaf responsiveness optimization missing: '+feature);
 console.log('Mushaf page-render cache and bounded layout measurement tests passed');
 
