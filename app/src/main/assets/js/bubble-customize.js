@@ -88,8 +88,8 @@
     style = Number(style); if (style !== 0 && style !== 2) return svg;
     var marker = '</defs>', split = svg.indexOf(marker); if (split < 0) return svg;
     var head = svg.slice(0, split + marker.length), body = svg.slice(split + marker.length);
-    body = body.replace(/<(path|circle|rect|ellipse|polygon|polyline)\\b[^>]*>/g, function (tag) {
-      var clean = tag.replace(/\\s(?:fill(?:-opacity)?|stroke(?:-opacity|-width|-linecap|-linejoin)?)=\"[^\"]*\"/g, '').replace(/\\s*\\/>$/, '');
+    body = body.replace(/<(path|circle|rect|ellipse|polygon|polyline)\b[^>]*>/g, function (tag) {
+      var clean = tag.replace(/\s(?:fill(?:-opacity)?|stroke(?:-opacity|-width|-linecap|-linejoin)?)=\"[^\"]*\"/g, '').replace(/\s*\/>$/, '');
       if (style === 0) return clean + ' fill=\"none\" stroke=\"' + accent + '\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>';
       return clean + ' fill-opacity=\".78\" stroke=\"#FFFFFF\" stroke-opacity=\".55\" stroke-width=\"2.2\"/>';
     });
