@@ -69,7 +69,7 @@ console.log('Quran reader enhancements passed: accessible font option, audio aya
 // Pinch zoom must preview by updating existing text styles, not rebuilding the whole page
 // on every animation frame; one full render is reserved for touchend/touchcancel.
 const pinchBlock = reader.slice(reader.indexOf("quranPageGesture.addEventListener('touchmove'"), reader.indexOf("quranPageGesture.addEventListener('touchend'"));
-assert.ok(pinchBlock.includes("pageText.style.fontSize=next+'px'"), 'Pinch zoom must update the existing page text during the gesture.');
-assert.ok(pinchBlock.includes("flow.style.setProperty('font-size',next+'px','important')"), 'Pinch zoom must update the existing Mushaf line flow during the gesture.');
+assert.ok(pinchBlock.includes("pageText.style.fontSize=previewSize+'px'"), 'Pinch zoom must update the existing page text during the gesture.');
+assert.ok(pinchBlock.includes("flow.style.setProperty('font-size',previewSize+'px','important')"), 'Pinch zoom must update the existing Mushaf line flow during the gesture.');
 assert.ok(!/if\(pinchStart&&pinchChanged\)\{[^}]*renderReader\(\)/.test(pinchBlock), 'Pinch zoom must not rebuild the Mushaf DOM on every animation frame.');
 assert.ok(reader.includes("if(pinchChanged||state.fontSize!==pinchBaseFont){pinchChanged=false;saveQuranFontSize();renderReader()}"), 'Pinch zoom must persist and fully refit the page once the gesture ends.');
