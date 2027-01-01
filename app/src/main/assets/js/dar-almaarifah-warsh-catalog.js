@@ -1,7 +1,7 @@
 /* Dar Al-Ma'arifah Warsh 28-rule colour key.
  * Taxonomy: official Al-Muneer 28-sector wheel.
  * Swatches: sampled from the printed Warsh PDF colour key; RGB values are approximate screen samples.
- * This file is a legend/reference only. It must not paint Quran letters until each location is verified.
+ * The reader uses this wheel as the visible palette for automatic engine-assisted marks; the 70-span publisher atlas remains the exact visual-validation subset.
  */
 (function(){
  'use strict';
@@ -51,8 +51,9 @@
   source:'https://almuneerquran.com/wp-content/uploads/2024/12/TheColorCircule.jpg',
   printedPages:604,pdfPages:606,preliminaryPdfPages:2,
   colors:colors,rules:rules,
-  occurrenceMapStatus:'reference_only_not_complete',
+  occurrenceMapStatus:'verified-subset-plus-automatic-engine-fallback',
   verifiedLetterSpans:70,
-  note:'This is the 28-rule reference legend only. The separate Dar al-Ma\'arifah glyph map currently contains 70 visually verified spans across 18 printed pages; all other locations remain uncoloured until reviewed.'
+  automaticFallback:'Quran Tajweed Engine + Warsh-specific annotations mapped to the Dar al-Ma\'arifah 28-rule color wheel; automatic locations are not publisher-glyph verified.',
+  note:'The 70 publisher-atlas glyph spans remain the exact visually verified subset. Uncovered letters now receive a clearly identified automatic fallback using the same Dar color families, so the selected Dar palette is visible throughout the mushaf while exact publisher mapping can continue independently.'
  };
 })();
