@@ -1022,7 +1022,8 @@ class MainActivity : Activity() {
             geoPermissionRequestPending = false
             val callbacks = pendingGeoCallbacks.toList()
             pendingGeoCallbacks.clear()
-            callbacks.forEach { (origin, callback) -> callback.invoke(origin, granted, false) }
+            // Persist the WebView origin decision after Android grants runtime location access.
+            callbacks.forEach { (origin, callback) -> callback.invoke(origin, granted, granted) }
             if (!granted) android.widget.Toast.makeText(this, "لم يُمنح إذن الموقع؛ يمكنك اختيار الولاية يدوياً.", android.widget.Toast.LENGTH_LONG).show()
             return
         }
