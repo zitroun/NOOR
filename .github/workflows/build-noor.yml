@@ -35,6 +35,10 @@ jobs:
         uses: actions/setup-python@v6
         with:
           python-version: "3.12"
+      - name: Audit current CSS complexity
+        run: node scripts/css-audit.js
+      - name: Audit current CSS complexity
+        run: node scripts/css-audit.js
       - name: Generate page and letter aligned Warsh index
         run: node scripts/build-warsh-letter-map.js
       - name: Validate JavaScript syntax
@@ -61,6 +65,14 @@ jobs:
           node scripts/validate-dar-almaarifah-verified-glyph-spans.js
       - name: Run NOOR product contract tests
         run: |
+          python tests/noor-product-contracts.test.py
+          python tests/offline-command-router.test.py
+          python tests/native-feature-contracts.test.py
+          python tests/overlay-window-contracts.test.py
+          python tests/noor-product-contracts.test.py
+          python tests/offline-command-router.test.py
+          python tests/native-feature-contracts.test.py
+          python tests/overlay-window-contracts.test.py
           python tests/noor-product-contracts.test.py
           python tests/offline-command-router.test.py
 
