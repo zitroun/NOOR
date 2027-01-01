@@ -29,6 +29,8 @@
     var behavior = readJson('getBubbleBehaviorJson');
     if ($('bubbleMainColor')) $('bubbleMainColor').value = /^#[0-9a-f]{6}$/i.test(extra.mainBubbleColor || '') ? extra.mainBubbleColor : DEFAULT_COLOR;
     if ($('bubbleIconColor')) $('bubbleIconColor').value = /^#[0-9a-f]{6}$/i.test(extra.bubbleIconColor || '') ? extra.bubbleIconColor : DEFAULT_COLOR;
+    iconArtStyle = Number(extra.iconArtStyle); if (![0,1,2].includes(iconArtStyle)) iconArtStyle = 1;
+    if ($('bubbleIconArtStyle')) $('bubbleIconArtStyle').value = String(iconArtStyle);
     if ($('bubbleIconColorChoices')) $('bubbleIconColorChoices').querySelectorAll('[data-icon-color]').forEach(function(b){b.classList.toggle('active',String(b.dataset.iconColor).toLowerCase()===String(extra.bubbleIconColor||DEFAULT_COLOR).toLowerCase())});
     if ($('bubbleSideIconStyle')) $('bubbleSideIconStyle').value = String(Number(extra.sideIconStyle) || 0); if (window.NOORBubbleStyles) window.NOORBubbleStyles.sync();
     if ($('bubbleScale')) $('bubbleScale').value = Number(extra.scalePercent) || 100;
@@ -54,6 +56,7 @@
     if (!bridge) { status('تعذر الاتصال بإعدادات Android. افتحي الصفحة من تطبيق نور.', false); return; }
     call('setMainBubbleColor', $('bubbleMainColor') ? $('bubbleMainColor').value : DEFAULT_COLOR);
     call('setBubbleIconColor', $('bubbleIconColor') ? $('bubbleIconColor').value : DEFAULT_COLOR);
+    call('setBubbleIconArtStyle', iconArtStyle);
     call('setBubbleSideIconStyle', Number($('bubbleSideIconStyle') ? $('bubbleSideIconStyle').value : 0));
     call('setBubbleAppearance',
       Number($('bubbleScale') && $('bubbleScale').value) || 100,
@@ -76,11 +79,22 @@
     else if (modeResult === 'needs-settings') status('أكملي إعداد فقاعات Android من نافذة الإعدادات التي فُتحت.', false);
     else status('تم حفظ تخصيص الفقاعة وتطبيق الإعدادات على الهاتف.', false);
   }
-  var ICON_GROUPS_1 = [{"id":"p1-1","name":"الصلاة","icon":"prayer"},{"id":"p1-2","name":"المصحف","icon":"quran"},{"id":"p1-3","name":"الذكر","icon":"adhkar"},{"id":"p1-4","name":"التقويم","icon":"calendar"},{"id":"p1-5","name":"القبلة","icon":"qibla"},{"id":"p1-6","name":"الإعدادات","icon":"settings"},{"id":"p1-7","name":"المزيد","icon":"more"},{"id":"p1-8","name":"المصحف","icon":"quran"},{"id":"p1-9","name":"التلاوة","icon":"audio"},{"id":"p1-10","name":"التفسير","icon":"tafsir"},{"id":"p1-11","name":"المظهر","icon":"themes"},{"id":"p1-12","name":"مواقيت الصلاة","icon":"prayer-times"}];
+  var ICON_GROUPS_1 = [{"id":"p1-1","name":"الصلاة","icon":"prayer"},{"id":"p1-2","name":"المصحف","icon":"quran"},{"id":"p1-3","name":"الذكر","icon":"adhkar"},{"id":"p1-4","name":"التقويم","icon":"calendar"},{"id":"p1-5","name":"القبلة","icon":"qibla"},{"id":"p1-6","name":"الإعدادات","icon":"settings"},{"id":"p1-7","name":"تخصيص الفقاعات","icon":"customize"},{"id":"p1-8","name":"الختمة","icon":"khatma"},{"id":"p1-9","name":"التلاوة","icon":"audio"},{"id":"p1-10","name":"التفسير","icon":"tafsir"},{"id":"p1-11","name":"المظهر","icon":"themes"},{"id":"p1-12","name":"المساعد الإسلامي","icon":"assistant"}];
   var ICON_GROUPS_2 = [{"id":"p2-1","name":"الصلاة والمواقيت","icon":"prayer"},{"id":"p2-2","name":"المصحف","icon":"quran"},{"id":"p2-3","name":"القبلة والاتجاهات","icon":"qibla"},{"id":"p2-4","name":"الأذكار والأدعية","icon":"adhkar"},{"id":"p2-5","name":"المناسبات الإسلامية","icon":"events"},{"id":"p2-6","name":"التقويم","icon":"calendar"},{"id":"p2-7","name":"الختمة","icon":"khatma"},{"id":"p2-8","name":"الورد اليومي","icon":"wird"},{"id":"p2-9","name":"العلامات المرجعية","icon":"bookmark"},{"id":"p2-10","name":"البحث","icon":"search"},{"id":"p2-11","name":"المفضلة","icon":"favorite"},{"id":"p2-12","name":"الملاحظات","icon":"notes"},{"id":"p2-13","name":"المهام والعادات","icon":"tasks"},{"id":"p2-14","name":"الأسرة","icon":"family"},{"id":"p2-15","name":"التحليل والإحصاءات","icon":"analytics"},{"id":"p2-16","name":"المساعد الذكي","icon":"assistant"},{"id":"p2-17","name":"التحميلات","icon":"downloads"},{"id":"p2-18","name":"الصوتيات والتلاوات","icon":"audio"},{"id":"p2-19","name":"تخصيص الفقاعات","icon":"customize"},{"id":"p2-20","name":"الثيمات والألوان","icon":"themes"},{"id":"p2-21","name":"النسخ الاحتياطي","icon":"backup"},{"id":"p2-22","name":"الإعدادات","icon":"settings"},{"id":"p2-23","name":"المزيد","icon":"more"},{"id":"p2-24","name":"حول التطبيق","icon":"about"}];
   // Every gallery position owns an independent selection key.
 
-  var iconPack = 2, iconSelections = {};
+  var iconPack = 2, iconSelections = {}, iconArtStyle = 1;
+  function styleArtwork(svg, style, accent) {
+    style = Number(style); if (style !== 0 && style !== 2) return svg;
+    var marker = '</defs>', split = svg.indexOf(marker); if (split < 0) return svg;
+    var head = svg.slice(0, split + marker.length), body = svg.slice(split + marker.length);
+    body = body.replace(/<(path|circle|rect|ellipse|polygon|polyline)\\b[^>]*>/g, function (tag) {
+      var clean = tag.replace(/\\s(?:fill(?:-opacity)?|stroke(?:-opacity|-width|-linecap|-linejoin)?)=\"[^\"]*\"/g, '').replace(/\\s*\\/>$/, '');
+      if (style === 0) return clean + ' fill=\"none\" stroke=\"' + accent + '\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>';
+      return clean + ' fill-opacity=\".78\" stroke=\"#FFFFFF\" stroke-opacity=\".55\" stroke-width=\"2.2\"/>';
+    });
+    return head + body;
+  }
   function renderIconGallery() {
     var host = $('bubbleIconGroups'); if (!host) return;
     var groups = iconPack === 1 ? ICON_GROUPS_1 : ICON_GROUPS_2;
@@ -93,13 +107,13 @@
       for (var n=0;n<5;n++) {
         var choice=n+1, btn=document.createElement('button'); btn.type='button'; btn.className='bubble-icon-option';
         btn.dataset.pack=String(iconPack); btn.dataset.group=g.id; btn.dataset.option=String(choice);
-        btn.setAttribute('aria-label',g.name+' — تصميم '+choice);
+        btn.setAttribute('aria-label',g.name+' — '+['الشكل الدائري','الشكل الماسي','الشكل السداسي','الشكل الزخرفي','الشكل الأصلي'][choice-1]);
         var holder=document.createElement('span'); holder.className='atlas-icon-vector';
         var image=document.createElement('img');
         var artwork=window.NOOR_STATIC_ICON_ASSETS && window.NOOR_STATIC_ICON_ASSETS[g.id+'-v'+choice];
         image.alt=g.name+' — تصميم '+choice; image.loading='lazy'; image.decoding='async';
-        if (artwork) image.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(artwork.replace(/__NOOR_ACCENT__/g,accent));
-        else image.alt='تعذر تحميل تصميم '+choice+' لخدمة '+g.name;
+        if (artwork) image.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(styleArtwork(artwork.replace(/__NOOR_ACCENT__/g,accent),iconArtStyle,accent));
+        else image.alt='تعذر تحميل الشكل '+choice+' لخدمة '+g.name;
         holder.appendChild(image);
         var ck=document.createElement('span'); ck.className='chosen'; ck.textContent='✓';
         var num=document.createElement('em'); num.textContent=String(choice);
@@ -133,7 +147,8 @@
     ['bubbleScale', 'bubbleAlpha'].forEach(function (id) {
       var el = $(id); if (el) el.addEventListener('input', outputs);
     });
-    var iconColor=$('bubbleIconColor');if(iconColor)iconColor.addEventListener('input',function(){call('setBubbleIconColor',iconColor.value);scheduleIconGalleryPreview();});var colorChoices=$('bubbleIconColorChoices');if(colorChoices)colorChoices.addEventListener('click',function(e){var b=e.target.closest('[data-icon-color]');if(!b)return;var color=b.dataset.iconColor;if(iconColor)iconColor.value=color;colorChoices.querySelectorAll('[data-icon-color]').forEach(function(x){x.classList.toggle('active',x===b)});call('setBubbleIconColor',color);scheduleIconGalleryPreview();});
+    var iconColor=$('bubbleIconColor');if(iconColor)iconColor.addEventListener('input',function(){call('setBubbleIconColor',iconColor.value);scheduleIconGalleryPreview();});
+    var artStyle=$('bubbleIconArtStyle');if(artStyle)artStyle.addEventListener('change',function(){iconArtStyle=Math.max(0,Math.min(2,Number(artStyle.value)||0));call('setBubbleIconArtStyle',iconArtStyle);renderIconGalleryIfOpen();var e=$('bubbleIconStatus');if(e)e.textContent='تم تطبيق أسلوب الرسم على المعرض والفقاعات مع الإبقاء على الشكل واللون المختارين.';});var colorChoices=$('bubbleIconColorChoices');if(colorChoices)colorChoices.addEventListener('click',function(e){var b=e.target.closest('[data-icon-color]');if(!b)return;var color=b.dataset.iconColor;if(iconColor)iconColor.value=color;colorChoices.querySelectorAll('[data-icon-color]').forEach(function(x){x.classList.toggle('active',x===b)});call('setBubbleIconColor',color);scheduleIconGalleryPreview();});
     var styleSelect=$('bubbleSideIconStyle');if(styleSelect)styleSelect.addEventListener('change',function(){var style=Number(styleSelect.value);if(!isFinite(style)||style<0||style>16){status('اختاري نمطاً من الأنماط السبعة عشر.',false);return;}call('setBubbleSideIconStyle',style);if(window.NOORBubbleStyles)window.NOORBubbleStyles.sync();status('تم تطبيق النمط '+(style+1)+' على الفقاعات الجانبية مباشرةً.',false);});
     var gallery=$('bubbleIconGroups');if(gallery)gallery.addEventListener('click',function(e){var b=e.target.closest('.bubble-icon-option');if(!b)return;iconSelections[b.dataset.group]=Number(b.dataset.option);renderIconGallery();saveIconSelections();});document.querySelectorAll('[data-icon-pack]').forEach(function(b){b.addEventListener('click',function(){iconPack=Number(b.dataset.iconPack);document.querySelectorAll('[data-icon-pack]').forEach(function(x){x.classList.toggle('active',x===b);});renderIconGallery();});});
     var restoreIcons=$('bubbleIconRestoreOriginal');if(restoreIcons)restoreIcons.addEventListener('click',function(){var result=call('setBubbleIconSelectionsJson','{}');if(result==='saved'){iconSelections={};try{localStorage.setItem('noorBubbleIconSelections','{}')}catch(_){}renderIconGalleryIfOpen();var e=$('bubbleIconStatus');if(e)e.textContent='عادت التصاميم الافتراضية المصوّرة لكل الفقاعات؛ ويمكنك اختيار تصميم مستقل لكل خدمة.';}else{var e=$('bubbleIconStatus');if(e)e.textContent='تعذر استعادة الأيقونات الأصلية؛ افتحي التخصيص من تطبيق نور ثم حاولي مجدداً.';}});
