@@ -56,6 +56,16 @@
       },{enableHighAccuracy:false,timeout:15000,maximumAge:300000});
     }catch(err){say('تعذر بدء تحديد الموقع. اختاري الولاية يدوياً.');finish()}
   }
+  function hasExplicitLocationChoice(){
+    var st=readState(),saved=st.settings&&st.settings.prayer;
+    if(!saved)return false;
+    if(saved.locationAutoResolved)return true;
+    if(typeof saved.city==='string'&&saved.city.trim())return true;
+    if(saved.wilaya!==undefined&&String(saved.wilaya)!==String(DEFAULTS.wilaya))return true;
+    if(saved.lat!==undefined&&Math.abs(Number(saved.lat)-DEFAULTS.lat)>0.001)return true;
+    if(saved.lon!==undefined&&Math.abs(Number(saved.lon)-DEFAULTS.lon)>0.001)return true;
+    return false;
+  }
   function timesFor(date,c){return P.compute(date,c.lat,c.lon,c.method,c.adj)}
 
   // Allows voice-task parsing to use the exact saved Algerian prayer-time settings.
@@ -187,7 +197,7 @@
     adj.innerHTML=ORDER.map(function(k){return '<label class="fld" style="margin:0"><span>'+NAMES[k]+'</span><input type="number" inputmode="numeric" step="1" min="-30" max="30" data-k="'+k+'" aria-label="تصحيح '+NAMES[k]+' بالدقائق" dir="ltr"></label>'}).join('');
     fillControls();
     sel.onchange=function(){
-      var c=cfg();c.wilaya=sel.value;
+      var c=cfg();c.wilaya=sel.value;c.locationAutoResolved=true;
       if(sel.value!=='0'){var w=P.WILAYAS.find(function(x){return String(x.id)===sel.value});if(w){c.lat=w.lat;c.lon=w.lon}}
       persist(c);fillControls();render();scheduleSync();
     };
@@ -315,7 +325,7 @@
     // On Android, silently resolve the current location on first use once the OS permission is already granted.
     // Never trigger another runtime permission prompt merely because the prayer screen is reopened.
     if(hasNative()){
-      try{var nativeStatus=JSON.parse(AndroidUsage.getNativeStatus()||'{}');if(nativeStatus.locationPermission&&!cfg().locationAutoResolved)setTimeout(useCurrentLocation,500)}catch(_){ }
+      try{var nativeStatus=JSON.parse(AndroidUsage.getNativeStatus()||'{}');if(nativeStatus.locationPermission&&!cfg().locationAutoResolved&&!hasExplicitLocationChoice())setTimeout(useCurrentLocation,500)}catch(_){ }
     }
     setInterval(tick,20000);setInterval(consumeNativePrayerResponses,30000);
     document.addEventListener('visibilitychange',function(){if(!document.hidden){render();consumeNativePrayerResponses();scheduleSync()}});
