@@ -63,6 +63,7 @@ assert.ok(!service.includes('useNativeGlyph = activeSideIconStyle'));
 
 assert.ok(!appCss.includes('color-mix('), 'legacy WebView must not depend on color-mix');
 assert.ok(!polish.includes('color-mix('), 'polish CSS must not depend on color-mix');
+assert.ok(!appCss.includes('backdrop-filter:blur('), 'persistent blur effects must not cause GPU repaint flicker');
 assert.ok(appCss.includes('max-height:68vh;max-height:min(68dvh,650px)'));
 assert.ok(overlay.includes('width:100%;max-width:420px;max-height:82vh'));
 assert.ok(index.includes('padding-top:10px;padding-top:max(10px,env(safe-area-inset-top))'));
