@@ -171,7 +171,7 @@
   window.ALI_NEXT_PRAYER=function(){var n=nextPrayer();return n?{name:n.name,at:n.at.getTime()}:null};
   function updateNext(){
     var n=nextPrayer(),nm=$('#prayerNextName'),inn=$('#prayerNextIn');if(!nm||!inn)return;
-    if(!n){nm.textContent='—';inn.textContent='—';return}
+    if(!n){nm.textContent='—';inn.textContent='—';document.querySelectorAll('#prayerTimes .prayer-row').forEach(function(el){el.classList.remove('next')});try{document.dispatchEvent(new CustomEvent('alislah:prayer-updated'))}catch(e){}return}
     nm.textContent=n.name+(n.tomorrow?' (غدًا)':'')+' · '+hhmm(n.at);
     var mins=Math.max(0,Math.round((n.at-new Date())/60000)),h=Math.floor(mins/60),m=mins%60;
     inn.textContent='بعد '+(h?h+' س ':'')+m+' د';
