@@ -85,3 +85,7 @@ const active = runUpdateNext({ key: 'Asr', name: 'العصر', at: nextAt, tomor
 assert.equal(active.rows.filter(row => row.classList.contains('next')).length, 1);
 assert.equal(active.rows.find(row => row.dataset.key === 'Asr').classList.contains('next'), true);
 console.log('Next-prayer highlight recovery tests passed.');
+
+// The render fallback must also clear the next-prayer card when the calculation itself fails.
+assert.match(sourceText, /if\(!t\)\{[^}]*updateNext\(\);return\}/,
+  'failed prayer-time calculation must refresh and clear next-prayer state');
