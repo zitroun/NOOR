@@ -430,6 +430,26 @@
       ]
     },
     {
+      "printedPage": 7,
+      "pdfPage": 9,
+      "status": "visual_inspected_partial",
+      "evidence": {
+        "source": "user_uploaded_pdf",
+        "renderDpi": 216
+      },
+      "visibleFeatures": [
+        "The printed page shows Surah al-Baqarah, ayat 37–47, with the publisher's colour key visible in the footer.",
+        "Multiple distinct publisher colour families are visible across the text, including green, orange, pink, yellow, grey and blue/cyan markings.",
+        "The page layout and colour key were visually inspected from a 3x raster render; this review does not independently verify individual grapheme boundaries or rule assignments."
+      ],
+      "candidateRefs": [],
+      "unresolved": [
+        "Transcribe each visible colour span to its exact surah, ayah, word index and base-letter span using the Warsh source text.",
+        "Verify each candidate's rule ID and exact publisher colour at higher-resolution crops before adding it to the production glyph map.",
+        "Partial review only: no new verified glyph spans were promoted from this page."
+      ]
+    },
+    {
       "printedPage": 12,
       "pdfPage": 14,
       "status": "visual_inspected_partial",
@@ -1440,7 +1460,7 @@
     }
   ],
   "totals": {
-    "pagesVisuallyInspected": 20,
+    "pagesVisuallyInspected": 21,
     "pagesWithCompleteLetterMap": 0,
     "verifiedPublisherSpans": 70,
     "pagesWithAnyVerifiedGlyphSpans": 18
