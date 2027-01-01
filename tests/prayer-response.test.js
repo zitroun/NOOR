@@ -68,6 +68,7 @@ function runUpdateNext(next) {
     document: documentStub,
     Date,
     Math,
+    hhmm: date => date.toTimeString().slice(0,5),
     CustomEvent: function(type){this.type=type}
   };
   require('node:vm').runInNewContext(updateNextSource + String.fromCharCode(10) + 'this.__updateNext=updateNext;', context);
