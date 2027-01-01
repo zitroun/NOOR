@@ -2,6 +2,8 @@ name: Build NOOR Android APK
 # 1.5.7: cumulative NOOR review fixes, Mushaf rendering and stable release verification.
 
 on:
+  push:
+    branches: [main]
   pull_request:
     branches: [main]
     types: [opened, synchronize, reopened, ready_for_review]
@@ -17,7 +19,53 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  verify:
+    if: github.event_name == 'pull_request'
+    name: Verify NOOR changes without building an APK
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v5
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Generate page and letter aligned Warsh index
+        run: node scripts/build-warsh-letter-map.js
+      - name: Validate JavaScript syntax
+        shell: bash
+        run: |
+          set -euo pipefail
+          mapfile -t js_files < <(find app/src/main/assets tests -type f -name '*.js' -print | sort)
+          for file in "${js_files[@]}"; do node --check "$file"; done
+      - name: Run JavaScript regression tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          tests=(tests/*.test.js)
+          if [ "${#tests[@]}" -eq 0 ]; then echo "No JavaScript tests found."; exit 1; fi
+          for test_file in "${tests[@]}"; do node "$test_file"; done
+      - name: Validate Warsh tajweed alignment
+        run: node scripts/validate-warsh-tajweed.js
+      - name: Validate Dar al-Ma'arifah sources
+        run: |
+          node scripts/validate-dar-almaarifah-candidates.js
+          node scripts/validate-dar-almaarifah-catalog.js
+          node scripts/validate-dar-almaarifah-example-candidates.js
+          node scripts/validate-dar-almaarifah-verified-glyph-spans.js
+      - name: Run NOOR product contract tests
+        run: |
+          python tests/noor-product-contracts.test.py
+          python tests/offline-command-router.test.py
+
   build:
+    if: github.event_name != 'pull_request'
     name: Verify and build NOOR 1.5.7
     runs-on: ubuntu-24.04
     timeout-minutes: 45
