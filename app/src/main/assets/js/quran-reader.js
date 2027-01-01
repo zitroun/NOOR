@@ -234,11 +234,11 @@ function darWheelForEngineRule(rule){
    if(originalCount!==displayCount)return esc(shownPart);
    var byLetter=Object.create(null),conflicts=Object.create(null);
    hits.forEach(function(loc){for(var n=Number(loc[3]);n<=Number(loc[4]);n++){if(byLetter[n]&&byLetter[n][5]!==loc[5])conflicts[n]=true;else byLetter[n]=loc;}});
-   var letterIndex=0,cursor=0;
+   var letterIndex=0,sourceLetterOffsets=[],sourceCursor=0;
+   warshClusters(sourcePart).forEach(function(sourceCluster){if(sourceCluster.letter)sourceLetterOffsets.push(partOffset+sourceCursor);sourceCursor+=sourceCluster.text.length});
    return displayClusters.map(function(cluster){
-    var offset=partOffset+cursor;cursor+=cluster.text.length;
     if(!cluster.letter)return esc(cluster.text);
-    var index=letterIndex++,loc=byLetter[index];
+    var index=letterIndex++,offset=sourceLetterOffsets[index],loc=byLetter[index];
     if(loc&&!conflicts[index]&&(!loc[9]||cluster.text.charAt(0)===String(loc[9]).charAt(0))){
      return '<span class="quran-dar-letter quran-dar-'+esc(loc[5])+'" data-dar-rule="'+esc(darSwitchId(String(loc[6])))+'" title="'+esc(loc[7]+' · الصفحة '+loc[10])+'">'+esc(cluster.text)+'</span>';
     }
