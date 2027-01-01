@@ -405,7 +405,7 @@ for (const feature of [
 console.log('Mushaf printed/optimized/current layout mode persistence and cache invalidation contracts passed');
 
 // A completed edition is an open action, not a misleading second download button.
-if(!reader.includes("button.dataset.downloaded=ok?'true':'false'")||!reader.includes("button.textContent=ok?'فتح المصحف':'تحميل'"))throw new Error('Downloaded Quran edition must expose an explicit open action');
+if(!reader.includes("button.dataset.downloaded=ok?'true':'false'")||!reader.includes("button.textContent=ok?'فتح المصحف':exists?'إعادة التنزيل':'تحميل'"))throw new Error('Downloaded, incomplete and absent Quran editions must expose distinct open/retry/download actions');
 if(!reader.includes("if(b.dataset.downloaded==='true')openEdition(b.dataset.download);else download(b.dataset.download)"))throw new Error('Downloaded edition button must open the stored edition instead of downloading it again');
 console.log('Downloaded-edition open-state regression tests passed');
 if(!reader.includes("function removeEditionData(key)")||!reader.includes("async function removeEdition(e)"))throw new Error('Quran edition removal must delete only the selected IndexedDB record');
