@@ -28,3 +28,59 @@ assert.equal(state.prayerLog.length, 1, 'a negative answer must not create a com
 assert.equal(state.prayerResponses.length, 2, 'both negative and positive answers must be retained as explicit responses');
 assert.equal(state.prayerResponses.at(-1).done, false, 'negative answer must be stored separately from prayer completion');
 console.log('Prayer response tests passed.');
+
+
+// Regression: when prayer times become unavailable, remove any stale next-prayer highlight.
+const sourceText = source;
+function extractFunction(text, signature) {
+  const start = text.indexOf(signature);
+  assert(start >= 0, 'function signature exists: ' + signature);
+  const open = text.indexOf('{', start);
+  let depth = 0, quote = '', escaped = false;
+  for (let i = open; i < text.length; i++) {
+    const ch = text[i];
+    if (quote) {
+      if (escaped) escaped = false;
+      else if (ch === '\\\\') escaped = true;
+      else if (ch === quote) quote = '';
+      continue;
+    }
+    if (ch === "'" || ch === '"' || ch === '`') { quote = ch; continue; }
+    if (ch === '{') depth++;
+    else if (ch === '}' && --depth === 0) return text.slice(start, i + 1);
+  }
+  throw new Error('unterminated function: ' + signature);
+}
+const updateNextSource = extractFunction(sourceText, 'function updateNext()');
+function runUpdateNext(next) {
+  const values = { prayerNextName: { textContent: '' }, prayerNextIn: { textContent: '' } };
+  const rows = ['Fajr','Dhuhr','Asr','Maghrib','Isha'].map(key => {
+    const classes = new Set(['next']);
+    return { dataset: { key }, classList: { toggle(name,on){on?classes.add(name):classes.delete(name)}, remove(name){classes.delete(name)}, contains(name){return classes.has(name)} } };
+  });
+  const documentStub = {
+    querySelectorAll: () => rows,
+    dispatchEvent: () => {}
+  };
+  const context = {
+    nextPrayer: () => next,
+    $: selector => selector === '#prayerNextName' ? values.prayerNextName : values.prayerNextIn,
+    document: documentStub,
+    Date,
+    Math,
+    CustomEvent: function(type){this.type=type}
+  };
+  require('node:vm').runInNewContext(updateNextSource + '\\nthis.__updateNext=updateNext;', context);
+  context.__updateNext();
+  return { values, rows };
+}
+const cleared = runUpdateNext(null);
+assert.equal(cleared.values.prayerNextName.textContent, '—');
+assert.equal(cleared.values.prayerNextIn.textContent, '—');
+assert.equal(cleared.rows.some(row => row.classList.contains('next')), false,
+  'no prayer availability must clear the previous highlighted row');
+const nextAt = new Date(Date.now() + 60 * 60 * 1000);
+const active = runUpdateNext({ key: 'Asr', name: 'العصر', at: nextAt, tomorrow: false });
+assert.equal(active.rows.filter(row => row.classList.contains('next')).length, 1);
+assert.equal(active.rows.find(row => row.dataset.key === 'Asr').classList.contains('next'), true);
+console.log('Next-prayer highlight recovery tests passed.');
