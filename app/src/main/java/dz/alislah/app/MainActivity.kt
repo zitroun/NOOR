@@ -182,7 +182,9 @@ class MainActivity : Activity() {
                     return
                 }
                 if (Build.VERSION.SDK_INT < 23 || checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED || checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED) {
-                    callback?.invoke(safeOrigin, true, false)
+                    // Persist WebView's own origin grant as well as the Android runtime permission.
+                    // Without retain=true WebView asks for geolocation again on every request.
+                    callback?.invoke(safeOrigin, true, true)
                 } else {
                     if (callback != null) pendingGeoCallbacks.add(safeOrigin to callback)
                     // Several WebView geolocation calls can arrive before the Android permission dialog closes.
@@ -1404,6 +1406,7 @@ class MainActivity : Activity() {
                 .put("version", try { packageManager.getPackageInfo(packageName, 0).versionName ?: "" } catch (_: Exception) { "" })
                 .put("notifications", notif)
                 .put("microphone", mic)
+                .put("locationPermission", Build.VERSION.SDK_INT < 23 || checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED || checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED)
                 .put("overlayEnabled", prefs.getBoolean("overlayEnabled", false))
                 .put("overlayPermission", Build.VERSION.SDK_INT < 23 || Settings.canDrawOverlays(this@MainActivity))
                 .put("usage", hasUsagePermission())
