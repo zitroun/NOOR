@@ -38,7 +38,7 @@ assert(js.includes('function loadIconSelections()')&&js.includes('renderIconGall
 assert(js.includes('iconSelections[b.dataset.group]=Number(b.dataset.option);'),'Selections remain independent by service');
 assert(js.includes('sameIconSelections(verified,iconSelections)'),'Selection save verification remains');
 assert(html.includes('bubble_icons/gallery/atlas.js')&&html.includes('.atlas-icon-vector img'),'The same atlas is loaded and displayed in gallery');
-assert(html.includes('معرض 180 أيقونة مصوّرة'),'Gallery title must reflect new assets');
+assert(html.includes('معرض الأيقونات المصوّرة') && html.includes('180 تصميماً · 36 خدمة'),'Gallery title must reflect new assets');
 assert(renderer.includes('SVG.getFromString(artwork)')&&renderer.includes('parsed.renderToCanvas(Canvas(source))'),'Android loads/rasterizes only the chosen prepared image');
 assert(renderer.includes('bubble_icons/gallery/atlas.js'),'Android uses the packaged static atlas');
 assert(gradle.includes('com.caverock:androidsvg-aar:1.4'),'SVG library is declared');
