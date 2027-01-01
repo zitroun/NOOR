@@ -2,7 +2,7 @@
 :root{--noor-radius:20px;--noor-tap:46px;--noor-ring:rgba(23,107,91,.38)}
 body{line-height:1.7;-webkit-text-size-adjust:100%;text-rendering:optimizeLegibility}
 h1,h2,h3,h4,summary{text-wrap:balance}
-:where(button,a,input,select,textarea,summary,[tabindex]):focus-visible{outline:3px solid var(--noor-ring);outline-offset:2px;border-radius:12px}
+button:focus,a:focus,input:focus,select:focus,textarea:focus,summary:focus,[tabindex]:focus{outline:3px solid var(--noor-ring);outline-offset:2px;border-radius:12px}
 .top{align-items:center;gap:10px}.brand .logo{width:48px;height:48px;flex:none}
 .panel{border-radius:var(--noor-radius)}.panel>h3,.panel .row>div>h3{line-height:1.35}
 .fold>summary{display:flex!important;align-items:center;gap:10px;min-height:52px;padding-block:6px!important;cursor:pointer;list-style:none}
