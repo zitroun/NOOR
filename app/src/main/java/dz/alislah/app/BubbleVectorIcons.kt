@@ -59,16 +59,16 @@ internal object BubbleVectorIcons {
         if (split < 0) return source
         val head = source.substring(0, split + marker.length)
         val body = source.substring(split + marker.length)
-        val shapeTag = Regex("<(path|circle|rect|ellipse|polygon|polyline)\\\\b[^>]*>")
+        val shapeTag = Regex("<(path|circle|rect|ellipse|polygon|polyline)\\b[^>]*>")
         val styled = shapeTag.replace(body) { match ->
             val clean = match.value
-                .replace(Regex("\\\\s(?:fill(?:-opacity)?|stroke(?:-opacity|-width|-linecap|-linejoin)?)=\\\"[^\\\"]*\\\""), "")
+                .replace(Regex("\\s(?:fill(?:-opacity)?|stroke(?:-opacity|-width|-linecap|-linejoin)?)=\"[^\"]*\""), "")
                 .removeSuffix("/>")
                 .removeSuffix(">");
             if (style == 0) {
-                "$clean fill=\\\"none\\\" stroke=\\\"$accent\\\" stroke-width=\\\"5\\\" stroke-linecap=\\\"round\\\" stroke-linejoin=\\\"round\\\"/>"
+                "$clean fill=\"none\" stroke=\"$accent\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>"
             } else {
-                "$clean fill-opacity=\\\".78\\\" stroke=\\\"#FFFFFF\\\" stroke-opacity=\\\".55\\\" stroke-width=\\\"2.2\\\"/>"
+                "$clean fill-opacity=\".78\" stroke=\"#FFFFFF\" stroke-opacity=\".55\" stroke-width=\"2.2\"/>"
             }
         }
         return head + styled
