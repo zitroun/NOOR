@@ -42,6 +42,10 @@ assert.ok(css.includes('.quran-word.quran-audio-current'));
 assert.ok(css.includes('.quran-theme-night .quran-page-text .quran-word.quran-audio-current'));
 assert.ok(css.includes('.quran-auto-scroll'));
 assert.ok(css.includes('.quran-sleep-timer'));
+// Viewport fitting must cover special headings and allow enough bounded passes on narrow Android WebViews.
+assert.ok(reader.includes("querySelectorAll('.quran-word, .quran-surah-heading, .quran-basmala')"), 'Viewport fitting must include all visible Mushaf text blocks.');
+assert.ok(reader.includes('for(var pass=0;pass<10;pass++)'), 'Viewport fitting must have enough bounded passes for small screens.');
+assert.ok(reader.includes("data-viewport-fit-passes"), 'Viewport fitting diagnostics must expose the number of fitting passes.');
 for (const token of ['function partitionMushafWordsByLines(','function renderPrintedMushafLines(rows)','function renderMushafLines(rows)','function quranContentWidth(page,reading)','data-first-word=','data-last-word=','data-layout="continuous"','data-layout="printed-lines"']) assert.ok(reader.includes(token), 'Mushaf compositor contract changed: '+token);
 for (const token of [
   'function tajweedWordLetters(word)',

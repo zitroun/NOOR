@@ -642,7 +642,8 @@ function renderDarAlMaarifahText(sourceText,displayText,surah,ayah){
   var text=container&&container.querySelector('.quran-page-text');
   var flow=container&&container.querySelector('.quran-mushaf-flow, .quran-mushaf-lines');
   if(!text||!flow||!flow.querySelectorAll)return;
-  var words=flow.querySelectorAll('.quran-word');
+  // Include centered surah headings and basmala in viewport fitting, not only verse words.
+  var words=flow.querySelectorAll('.quran-word, .quran-surah-heading, .quran-basmala');
   if(!words.length)return;
   var computed=window.getComputedStyle?window.getComputedStyle(flow):null;
   var initial=parseFloat(flow.style.fontSize)||parseFloat(computed&&computed.fontSize)||Number(state.fontSize)||25;
@@ -660,7 +661,9 @@ function renderDarAlMaarifahText(sourceText,displayText,surah,ayah){
    }
    return {worst:worst,available:available};
   }
-  for(var pass=0;pass<3;pass++){
+  var passes=0;
+  for(var pass=0;pass<10;pass++){
+   passes=pass+1;
    var result=measure();lastWorst=result.worst;
    if(result.worst<=0.75){overflow=false;break}
    overflow=true;
@@ -673,6 +676,7 @@ function renderDarAlMaarifahText(sourceText,displayText,surah,ayah){
   }
   var finalResult=measure();lastWorst=finalResult.worst;overflow=lastWorst>0.75;
   flow.setAttribute('data-viewport-fit-scale',(size/initial).toFixed(3));
+  flow.setAttribute('data-viewport-fit-passes',String(passes));
   flow.setAttribute('data-viewport-overflow',overflow?'true':'false');
   flow.setAttribute('data-viewport-overflow-px',lastWorst.toFixed(2));
  }
