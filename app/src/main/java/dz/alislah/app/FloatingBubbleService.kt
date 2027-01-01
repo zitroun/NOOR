@@ -81,6 +81,7 @@ class FloatingBubbleService : Service() {
     private var closeButton: TextView? = null
     private var closeParams: WindowManager.LayoutParams? = null
     private var quickMenu: View? = null
+    private var quickMenuRefreshGeneration = 0
     private var quickMenuParams: WindowManager.LayoutParams? = null
     private val bubbleIconCache = HashMap<String, Bitmap>()
     private var activeSideIconStyle = 0
@@ -411,6 +412,7 @@ class FloatingBubbleService : Service() {
     }
 
     private fun hideQuickMenu() {
+        quickMenuRefreshGeneration++
         quickMenu?.let { try { windowManager.removeView(it) } catch (_: Exception) {} }
         quickMenu = null
         quickMenuParams = null
@@ -3032,10 +3034,11 @@ private class NoorSideIconDrawable(private val command: String, private val pack
         val anchor = params
         bubbleIconCache.clear()
         hideQuickMenu()
+        val refreshGeneration = quickMenuRefreshGeneration
         bubble?.invalidate()
         refreshBubbleIndicator()
         if (reopenOrbit && anchor != null) {
-            prewarmBubbleIconCache { if (quickMenu == null) showQuickMenu(anchor) }
+            prewarmBubbleIconCache { if (quickMenu == null && quickMenuRefreshGeneration == refreshGeneration) showQuickMenu(anchor) }
         }
     }
 
