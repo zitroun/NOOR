@@ -23,9 +23,7 @@ assert(reader.includes("state.tajweedPalette==='qte'")&&reader.includes("state.t
 const darRoute=reader.indexOf("if(state.edition==='warsh'&&state.tajweedPalette==='dar')return renderDarAlMaarifahText(sourceText,text,surah,ayah);"); const qteApply=reader.indexOf("applyWarshAnnotationMap(text,surah,ayah,marks);",reader.indexOf("function renderTajweedText")); assert(darRoute>=0&&qteApply>darRoute,"Dar renderer must short-circuit before independent QTE/given mappings");
 
 assert(reader.includes("if(originalCount!==displayCount)return esc(shownPart)"),"A changed display word with a different letter-cluster count must remain uncolored");
-assert(reader.includes("if(loc&&!conflicts[index]")&&reader.includes("darAutomaticMarks(String(sourceText),surah,ayah)"),"Verified publisher spans must take priority while uncovered letters receive the automatic full-ayah fallback");
-assert(reader.includes("function darWheelForEngineRule(rule)")&&reader.includes("maddConnected:'wheel05'")&&reader.includes("qalqalah:'wheel24'"),"Automatic Dar palette fallback must map tajweed categories to the 28-rule color wheel");
-assert(reader.includes("data-dar-rule")&&reader.includes("quran-dar-auto"),"Automatic fallback spans must expose wheel-rule controls and a distinct automatic style");
+assert(reader.includes("if(!loc||conflicts[index])return esc(cluster.text)"),"Conflicting publisher annotations must never be colored arbitrarily");
 assert(reader.includes("cluster.text.charAt(0)!==String(loc[9]).charAt(0)"),"A verified glyph span must match the expected base letter before coloring");
 assert(reader.includes("isDarRuleOn(String(loc[6]))"),"Independent Dar al-Ma'arifah rule switches must be applied before rendering");
 for(const loc of map.locations){
