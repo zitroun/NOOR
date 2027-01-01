@@ -1904,7 +1904,7 @@ input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea{bo
  align-items:center!important;
  justify-content:center!important;
  min-height:calc(100vh - 158px)!important;
- min-height:440px!important;min-height:clamp(440px,calc(100vh - 158px),760px)!important;
+ min-height:calc(100vh - 158px)!important;min-height:clamp(440px,calc(100vh - 158px),760px)!important;
  padding:24px 3px!important;padding:clamp(24px,6vh,58px) clamp(3px,1.3vw,12px)!important;
  text-align:center!important;
 }
@@ -1915,7 +1915,7 @@ input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea{bo
  text-align:center!important;
  line-height:2.12!important;
  font-size:inherit!important;
- font-size:22px!important;font-size:clamp(22px,var(--quran-font-size,25px),34px)!important;
+ font-size:var(--quran-font-size,25px)!important;font-size:clamp(22px,var(--quran-font-size,25px),34px)!important;
 }
 #quranReader .quran-page.quran-opening-page .quran-surah-heading{
  min-width:82%!important;min-width:min(82%,330px)!important;
@@ -2076,8 +2076,8 @@ input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea{bo
 #quranReader.quran-dark .quran-settings-body textarea{background:#1a2d25!important;color:#eef4ec!important;border-color:#496253!important}
 @media(max-width:390px){
  #quranReader .quran-page.quran-opening-page{padding:14px 11px!important}
- #quranReader .quran-page.quran-opening-page .quran-page-text{min-height:calc(100vh - 142px)!important;min-height:390px!important;min-height:clamp(390px,calc(100vh - 142px),700px)!important}
- #quranReader .quran-page.quran-opening-page .quran-mushaf-flow{line-height:1.9!important;font-size:20px!important;font-size:clamp(20px,var(--quran-font-size,24px),28px)!important}
+ #quranReader .quran-page.quran-opening-page .quran-page-text{min-height:calc(100vh - 142px)!important;min-height:calc(100vh - 142px)!important;min-height:clamp(390px,calc(100vh - 142px),700px)!important}
+ #quranReader .quran-page.quran-opening-page .quran-mushaf-flow{line-height:1.9!important;font-size:var(--quran-font-size,24px)!important;font-size:clamp(20px,var(--quran-font-size,24px),28px)!important}
  #quranReader .quran-page.quran-opening-page .quran-surah-heading{min-width:84%!important;padding:6px 30px!important}
  #quranReader .quran-settings-body .field.two{grid-template-columns:minmax(0,1fr)!important}
  #quranReader .quran-settings-body .quran-tool-actions,
