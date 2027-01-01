@@ -975,6 +975,8 @@ class FloatingBubbleService : Service() {
 
     private fun bringMiniWindowToFront(key:String) {
         val item=miniWindows[key] ?: return
+        // Avoid remove/add cycles when the window is already frontmost; those cycles flash the WebView.
+        if (miniWindows.keys.lastOrNull() == key) { persistMiniWindowState(); return }
         try {
             windowManager.removeView(item.root); windowManager.addView(item.root,item.params)
             miniWindows.remove(key); miniWindows[key]=item
@@ -988,6 +990,7 @@ class FloatingBubbleService : Service() {
 
     private fun sendMiniWindowToBack(key:String) {
         val item=miniWindows[key] ?: return
+        if (miniWindows.keys.firstOrNull() == key) { persistMiniWindowState(); return }
         val ordered=miniWindows.values.toList()
         try {
             ordered.forEach { try { windowManager.removeView(it.root) } catch (_:Exception) {} }
