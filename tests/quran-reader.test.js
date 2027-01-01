@@ -519,3 +519,14 @@ console.log('Mushaf viewport word-fit invocation and diagnostics contracts passe
 // it stretches the only line and creates unnatural gaps between words.
 if(!css.includes('#quranReader .quran-mushaf-line:not(.quran-mushaf-special)')||!css.includes('text-align-last:right!important')||!css.includes('word-spacing:normal!important'))throw new Error('Mushaf lines must preserve natural RTL word spacing instead of stretching every line');
 console.log('Mushaf natural word-spacing contract passed');
+
+// Quran reader regex literals must use single escapes; doubled escapes match backslashes instead of whitespace/digits.
+if(!reader.includes(String.raw`x.text.replace(/[\u00a0\s]*[٠-٩۰-۹0-9]+$/u`))throw new Error('Mushaf verse cleanup must remove whitespace and the trailing ayah number');
+if(!reader.includes(String.raw`String(t||'').replace(/[\s\u00a0]*[٠-٩۰-۹0-9]+$/u`))throw new Error('Quran index text normalization must remove the ayah number');
+if(!reader.includes(String.raw`.replace(/^\s*سورة\s*/`))throw new Error('Surah headings must remove the Arabic surah prefix using real whitespace');
+if(!reader.includes(String.raw`ref=/^(\d{1,3})\s*[:：،\-\/. ]\s*(\d{1,3})$/`))throw new Error('Quran reference search must parse surah:ayah input using digit and whitespace classes');
+const quranRef='2:255'.match(/^(\d{1,3})\s*[:：،\-\/. ]\s*(\d{1,3})$/);
+if(!quranRef||quranRef[1]!=='2'||quranRef[2]!=='255')throw new Error('Quran reference parser must resolve 2:255');
+if('  سورة البقرة'.replace(/^\s*سورة\s*/,'')!=='البقرة')throw new Error('Surah title cleanup must trim the prefix and spaces');
+if('الْحَمْدُ لِلَّهِ ١'.replace(/[\s\u00a0]*[٠-٩۰-۹0-9]+$/u,'')!=='الْحَمْدُ لِلَّهِ')throw new Error('Ayah text cleanup must remove Arabic trailing verse numbers');
+console.log('Mushaf regex escaping and Quran reference search contracts passed');
