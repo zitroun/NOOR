@@ -1784,13 +1784,13 @@ private class NoorSideIconDrawable(private val command: String, private val pack
 
     /** Shared service-to-gallery mapping used by both rendering and selection precedence. */
     private fun galleryGroupsFor(command: String): List<String> = when (command) {
-            "prayer" -> listOf("p2-1", "p1-1", "p1-12")
-            "quran" -> listOf("p2-2", "p1-2", "p1-8")
+            "prayer" -> listOf("p2-1", "p1-1")
+            "quran" -> listOf("p2-2", "p1-2")
             "qibla" -> listOf("p2-3", "p1-5")
             "adhkar" -> listOf("p2-4", "p1-3")
             "content", "events" -> listOf("p2-5")
             "calendar" -> listOf("p2-6", "p1-4")
-            "khatma" -> listOf("p2-7")
+            "khatma" -> listOf("p2-7", "p1-8")
             "wird", "worship" -> listOf("p2-8", "p2-7", "p1-9")
             "bookmark" -> listOf("p2-9")
             "search" -> listOf("p2-10")
@@ -1799,14 +1799,14 @@ private class NoorSideIconDrawable(private val command: String, private val pack
             "tasks" -> listOf("p2-13")
             "family" -> listOf("p2-14")
             "analytics" -> listOf("p2-15")
-            "ask", "assistant" -> listOf("p2-16")
+            "ask", "assistant" -> listOf("p2-16", "p1-12")
             "downloads", "download" -> listOf("p2-17")
             "audio", "recitation" -> listOf("p2-18", "p1-9")
             "bubbleCustomize" -> listOf("p2-19", "p1-7")
             "themes" -> listOf("p2-20", "p1-11")
             "backup" -> listOf("p2-21")
             "settings" -> listOf("p2-22", "p1-6")
-            "more" -> listOf("p2-23", "p1-7")
+            "more" -> listOf("p2-23")
             "about" -> listOf("p2-24")
             "tafsir" -> listOf("p1-10")
             else -> emptyList()
@@ -1814,6 +1814,14 @@ private class NoorSideIconDrawable(private val command: String, private val pack
 
     /** Resolve saved category IDs to the selected pre-designed full-colour illustration asset. */
     private fun loadSelectedBubbleIcon(command: String, fallbackFile: String, tintColor: Int? = null): Bitmap {
+        if (!prefs().getBoolean("bubbleIconSemanticMigrationV2", false)) {
+            try {
+                val icons = org.json.JSONObject(prefs().getString("bubbleIconSelectionsJson", "{}") ?: "{}")
+                icons.remove("p1-7"); icons.remove("p1-8"); icons.remove("p1-12")
+                prefs().edit().putString("bubbleIconSelectionsJson", icons.toString())
+                    .putBoolean("bubbleIconSemanticMigrationV2", true).apply()
+            } catch (_: Exception) { prefs().edit().putBoolean("bubbleIconSemanticMigrationV2", true).apply() }
+        }
         val groups = galleryGroupsFor(command)
         val saved = try {
             org.json.JSONObject(prefs().getString("bubbleIconSelectionsJson", "{}") ?: "{}")
@@ -1824,7 +1832,7 @@ private class NoorSideIconDrawable(private val command: String, private val pack
         val option = saved.optInt(selectedKey, 1).coerceIn(1, 5)
         val iconName = BubbleVectorIcons.assetNameFor(selectedKey)
         val selectedIconTint = try { Color.parseColor(prefs().getString("bubbleIconColor", "#176B5B")) } catch (_: Exception) { tintColor }
-        if (iconName != null) BubbleVectorIcons.render(this, iconName, option, selectedIconTint ?: tintColor)?.let { return it }
+        if (iconName != null) BubbleVectorIcons.render(this, iconName, option, selectedIconTint ?: tintColor, prefs().getInt("bubbleIconArtStyle", 1).coerceIn(0, 2))?.let { return it }
         return loadBubbleIcon(fallbackFile, tintColor)
     }
     /** True only when the user explicitly selected a gallery illustration for this service. */
