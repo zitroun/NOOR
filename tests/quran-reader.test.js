@@ -385,10 +385,13 @@ console.log('Full-screen Mushaf status metadata, Tajweed palette and quick toolb
 // Two explicit Mushaf line-layout modes: optimized balancing and exact legacy wrapping.
 for (const feature of [
   "noor_quran_layout_mode_v1",
-  "initialLayoutMode=readSetting('noor_quran_layout_mode_v1','optimized',['optimized','current'])",
+  "initialLayoutMode=readSetting('noor_quran_layout_mode_v1','printed',['printed','optimized','current'])",
   "layoutMode:initialLayoutMode",
   "function flush(){",
   "state.layoutMode!=='optimized'",
+  "state.layoutMode==='printed'",
+  "function partitionMushafWordsByLines(",
+  "function renderPrintedMushafLines(rows)",
   "data-layout-mode=\"'+esc(state.layoutMode)+'\"",
   "layoutModeSelect.addEventListener('change'",
   "pageRenderCache.clear()"
@@ -396,7 +399,8 @@ for (const feature of [
 for (const feature of [
   'quran-layout-mode-control',
   'data-layout-mode="optimized"',
-  'data-layout-mode="current"'
+  'data-layout-mode="current"',
+  'data-layout-mode="printed"'
 ]) if (!css.includes(feature)) throw new Error('Mushaf layout mode style missing: '+feature);
 console.log('Mushaf optimized/current layout mode persistence and cache invalidation contracts passed');
 
@@ -447,7 +451,7 @@ console.log('Mushaf full-page coverage and empty-page recovery contracts passed'
  if(validatorStart<0||validatorEnd<0)throw new Error('Cannot isolate the real Mushaf edition validator for behavior tests');
  const validatorSource=reader.slice(validatorStart,validatorEnd).trim();
  const validateEdition=Function('editions','return '+validatorSource)({hafs:{expected:6214},warsh:{expected:6214}});
- const validRows=Array.from({length:6214},(_,i)=>({text:'آية',page:(i%604)+1,surah:Math.floor(i/55)+1,ayah:(i%55)+1}));
+ const validRows=Array.from({length:6214},(_,i)=>({text:'آية',page:(i%604)+1,pageEnd:(i%604)+1,lineStart:1,lineEnd:1,surah:Math.floor(i/55)+1,ayah:(i%55)+1}));
  const validEdition={rows:validRows,font:new Uint8Array(12000)};
  if(!validateEdition('warsh',validEdition))throw new Error('A complete 604-page Warsh edition must pass validation');
  const missingPageRows=validRows.map(row=>Object.assign({},row,{page:row.page===604?603:row.page}));
@@ -530,3 +534,11 @@ if(!quranRef||quranRef[1]!=='2'||quranRef[2]!=='255')throw new Error('Quran refe
 if('  سورة البقرة'.replace(/^\s*سورة\s*/,'')!=='البقرة')throw new Error('Surah title cleanup must trim the prefix and spaces');
 if('الْحَمْدُ لِلَّهِ ١'.replace(/[\s\u00a0]*[٠-٩۰-۹0-9]+$/u,'')!=='الْحَمْدُ لِلَّهِ')throw new Error('Ayah text cleanup must remove Arabic trailing verse numbers');
 console.log('Mushaf regex escaping and Quran reference search contracts passed');
+
+// Page ranges and printed line spans must survive normalization and split a cross-page Warsh ayah into ordered fragments.
+if(!reader.includes("pageMatch=String(x.page||'1').match(/^(\\\\d+)(?:-(\\\\d+))?$/)"))throw new Error('Quran page-range metadata must parse start and end pages');
+if(!reader.includes("pageEnd:pageEnd"))throw new Error('Normalized Quran rows must retain their final page');
+if(!reader.includes("_sourceLineCount:total")||!reader.includes("_sourceLineOffset:offset")||!reader.includes("_pageSegment:segment"))throw new Error('Ayat crossing a printed page boundary must split their source line range across page fragments');
+if(!reader.includes("state.layoutMode==='printed'?rows:rows.filter(function(row){return row._pageSegment!=='end'})"))throw new Error('Non-printed layouts must not duplicate the continuation fragment of a cross-page ayah');
+if(!reader.includes("Number(x.pageEnd)||Number(x.page)||1"))throw new Error('The last printed page of a cross-page ayah must be included in page navigation');
+console.log('Printed-line page-range and cross-page Warsh continuation contracts passed');
