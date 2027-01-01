@@ -74,6 +74,9 @@ assert.ok(!main.includes('setInterval(syncActiveTab,3000)'));
 assert.ok(service.includes('else -> "more"'), 'unknown bubble routes must land on the service hub');
 assert.ok(service.includes("if(!panel){target='more';panel=document.getElementById('more');}"));
 assert.ok(service.includes('loadDataWithBaseURL'), 'failed overlay pages must show a recoverable error screen');
+assert.ok(service.includes('NoorBubbleIconWarmup'), 'first bubble artwork must be warmed off the UI thread');
+assert.ok(service.includes('miniWindows.keys.lastOrNull() == key'), 'frontmost windows must not be detached and re-added');
+assert.ok(service.includes('quickMenuRefreshGeneration'), 'deferred icon refresh must not reopen a menu the user closed');
 assert.ok(!index.includes('<script src="bubble_icons/gallery/atlas.js"></script>'));
 assert.ok(gallery.includes('ensureIconAtlas'), 'the icon atlas must load on demand');
 
