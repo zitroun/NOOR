@@ -10,6 +10,8 @@ assert(nav.includes("'.more-card[data-go],#openBubbleCustomization,.back-link,#o
 assert(nav.includes('window.NOORNavigateTo=navigate'),'native/bubble entry points must have a stable navigation bridge');
 assert(nav.includes("document.querySelectorAll('.view').forEach"),'fallback navigation must activate exactly the requested view');
 assert(main.includes('function applyTabState(n)'),'main tab router must remain the canonical navigation path');
+assert(main.includes("v.style.removeProperty('display')"),'tab changes must clear stale inline display overrides left by native overlay windows');
+assert(main.includes("v.classList.toggle('active',v.id===n)"),'tab changes must deactivate every old view before activating the target');
 for(const id of ['prayer','adhkar','quran','worship','calendar','qibla','zakat','assistant','content','settings','bubbleCustomize']){
  assert(html.includes('id="'+id+'"'), 'target view must exist: '+id);
 }
