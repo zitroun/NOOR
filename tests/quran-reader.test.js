@@ -456,6 +456,8 @@ console.log('Mushaf full-page coverage and empty-page recovery contracts passed'
  if(!validateEdition('warsh',validEdition))throw new Error('A complete 604-page Warsh edition must pass validation');
  const crossPageRows=validRows.map((row,i)=>i===100?Object.assign({},row,{page:101,pageEnd:102,lineStart:14,lineEnd:1}):row);
 if(!validateEdition('warsh',{rows:crossPageRows,font:new Uint8Array(12000)}))throw new Error('A valid verse spanning printed pages must count both pages');
+const legacyCrossPageRows=crossPageRows.map((row,i)=>{if(i!==100)return row;var copy=Object.assign({},row);delete copy.pageEnd;return copy});
+if(!validateEdition('warsh',{rows:legacyCrossPageRows,font:new Uint8Array(12000)}))throw new Error('Legacy downloaded Warsh metadata must infer page breaks from descending line spans');
 const invalidLineRows=validRows.map((row,i)=>i===100?Object.assign({},row,{lineStart:0,lineEnd:1}):row);
 if(validateEdition('warsh',{rows:invalidLineRows,font:new Uint8Array(12000)}))throw new Error('An edition with invalid printed line bounds must be rejected');
  const missingPageRows=validRows.map(row=>Object.assign({},row,{page:row.page===604?603:row.page,pageEnd:row.pageEnd===604?603:row.pageEnd}));
@@ -544,5 +546,5 @@ if(!reader.includes(String.raw`pageMatch=String(x.page||'1').match(/^(\d+)(?:-(\
 if(!reader.includes("pageEnd:pageEnd"))throw new Error('Normalized Quran rows must retain their final page');
 if(!reader.includes("_sourceLineCount:total")||!reader.includes("_sourceLineOffset:offset")||!reader.includes("_pageSegment:segment"))throw new Error('Ayat crossing a printed page boundary must split their source line range across page fragments');
 if(!reader.includes("state.layoutMode==='printed'?rows:rows.filter(function(row){return row._pageSegment!=='end'})"))throw new Error('Non-printed layouts must not duplicate the continuation fragment of a cross-page ayah');
-if(!reader.includes("Number(x.pageEnd)||Number(x.page)||1"))throw new Error('The last printed page of a cross-page ayah must be included in page navigation');
+if(!reader.includes("Number(x.pageEnd)||(Number(x.lineEnd)<Number(x.lineStart)?Number(x.page)+1:Number(x.page)||1)"))throw new Error('The last printed page of a cross-page ayah must be included in page navigation');
 console.log('Printed-line page-range and cross-page Warsh continuation contracts passed');
