@@ -7,7 +7,8 @@ const catalog=global.window.NOOR_DAR_ALMAARIFAH_WARSH_CATALOG;
 assert.ok(catalog);
 assert.equal(catalog.rules.length,28);
 assert.equal(new Set(catalog.rules.map(rule=>rule.id)).size,28);
-assert.equal(catalog.occurrenceMapStatus,'reference_only_not_complete');
+assert.equal(catalog.occurrenceMapStatus,'verified-subset-plus-automatic-engine-fallback');
+assert.ok(catalog.automaticFallback.includes('not publisher-glyph verified'));
 assert.equal(catalog.verifiedLetterSpans,70);
 assert.ok(catalog.rules.every(rule=>rule.name&&/^#[0-9a-f]{6}$/i.test(rule.color)));
 const publisherColors=new Set(Object.values(catalog.colors).map(entry=>entry.color.toUpperCase()));
@@ -17,4 +18,4 @@ for(const token of ['.quran-dar-deep_magenta{color:#a60b58!important}','.quran-d
 const reader=fs.readFileSync('app/src/main/assets/js/quran-reader.js','utf8');
 assert.ok(reader.includes('function darLegendHtml(catalog)') && reader.includes('data-dar-toggle='));
 assert.ok(reader.includes('renderDarAlMaarifahText'));
-console.log('Dar al-Maarifah UI catalogue: 28 rules; 70 visually verified glyph spans remain partial.');
+console.log('Dar al-Maarifah UI catalogue: 28 rules; 70 exact visual spans plus full-reader automatic fallback.');
