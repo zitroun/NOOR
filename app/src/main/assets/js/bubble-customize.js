@@ -83,7 +83,18 @@
   var ICON_GROUPS_2 = [{"id":"p2-1","name":"الصلاة والمواقيت","icon":"prayer"},{"id":"p2-2","name":"المصحف","icon":"quran"},{"id":"p2-3","name":"القبلة والاتجاهات","icon":"qibla"},{"id":"p2-4","name":"الأذكار والأدعية","icon":"adhkar"},{"id":"p2-5","name":"المناسبات الإسلامية","icon":"events"},{"id":"p2-6","name":"التقويم","icon":"calendar"},{"id":"p2-7","name":"الختمة","icon":"khatma"},{"id":"p2-8","name":"الورد اليومي","icon":"wird"},{"id":"p2-9","name":"العلامات المرجعية","icon":"bookmark"},{"id":"p2-10","name":"البحث","icon":"search"},{"id":"p2-11","name":"المفضلة","icon":"favorite"},{"id":"p2-12","name":"الملاحظات","icon":"notes"},{"id":"p2-13","name":"المهام والعادات","icon":"tasks"},{"id":"p2-14","name":"الأسرة","icon":"family"},{"id":"p2-15","name":"التحليل والإحصاءات","icon":"analytics"},{"id":"p2-16","name":"المساعد الذكي","icon":"assistant"},{"id":"p2-17","name":"التحميلات","icon":"downloads"},{"id":"p2-18","name":"الصوتيات والتلاوات","icon":"audio"},{"id":"p2-19","name":"تخصيص الفقاعات","icon":"customize"},{"id":"p2-20","name":"الثيمات والألوان","icon":"themes"},{"id":"p2-21","name":"النسخ الاحتياطي","icon":"backup"},{"id":"p2-22","name":"الإعدادات","icon":"settings"},{"id":"p2-23","name":"المزيد","icon":"more"},{"id":"p2-24","name":"حول التطبيق","icon":"about"}];
   // Every gallery position owns an independent selection key.
 
-  var iconPack = 2, iconSelections = {}, iconArtStyle = 1;
+  var iconPack = 2, iconSelections = {}, iconArtStyle = 1, atlasLoading = false, atlasCallbacks = [];
+  function ensureIconAtlas(done) {
+    if (window.NOOR_STATIC_ICON_ASSETS) { if (done) done(); return; }
+    if (done) atlasCallbacks.push(done);
+    if (atlasLoading) return;
+    atlasLoading = true;
+    var script = document.createElement('script');
+    script.src = 'bubble_icons/gallery/atlas.js'; script.async = true;
+    script.onload = function () { atlasLoading = false; var callbacks = atlasCallbacks.splice(0); callbacks.forEach(function (fn) { try { fn(); } catch (_) {} }); };
+    script.onerror = function () { atlasLoading = false; atlasCallbacks = []; var e = $('bubbleIconStatus'); if (e) e.textContent = 'تعذر تحميل رسومات الأيقونات؛ تحققي من مساحة التطبيق ثم أعيدي فتح المعرض.'; };
+    document.head.appendChild(script);
+  }
   function styleArtwork(svg, style, accent) {
     style = Number(style); if (style !== 0 && style !== 2) return svg;
     var marker = '</defs>', split = svg.indexOf(marker); if (split < 0) return svg;
@@ -97,6 +108,7 @@
   }
   function renderIconGallery() {
     var host = $('bubbleIconGroups'); if (!host) return;
+    if (!window.NOOR_STATIC_ICON_ASSETS) { host.textContent = 'جارٍ تحميل رسومات الأيقونات…'; ensureIconAtlas(renderIconGallery); return; }
     var groups = iconPack === 1 ? ICON_GROUPS_1 : ICON_GROUPS_2;
     var accent = ($('bubbleIconColor') && $('bubbleIconColor').value) || '#B87916';
     host.innerHTML = '';
