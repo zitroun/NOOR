@@ -1,5 +1,5 @@
 name: Build NOOR Android APK
-# 1.5.7: cumulative NOOR review fixes, Mushaf rendering and stable release verification.
+# 1.5.8: cumulative NOOR review fixes, Mushaf rendering and stable release verification.
 
 on:
   push:
@@ -66,7 +66,7 @@ jobs:
 
   build:
     if: github.event_name != 'pull_request'
-    name: Verify and build NOOR 1.5.7
+    name: Verify and build NOOR 1.5.8
     runs-on: ubuntu-24.04
     timeout-minutes: 45
 
@@ -178,7 +178,7 @@ jobs:
         run: |
           set -euo pipefail
           if [ -z "${NOOR_KEYSTORE_BASE64:-}" ] || [ -z "${NOOR_KEYSTORE_PASSWORD:-}" ] || [ -z "${NOOR_KEY_ALIAS:-}" ] || [ -z "${NOOR_KEY_PASSWORD:-}" ]; then
-            echo "::error::Stable NOOR release signing secrets are required for the final 1.5.7 build."
+            echo "::error::Stable NOOR release signing secrets are required for the final 1.5.8 build."
             exit 1
           fi
           mkdir -p "$RUNNER_TEMP/noor-signing"
@@ -216,8 +216,8 @@ jobs:
           BADGING="$("$AAPT" dump badging "$APK" | head -n 1)"
           echo "$BADGING"
           grep -F "name='dz.noor.islamic'" <<< "$BADGING"
-          grep -F "versionCode='50'" <<< "$BADGING"
-          grep -F "versionName='1.5.7'" <<< "$BADGING"
+          grep -F "versionCode='51'" <<< "$BADGING"
+          grep -F "versionName='1.5.8'" <<< "$BADGING"
 
       - name: Build stable signed release APK
         run: gradle --no-daemon --warning-mode all assembleRelease
@@ -232,12 +232,12 @@ jobs:
           "$APKSIGNER" verify --print-certs "$APK" | tee app/build/outputs/apk/release/signing-certificate.txt
           grep -F "Signer #1 certificate SHA-256 digest: fe9c4f3b4fdaeaf341f0469c69cc58694167749b41ea0b101649f8e3aedeba71" app/build/outputs/apk/release/signing-certificate.txt
           "$APKSIGNER" verify "$APK"
-          "$ANDROID_HOME/build-tools/34.0.0/aapt" dump badging "$APK" | grep -E "name='dz.noor.islamic'|versionCode='50'|versionName='1.5.7'"
+          "$ANDROID_HOME/build-tools/34.0.0/aapt" dump badging "$APK" | grep -E "name='dz.noor.islamic'|versionCode='51'|versionName='1.5.8'"
 
       - name: Upload NOOR debug validation APK
         uses: actions/upload-artifact@v6
         with:
-          name: NOOR-1.5.7-debug-validation
+          name: NOOR-1.5.8-debug-validation
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 30
@@ -245,7 +245,7 @@ jobs:
       - name: Upload stable signed NOOR release APK
         uses: actions/upload-artifact@v6
         with:
-          name: NOOR-1.5.7-stable-signed-release
+          name: NOOR-1.5.8-stable-signed-release
           path: |
             app/build/outputs/apk/release/app-release.apk
             app/build/outputs/apk/release/signing-certificate.txt
