@@ -448,7 +448,7 @@ console.log('Mushaf full-page coverage and empty-page recovery contracts passed'
 
  // Execute the real edition validator with representative full and damaged editions.
  const validatorStart=reader.indexOf('function hasValidEditionData(e,x)');
- const validatorEnd=reader.indexOf('\\n function isDownloaded(e)',validatorStart);
+  const validatorEnd=reader.indexOf('\n function isDownloaded(e)',validatorStart);
  if(validatorStart<0||validatorEnd<0)throw new Error('Cannot isolate the real Mushaf edition validator for behavior tests');
  const validatorSource=reader.slice(validatorStart,validatorEnd).trim();
  const validateEdition=Function('editions','return '+validatorSource)({hafs:{expected:6214},warsh:{expected:6214}});
