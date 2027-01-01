@@ -1720,64 +1720,6 @@ private class NoorPolygonDrawable(
     @Deprecated("Deprecated in Android") override fun getOpacity() = android.graphics.PixelFormat.TRANSLUCENT
 }
 
-private class NoorSideIconDrawable(private val command: String, private val pack: Int) : android.graphics.drawable.Drawable() {
-    private val p = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply { style = android.graphics.Paint.Style.STROKE; strokeCap = android.graphics.Paint.Cap.ROUND; strokeJoin = android.graphics.Paint.Join.ROUND }
-    private val a = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply { style = android.graphics.Paint.Style.FILL }
-    override fun getIntrinsicWidth() = 72
-    override fun getIntrinsicHeight() = 72
-    override fun setAlpha(alpha: Int) { p.alpha = alpha; a.alpha = alpha }
-    override fun setColorFilter(filter: android.graphics.ColorFilter?) { p.colorFilter = filter; a.colorFilter = filter }
-    @Deprecated("Deprecated in Android") override fun getOpacity() = android.graphics.PixelFormat.TRANSLUCENT
-    override fun draw(c: android.graphics.Canvas) {
-        val b = bounds; val save = c.save(); c.translate(b.left.toFloat(), b.top.toFloat()); c.scale(b.width()/100f, b.height()/100f)
-        // Enlarge the glyph around its centre so the artwork fills the bubble instead of floating in a wide empty margin.
-        c.scale(1.12f, 1.12f, 50f, 50f)
-        val strokeRgb = when (pack) {
-            6, 9, 10, 16 -> android.graphics.Color.WHITE
-            7, 8 -> android.graphics.Color.rgb(28,47,69)
-            11, 12 -> android.graphics.Color.rgb(245,211,117)
-            13 -> android.graphics.Color.rgb(18,92,72)
-            14 -> android.graphics.Color.rgb(88,56,18)
-            15 -> android.graphics.Color.rgb(186,255,235)
-            else -> android.graphics.Color.WHITE
-        }
-        val accentRgb = when (pack) {
-            6 -> android.graphics.Color.rgb(255,211,112)
-            7, 8 -> android.graphics.Color.rgb(255,178,74)
-            9 -> android.graphics.Color.rgb(255,236,179)
-            10 -> android.graphics.Color.rgb(125,235,255)
-            11, 12 -> android.graphics.Color.WHITE
-            13 -> android.graphics.Color.rgb(232,168,56)
-            14 -> android.graphics.Color.rgb(176,92,28)
-            15 -> android.graphics.Color.rgb(255,160,235)
-            16 -> android.graphics.Color.rgb(255,214,102)
-            else -> android.graphics.Color.rgb(255,211,112)
-        }
-        p.color = strokeRgb
-        p.strokeWidth = when (pack) { 7 -> 11f; 9 -> 7f; 10, 11, 15 -> 6.5f; 13 -> 8.5f; 14 -> 9f; 16 -> 7.5f; else -> 6f }
-        a.color = accentRgb
-        if (pack == 8) { c.drawCircle(50f,50f,44f,a); p.color = android.graphics.Color.rgb(28,47,69) }
-        fun line(x:Float,y:Float,x2:Float,y2:Float) { c.drawLine(x,y,x2,y2,p) }
-        fun circle(x:Float,y:Float,r:Float,paint:android.graphics.Paint=p) { c.drawCircle(x,y,r,paint) }
-        fun poly(vararg v:Float) { val q=android.graphics.Path(); q.moveTo(v[0],v[1]); var i=2; while(i+1<v.size){q.lineTo(v[i],v[i+1]);i+=2}; c.drawPath(q,p) }
-        when(command) {
-            "prayer" -> { poly(17f,80f,17f,48f,50f,20f,83f,48f,83f,80f); line(10f,84f,90f,84f); circle(50f,13f,5f,a) }
-            "adhkar" -> { listOf(50f to 16f,68f to 24f,79f to 43f,74f to 63f,57f to 78f,37f to 76f,21f to 60f,22f to 40f,34f to 24f).forEach { circle(it.first,it.second,5f) }; line(50f,10f,50f,5f) }
-            "quran" -> { poly(12f,27f,42f,20f,50f,29f,58f,20f,88f,27f,88f,79f,58f,71f,50f,80f,42f,71f,12f,79f,12f,27f); line(50f,29f,50f,80f); line(22f,41f,40f,37f); line(60f,37f,78f,41f) }
-            "wird" -> { c.drawArc(18f,18f,82f,82f,205f,305f,false,p); poly(28f,42f,44f,38f,50f,44f,56f,38f,72f,42f,72f,68f,56f,65f,50f,71f,44f,65f,28f,68f,28f,42f); line(50f,44f,50f,71f); line(36f,49f,45f,47f); line(55f,47f,64f,49f); line(62f,76f,69f,83f); line(69f,83f,83f,68f) }
-            "customize" -> { line(18f,30f,82f,30f); line(18f,50f,82f,50f); line(18f,70f,82f,70f); circle(38f,30f,7f); circle(65f,50f,7f); circle(30f,70f,7f); line(76f,12f,76f,22f); line(71f,17f,81f,17f) }
-            "calendar" -> { poly(17f,25f,83f,25f,83f,82f,17f,82f,17f,25f); line(17f,42f,83f,42f); line(34f,14f,34f,31f); line(66f,14f,66f,31f); circle(35f,57f,4f,a); circle(51f,57f,4f,a); circle(67f,57f,4f,a) }
-            "qibla" -> { circle(50f,50f,37f); poly(50f,10f,62f,52f,50f,43f,38f,52f,50f,10f); circle(50f,55f,5f,a) }
-            "assistant","ask" -> { poly(50f,8f,59f,39f,90f,50f,59f,61f,50f,92f,41f,61f,10f,50f,41f,39f,50f,8f); circle(79f,19f,4f,a); circle(21f,79f,3f,a) }
-            "events" -> { poly(20f,69f,28f,59f,28f,43f,36f,28f,50f,22f,64f,28f,72f,43f,72f,59f,80f,69f,20f,69f); circle(50f,80f,6f,a); line(42f,14f,58f,14f) }
-            "settings" -> { circle(50f,50f,29f); circle(50f,50f,10f,a); for(i in 0..7){val r=Math.PI*i/4;line((50+35*kotlin.math.cos(r)).toFloat(),(50+35*kotlin.math.sin(r)).toFloat(),(50+43*kotlin.math.cos(r)).toFloat(),(50+43*kotlin.math.sin(r)).toFloat())} }
-            else -> { circle(50f,50f,30f); poly(32f,50f,45f,64f,70f,36f) }
-        }
-        if(pack==8){a.color=android.graphics.Color.rgb(255,178,74);circle(82f,18f,6f,a)}
-        c.restoreToCount(save)
-    }
-}
-
     /** Load transparent PNG icons for NOOR side bubbles; cache them for low-overhead redraws. */
     private fun loadBubbleIcon(fileName: String, tintColor: Int? = null): Bitmap {
         val safeName = fileName.substringAfterLast('/').takeIf { it.matches(Regex("[a-z_]+\\.png")) } ?: "assistant.png"
@@ -1891,17 +1833,6 @@ private class NoorSideIconDrawable(private val command: String, private val pack
         if (iconName != null) BubbleVectorIcons.render(this, iconName, option, selectedIconTint ?: tintColor, prefs().getInt("bubbleIconArtStyle", 1).coerceIn(0, 2))?.let { return it }
         return loadBubbleIcon(fallbackFile, tintColor)
     }
-    /** True only when the user explicitly selected a gallery illustration for this service. */
-    private fun userPickedGalleryIcon(command: String): Boolean {
-        // The shared resolver ensures a saved choice wins over native fallback
-        // glyphs for every service represented in the icon gallery.
-        val groups = galleryGroupsFor(command)
-        if (groups.isEmpty()) return false
-        val saved = try { org.json.JSONObject(prefs().getString("bubbleIconSelectionsJson", "{}") ?: "{}") }
-            catch (_: Exception) { org.json.JSONObject() }
-        return groups.any { saved.optInt(it, 0) in 1..5 }
-    }
-
     /** Live prayer timer and shrinking ring inside the prayer orbit bubble. */
     private inner class PrayerOrbitBubbleView(context: android.content.Context, iconStyle: Int = 0) : TextView(context) {
         private val density = resources.displayMetrics.density
