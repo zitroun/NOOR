@@ -540,7 +540,7 @@ if('الْحَمْدُ لِلَّهِ ١'.replace(/[\s\u00a0]*[٠-٩۰-۹0-9]+$/
 console.log('Mushaf regex escaping and Quran reference search contracts passed');
 
 // Page ranges and printed line spans must survive normalization and split a cross-page Warsh ayah into ordered fragments.
-if(!reader.includes(String.raw\`pageMatch=String(x.page||'1').match(/^(\d+)(?:-(\d+))?$/)\`))throw new Error('Quran page-range metadata must parse start and end pages');
+if(!reader.includes(String.raw`pageMatch=String(x.page||'1').match(/^(\d+)(?:-(\d+))?$/)`))throw new Error('Quran page-range metadata must parse start and end pages');
 if(!reader.includes("pageEnd:pageEnd"))throw new Error('Normalized Quran rows must retain their final page');
 if(!reader.includes("_sourceLineCount:total")||!reader.includes("_sourceLineOffset:offset")||!reader.includes("_pageSegment:segment"))throw new Error('Ayat crossing a printed page boundary must split their source line range across page fragments');
 if(!reader.includes("state.layoutMode==='printed'?rows:rows.filter(function(row){return row._pageSegment!=='end'})"))throw new Error('Non-printed layouts must not duplicate the continuation fragment of a cross-page ayah');
