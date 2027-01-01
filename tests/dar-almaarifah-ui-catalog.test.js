@@ -13,7 +13,7 @@ assert.ok(catalog.rules.every(rule=>rule.name&&/^#[0-9a-f]{6}$/i.test(rule.color
 const publisherColors=new Set(Object.values(catalog.colors).map(entry=>entry.color.toUpperCase()));
 for(const color of ['#E00070','#D0B000','#E08000','#00A050','#A0A0A0','#006090','#00A0E0','#171717']) assert.ok(publisherColors.has(color),'Missing publisher-sampled Dar color '+color);
 const css=fs.readFileSync('app/src/main/assets/app.css','utf8');
-for(const token of ['.quran-dar-deep_magenta{color:#E00070!important}','.quran-dar-orange{color:#E08000!important}','.quran-dar-yellow{color:#D0B000!important}','.quran-dar-green{color:#00A050!important}','.quran-dar-gray{color:#A0A0A0!important}','.quran-dar-dark_blue{color:#006090!important}','.quran-dar-light_blue{color:#00A0E0!important}']) assert.ok(css.includes(token),'Dar glyph CSS must match publisher key: '+token);
+for(const token of ['.quran-dar-deep_magenta{color:#a60b58!important}','.quran-dar-pink{color:#de0275!important}','.quran-dar-orange{color:#e68713!important}','.quran-dar-yellow{color:#e0ae0a!important}','.quran-dar-green{color:#0a9a39!important}','.quran-dar-gray{color:#9f9f9f!important}','.quran-dar-light_gray{color:#b7b7b7!important}','.quran-dar-dark_blue{color:#006990!important}','.quran-dar-light_blue{color:#05aadb!important}','.quran-dar-black{color:#171717!important}']) assert.ok(css.includes(token),'Dar verified glyph family CSS must match the page-sampled span map: '+token);
 const reader=fs.readFileSync('app/src/main/assets/js/quran-reader.js','utf8');
 assert.ok(reader.includes('function darLegendHtml(catalog)') && reader.includes('data-dar-toggle='));
 assert.ok(reader.includes('renderDarAlMaarifahText'));
