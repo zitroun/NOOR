@@ -1,4 +1,5 @@
 const fs=require('fs');
+const assert=require('node:assert/strict');
 const reader=fs.readFileSync('app/src/main/assets/js/quran-reader.js','utf8');
 const html=fs.readFileSync('app/src/main/assets/index.html','utf8');
 const css=fs.readFileSync('app/src/main/assets/app.css','utf8');
