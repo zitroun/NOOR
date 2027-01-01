@@ -758,6 +758,8 @@ class FloatingBubbleService : Service() {
                     handler.post {
                         if (miniWindows.containsKey(key)) {
                             title.text = "نور · تعذر تحميل الصفحة"
+                            val safePage = """<!doctype html><html lang='ar' dir='rtl'><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><body style='margin:0;padding:22px;background:#f3f7f5;color:#173d32;font-family:Tahoma,Arial,sans-serif'><section id='more' class='view' style='display:block;background:#fff;border:1px solid #d6e5dc;border-radius:18px;padding:20px;text-align:center'><h2>تعذر تحميل الخدمة</h2><p>لم يكتمل تحميل هذه النافذة. يمكنك إعادة المحاولة أو فتح التطبيق الكامل.</p><button onclick="location.replace('file:///android_asset/index.html?noorOverlay=1')" style='min-height:44px;padding:8px 18px;border:0;border-radius:12px;background:#176b5b;color:#fff;font:inherit'>إعادة المحاولة</button></section></body></html>"""
+                            try { view?.loadDataWithBaseURL("file:///android_asset/", safePage, "text/html", "UTF-8", null) } catch (_: Exception) { }
                         }
                     }
                 }
