@@ -414,7 +414,7 @@ if(!reader.includes("if(state.edition===e&&state.rows.length){toast('افتحي 
 if(!reader.includes("data-delete=\"'+e+'\" hidden"))throw new Error('Delete action must remain hidden until the edition is confirmed downloaded');
 console.log('Per-edition Quran deletion safety tests passed');
 if(!reader.includes("active=active.filter(isHafsRuleOn)")||!reader.includes("hafsRuleSwitches[hafs.dataset.hafsToggle]"))throw new Error('Hafs rule toggles must filter rendered engine marks and persist each rule independently');
-if(!reader.includes("if(previousEdition&&previousEdition!==e)status(previousEdition)")||!reader.includes("renderReader();status(e);"))throw new Error('Active edition delete action must update when switching between Hafs and Warsh');
+if(!reader.includes("if(previousEdition&&previousEdition!==e){status(previousEdition);state.rows=[];")||!reader.includes("renderReader();status(e);"))throw new Error('Active edition delete action must refresh both prior and newly opened edition states');
 if(!reader.includes("else if(data.type==='removed')"))throw new Error('Downloaded-edition deletion state must synchronize to other reader windows');
 console.log('Hafs independent-rule and cross-window edition-state tests passed');
 if(!reader.includes('wordWidthCache=new Map()')||!reader.includes("key=ctx.font+'|'+(state.fontReady?'ready':'fallback')+'|'+plain+'|'+(isNumber?'number':'word'),cached=wordWidthCache.get(key)")||!reader.includes('wordWidthCache.size>12000'))throw new Error('Quran page layout must cache word measurements with a bounded memory limit');
