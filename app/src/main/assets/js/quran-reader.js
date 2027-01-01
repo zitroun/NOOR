@@ -36,9 +36,7 @@
  var darPublisherMap=window.NOOR_DAR_ALMAARIFAH_WARSH_MAP||null,darMapByAyah=Object.create(null),darMapCountsByPage=Object.create(null);
  var darRuleSwitches=Object.create(null),DAR_RULE_SWITCH_KEY='noor_quran_dar_rule_switches_v1';
  try{var savedDarSwitches=JSON.parse(localStorage.getItem(DAR_RULE_SWITCH_KEY)||'{}');if(savedDarSwitches&&typeof savedDarSwitches==='object')darRuleSwitches=savedDarSwitches}catch(_){}
- var DAR_RULE_ALIAS={r01:'wheel11',r02:'wheel15',r03:'wheel19',r04:'wheel22',r05:'wheel18',r06:'wheel27',r07:'wheel22',r08:'wheel19',r09:'wheel27',r10:'wheel20',r11:'wheel21',r12:'wheel08',r13:'wheel06',r14:'wheel05',r15:'wheel04',r16:'wheel03',r17:'wheel02',r18:'wheel01',r19:'wheel09',r20:'wheel28',r21:'wheel16',r22:'wheel17',r23:'wheel23',r24:'wheel25',r25:'wheel26',r26:'wheel25',r27:'wheel25',r28:'wheel24'};
- function darSwitchId(rule){return DAR_RULE_ALIAS[rule]||rule}
- function isDarRuleOn(rule){var key=darSwitchId(String(rule));return !Object.prototype.hasOwnProperty.call(darRuleSwitches,key)||darRuleSwitches[key]!==false}
+ function isDarRuleOn(rule){return !Object.prototype.hasOwnProperty.call(darRuleSwitches,rule)||darRuleSwitches[rule]!==false}
  function saveDarRuleSwitches(){try{localStorage.setItem(DAR_RULE_SWITCH_KEY,JSON.stringify(darRuleSwitches))}catch(_){}}
  function darLegendHtml(catalog){
   if(!catalog||!Array.isArray(catalog.rules))return '<span class="quran-tajweed-legend-item">تعذر تحميل فهرس دار المعرفة</span>';
@@ -186,68 +184,32 @@
    wordIndex++;
   }
  }
-function darWheelForEngineRule(rule){
-  var map={
-   madd_leen:'wheel01',maddSukoon:'wheel02',maddSeparated:'wheel04',maddConnected:'wheel05',maddNecessary:'wheel08',
-   maddNatural:'wheel10',maddNaturalMiniature:'wheel10',silah_meem:'wheel03',maddIwad:'wheel10',madd_badal:'wheel28',
-   idghamBilaGhunnah:'wheel15',idghamMutajanisayn:'wheel16',idghamMutaqaribayn:'wheel17',idgham:'wheel15',
-   iqlaab:'wheel18',ikhfaaLight:'wheel19',ikhfaaHeavy:'wheel19',generalGhunnah:'wheel20',idghamGhunnah:'wheel22',
-   tafkhim:'wheel25',lam_mughallazah:'wheel25',qalqalah:'wheel24',raa_muraqqaqah:'wheel26',izhar:'wheel27',
-   idghamMutamathilayn:'wheel23',lamShamsiyyah:'wheel11',lamShamsiyyahSilent:'wheel11',hamzatWaslSilent:'wheel13',
-   alifTafriq:'wheel12',khilaf_harf:'wheel14',taqlil:'wheel14'
-  };
-  return map[String(rule)]||null;
- }
- function darAutomaticMarks(text,surah,ayah){
-  var marks=Object.create(null),spans=[];
-  try{if(window.NOOR_TAJWEED_ENGINE&&typeof window.NOOR_TAJWEED_ENGINE.tajweedSpans==='function')spans=window.NOOR_TAJWEED_ENGINE.tajweedSpans(text,{surahId:surah,ayahId:ayah})||[]}catch(_){}
-  spans.forEach(function(span){var wheel=darWheelForEngineRule(span.category);if(!wheel||!isDarRuleOn(wheel))return;for(var p=span.start;p<span.end;p++)marks[p]=wheel});
-  var verse=warshTajweed&&warshTajweed.rules&&warshTajweed.rules[String(surah)]&&warshTajweed.rules[String(surah)][String(ayah)]||{};
-  var re=/\\s+|[^\\s]+/gu,match,wordIndex=0;
-  while((match=re.exec(text))){
-   var token=match[0];if(/^\\s+$/u.test(token)||/^[٠-٩۰-۹0-9]+$/u.test(token))continue;
-   var clusters=warshClusters(token),ranges=verse[String(wordIndex)]||[];
-   ranges.forEach(function(range){
-    var entry=warshLegendByCode[range[0]],wheel=entry&&darWheelForEngineRule(entry.rule);
-    if(!wheel||!isDarRuleOn(wheel))return;
-    var first=Number(range[1]),last=Number(range[2]),cursor=0,letter=0;if(first<0){first=0;last=999}
-    clusters.forEach(function(cluster){var offset=match.index+cursor;if(cluster.letter&&letter>=first&&letter<=last)for(var p=offset;p<offset+cluster.text.length;p++)marks[p]=wheel;if(cluster.letter)letter++;cursor+=cluster.text.length});
-   });
-   wordIndex++;
-  }
-  return marks;
- }
- function renderDarAlMaarifahText(sourceText,displayText,surah,ayah){
+function renderDarAlMaarifahText(sourceText,displayText,surah,ayah){
   var locations=darMapByAyah[String(surah)+':'+String(ayah)]||[];
-  var sourceParts=String(sourceText).split(/(\\s+)/u),displayParts=String(displayText).split(/(\\s+)/u);
+  if(!locations.length)return esc(displayText);
+  var sourceParts=String(sourceText).split(/(\s+)/u),displayParts=String(displayText).split(/(\s+)/u);
   if(sourceParts.length!==displayParts.length)return esc(displayText);
-  var autoMarks=darAutomaticMarks(String(sourceText),surah,ayah),catalog=window.NOOR_DAR_ALMAARIFAH_WARSH_CATALOG;
-  var ruleById=Object.create(null);if(catalog&&Array.isArray(catalog.rules))catalog.rules.forEach(function(rule){ruleById[rule.id]=rule});
-  var wordIndex=0,absoluteOffset=0;
+  var wordIndex=0;
   return sourceParts.map(function(sourcePart,partIndex){
-   var shownPart=displayParts[partIndex]||sourcePart,partOffset=absoluteOffset;
-   if(!sourcePart||/^\\s+$/u.test(sourcePart)){absoluteOffset+=sourcePart.length;return esc(shownPart)}
-   if(/^[٠-٩۰-۹0-9]+$/u.test(sourcePart)){absoluteOffset+=sourcePart.length;return esc(shownPart)}
-   var currentWord=wordIndex++,hits=locations.filter(function(loc){return Number(loc[2])===currentWord&&loc[8]===sourcePart&&isDarRuleOn(String(loc[6]));});
-   var originalCount=warshClusters(sourcePart).filter(function(x){return x.letter}).length,displayClusters=warshClusters(shownPart),displayCount=displayClusters.filter(function(x){return x.letter}).length;
-   absoluteOffset+=sourcePart.length;
+   var shownPart=displayParts[partIndex]||sourcePart;
+   if(!sourcePart||/^\s+$/u.test(sourcePart))return esc(shownPart);
+   if(/^[٠-٩۰-۹0-9]+$/u.test(sourcePart))return esc(shownPart);
+   var hits=locations.filter(function(loc){return Number(loc[2])===wordIndex&&loc[8]===sourcePart&&isDarRuleOn(String(loc[6]));});
+   wordIndex++;
+   if(!hits.length)return esc(shownPart);
+   var originalCount=warshClusters(sourcePart).filter(function(x){return x.letter}).length;
+   var displayClusters=warshClusters(shownPart);
+   var displayCount=displayClusters.filter(function(x){return x.letter}).length;
    if(originalCount!==displayCount)return esc(shownPart);
    var byLetter=Object.create(null),conflicts=Object.create(null);
    hits.forEach(function(loc){for(var n=Number(loc[3]);n<=Number(loc[4]);n++){if(byLetter[n]&&byLetter[n][5]!==loc[5])conflicts[n]=true;else byLetter[n]=loc;}});
-   var letterIndex=0,sourceLetterOffsets=[],sourceCursor=0;
-   warshClusters(sourcePart).forEach(function(sourceCluster){if(sourceCluster.letter)sourceLetterOffsets.push(partOffset+sourceCursor);sourceCursor+=sourceCluster.text.length});
+   var letterIndex=0;
    return displayClusters.map(function(cluster){
     if(!cluster.letter)return esc(cluster.text);
-    var index=letterIndex++,offset=sourceLetterOffsets[index],loc=byLetter[index];
-    if(loc&&!conflicts[index]&&loc[9]&&cluster.text.charAt(0)!==String(loc[9]).charAt(0))loc=null;
-    if(loc&&!conflicts[index]){
-     return '<span class="quran-dar-letter quran-dar-'+esc(loc[5])+'" data-dar-rule="'+esc(darSwitchId(String(loc[6])))+'" title="'+esc(loc[7]+' · الصفحة '+loc[10])+'">'+esc(cluster.text)+'</span>';
-    }
-    var wheel=null;
-    for(var p=offset;p<offset+cluster.text.length;p++){if(autoMarks[p]){wheel=autoMarks[p];break}}
-    var rule=wheel&&ruleById[wheel];
-    if(!rule||!isDarRuleOn(wheel))return esc(cluster.text);
-    return '<span class="quran-dar-letter quran-dar-auto" data-dar-rule="'+esc(wheel)+'" style="color:'+esc(rule.color)+';-webkit-text-fill-color:'+esc(rule.color)+'" title="'+esc(rule.name+' · تلوين آلي وفق دليل الألوان')+'">'+esc(cluster.text)+'</span>';
+    var index=letterIndex++,loc=byLetter[index];
+    if(!loc||conflicts[index])return esc(cluster.text);
+    if(loc[9]&&cluster.text.charAt(0)!==String(loc[9]).charAt(0))return esc(cluster.text);
+    return '<span class="quran-dar-letter quran-dar-'+esc(loc[5])+'" data-dar-rule="'+esc(loc[6])+'" title="'+esc(loc[7]+' · الصفحة '+loc[10])+'">'+esc(cluster.text)+'</span>';
    }).join('');
   }).join('');
  }
