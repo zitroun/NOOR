@@ -450,6 +450,46 @@
       ]
     },
     {
+      "printedPage": 8,
+      "pdfPage": 10,
+      "status": "visual_inspected_partial",
+      "evidence": {
+        "source": "user_uploaded_pdf",
+        "renderDpi": 216
+      },
+      "visibleFeatures": [
+        "The printed page shows Surah al-Baqarah, ayat 48–56, and the publisher's colour legend in the footer.",
+        "Multiple distinct colour families are visible across the text, including green, orange, pink, yellow, grey and blue/cyan markings.",
+        "The review is limited to page-level visual inspection; no exact letter spans or rule assignments were promoted."
+      ],
+      "candidateRefs": [],
+      "unresolved": [
+        "Transcribe visible colour spans against the exact Warsh verse and word text.",
+        "Verify individual grapheme boundaries and rule IDs from high-resolution crops before production mapping.",
+        "Partial review only: no new verified glyph spans were promoted from this page."
+      ]
+    },
+    {
+      "printedPage": 9,
+      "pdfPage": 11,
+      "status": "visual_inspected_partial",
+      "evidence": {
+        "source": "user_uploaded_pdf",
+        "renderDpi": 216
+      },
+      "visibleFeatures": [
+        "The printed page shows Surah al-Baqarah, ayat 57–60, and the publisher's colour legend in the footer.",
+        "Multiple distinct colour families are visible, including green, orange, pink, yellow, grey and blue/cyan markings.",
+        "The page includes dense coloured annotations across several lines; page-level inspection does not establish exact letter boundaries or rule assignments."
+      ],
+      "candidateRefs": [],
+      "unresolved": [
+        "Transcribe visible colour spans to exact surah, ayah, word and base-letter offsets.",
+        "Verify each candidate's rule ID and publisher colour from high-resolution crops.",
+        "Partial review only: no new verified glyph spans were promoted from this page."
+      ]
+    },
+    {
       "printedPage": 12,
       "pdfPage": 14,
       "status": "visual_inspected_partial",
@@ -1460,7 +1500,7 @@
     }
   ],
   "totals": {
-    "pagesVisuallyInspected": 21,
+    "pagesVisuallyInspected": 23,
     "pagesWithCompleteLetterMap": 0,
     "verifiedPublisherSpans": 70,
     "pagesWithAnyVerifiedGlyphSpans": 18
