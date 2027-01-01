@@ -1875,8 +1875,10 @@ private class NoorSideIconDrawable(private val command: String, private val pack
             setPadding((2*density).toInt(), (2*density).toInt(), (2*density).toInt(), (2*density).toInt())
             setLineSpacing(0f, 0.92f)
             val prayerIconSize = (36*density).toInt()
-            val prayerDrawable: android.graphics.drawable.Drawable = if (iconStyle >= 6 && !userPickedGalleryIcon("prayer")) NoorSideIconDrawable("prayer", iconStyle)
-                else BitmapDrawable(resources, Bitmap.createScaledBitmap(loadSelectedBubbleIcon("prayer", "prayer.png", prayerTint), prayerIconSize, prayerIconSize, true))
+            // Always use the selected atlas artwork; the art-family selector must change
+            // the drawing itself even when a bubble shell theme is active.
+            val prayerDrawable: android.graphics.drawable.Drawable =
+                BitmapDrawable(resources, Bitmap.createScaledBitmap(loadSelectedBubbleIcon("prayer", "prayer.png", prayerTint), prayerIconSize, prayerIconSize, true))
             prayerDrawable.setBounds(0, 0, prayerIconSize, prayerIconSize)
             setCompoundDrawables(null, prayerDrawable, null, null)
             compoundDrawablePadding = (1*density).toInt()
@@ -2026,16 +2028,11 @@ private class NoorSideIconDrawable(private val command: String, private val pack
                 }
             } else {
                 ImageView(this).apply {
-                    val useNativeGlyph = activeSideIconStyle >= 6 && !userPickedGalleryIcon(a.command)
-                    // Gallery SVG/PNG artwork is alpha-trimmed before it reaches this view.
-                    // Fit-center preserves the complete illustration (including tall/wide
-                    // designs) while the removed transparent margins keep it visually large.
-                    // Center-crop is unsafe here because it can cut meaningful icon details.
+                    // Keep artwork selection and the 17 bubble-shell themes independent.
+                    // Every theme now renders the chosen five-shape atlas art family.
                     scaleType = ImageView.ScaleType.FIT_CENTER
-                    val inset = if (useNativeGlyph) (1.5f*d).toInt() else 0
-                    setPadding(inset, inset, inset, inset)
-                    if (useNativeGlyph) setImageDrawable(NoorSideIconDrawable(a.command, activeSideIconStyle))
-                    else setImageBitmap(loadSelectedBubbleIcon(a.command, a.iconFile, themeIconTint))
+                    setPadding(0, 0, 0, 0)
+                    setImageBitmap(loadSelectedBubbleIcon(a.command, a.iconFile, themeIconTint))
                 }
             }
             b.contentDescription = a.label
