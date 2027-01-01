@@ -143,7 +143,7 @@
     var lab=$('#prayerLocationLabel');
     if(lab)lab.textContent=wilayaLabel(c)+' · '+(H?H.text(now):'')+' · '+now.toLocaleDateString('ar',{weekday:'long',day:'numeric',month:'long'});
     var box=$('#prayerTimes');if(!box)return;
-    if(!t){box.innerHTML='<div class="empty">تعذّر حساب المواقيت لهذا الموقع. جرّبي موقعًا آخر.</div>';return}
+    if(!t){box.innerHTML='<div class="empty">تعذّر حساب المواقيت لهذا الموقع. جرّبي موقعًا آخر.</div>';var sunrise=$('#prayerSunrise');if(sunrise)sunrise.textContent='';updateNext();return}
     ensureRows(box);
     var done=new Set(logToday());
     ORDER.forEach(function(k){
