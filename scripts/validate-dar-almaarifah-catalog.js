@@ -45,5 +45,6 @@ global.window = {};
 require('../app/src/main/assets/js/dar-almaarifah-warsh-catalog.js');
 const uiCatalog = global.window.NOOR_DAR_ALMAARIFAH_WARSH_CATALOG;
 if (!uiCatalog || uiCatalog.rules.length !== 28) throw new Error('UI catalogue must expose all 28 rules');
-if (uiCatalog.occurrenceMapStatus !== 'reference_only_not_complete') throw new Error('UI catalogue must remain reference-only');
+if (uiCatalog.occurrenceMapStatus !== 'verified-subset-plus-automatic-engine-fallback') throw new Error('UI catalogue must declare its verified subset and automatic fallback');
+if (!String(uiCatalog.automaticFallback).includes('not publisher-glyph verified')) throw new Error('Automatic fallback must not be misrepresented as publisher-verified glyph mapping');
 if (uiCatalog.verifiedLetterSpans !== 70) throw new Error('Expected 70 separately verified glyph spans');
