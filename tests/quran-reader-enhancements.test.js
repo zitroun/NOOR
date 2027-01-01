@@ -42,7 +42,7 @@ assert.ok(css.includes('.quran-word.quran-audio-current'));
 assert.ok(css.includes('.quran-theme-night .quran-page-text .quran-word.quran-audio-current'));
 assert.ok(css.includes('.quran-auto-scroll'));
 assert.ok(css.includes('.quran-sleep-timer'));
-for (const token of ['function quranSplitWords(','function renderMushafLines(rows)','function quranContentWidth(page,reading)','data-first-word=','data-last-word=','data-layout="continuous"']) assert.ok(reader.includes(token), 'Mushaf compositor contract changed: '+token);
+for (const token of ['function partitionMushafWordsByLines(','function renderPrintedMushafLines(rows)','function renderMushafLines(rows)','function quranContentWidth(page,reading)','data-first-word=','data-last-word=','data-layout="continuous"','data-layout="printed-lines"']) assert.ok(reader.includes(token), 'Mushaf compositor contract changed: '+token);
 for (const token of [
   'function tajweedWordLetters(word)',
   'function tajweedRulesOnElement(el)',
