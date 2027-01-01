@@ -3212,6 +3212,13 @@ private class NoorSideIconDrawable(private val command: String, private val pack
             prefs().edit().putInt("bubbleIconArtStyle", style.coerceIn(0, 2)).apply()
             handler.post { refreshSavedBubbleIcons() }
         }
+        @JavascriptInterface fun setBubbleSideIconStyle(style: Int) {
+            val selected = style.coerceIn(0, 16)
+            val editor = prefs().edit().putInt("bubbleSideIconStyle", selected)
+            if (selected in 6..8) editor.putInt("bubbleIconArtStyle", selected - 6)
+            editor.apply()
+            handler.post { refreshSavedBubbleIcons() }
+        }
         @JavascriptInterface fun setBubbleIconColor(color: String) {
             val clean = color.trim()
             if (clean.matches(Regex("#[0-9a-fA-F]{6}"))) {
