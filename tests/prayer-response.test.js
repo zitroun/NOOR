@@ -94,6 +94,8 @@ assert.match(activitySource, /callback\?\.invoke\(safeOrigin, true, true\)/,
   'WebView geolocation permission must be retained to prevent repeated prompts');
 assert.match(activitySource, /\.put\("locationPermission",[\s\S]*?ACCESS_FINE_LOCATION/,
   'native status must expose whether location permission is already granted');
+assert.match(sourceText, /function hasExplicitLocationChoice\(\)[\s\S]*?saved\.wilaya!==undefined/,
+  'automatic detection must not overwrite a previously selected non-default wilaya');
 assert.match(sourceText, /nativeStatus\.locationPermission&&\!cfg\(\)\.locationAutoResolved/,
   'prayer screen must auto-resolve location when permission is already granted and no location has been saved');
 
