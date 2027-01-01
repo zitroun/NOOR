@@ -59,6 +59,9 @@ assert.match(service, /"ask", "assistant" -> listOf\("p2-16", "p1-12"\)/);
 assert.doesNotMatch(service, /useNativeGlyph = activeSideIconStyle/);
 
 assert.doesNotMatch(appCss, /color-mix\(/, 'legacy WebView must not depend on color-mix');
+assert.doesNotMatch(polish, /color-mix\(/, 'polish CSS must not depend on color-mix');
+assert.doesNotMatch(index, /<script src=\"bubble_icons\\/gallery\\/atlas\\.js\"><\\/script>/, 'large icon atlas must not load at app startup');
+assert.match(gallery, /ensureIconAtlas/, 'the icon atlas must load on demand when the gallery opens');
 assert.match(appCss, /max-height:68vh;max-height:min\(68dvh,650px\)/);
 assert.match(overlay, /width:100%;max-width:420px;max-height:82vh/);
 assert.match(index, /padding-top:10px;padding-top:max\(10px,env\(safe-area-inset-top\)\)/);
