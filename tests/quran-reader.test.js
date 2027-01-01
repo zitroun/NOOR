@@ -467,6 +467,23 @@ if(validateEdition('warsh',{rows:invalidLineRows,font:new Uint8Array(12000)}))th
  if(validateEdition('warsh',{rows:validRows,font:new Uint8Array(100)}))throw new Error('An incomplete font must be rejected');
  console.log('Mushaf validator behavior tests passed for full, missing-page, empty-ayah and truncated-font editions');
 
+const pageIndexStart=reader.indexOf('function buildPageRowsIndex(){'),pageIndexEnd=reader.indexOf('function saved(){',pageIndexStart);
+if(pageIndexStart<0||pageIndexEnd<0)throw new Error('Cannot isolate the Mushaf page-fragment index builder');
+const pageIndexBuilder=Function('state','pageRenderCache','var pageRowsIndex={};'+reader.slice(pageIndexStart,pageIndexEnd)+'buildPageRowsIndex();return pageRowsIndex;');
+const crossingRow={surah:2,ayah:44,page:85,pageEnd:86,lineStart:14,lineEnd:1,text:'نص آية ممتدة'};
+const pageFragments=pageIndexBuilder({rows:[crossingRow]},{clear:function(){}});
+if(!pageFragments[85]||!pageFragments[86])throw new Error('A cross-page ayah must be indexed on both printed pages');
+if(pageFragments[85][0].lineStart!==14||pageFragments[85][0].lineEnd!==15||pageFragments[85][0]._sourceLineOffset!==0)throw new Error('The first page fragment must occupy its remaining printed lines');
+if(pageFragments[86][0].lineStart!==1||pageFragments[86][0].lineEnd!==1||pageFragments[86][0]._sourceLineOffset!==2)throw new Error('The continuation fragment must begin at line one on the next page');
+const partitionStart=reader.indexOf('function partitionMushafWordsByLines('),partitionEnd=reader.indexOf('function renderPrintedMushafLines(',partitionStart);
+if(partitionStart<0||partitionEnd<0)throw new Error('Printed-line word partitioner is missing');
+const partitionWords=Function('quranWordWidth','return ('+reader.slice(partitionStart,partitionEnd).trim()+')')(function(word){return String(word).length});
+const words=['one','two','three','four','five','six'];
+const groups=partitionWords(words,3,{measureText:function(){return {width:1}}},20,0);
+if(groups.length!==3||groups.flat().join('|')!==words.join('|'))throw new Error('Printed-line partition must preserve every Quran word exactly once and in source order');
+console.log('Mushaf cross-page fragment indexing and printed-line word partition behavior passed');
+
+
 
 // Renderer failures and empty markup must become visible recovery states, not silent blank pages.
 if(!reader.includes("if(typeof text!=='string'||!text.trim())throw new Error('empty page markup')")||!reader.includes('NOOR Quran page render failed')||!reader.includes('تعذر تجهيز محتوى هذه الصفحة للعرض'))throw new Error('Mushaf renderer must catch failures and expose a visible recovery message');
