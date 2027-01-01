@@ -101,6 +101,7 @@ class FloatingBubbleService : Service() {
     // One warm WebView is prepared while the floating bubble is idle. The most recently
     // closed, fully loaded window is retained so reopening the same service is immediate.
     private var prewarmedMiniWebView: WebView? = null
+    @Volatile private var bubbleIconWarmupRunning = false
     private var prewarmedMiniWebViewReady = false
     private var prewarmedMiniWebViewLoading = false
     private var prewarmedMiniWebViewFailed = false
@@ -283,6 +284,7 @@ class FloatingBubbleService : Service() {
         // Restore the overlay only when the user explicitly enabled it.
         if (prefs().getBoolean("overlayEnabled", false) &&
             (Build.VERSION.SDK_INT < Build.VERSION_CODES.M || Settings.canDrawOverlays(this))) {
+            prewarmBubbleIconCache()
             showBubble()
             // Initialize the same NOOR page engine before the first tap, not during it.
             scheduleMiniOverlayPrewarm()
@@ -1817,6 +1819,29 @@ private class NoorSideIconDrawable(private val command: String, private val pack
         }
 
     /** Resolve saved category IDs to the selected pre-designed full-colour illustration asset. */
+    /** Render the first orbit icons off the UI thread so the first bubble open stays smooth. */
+    private fun prewarmBubbleIconCache() {
+        if (bubbleIconWarmupRunning) return
+        bubbleIconWarmupRunning = true
+        Thread({
+            try {
+                val saved = try { org.json.JSONObject(prefs().getString("bubbleIconSelectionsJson", "{}") ?: "{}") } catch (_: Exception) { org.json.JSONObject() }
+                val style = prefs().getInt("bubbleIconArtStyle", 1).coerceIn(0, 2)
+                val tint = try { Color.parseColor(prefs().getString("bubbleIconColor", "#176B5B")) } catch (_: Exception) { Color.rgb(23, 107, 91) }
+                listOf("prayer", "adhkar", "quran", "worship", "calendar", "qibla", "ask", "content", "settings", "bubbleCustomize").forEach { command ->
+                    val groups = galleryGroupsFor(command)
+                    val key = groups.firstOrNull { saved.optInt(it, 0) in 1..5 } ?: groups.firstOrNull()
+                    val iconName = key?.let { BubbleVectorIcons.assetNameFor(it) } ?: return@forEach
+                    val option = key?.let { saved.optInt(it, 1).coerceIn(1, 5) } ?: 1
+                    BubbleVectorIcons.render(this, iconName, option, tint, style)
+                }
+            } catch (_: Exception) {
+                // A failed warm-up must never prevent the native bubble from opening.
+            } finally {
+                bubbleIconWarmupRunning = false
+            }
+        }, "NoorBubbleIconWarmup").start()
+    }
     private fun loadSelectedBubbleIcon(command: String, fallbackFile: String, tintColor: Int? = null): Bitmap {
         if (!prefs().getBoolean("bubbleIconSemanticMigrationV2", false)) {
             try {
