@@ -70,7 +70,7 @@ function runUpdateNext(next) {
     Math,
     CustomEvent: function(type){this.type=type}
   };
-  require('node:vm').runInNewContext(updateNextSource + '\\nthis.__updateNext=updateNext;', context);
+  require('node:vm').runInNewContext(updateNextSource + String.fromCharCode(10) + 'this.__updateNext=updateNext;', context);
   context.__updateNext();
   return { values, rows };
 }
