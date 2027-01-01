@@ -3142,6 +3142,7 @@ private class NoorSideIconDrawable(private val command: String, private val pack
             .put("mode", prefs().getString("bubbleMode", "custom"))
             .put("mainBubbleColor", prefs().getString("mainBubbleColor", "#176B5B"))
             .put("bubbleIconColor", prefs().getString("bubbleIconColor", "#176B5B"))
+            .put("iconArtStyle", prefs().getInt("bubbleIconArtStyle", 1).coerceIn(0, 2))
             .put("scalePercent", prefs().getInt("bubbleScalePercent", 100).coerceIn(80, 140))
             .put("alphaPercent", prefs().getInt("bubbleAlphaPercent", 100).coerceIn(50, 100))
             .put("freeMove", prefs().getBoolean("bubbleFreeMove", false))
@@ -3150,7 +3151,16 @@ private class NoorSideIconDrawable(private val command: String, private val pack
             .put("accessibility", AccessibilityChecks.isEnabled(this@FloatingBubbleService))
             .put("status", if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) "فقاعات النظام تتطلب Android 11 أو أحدث؛ الفقاعة المخصصة تعمل." else "يمكنك التبديل بين الفقاعة المخصصة وفقاعات Android الرسمية.")
             .toString()
-        @JavascriptInterface fun getBubbleIconSelectionsJson(): String = prefs().getString("bubbleIconSelectionsJson", "{}") ?: "{}"
+        @JavascriptInterface fun getBubbleIconSelectionsJson(): String {
+            if (!prefs().getBoolean("bubbleIconSemanticMigrationV2", false)) {
+                try {
+                    val icons = org.json.JSONObject(prefs().getString("bubbleIconSelectionsJson", "{}") ?: "{}")
+                    icons.remove("p1-7"); icons.remove("p1-8"); icons.remove("p1-12")
+                    prefs().edit().putString("bubbleIconSelectionsJson", icons.toString()).putBoolean("bubbleIconSemanticMigrationV2", true).apply()
+                } catch (_: Exception) { prefs().edit().putBoolean("bubbleIconSemanticMigrationV2", true).apply() }
+            }
+            return prefs().getString("bubbleIconSelectionsJson", "{}") ?: "{}"
+        }
         @JavascriptInterface fun setBubbleIconSelectionsJson(json: String): String {
             if (json.length > 12000) return "too-large"
             return try {
@@ -3167,6 +3177,10 @@ private class NoorSideIconDrawable(private val command: String, private val pack
                 handler.post { refreshSavedBubbleIcons() }
                 "saved"
             } catch (_: Exception) { "invalid-json" }
+        }
+        @JavascriptInterface fun setBubbleIconArtStyle(style: Int) {
+            prefs().edit().putInt("bubbleIconArtStyle", style.coerceIn(0, 2)).apply()
+            handler.post { refreshSavedBubbleIcons() }
         }
         @JavascriptInterface fun setBubbleIconColor(color: String) {
             val clean = color.trim()
