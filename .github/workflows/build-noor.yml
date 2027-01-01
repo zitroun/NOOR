@@ -67,10 +67,6 @@ jobs:
           python tests/offline-command-router.test.py
           python tests/native-feature-contracts.test.py
           python tests/overlay-window-contracts.test.py
-          python tests/noor-product-contracts.test.py
-          python tests/offline-command-router.test.py
-          python tests/native-feature-contracts.test.py
-          python tests/overlay-window-contracts.test.py
 
   build:
     if: github.event_name != 'pull_request'
