@@ -35,6 +35,7 @@ assert.equal(first.find(x => x.id === 'p1-12').icon, 'assistant');
 
 const atlas = JSON.parse(atlasSource.slice(atlasSource.indexOf('{'), atlasSource.lastIndexOf(';')));
 assert.equal(Object.keys(atlas).length, 180, 'all 36 services must retain five static artworks');
+assert.equal(new Set(Object.values(atlas)).size, 180, 'all 180 artworks must be visually distinct assets');
 for (const item of first.concat(second)) {
   for (let shape = 1; shape <= 5; shape++) {
     assert.ok(atlas[item.id + '-v' + shape], 'missing ' + item.id + ' shape ' + shape);
