@@ -16,11 +16,11 @@ const atlasJson=JSON.parse(atlas.slice(atlas.indexOf('window.NOOR_STATIC_ICON_AS
 assert.strictEqual(Object.keys(atlasJson).length,180,'atlas must contain 36 services × 5 designs');
 for(const pack of [1,2]) for(let i=1;i<=(pack===1?12:24);i++) for(let v=1;v<=5;v++) assert(atlasJson['p'+pack+'-'+i+'-v'+v],'missing native icon '+pack+'-'+i+'-'+v);
 assert.strictEqual((picker.match(/'[^']+'/g)||[]).length>0,true);
-assert(main.includes('@JavascriptInterface fun setBubbleSideIconStyle(style: Int) {') && main.includes('prefs.edit().putInt("bubbleSideIconStyle", style.coerceIn(0, 16)).apply()'),'main Android bridge must persist all 17 style IDs in the actual setter');
+assert(main.includes('@JavascriptInterface fun setBubbleSideIconStyle(style: Int) {') && main.includes('val selected = style.coerceIn(0, 16)') && main.includes('if (selected in 6..8) editor.putInt("bubbleIconArtStyle", selected - 6)'),'main Android bridge must persist all 17 style IDs and map the three icon art families');
 assert(main.includes('@JavascriptInterface fun setBubbleSwipeAction(action: String)'),'main Android bridge must expose the swipe-action setting used by bubble customization');
 assert(service.includes('coerceIn(0, 16)'),'native bubble service must preserve all 17 style IDs');
 assert.strictEqual((picker.match(/\['#[0-9a-f]{3,8}'/gi)||[]).length,17,'picker must define 17 visual palettes');
-assert(service.includes('NoorSideIconDrawable(a.command, activeSideIconStyle)'),'styles 6-16 must use native vector glyphs');
+assert(service.includes('setImageBitmap(loadSelectedBubbleIcon(a.command, a.iconFile, themeIconTint))') && !service.includes('useNativeGlyph = activeSideIconStyle'),'all 17 shell styles must preserve the selected five-shape atlas artwork');
 assert(css.includes('.noor-bubble-style-grid')&&css.includes('.noor-bubble-preview.shape-12'),'picker preview styling must exist');
 console.log('NOOR 17 bubble styles contract PASS');
 
