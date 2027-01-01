@@ -3176,6 +3176,7 @@ private class NoorSideIconDrawable(private val command: String, private val pack
             .put("mainBubbleColor", prefs().getString("mainBubbleColor", "#176B5B"))
             .put("bubbleIconColor", prefs().getString("bubbleIconColor", "#176B5B"))
             .put("iconArtStyle", prefs().getInt("bubbleIconArtStyle", 1).coerceIn(0, 2))
+            .put("sideIconStyle", prefs().getInt("bubbleSideIconStyle", 0).coerceIn(0, 16))
             .put("scalePercent", prefs().getInt("bubbleScalePercent", 100).coerceIn(80, 140))
             .put("alphaPercent", prefs().getInt("bubbleAlphaPercent", 100).coerceIn(50, 100))
             .put("freeMove", prefs().getBoolean("bubbleFreeMove", false))
