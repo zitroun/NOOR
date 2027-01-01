@@ -27,7 +27,7 @@ assert(reader.includes("if(!loc||conflicts[index])return esc(cluster.text)"),"Co
 assert(reader.includes("cluster.text.charAt(0)!==String(loc[9]).charAt(0)"),"A verified glyph span must match the expected base letter before coloring");
 assert(reader.includes("isDarRuleOn(String(loc[6]))"),"Independent Dar al-Ma'arifah rule switches must be applied before rendering");
 for(const loc of map.locations){
-  assert.equal(loc.length,11,"Every verified glyph record must retain the 11-field production schema");
+  assert.equal(loc.length,12,"Every verified glyph record must retain the 12-field production schema");
   assert(Number.isInteger(loc[0])&&loc[0]>=1&&loc[0]<=114,"Verified record must identify a valid surah");
   assert(Number.isInteger(loc[1])&&loc[1]>=1,"Verified record must identify a valid ayah");
   assert(Number.isInteger(loc[2])&&loc[2]>=0,"Verified record must identify a non-negative word index");
@@ -35,6 +35,7 @@ for(const loc of map.locations){
   assert.equal(typeof loc[8],"string","Verified record must include the exact source word");
   assert.equal(typeof loc[9],"string","Verified record must include the expected letter text");
   assert.equal(typeof loc[7],"string","Verified record must include a human-readable rule label");
+  assert(Number.isInteger(loc[11])&&loc[11]>=1,"Verified record must include a positive printed line number");
 }
 
 console.log("Dar al-Ma'arifah reader integration PASS: 70 verified glyph spans; exact-word and glyph guards; QTE and supplied palettes separate.");
