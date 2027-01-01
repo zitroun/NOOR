@@ -15,7 +15,7 @@ const polish = read('app/src/main/assets/noor-polish.css');
 const overlay = read('app/src/main/assets/js/overlay-interactions.js');
 
 function group(name) {
-  const line = gallery.split('\n').find((row) => row.startsWith('var ' + name + ' = '));
+  const line = gallery.split('\n').find((row) => row.trimStart().startsWith('var ' + name + ' = '));
   assert.ok(line, name + ' must be defined');
   const start = line.indexOf('=') + 1;
   return JSON.parse(line.slice(start, line.lastIndexOf(';')).trim());
