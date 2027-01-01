@@ -322,6 +322,7 @@ class FloatingBubbleService : Service() {
             ACTION_DATA_UPDATED -> refreshBubbleIndicator()
             ACTION_REFRESH_BUBBLE_CONFIG -> {
                 refreshSavedBubbleIcons()
+                prewarmBubbleIconCache()
                 if (prefs().getBoolean("overlayEnabled", false) &&
                     (Build.VERSION.SDK_INT < Build.VERSION_CODES.M || Settings.canDrawOverlays(this)) &&
                     !prefs().getBoolean("bubbleHideGamesEnabled", false) && !prefs().getBoolean("bubbleHideFullscreenEnabled", false)) {
@@ -3228,14 +3229,14 @@ private class NoorSideIconDrawable(private val command: String, private val pack
         }
         @JavascriptInterface fun setBubbleIconArtStyle(style: Int) {
             prefs().edit().putInt("bubbleIconArtStyle", style.coerceIn(0, 2)).apply()
-            handler.post { refreshSavedBubbleIcons() }
+            handler.post { refreshSavedBubbleIcons(); prewarmBubbleIconCache() }
         }
         @JavascriptInterface fun setBubbleSideIconStyle(style: Int) {
             val selected = style.coerceIn(0, 16)
             val editor = prefs().edit().putInt("bubbleSideIconStyle", selected)
             if (selected in 6..8) editor.putInt("bubbleIconArtStyle", selected - 6)
             editor.apply()
-            handler.post { refreshSavedBubbleIcons() }
+            handler.post { refreshSavedBubbleIcons(); prewarmBubbleIconCache() }
         }
         @JavascriptInterface fun setBubbleIconColor(color: String) {
             val clean = color.trim()
