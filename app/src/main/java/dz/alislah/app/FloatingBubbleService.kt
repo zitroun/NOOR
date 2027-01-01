@@ -571,25 +571,29 @@ class FloatingBubbleService : Service() {
     }
 
     private fun miniWindowTitle(command: String): String = when (command) {
-        "plan" -> "المهام والخطة"
-        "behavior" -> "تحليل العادات"
+        "plan", "tasks" -> "المهام والخطة"
+        "behavior", "analytics", "report" -> "تحليل العادات"
         "settings" -> "الإعدادات"
+        "themes" -> "المظاهر"
+        "backup" -> "النسخ الاحتياطي"
         "family" -> "الأسرة"
         "prayer" -> "الصلاة والأذان"
         "adhkar" -> "الأذكار"
         "quran" -> "المصحف الشريف"
-        "worship" -> "الورد والختمة"
+        "worship", "wird", "khatma" -> "الورد والختمة"
         "calendar" -> "التقويم الهجري"
         "qibla" -> "اتجاه القبلة"
-        "habits" -> "خدمات نور"
+        "habits" -> "العادات"
         "voice" -> "صوت المساعد"
-        "ask" -> "المساعد الإسلامي"
+        "ask", "assistant" -> "المساعد الإسلامي"
         "eye" -> "راحة العين"
         "question" -> "سؤال متابعة"
-        "content" -> "إسلاميات ومناسبات"
-        "miniDashboard" -> "خدمات نور"
-        "testcenter" -> "خدمات نور"
-        else -> "المساعد الذكي"
+        "content", "events" -> "إسلاميات ومناسبات"
+        "audio", "recitation" -> "التلاوة"
+        "downloads", "download" -> "التنزيلات"
+        "tafsir" -> "التفسير"
+        "more", "about", "miniDashboard", "testcenter" -> "خدمات نور"
+        else -> "خدمات نور"
     }
 
     /** Opens a complete NOOR service page in its own resizable Android overlay window. */
@@ -4012,6 +4016,8 @@ private class NoorSideIconDrawable(private val command: String, private val pack
             "voice" -> "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('assistant');else document.querySelector('[data-tab=\"assistant\"]')?.click();setTimeout(()=>document.getElementById('alislahVoiceGender')?.scrollIntoView({block:'center'}),180);"
             "question", "followup" -> "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('assistant');if(window.__alislahShowFollowupQuestion)window.__alislahShowFollowupQuestion('ما أكثر شيء يشغل وقتك الآن؟');var q=document.getElementById('chatText');if(q)q.focus();"
             "content" -> "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('content');"
+            "more", "about" -> "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('more');"
+            "themes", "backup", "downloads" -> "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('settings');"
             else -> "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('bubbleAction');var t=document.getElementById('bubbleActionTitle');var p=document.getElementById('bubbleActionText');if(t)t.textContent='خدمة نور غير معروفة';if(p)p.textContent='لا يوجد مسار مخصص لهذا الاختصار؛ لم يتم فتح صفحة عامة أو إرسال بيانات.';"
         }
         runOverlayJs(js)
