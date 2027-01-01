@@ -43,7 +43,7 @@
       navigator.geolocation.getCurrentPosition(function(pos){
         var lat=Number(pos.coords.latitude),lon=Number(pos.coords.longitude);
         if(!isFinite(lat)||!isFinite(lon)||Math.abs(lat)>90||Math.abs(lon)>180){say('تعذر قراءة إحداثيات الموقع. اختاري الولاية يدوياً.');finish();return}
-        var c=cfg();c.lat=lat;c.lon=lon;c.wilaya='0';
+        var c=cfg();c.lat=lat;c.lon=lon;c.wilaya='0';c.locationAutoResolved=true;
         var nearest=null,best=Infinity;
         P.WILAYAS.forEach(function(w){var d=distanceKm(lat,lon,Number(w.lat),Number(w.lon));if(d<best){best=d;nearest=w}});
         if(nearest&&best<=80)c.wilaya=String(nearest.id);
@@ -312,6 +312,11 @@
   function init(){
     if(!$('#prayer')||!P)return;
     buildControls();render();consumeNativePrayerResponses();
+    // On Android, silently resolve the current location on first use once the OS permission is already granted.
+    // Never trigger another runtime permission prompt merely because the prayer screen is reopened.
+    if(hasNative()){
+      try{var nativeStatus=JSON.parse(AndroidUsage.getNativeStatus()||'{}');if(nativeStatus.locationPermission&&!cfg().locationAutoResolved)setTimeout(useCurrentLocation,500)}catch(_){ }
+    }
     setInterval(tick,20000);setInterval(consumeNativePrayerResponses,30000);
     document.addEventListener('visibilitychange',function(){if(!document.hidden){render();consumeNativePrayerResponses();scheduleSync()}});
     document.addEventListener('alislah:tab',function(e){if(e.detail==='prayer')render()});
