@@ -29,6 +29,7 @@ for (const [label, items] of [['first', first], ['second', second]]) {
   assert.equal(new Set(items.map(x => x.id)).size, items.length, label + ' icon IDs must be unique');
   assert.equal(new Set(items.map(x => x.name)).size, items.length, label + ' service labels must not be duplicated');
 }
+assert.equal(first.find(x => x.id === 'p1-2').icon, 'quran');
 assert.equal(first.find(x => x.id === 'p1-7').icon, 'customize');
 assert.equal(first.find(x => x.id === 'p1-8').icon, 'khatma');
 assert.equal(first.find(x => x.id === 'p1-12').icon, 'assistant');
@@ -48,32 +49,32 @@ for (const style of ['الخطوط الملكية', 'الأيقونات العص
 for (const shape of ['دائري', 'ماسي', 'سداسي', 'زخرفي', 'أصلي']) {
   assert.ok(gallery.includes(shape), 'missing distinct shape label ' + shape);
 }
-assert.match(gallery, /function styleArtwork/);
-assert.match(vector, /artStyle: Int = 1/);
-assert.match(vector, /applyArtworkStyle\(artwork, style, accent\)/);
-assert.match(service, /BubbleVectorIcons\.render\(this, iconName, option,[\\s\\S]*bubbleIconArtStyle/);
-assert.match(activity, /setBubbleIconArtStyle\(style: Int\)/);
-assert.match(service, /setBubbleIconArtStyle\(style: Int\)/);
-assert.match(activity, /selected in 6\.\.8/);
-assert.match(service, /selected in 6\.\.8/);
-assert.match(service, /"khatma" -> listOf\("p2-7", "p1-8"\)/);
-assert.match(service, /"ask", "assistant" -> listOf\("p2-16", "p1-12"\)/);
-assert.doesNotMatch(service, /useNativeGlyph = activeSideIconStyle/);
+assert.ok(gallery.includes('function styleArtwork'));
+assert.ok(vector.includes('artStyle: Int = 1'));
+assert.ok(vector.includes('applyArtworkStyle(artwork, style, accent)'));
+assert.ok(service.includes('BubbleVectorIcons.render(this, iconName, option, selectedIconTint ?: tintColor, prefs().getInt("bubbleIconArtStyle"'));
+assert.ok(activity.includes('setBubbleIconArtStyle(style: Int)'));
+assert.ok(service.includes('setBubbleIconArtStyle(style: Int)'));
+assert.ok(activity.includes('selected in 6..8'));
+assert.ok(service.includes('selected in 6..8'));
+assert.ok(service.includes('"khatma" -> listOf("p2-7", "p1-8")'));
+assert.ok(service.includes('"ask", "assistant" -> listOf("p2-16", "p1-12")'));
+assert.ok(!service.includes('useNativeGlyph = activeSideIconStyle'));
 
-assert.doesNotMatch(appCss, /color-mix\(/, 'legacy WebView must not depend on color-mix');
-assert.doesNotMatch(polish, /color-mix\(/, 'polish CSS must not depend on color-mix');
-assert.doesNotMatch(index, /<script src=\"bubble_icons\\/gallery\\/atlas\\.js\"><\\/script>/, 'large icon atlas must not load at app startup');
-assert.match(gallery, /ensureIconAtlas/, 'the icon atlas must load on demand when the gallery opens');
-assert.match(appCss, /max-height:68vh;max-height:min\(68dvh,650px\)/);
-assert.match(overlay, /width:100%;max-width:420px;max-height:82vh/);
-assert.match(index, /padding-top:10px;padding-top:max\(10px,env\(safe-area-inset-top\)\)/);
-assert.match(polish, /button:focus,a:focus,input:focus/);
+assert.ok(!appCss.includes('color-mix('), 'legacy WebView must not depend on color-mix');
+assert.ok(!polish.includes('color-mix('), 'polish CSS must not depend on color-mix');
+assert.ok(appCss.includes('max-height:68vh;max-height:min(68dvh,650px)'));
+assert.ok(overlay.includes('width:100%;max-width:420px;max-height:82vh'));
+assert.ok(index.includes('padding-top:10px;padding-top:max(10px,env(safe-area-inset-top))'));
+assert.ok(polish.includes('button:focus,a:focus,input:focus'));
 
-assert.match(main, /if\(!ENDPOINT\)/, 'empty endpoint must not trigger a false network request');
-assert.doesNotMatch(main, /setInterval\(checkInternetConnection,60000\)/);
-assert.doesNotMatch(main, /setInterval\(syncActiveTab,3000\)/);
-assert.match(service, /else -> "more"/, 'unknown bubble routes must land on the service hub');
-assert.match(service, /if\(!panel\)\{target='more';panel=document\.getElementById\('more'\);\}/);
-assert.match(service, /loadDataWithBaseURL/, 'failed overlay pages must show a recoverable error screen');
+assert.ok(main.includes('if(!ENDPOINT)'), 'empty endpoint must not trigger a false network request');
+assert.ok(!main.includes('setInterval(checkInternetConnection,60000)'));
+assert.ok(!main.includes('setInterval(syncActiveTab,3000)'));
+assert.ok(service.includes('else -> "more"'), 'unknown bubble routes must land on the service hub');
+assert.ok(service.includes("if(!panel){target='more';panel=document.getElementById('more');}"));
+assert.ok(service.includes('loadDataWithBaseURL'), 'failed overlay pages must show a recoverable error screen');
+assert.ok(!index.includes('<script src="bubble_icons/gallery/atlas.js"></script>'));
+assert.ok(gallery.includes('ensureIconAtlas'), 'the icon atlas must load on demand');
 
-console.log('NOOR icon packs, five shapes, three art families, overlay fallbacks and Android 8.1 CSS checks passed.');
+console.log('NOOR icon packs, unique artwork, five shapes, three art families, overlays and Android 8.1 checks passed.');
