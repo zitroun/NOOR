@@ -1,7 +1,9 @@
 name: Build NOOR Android APK
-# 1.5.7: cumulative NOOR review fixes, Mushaf rendering and stable release verification.
+# 1.5.8: cumulative NOOR review fixes, Mushaf rendering and stable release verification.
 
 on:
+  push:
+    branches: [main]
   pull_request:
     branches: [main]
     types: [opened, synchronize, reopened, ready_for_review]
@@ -17,8 +19,54 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  verify:
+    if: github.event_name == 'pull_request'
+    name: Verify NOOR changes without building an APK
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v5
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Generate page and letter aligned Warsh index
+        run: node scripts/build-warsh-letter-map.js
+      - name: Validate JavaScript syntax
+        shell: bash
+        run: |
+          set -euo pipefail
+          mapfile -t js_files < <(find app/src/main/assets tests -type f -name '*.js' -print | sort)
+          for file in "${js_files[@]}"; do node --check "$file"; done
+      - name: Run JavaScript regression tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          tests=(tests/*.test.js)
+          if [ "${#tests[@]}" -eq 0 ]; then echo "No JavaScript tests found."; exit 1; fi
+          for test_file in "${tests[@]}"; do node "$test_file"; done
+      - name: Validate Warsh tajweed alignment
+        run: node scripts/validate-warsh-tajweed.js
+      - name: Validate Dar al-Ma'arifah sources
+        run: |
+          node scripts/validate-dar-almaarifah-candidates.js
+          node scripts/validate-dar-almaarifah-catalog.js
+          node scripts/validate-dar-almaarifah-example-candidates.js
+          node scripts/validate-dar-almaarifah-verified-glyph-spans.js
+      - name: Run NOOR product contract tests
+        run: |
+          python tests/noor-product-contracts.test.py
+          python tests/offline-command-router.test.py
+
   build:
-    name: Verify and build NOOR 1.5.7
+    if: github.event_name != 'pull_request'
+    name: Verify and build NOOR 1.5.8
     runs-on: ubuntu-24.04
     timeout-minutes: 45
 
@@ -130,7 +178,7 @@ jobs:
         run: |
           set -euo pipefail
           if [ -z "${NOOR_KEYSTORE_BASE64:-}" ] || [ -z "${NOOR_KEYSTORE_PASSWORD:-}" ] || [ -z "${NOOR_KEY_ALIAS:-}" ] || [ -z "${NOOR_KEY_PASSWORD:-}" ]; then
-            echo "::error::Stable NOOR release signing secrets are required for the final 1.5.7 build."
+            echo "::error::Stable NOOR release signing secrets are required for the final 1.5.8 build."
             exit 1
           fi
           mkdir -p "$RUNNER_TEMP/noor-signing"
@@ -168,8 +216,8 @@ jobs:
           BADGING="$("$AAPT" dump badging "$APK" | head -n 1)"
           echo "$BADGING"
           grep -F "name='dz.noor.islamic'" <<< "$BADGING"
-          grep -F "versionCode='50'" <<< "$BADGING"
-          grep -F "versionName='1.5.7'" <<< "$BADGING"
+          grep -F "versionCode='51'" <<< "$BADGING"
+          grep -F "versionName='1.5.8'" <<< "$BADGING"
 
       - name: Build stable signed release APK
         run: gradle --no-daemon --warning-mode all assembleRelease
@@ -184,12 +232,12 @@ jobs:
           "$APKSIGNER" verify --print-certs "$APK" | tee app/build/outputs/apk/release/signing-certificate.txt
           grep -F "Signer #1 certificate SHA-256 digest: fe9c4f3b4fdaeaf341f0469c69cc58694167749b41ea0b101649f8e3aedeba71" app/build/outputs/apk/release/signing-certificate.txt
           "$APKSIGNER" verify "$APK"
-          "$ANDROID_HOME/build-tools/34.0.0/aapt" dump badging "$APK" | grep -E "name='dz.noor.islamic'|versionCode='50'|versionName='1.5.7'"
+          "$ANDROID_HOME/build-tools/34.0.0/aapt" dump badging "$APK" | grep -E "name='dz.noor.islamic'|versionCode='51'|versionName='1.5.8'"
 
       - name: Upload NOOR debug validation APK
         uses: actions/upload-artifact@v6
         with:
-          name: NOOR-1.5.7-debug-validation
+          name: NOOR-1.5.8-debug-validation
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 30
@@ -197,7 +245,7 @@ jobs:
       - name: Upload stable signed NOOR release APK
         uses: actions/upload-artifact@v6
         with:
-          name: NOOR-1.5.7-stable-signed-release
+          name: NOOR-1.5.8-stable-signed-release
           path: |
             app/build/outputs/apk/release/app-release.apk
             app/build/outputs/apk/release/signing-certificate.txt

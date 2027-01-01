@@ -22,7 +22,7 @@
     #noorOverlaySelectLayer{position:fixed;inset:0;z-index:2147483647;display:none;align-items:center;justify-content:center;padding:14px;box-sizing:border-box}
     #noorOverlaySelectLayer.open{display:flex}
     #noorOverlaySelectLayer .noor-select-shade{position:absolute;inset:0;background:rgba(12,28,22,.48)}
-    #noorOverlaySelectLayer .noor-select-dialog{position:relative;z-index:1;width:min(100%,420px);max-height:min(82vh,680px);display:flex;flex-direction:column;overflow:hidden;background:#fff;color:#183c30;border:1px solid #d4e3db;border-radius:18px;box-shadow:0 18px 55px rgba(0,0,0,.28);padding:12px;box-sizing:border-box}
+    #noorOverlaySelectLayer .noor-select-dialog{position:relative;z-index:1;width:100%;max-width:420px;max-height:82vh;width:min(100%,420px);max-height:min(82vh,680px);display:flex;flex-direction:column;overflow:hidden;background:#fff;color:#183c30;border:1px solid #d4e3db;border-radius:18px;box-shadow:0 18px 55px rgba(0,0,0,.28);padding:12px;box-sizing:border-box}
     #noorOverlaySelectLayer .noor-select-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:2px 2px 10px}
     #noorOverlaySelectLayer .noor-select-title{font-size:15px}
     #noorOverlaySelectLayer .noor-select-close{width:36px;height:36px;border:0;border-radius:10px;background:#edf4f0;color:#176b5b;font-size:25px}
@@ -75,7 +75,7 @@
     if (!count) {
       var empty = document.createElement('div');
       empty.className = 'noor-select-empty';
-      empty.textContent = 'لا توجد نتائج مطابقة.';
+      empty.textContent = activeSelect && activeSelect.options.length ? 'لا توجد نتائج مطابقة.' : 'لا توجد خيارات متاحة حالياً.';
       optionsBox.appendChild(empty);
     }
   }

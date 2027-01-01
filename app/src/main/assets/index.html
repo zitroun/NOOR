@@ -5,7 +5,7 @@
 #tasks,#habits,#family,#dashboard,#report,#focustimer {display:none!important}
 .hero,.stats,.top-actions {display:none!important}
 body[data-view="quran"] .tabs {display:none!important}
-.app {padding-top:max(10px,env(safe-area-inset-top));padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
+.app {padding-top:10px;padding-top:max(10px,env(safe-area-inset-top));padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
 body[data-view="quran"] .app {padding-bottom:0!important}
 #more .more-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
 .brand .logo {background:linear-gradient(145deg,#0d765f,#19a982);color:#fff;border-radius:50%;display:grid;place-items:center;font-size:1.45rem}
@@ -197,7 +197,7 @@ body[data-view="quran"] .app {padding-bottom:0!important}
     <div class="field"><button class="btn" id="clearChat" type="button" style="flex:1">مسح المحادثة</button><button class="btn danger" id="reset" type="button" style="flex:1">مسح كل البيانات</button></div>
   </details>
   <details class="panel fold"><summary>ℹ️ حول نور</summary>
-    <div class="about"><div class="logo" aria-hidden="true">🌿</div><div><strong>نور</strong><div class="muted">الإصدار <span id="appVersion">1.5.7</span></div></div></div>
+    <div class="about"><div class="logo" aria-hidden="true">🌿</div><div><strong>نور</strong><div class="muted">الإصدار <span id="appVersion">1.5.8</span></div></div></div>
     <p class="muted">بياناتك محلية على جهازك. لا يُرسل شيء للإنترنت إلا عندما تسألين المساعد أو تفعّلين المشاركة بنفسك، ويمكنك إيقافها في أي وقت. المعلومات الواردة ليست بديلًا عن استشارة مختص.</p>
   </details>
 </section>
@@ -209,6 +209,7 @@ body[data-view="quran"] .app {padding-bottom:0!important}
 <details class="bubble-icon-gallery" id="bubbleIconGallery">
    <summary class="bubble-icon-gallery-summary">معرض الأيقونات المصوّرة <span>180 تصميماً · 36 خدمة</span></summary>
    <label class="fld" style="display:flex;align-items:center;gap:10px;margin:8px 0"><span>لون الإطار الخارجي للأيقونة</span><input id="bubbleIconColor" type="color" value="#176B5B" aria-label="لون رسومات الأيقونات"></label>
+   <label class="fld" style="margin:8px 0"><span>أسلوب رسم الأيقونات</span><select id="bubbleIconArtStyle" aria-label="أسلوب رسم الأيقونات"><option value="0">الخطوط الملكية — رسم خطي ذهبي</option><option value="1" selected>الأيقونات العصرية — رسم ممتلئ</option><option value="2">الزجاج الملوّن — طبقات شفافة</option></select></label>
    <div id="bubbleIconColorChoices" class="bubble-icon-color-choices" aria-label="ألوان الأيقونات">
      <button type="button" data-icon-color="#176B5B" aria-label="أخضر" style="--swatch:#176B5B"></button>
      <button type="button" data-icon-color="#2563A6" aria-label="أزرق" style="--swatch:#2563A6"></button>
@@ -219,7 +220,7 @@ body[data-view="quran"] .app {padding-bottom:0!important}
      <button type="button" data-icon-color="#30343B" aria-label="رمادي داكن" style="--swatch:#30343B"></button>
      <button type="button" data-icon-color="#F0B93C" aria-label="أصفر" style="--swatch:#F0B93C"></button>
    </div>
-   <p class="muted">180 تصميماً مصوّراً مستقلاً: عناصر إسلامية مفصّلة، مجسّمات بعمق وإضاءة، ورموز عصرية. اختر من خمسة تصاميم مختلفة لكل خدمة.</p>
+   <p class="muted">180 تصميماً مصوّراً مستقلاً: عناصر إسلامية مفصّلة، مجسّمات بعمق وإضاءة، ورموز عصرية. اختر من خمسة أشكال رسومية مختلفة لكل خدمة، مع استقلال اللون عن الشكل.</p>
    <div class="bubble-icon-pack-tabs">
      <button type="button" class="active" data-icon-pack="2">المجموعة الثانية · 24 فئة</button>
      <button type="button" data-icon-pack="1">المجموعة الأولى · 12 فئة</button>
@@ -350,7 +351,7 @@ body[data-view="quran"] .app {padding-bottom:0!important}
 </section>
 
 
-<div class="footer">نور NOOR · الإصدار <span id="appVersion2">1.5.7</span> · بياناتك المحلية تبقى على جهازك</div>
+<div class="footer">نور NOOR · الإصدار <span id="appVersion2">1.5.8</span> · بياناتك المحلية تبقى على جهازك</div>
 </div>
 
 <nav class="tabs" aria-label="التنقل الإسلامي الرئيسي">
@@ -442,7 +443,7 @@ body[data-view="quran"] .app {padding-bottom:0!important}
 <script src="js/focus.js"></script>
 <script src="js/tools.js"></script>
 <script src="js/more.js"></script>
-<script src="bubble_icons/gallery/atlas.js"></script>
+<!-- Static icon atlas is loaded only when the icon gallery is opened. -->
 <script src="js/bubble-customize.js"></script>
 <script src="js/bubble-styles.js"></script>
 <script src="js/dashboard.js"></script>

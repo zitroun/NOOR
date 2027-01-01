@@ -81,6 +81,7 @@ class FloatingBubbleService : Service() {
     private var closeButton: TextView? = null
     private var closeParams: WindowManager.LayoutParams? = null
     private var quickMenu: View? = null
+    private var quickMenuRefreshGeneration = 0
     private var quickMenuParams: WindowManager.LayoutParams? = null
     private val bubbleIconCache = HashMap<String, Bitmap>()
     private var activeSideIconStyle = 0
@@ -101,6 +102,8 @@ class FloatingBubbleService : Service() {
     // One warm WebView is prepared while the floating bubble is idle. The most recently
     // closed, fully loaded window is retained so reopening the same service is immediate.
     private var prewarmedMiniWebView: WebView? = null
+    @Volatile private var bubbleIconWarmupRunning = false
+    private var bubbleIconWarmupScheduleToken = 0
     private var prewarmedMiniWebViewReady = false
     private var prewarmedMiniWebViewLoading = false
     private var prewarmedMiniWebViewFailed = false
@@ -283,6 +286,7 @@ class FloatingBubbleService : Service() {
         // Restore the overlay only when the user explicitly enabled it.
         if (prefs().getBoolean("overlayEnabled", false) &&
             (Build.VERSION.SDK_INT < Build.VERSION_CODES.M || Settings.canDrawOverlays(this))) {
+            prewarmBubbleIconCache()
             showBubble()
             // Initialize the same NOOR page engine before the first tap, not during it.
             scheduleMiniOverlayPrewarm()
@@ -320,6 +324,7 @@ class FloatingBubbleService : Service() {
             ACTION_DATA_UPDATED -> refreshBubbleIndicator()
             ACTION_REFRESH_BUBBLE_CONFIG -> {
                 refreshSavedBubbleIcons()
+                prewarmBubbleIconCache()
                 if (prefs().getBoolean("overlayEnabled", false) &&
                     (Build.VERSION.SDK_INT < Build.VERSION_CODES.M || Settings.canDrawOverlays(this)) &&
                     !prefs().getBoolean("bubbleHideGamesEnabled", false) && !prefs().getBoolean("bubbleHideFullscreenEnabled", false)) {
@@ -408,6 +413,7 @@ class FloatingBubbleService : Service() {
     }
 
     private fun hideQuickMenu() {
+        quickMenuRefreshGeneration++
         quickMenu?.let { try { windowManager.removeView(it) } catch (_: Exception) {} }
         quickMenu = null
         quickMenuParams = null
@@ -569,25 +575,29 @@ class FloatingBubbleService : Service() {
     }
 
     private fun miniWindowTitle(command: String): String = when (command) {
-        "plan" -> "المهام والخطة"
-        "behavior" -> "تحليل العادات"
+        "plan", "tasks" -> "المهام والخطة"
+        "behavior", "analytics", "report" -> "تحليل العادات"
         "settings" -> "الإعدادات"
+        "themes" -> "المظاهر"
+        "backup" -> "النسخ الاحتياطي"
         "family" -> "الأسرة"
         "prayer" -> "الصلاة والأذان"
         "adhkar" -> "الأذكار"
         "quran" -> "المصحف الشريف"
-        "worship" -> "الورد والختمة"
+        "worship", "wird", "khatma" -> "الورد والختمة"
         "calendar" -> "التقويم الهجري"
         "qibla" -> "اتجاه القبلة"
-        "habits" -> "خدمات نور"
+        "habits" -> "العادات"
         "voice" -> "صوت المساعد"
-        "ask" -> "المساعد الإسلامي"
+        "ask", "assistant" -> "المساعد الإسلامي"
         "eye" -> "راحة العين"
         "question" -> "سؤال متابعة"
-        "content" -> "إسلاميات ومناسبات"
-        "miniDashboard" -> "خدمات نور"
-        "testcenter" -> "خدمات نور"
-        else -> "المساعد الذكي"
+        "content", "events" -> "إسلاميات ومناسبات"
+        "audio", "recitation" -> "التلاوة"
+        "downloads", "download" -> "التنزيلات"
+        "tafsir" -> "التفسير"
+        "more", "about", "miniDashboard", "testcenter" -> "خدمات نور"
+        else -> "خدمات نور"
     }
 
     /** Opens a complete NOOR service page in its own resizable Android overlay window. */
@@ -700,7 +710,7 @@ class FloatingBubbleService : Service() {
                 val script = """
                     (function(){
                       var target=__NOOR_TARGET__;
-                      window.__alislahOverlayTarget=target;
+                      var requestedTarget=target;
                       document.querySelectorAll('header.top,.hero,.stats,.tabs,.top-actions,.footer,#alislahFloat,#alislahCheckin,#nativeOverlayControls').forEach(function(el){el.style.setProperty('display','none','important');});
                       var app=document.querySelector('.app');
                       if(app)app.style.cssText='width:100%;max-width:none;height:100%;min-height:0;margin:0;padding:0;overflow:hidden;';
@@ -709,6 +719,8 @@ class FloatingBubbleService : Service() {
                       if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab(target);
                       else document.querySelectorAll('.view').forEach(function(x){x.classList.toggle('active',x.id===target);});
                       var panel=document.getElementById(target);
+                      if(!panel){target='more';panel=document.getElementById('more');}
+                      window.__alislahOverlayTarget=target;
                       if(panel){panel.style.setProperty('display','block','important');panel.style.setProperty('height','100%','important');panel.style.setProperty('min-height','0','important');panel.style.setProperty('max-height','100%','important');panel.style.setProperty('overflow-y','auto','important');panel.style.setProperty('overflow-x','hidden','important');panel.style.setProperty('margin','0','important');panel.style.setProperty('padding','7px','important');panel.style.setProperty('box-sizing','border-box','important');}
                       if(target==='quran'){
                         var q=document.getElementById('quran'),r=document.getElementById('quranReader');
@@ -756,6 +768,8 @@ class FloatingBubbleService : Service() {
                     handler.post {
                         if (miniWindows.containsKey(key)) {
                             title.text = "نور · تعذر تحميل الصفحة"
+                            val safePage = """<!doctype html><html lang='ar' dir='rtl'><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><body style='margin:0;padding:22px;background:#f3f7f5;color:#173d32;font-family:Tahoma,Arial,sans-serif'><section id='more' class='view' style='display:block;background:#fff;border:1px solid #d6e5dc;border-radius:18px;padding:20px;text-align:center'><h2>تعذر تحميل الخدمة</h2><p>لم يكتمل تحميل هذه النافذة. يمكنك إعادة المحاولة أو فتح التطبيق الكامل.</p><button onclick="location.replace('file:///android_asset/index.html?noorOverlay=1')" style='min-height:44px;padding:8px 18px;border:0;border-radius:12px;background:#176b5b;color:#fff;font:inherit'>إعادة المحاولة</button></section></body></html>"""
+                            try { view?.loadDataWithBaseURL("file:///android_asset/", safePage, "text/html", "UTF-8", null) } catch (_: Exception) { }
                         }
                     }
                 }
@@ -965,6 +979,8 @@ class FloatingBubbleService : Service() {
 
     private fun bringMiniWindowToFront(key:String) {
         val item=miniWindows[key] ?: return
+        // Avoid remove/add cycles when the window is already frontmost; those cycles flash the WebView.
+        if (miniWindows.keys.lastOrNull() == key) { persistMiniWindowState(); return }
         try {
             windowManager.removeView(item.root); windowManager.addView(item.root,item.params)
             miniWindows.remove(key); miniWindows[key]=item
@@ -978,6 +994,7 @@ class FloatingBubbleService : Service() {
 
     private fun sendMiniWindowToBack(key:String) {
         val item=miniWindows[key] ?: return
+        if (miniWindows.keys.firstOrNull() == key) { persistMiniWindowState(); return }
         val ordered=miniWindows.values.toList()
         try {
             ordered.forEach { try { windowManager.removeView(it.root) } catch (_:Exception) {} }
@@ -1703,64 +1720,6 @@ private class NoorPolygonDrawable(
     @Deprecated("Deprecated in Android") override fun getOpacity() = android.graphics.PixelFormat.TRANSLUCENT
 }
 
-private class NoorSideIconDrawable(private val command: String, private val pack: Int) : android.graphics.drawable.Drawable() {
-    private val p = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply { style = android.graphics.Paint.Style.STROKE; strokeCap = android.graphics.Paint.Cap.ROUND; strokeJoin = android.graphics.Paint.Join.ROUND }
-    private val a = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply { style = android.graphics.Paint.Style.FILL }
-    override fun getIntrinsicWidth() = 72
-    override fun getIntrinsicHeight() = 72
-    override fun setAlpha(alpha: Int) { p.alpha = alpha; a.alpha = alpha }
-    override fun setColorFilter(filter: android.graphics.ColorFilter?) { p.colorFilter = filter; a.colorFilter = filter }
-    @Deprecated("Deprecated in Android") override fun getOpacity() = android.graphics.PixelFormat.TRANSLUCENT
-    override fun draw(c: android.graphics.Canvas) {
-        val b = bounds; val save = c.save(); c.translate(b.left.toFloat(), b.top.toFloat()); c.scale(b.width()/100f, b.height()/100f)
-        // Enlarge the glyph around its centre so the artwork fills the bubble instead of floating in a wide empty margin.
-        c.scale(1.12f, 1.12f, 50f, 50f)
-        val strokeRgb = when (pack) {
-            6, 9, 10, 16 -> android.graphics.Color.WHITE
-            7, 8 -> android.graphics.Color.rgb(28,47,69)
-            11, 12 -> android.graphics.Color.rgb(245,211,117)
-            13 -> android.graphics.Color.rgb(18,92,72)
-            14 -> android.graphics.Color.rgb(88,56,18)
-            15 -> android.graphics.Color.rgb(186,255,235)
-            else -> android.graphics.Color.WHITE
-        }
-        val accentRgb = when (pack) {
-            6 -> android.graphics.Color.rgb(255,211,112)
-            7, 8 -> android.graphics.Color.rgb(255,178,74)
-            9 -> android.graphics.Color.rgb(255,236,179)
-            10 -> android.graphics.Color.rgb(125,235,255)
-            11, 12 -> android.graphics.Color.WHITE
-            13 -> android.graphics.Color.rgb(232,168,56)
-            14 -> android.graphics.Color.rgb(176,92,28)
-            15 -> android.graphics.Color.rgb(255,160,235)
-            16 -> android.graphics.Color.rgb(255,214,102)
-            else -> android.graphics.Color.rgb(255,211,112)
-        }
-        p.color = strokeRgb
-        p.strokeWidth = when (pack) { 7 -> 11f; 9 -> 7f; 10, 11, 15 -> 6.5f; 13 -> 8.5f; 14 -> 9f; 16 -> 7.5f; else -> 6f }
-        a.color = accentRgb
-        if (pack == 8) { c.drawCircle(50f,50f,44f,a); p.color = android.graphics.Color.rgb(28,47,69) }
-        fun line(x:Float,y:Float,x2:Float,y2:Float) { c.drawLine(x,y,x2,y2,p) }
-        fun circle(x:Float,y:Float,r:Float,paint:android.graphics.Paint=p) { c.drawCircle(x,y,r,paint) }
-        fun poly(vararg v:Float) { val q=android.graphics.Path(); q.moveTo(v[0],v[1]); var i=2; while(i+1<v.size){q.lineTo(v[i],v[i+1]);i+=2}; c.drawPath(q,p) }
-        when(command) {
-            "prayer" -> { poly(17f,80f,17f,48f,50f,20f,83f,48f,83f,80f); line(10f,84f,90f,84f); circle(50f,13f,5f,a) }
-            "adhkar" -> { listOf(50f to 16f,68f to 24f,79f to 43f,74f to 63f,57f to 78f,37f to 76f,21f to 60f,22f to 40f,34f to 24f).forEach { circle(it.first,it.second,5f) }; line(50f,10f,50f,5f) }
-            "quran" -> { poly(12f,27f,42f,20f,50f,29f,58f,20f,88f,27f,88f,79f,58f,71f,50f,80f,42f,71f,12f,79f,12f,27f); line(50f,29f,50f,80f); line(22f,41f,40f,37f); line(60f,37f,78f,41f) }
-            "wird" -> { c.drawArc(18f,18f,82f,82f,205f,305f,false,p); poly(28f,42f,44f,38f,50f,44f,56f,38f,72f,42f,72f,68f,56f,65f,50f,71f,44f,65f,28f,68f,28f,42f); line(50f,44f,50f,71f); line(36f,49f,45f,47f); line(55f,47f,64f,49f); line(62f,76f,69f,83f); line(69f,83f,83f,68f) }
-            "customize" -> { line(18f,30f,82f,30f); line(18f,50f,82f,50f); line(18f,70f,82f,70f); circle(38f,30f,7f); circle(65f,50f,7f); circle(30f,70f,7f); line(76f,12f,76f,22f); line(71f,17f,81f,17f) }
-            "calendar" -> { poly(17f,25f,83f,25f,83f,82f,17f,82f,17f,25f); line(17f,42f,83f,42f); line(34f,14f,34f,31f); line(66f,14f,66f,31f); circle(35f,57f,4f,a); circle(51f,57f,4f,a); circle(67f,57f,4f,a) }
-            "qibla" -> { circle(50f,50f,37f); poly(50f,10f,62f,52f,50f,43f,38f,52f,50f,10f); circle(50f,55f,5f,a) }
-            "assistant","ask" -> { poly(50f,8f,59f,39f,90f,50f,59f,61f,50f,92f,41f,61f,10f,50f,41f,39f,50f,8f); circle(79f,19f,4f,a); circle(21f,79f,3f,a) }
-            "events" -> { poly(20f,69f,28f,59f,28f,43f,36f,28f,50f,22f,64f,28f,72f,43f,72f,59f,80f,69f,20f,69f); circle(50f,80f,6f,a); line(42f,14f,58f,14f) }
-            "settings" -> { circle(50f,50f,29f); circle(50f,50f,10f,a); for(i in 0..7){val r=Math.PI*i/4;line((50+35*kotlin.math.cos(r)).toFloat(),(50+35*kotlin.math.sin(r)).toFloat(),(50+43*kotlin.math.cos(r)).toFloat(),(50+43*kotlin.math.sin(r)).toFloat())} }
-            else -> { circle(50f,50f,30f); poly(32f,50f,45f,64f,70f,36f) }
-        }
-        if(pack==8){a.color=android.graphics.Color.rgb(255,178,74);circle(82f,18f,6f,a)}
-        c.restoreToCount(save)
-    }
-}
-
     /** Load transparent PNG icons for NOOR side bubbles; cache them for low-overhead redraws. */
     private fun loadBubbleIcon(fileName: String, tintColor: Int? = null): Bitmap {
         val safeName = fileName.substringAfterLast('/').takeIf { it.matches(Regex("[a-z_]+\\.png")) } ?: "assistant.png"
@@ -1784,14 +1743,14 @@ private class NoorSideIconDrawable(private val command: String, private val pack
 
     /** Shared service-to-gallery mapping used by both rendering and selection precedence. */
     private fun galleryGroupsFor(command: String): List<String> = when (command) {
-            "prayer" -> listOf("p2-1", "p1-1", "p1-12")
-            "quran" -> listOf("p2-2", "p1-2", "p1-8")
+            "prayer" -> listOf("p2-1", "p1-1")
+            "quran" -> listOf("p2-2", "p1-2")
             "qibla" -> listOf("p2-3", "p1-5")
             "adhkar" -> listOf("p2-4", "p1-3")
             "content", "events" -> listOf("p2-5")
             "calendar" -> listOf("p2-6", "p1-4")
-            "khatma" -> listOf("p2-7")
-            "wird", "worship" -> listOf("p2-8", "p2-7", "p1-9")
+            "khatma" -> listOf("p2-7", "p1-8")
+            "wird", "worship" -> listOf("p2-8", "p2-7")
             "bookmark" -> listOf("p2-9")
             "search" -> listOf("p2-10")
             "favorite", "favorites" -> listOf("p2-11")
@@ -1799,21 +1758,68 @@ private class NoorSideIconDrawable(private val command: String, private val pack
             "tasks" -> listOf("p2-13")
             "family" -> listOf("p2-14")
             "analytics" -> listOf("p2-15")
-            "ask", "assistant" -> listOf("p2-16")
+            "ask", "assistant" -> listOf("p2-16", "p1-12")
             "downloads", "download" -> listOf("p2-17")
             "audio", "recitation" -> listOf("p2-18", "p1-9")
             "bubbleCustomize" -> listOf("p2-19", "p1-7")
             "themes" -> listOf("p2-20", "p1-11")
             "backup" -> listOf("p2-21")
             "settings" -> listOf("p2-22", "p1-6")
-            "more" -> listOf("p2-23", "p1-7")
+            "more" -> listOf("p2-23")
             "about" -> listOf("p2-24")
             "tafsir" -> listOf("p1-10")
             else -> emptyList()
         }
 
+    private fun scheduleBubbleIconCacheWarmup() {
+        val token = ++bubbleIconWarmupScheduleToken
+        handler.postDelayed({ if (token == bubbleIconWarmupScheduleToken) prewarmBubbleIconCache() }, 220)
+    }
     /** Resolve saved category IDs to the selected pre-designed full-colour illustration asset. */
+    /** Render the first orbit icons off the UI thread so the first bubble open stays smooth. */
+    private fun prewarmBubbleIconCache(onComplete: (() -> Unit)? = null) {
+        if (bubbleIconWarmupRunning) {
+            if (onComplete != null) handler.postDelayed({ prewarmBubbleIconCache(onComplete) }, 100)
+            return
+        }
+        if (!prefs().getBoolean("bubbleIconSemanticMigrationV2", false)) {
+            try {
+                val icons = org.json.JSONObject(prefs().getString("bubbleIconSelectionsJson", "{}") ?: "{}")
+                icons.remove("p1-7"); icons.remove("p1-8"); icons.remove("p1-12")
+                prefs().edit().putString("bubbleIconSelectionsJson", icons.toString())
+                    .putBoolean("bubbleIconSemanticMigrationV2", true).apply()
+            } catch (_: Exception) { prefs().edit().putBoolean("bubbleIconSemanticMigrationV2", true).apply() }
+        }
+        bubbleIconWarmupRunning = true
+        Thread({
+            try {
+                val saved = try { org.json.JSONObject(prefs().getString("bubbleIconSelectionsJson", "{}") ?: "{}") } catch (_: Exception) { org.json.JSONObject() }
+                val style = prefs().getInt("bubbleIconArtStyle", 1).coerceIn(0, 2)
+                val tint = try { Color.parseColor(prefs().getString("bubbleIconColor", "#176B5B")) } catch (_: Exception) { Color.rgb(23, 107, 91) }
+                listOf("prayer", "adhkar", "quran", "worship", "calendar", "qibla", "ask", "content", "settings", "bubbleCustomize").forEach { command ->
+                    val groups = galleryGroupsFor(command)
+                    val key = groups.firstOrNull { saved.optInt(it, 0) in 1..5 } ?: groups.firstOrNull()
+                    val iconName = key?.let { BubbleVectorIcons.assetNameFor(it) } ?: return@forEach
+                    val option = key?.let { saved.optInt(it, 1).coerceIn(1, 5) } ?: 1
+                    BubbleVectorIcons.render(this, iconName, option, tint, style)
+                }
+            } catch (_: Exception) {
+                // A failed warm-up must never prevent the native bubble from opening.
+            } finally {
+                bubbleIconWarmupRunning = false
+                onComplete?.let { handler.post(it) }
+            }
+        }, "NoorBubbleIconWarmup").start()
+    }
     private fun loadSelectedBubbleIcon(command: String, fallbackFile: String, tintColor: Int? = null): Bitmap {
+        if (!prefs().getBoolean("bubbleIconSemanticMigrationV2", false)) {
+            try {
+                val icons = org.json.JSONObject(prefs().getString("bubbleIconSelectionsJson", "{}") ?: "{}")
+                icons.remove("p1-7"); icons.remove("p1-8"); icons.remove("p1-12")
+                prefs().edit().putString("bubbleIconSelectionsJson", icons.toString())
+                    .putBoolean("bubbleIconSemanticMigrationV2", true).apply()
+            } catch (_: Exception) { prefs().edit().putBoolean("bubbleIconSemanticMigrationV2", true).apply() }
+        }
         val groups = galleryGroupsFor(command)
         val saved = try {
             org.json.JSONObject(prefs().getString("bubbleIconSelectionsJson", "{}") ?: "{}")
@@ -1824,20 +1830,9 @@ private class NoorSideIconDrawable(private val command: String, private val pack
         val option = saved.optInt(selectedKey, 1).coerceIn(1, 5)
         val iconName = BubbleVectorIcons.assetNameFor(selectedKey)
         val selectedIconTint = try { Color.parseColor(prefs().getString("bubbleIconColor", "#176B5B")) } catch (_: Exception) { tintColor }
-        if (iconName != null) BubbleVectorIcons.render(this, iconName, option, selectedIconTint ?: tintColor)?.let { return it }
+        if (iconName != null) BubbleVectorIcons.render(this, iconName, option, selectedIconTint ?: tintColor, prefs().getInt("bubbleIconArtStyle", 1).coerceIn(0, 2))?.let { return it }
         return loadBubbleIcon(fallbackFile, tintColor)
     }
-    /** True only when the user explicitly selected a gallery illustration for this service. */
-    private fun userPickedGalleryIcon(command: String): Boolean {
-        // The shared resolver ensures a saved choice wins over native fallback
-        // glyphs for every service represented in the icon gallery.
-        val groups = galleryGroupsFor(command)
-        if (groups.isEmpty()) return false
-        val saved = try { org.json.JSONObject(prefs().getString("bubbleIconSelectionsJson", "{}") ?: "{}") }
-            catch (_: Exception) { org.json.JSONObject() }
-        return groups.any { saved.optInt(it, 0) in 1..5 }
-    }
-
     /** Live prayer timer and shrinking ring inside the prayer orbit bubble. */
     private inner class PrayerOrbitBubbleView(context: android.content.Context, iconStyle: Int = 0) : TextView(context) {
         private val density = resources.displayMetrics.density
@@ -1863,8 +1858,10 @@ private class NoorSideIconDrawable(private val command: String, private val pack
             setPadding((2*density).toInt(), (2*density).toInt(), (2*density).toInt(), (2*density).toInt())
             setLineSpacing(0f, 0.92f)
             val prayerIconSize = (36*density).toInt()
-            val prayerDrawable: android.graphics.drawable.Drawable = if (iconStyle >= 6 && !userPickedGalleryIcon("prayer")) NoorSideIconDrawable("prayer", iconStyle)
-                else BitmapDrawable(resources, Bitmap.createScaledBitmap(loadSelectedBubbleIcon("prayer", "prayer.png", prayerTint), prayerIconSize, prayerIconSize, true))
+            // Always use the selected atlas artwork; the art-family selector must change
+            // the drawing itself even when a bubble shell theme is active.
+            val prayerDrawable: android.graphics.drawable.Drawable =
+                BitmapDrawable(resources, Bitmap.createScaledBitmap(loadSelectedBubbleIcon("prayer", "prayer.png", prayerTint), prayerIconSize, prayerIconSize, true))
             prayerDrawable.setBounds(0, 0, prayerIconSize, prayerIconSize)
             setCompoundDrawables(null, prayerDrawable, null, null)
             compoundDrawablePadding = (1*density).toInt()
@@ -2014,16 +2011,11 @@ private class NoorSideIconDrawable(private val command: String, private val pack
                 }
             } else {
                 ImageView(this).apply {
-                    val useNativeGlyph = activeSideIconStyle >= 6 && !userPickedGalleryIcon(a.command)
-                    // Gallery SVG/PNG artwork is alpha-trimmed before it reaches this view.
-                    // Fit-center preserves the complete illustration (including tall/wide
-                    // designs) while the removed transparent margins keep it visually large.
-                    // Center-crop is unsafe here because it can cut meaningful icon details.
+                    // Keep artwork selection and the 17 bubble-shell themes independent.
+                    // Every theme now renders the chosen five-shape atlas art family.
                     scaleType = ImageView.ScaleType.FIT_CENTER
-                    val inset = if (useNativeGlyph) (1.5f*d).toInt() else 0
-                    setPadding(inset, inset, inset, inset)
-                    if (useNativeGlyph) setImageDrawable(NoorSideIconDrawable(a.command, activeSideIconStyle))
-                    else setImageBitmap(loadSelectedBubbleIcon(a.command, a.iconFile, themeIconTint))
+                    setPadding(0, 0, 0, 0)
+                    setImageBitmap(loadSelectedBubbleIcon(a.command, a.iconFile, themeIconTint))
                 }
             }
             b.contentDescription = a.label
@@ -2978,9 +2970,12 @@ private class NoorSideIconDrawable(private val command: String, private val pack
         val anchor = params
         bubbleIconCache.clear()
         hideQuickMenu()
+        val refreshGeneration = quickMenuRefreshGeneration
         bubble?.invalidate()
         refreshBubbleIndicator()
-        if (reopenOrbit && anchor != null) showQuickMenu(anchor)
+        if (reopenOrbit && anchor != null) {
+            prewarmBubbleIconCache { if (quickMenu == null && quickMenuRefreshGeneration == refreshGeneration) showQuickMenu(anchor) }
+        }
     }
 
     private fun refreshBubbleIndicator() {
@@ -3134,6 +3129,8 @@ private class NoorSideIconDrawable(private val command: String, private val pack
             .put("mode", prefs().getString("bubbleMode", "custom"))
             .put("mainBubbleColor", prefs().getString("mainBubbleColor", "#176B5B"))
             .put("bubbleIconColor", prefs().getString("bubbleIconColor", "#176B5B"))
+            .put("iconArtStyle", prefs().getInt("bubbleIconArtStyle", 1).coerceIn(0, 2))
+            .put("sideIconStyle", prefs().getInt("bubbleSideIconStyle", 0).coerceIn(0, 16))
             .put("scalePercent", prefs().getInt("bubbleScalePercent", 100).coerceIn(80, 140))
             .put("alphaPercent", prefs().getInt("bubbleAlphaPercent", 100).coerceIn(50, 100))
             .put("freeMove", prefs().getBoolean("bubbleFreeMove", false))
@@ -3142,7 +3139,16 @@ private class NoorSideIconDrawable(private val command: String, private val pack
             .put("accessibility", AccessibilityChecks.isEnabled(this@FloatingBubbleService))
             .put("status", if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) "فقاعات النظام تتطلب Android 11 أو أحدث؛ الفقاعة المخصصة تعمل." else "يمكنك التبديل بين الفقاعة المخصصة وفقاعات Android الرسمية.")
             .toString()
-        @JavascriptInterface fun getBubbleIconSelectionsJson(): String = prefs().getString("bubbleIconSelectionsJson", "{}") ?: "{}"
+        @JavascriptInterface fun getBubbleIconSelectionsJson(): String {
+            if (!prefs().getBoolean("bubbleIconSemanticMigrationV2", false)) {
+                try {
+                    val icons = org.json.JSONObject(prefs().getString("bubbleIconSelectionsJson", "{}") ?: "{}")
+                    icons.remove("p1-7"); icons.remove("p1-8"); icons.remove("p1-12")
+                    prefs().edit().putString("bubbleIconSelectionsJson", icons.toString()).putBoolean("bubbleIconSemanticMigrationV2", true).apply()
+                } catch (_: Exception) { prefs().edit().putBoolean("bubbleIconSemanticMigrationV2", true).apply() }
+            }
+            return prefs().getString("bubbleIconSelectionsJson", "{}") ?: "{}"
+        }
         @JavascriptInterface fun setBubbleIconSelectionsJson(json: String): String {
             if (json.length > 12000) return "too-large"
             return try {
@@ -3156,15 +3162,26 @@ private class NoorSideIconDrawable(private val command: String, private val pack
                     if (index !in 1..max || parsed.optInt(key, 0) !in 1..5) return "invalid-choice"
                 }
                 prefs().edit().putString("bubbleIconSelectionsJson", parsed.toString()).apply()
-                handler.post { refreshSavedBubbleIcons() }
+                handler.post { refreshSavedBubbleIcons(); scheduleBubbleIconCacheWarmup() }
                 "saved"
             } catch (_: Exception) { "invalid-json" }
+        }
+        @JavascriptInterface fun setBubbleIconArtStyle(style: Int) {
+            prefs().edit().putInt("bubbleIconArtStyle", style.coerceIn(0, 2)).apply()
+            handler.post { refreshSavedBubbleIcons(); prewarmBubbleIconCache() }
+        }
+        @JavascriptInterface fun setBubbleSideIconStyle(style: Int) {
+            val selected = style.coerceIn(0, 16)
+            val editor = prefs().edit().putInt("bubbleSideIconStyle", selected)
+            if (selected in 6..8) editor.putInt("bubbleIconArtStyle", selected - 6)
+            editor.apply()
+            handler.post { refreshSavedBubbleIcons(); prewarmBubbleIconCache() }
         }
         @JavascriptInterface fun setBubbleIconColor(color: String) {
             val clean = color.trim()
             if (clean.matches(Regex("#[0-9a-fA-F]{6}"))) {
                 prefs().edit().putString("bubbleIconColor", clean.uppercase(java.util.Locale.ROOT)).apply()
-                handler.post { refreshSavedBubbleIcons() }
+                handler.post { refreshSavedBubbleIcons(); scheduleBubbleIconCacheWarmup() }
             }
         }
         @JavascriptInterface fun setMainBubbleColor(color: String) {
@@ -3921,24 +3938,32 @@ private class NoorSideIconDrawable(private val command: String, private val pack
     }
 
     private fun overlayTargetFor(command: String): String = when (command) {
-        "settings", "eye" -> "settings"
+        "settings", "eye", "themes", "backup" -> "settings"
         "bubbleCustomize" -> "bubbleCustomize"
         "behavior" -> "behavior"
         "plan" -> "tasks"
+        "tasks" -> "tasks"
         "miniDashboard" -> "dashboard"
         "testcenter" -> "testcenter"
         "family" -> "family"
         "prayer" -> "prayer"
         "adhkar" -> "adhkar"
         "quran" -> "quran"
+        "tafsir", "bookmark", "search", "favorite", "favorites", "notes" -> "quran"
         "worship" -> "worship"
+        "wird", "khatma" -> "worship"
         "calendar" -> "calendar"
         "qibla" -> "qibla"
         "habits" -> "habits"
         "voice", "question", "followup", "ask" -> "assistant"
+        "assistant" -> "assistant"
         "content" -> "content"
+        "events" -> "content"
+        "audio", "recitation", "downloads", "download" -> "worship"
+        "analytics", "report" -> "report"
+        "more", "about" -> "more"
         "closeWindows" -> "bubbleAction"
-        else -> "bubbleAction"
+        else -> "more"
     }
 
     private fun selectOverlaySection(command: String) {
@@ -3961,6 +3986,8 @@ private class NoorSideIconDrawable(private val command: String, private val pack
             "voice" -> "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('assistant');else document.querySelector('[data-tab=\"assistant\"]')?.click();setTimeout(()=>document.getElementById('alislahVoiceGender')?.scrollIntoView({block:'center'}),180);"
             "question", "followup" -> "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('assistant');if(window.__alislahShowFollowupQuestion)window.__alislahShowFollowupQuestion('ما أكثر شيء يشغل وقتك الآن؟');var q=document.getElementById('chatText');if(q)q.focus();"
             "content" -> "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('content');"
+            "more", "about" -> "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('more');"
+            "themes", "backup", "downloads" -> "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('settings');"
             else -> "if(window.ALI&&typeof window.ALI.tab==='function')window.ALI.tab('bubbleAction');var t=document.getElementById('bubbleActionTitle');var p=document.getElementById('bubbleActionText');if(t)t.textContent='خدمة نور غير معروفة';if(p)p.textContent='لا يوجد مسار مخصص لهذا الاختصار؛ لم يتم فتح صفحة عامة أو إرسال بيانات.';"
         }
         runOverlayJs(js)

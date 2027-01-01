@@ -18,6 +18,7 @@ window.__toast=toast;
 let connectivityPromise=null;
 async function checkInternetConnection(){
   const badge=$('#connectivityStatus');if(!badge)return false;
+  if(!ENDPOINT){const reachable=navigator.onLine!==false;badge.dataset.state=reachable?'online':'offline';badge.textContent=reachable?'متصل بالإنترنت':'غير متصل بالإنترنت';badge.title=reachable?'الاتصال متاح؛ المساعد السحابي يُتحقق منه عند استخدامه.':'الأوامر المحلية والمهام والعادات تبقى متاحة دون اتصال';return reachable;}
   if(navigator.onLine===false){badge.dataset.state='offline';badge.textContent='غير متصل بالإنترنت';badge.title='الأوامر المحلية والمهام والعادات تبقى متاحة دون اتصال';return false;}
   if(connectivityPromise)return connectivityPromise;
   badge.dataset.state='checking';badge.textContent='جارٍ التحقق…';
@@ -42,14 +43,17 @@ window.addEventListener('online',()=>checkInternetConnection());
 window.addEventListener('offline',()=>{const b=$('#connectivityStatus');if(b){b.dataset.state='offline';b.textContent='غير متصل بالإنترنت';b.title='الأوامر المحلية متاحة دون إنترنت.'}});
 
 window.__alislahSync=function(){try{if(document.getElementById('settings').classList.contains('active'))renderNative()}catch(_){}try{const local=readStoredObject(localStorage.getItem(KEY)),native=readStoredObject(nat('getAppDataJson'));const cur=Number(native._rev||0)>Number(local._rev||0)?native:local;if(!cur||typeof cur!=='object'||(Number(cur._rev)||0)<=(Number(data._rev)||0))return;const nd={...blank(),...cur,settings:{...blank().settings,...(cur.settings&&typeof cur.settings==='object'?cur.settings:{})}};['tasks','habits','chat'].forEach(k=>{if(!Array.isArray(nd[k]))nd[k]=[]});['checks','behavior'].forEach(k=>{if(!nd[k]||typeof nd[k]!=='object')nd[k]={}});if(!nd.usageProfile||typeof nd.usageProfile!=='object')nd.usageProfile={snapshots:[]};if(!Array.isArray(nd.usageProfile.snapshots))nd.usageProfile.snapshots=[];if(!Array.isArray(nd.undoStack))nd.undoStack=[];ALI_norm(nd);data=nd;if(window.ALI_G)window.ALI_G.set(data.settings.addressGender==='female'?'female':'male');localStorage.setItem(KEY,JSON.stringify(nd));renderTasks();renderHabits();stats();drawChat();renderBehavior();renderUsage();try{window.__alislahResync&&window.__alislahResync()}catch(_){}}catch(_){}};const PRIMARY=['prayer','adhkar','worship','calendar','qibla','assistant'];
-function applyTabState(n){if(!document.getElementById(n))n='prayer';const prim=PRIMARY.includes(n)?n:'more';$$('.tab').forEach(b=>{const on=b.dataset.tab===prim&&!b.classList.contains('legacy');b.classList.toggle('active',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});$$('.view').forEach(v=>v.classList.toggle('active',v.id===n));document.body.dataset.view=n;if(n==='settings')renderNative();try{window.scrollTo({top:0})}catch(_){}document.dispatchEvent(new CustomEvent('alislah:tab',{detail:n}));return n}
+function applyTabState(n){const requested=n;const missing=!document.getElementById(n);if(missing)n='more';const prim=PRIMARY.includes(n)?n:'more';$('.tab').forEach(b=>{const on=b.dataset.tab===prim&&!b.classList.contains('legacy');b.classList.toggle('active',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});$('.view').forEach(v=>v.classList.toggle('active',v.id===n));document.body.dataset.view=n;if(missing){const host=document.getElementById('more');if(host){let note=document.getElementById('noorMissingTabNotice');if(!note){note=document.createElement('div');note.id='noorMissingTabNotice';note.className='notice info';host.insertBefore(note,host.firstChild)}note.textContent='الخدمة «'+String(requested||'')+'» غير متاحة في هذه النسخة؛ انتقلت إلى صفحة الخدمات بدلاً من عرض صفحة فارغة.'}}if(n==='settings')renderNative();try{window.scrollTo({top:0})}catch(_){}document.dispatchEvent(new CustomEvent('alislah:tab',{detail:n}));return n}
 function tab(n){n=applyTabState(n);if(!OVERLAY_MODE)try{localStorage.setItem('noor_active_tab',n)}catch(_){} }
 if(!OVERLAY_MODE){try{localStorage.setItem('noor_active_tab','more')}catch(_){}}let lastSyncedTab='more';function syncActiveTab(){if(OVERLAY_MODE||document.hidden)return;try{window.__alislahSync&&window.__alislahSync();const n=localStorage.getItem('noor_active_tab');if(n&&n!==lastSyncedTab&&document.getElementById(n)){lastSyncedTab=n;if(document.body.dataset.view!==n)applyTabState(n)}else if(!n&&document.body.dataset.view)lastSyncedTab=document.body.dataset.view}catch(_){}}
 // Poll only as a fallback; storage/focus/visibility events deliver cross-window changes promptly.
-setInterval(syncActiveTab,3000);
+let activeSyncTimer=null;
+function startActiveSync(){if(!OVERLAY_MODE&&!document.hidden&&!activeSyncTimer)activeSyncTimer=setInterval(syncActiveTab,5000)}
+function stopActiveSync(){if(activeSyncTimer){clearInterval(activeSyncTimer);activeSyncTimer=null}}
+startActiveSync();
 window.addEventListener('storage',e=>{if(e.key==='noor_active_tab')syncActiveTab()});
 window.addEventListener('focus',syncActiveTab);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncActiveTab()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopActiveSync();else{syncActiveTab();startActiveSync();checkInternetConnection()}});
 document.addEventListener('alislah:tab',e=>{lastSyncedTab=e.detail});
 $$('.tab').forEach(b=>b.onclick=()=>{tab(b.dataset.tab);if(b.dataset.tab==='behavior')renderUsage()});
 // Basic horizontal swipe navigation between the four primary views.
@@ -737,7 +741,7 @@ function logActivity(label,detail){
   try{document.dispatchEvent(new CustomEvent('alislah:activity'))}catch(_){}
 }
 window.ALI={get data(){return data},save,toast,ui,tab,today,ymd,uid,esc,nat,NATIVE,stats,renderTasks,renderHabits,scheduleTaskReminder,cancelTaskReminder,completeTask,applyTheme,nativeStatus,renderNative,CATS,REPEATS,exportBackup,exportTasksCalendar,pickFile,addVoiceTask:addVoiceTaskFromTranscript,recordUndo,undoLastAction,logActivity,openTask:function(id){const t=data.tasks.find(x=>x.id===id);if(!t)return false;tab('tasks');setTimeout(()=>openTaskSheet(t),80);return true}};
-renderTasks();data.tasks.forEach(scheduleTaskReminder);renderHabits();stats();idea();drawChat();renderBehavior();renderUsage();applyTheme();applyGreeting();renderNative();maybeWelcome();document.dispatchEvent(new CustomEvent('alislah:ready'));checkInternetConnection();setInterval(checkInternetConnection,60000);runDailyAutoReschedule();setInterval(runDailyAutoReschedule,60000);
+renderTasks();data.tasks.forEach(scheduleTaskReminder);renderHabits();stats();idea();drawChat();renderBehavior();renderUsage();applyTheme();applyGreeting();renderNative();maybeWelcome();document.dispatchEvent(new CustomEvent('alislah:ready'));checkInternetConnection();runDailyAutoReschedule();setInterval(runDailyAutoReschedule,300000);
 // Collect a lightweight local usage snapshot when Android grants Usage Access; never upload automatically.
 try{if(window.AndroidUsage&&typeof AndroidUsage.getUsageStatsJson==='function'){const u=JSON.parse(AndroidUsage.getUsageStatsJson()||'{}');if(u.permission&&Array.isArray(u.apps)){const day=today();if(!data.usageProfile.snapshots.some(x=>x.date===day)){data.usageProfile.snapshots.push({date:day,apps:u.apps.slice(0,12).map(a=>({name:a.name||a.packageName,minutes:Math.max(0,Number(a.minutes)||0)})),capturedAt:Date.now()});data.usageProfile.snapshots=data.usageProfile.snapshots.slice(-14);save();}}} }catch(_){}if(data.settings.name)$('#greeting').textContent=`مرحبًا بعودتك ${data.settings.name}، ماذا تريد أن تفعل الآن؟ 🌿`;
 
