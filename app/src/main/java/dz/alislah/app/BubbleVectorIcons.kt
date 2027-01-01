@@ -51,14 +51,38 @@ internal object BubbleVectorIcons {
         }
     }
 
-    fun render(context: Context, iconName: String, option: Int, tintColor: Int? = null): Bitmap? {
+    /** Keep the selected shape independent from the three visual drawing families. */
+    private fun applyArtworkStyle(source: String, style: Int, accent: String): String {
+        if (style == 1) return source
+        val marker = "</defs>"
+        val split = source.indexOf(marker)
+        if (split < 0) return source
+        val head = source.substring(0, split + marker.length)
+        val body = source.substring(split + marker.length)
+        val shapeTag = Regex("<(path|circle|rect|ellipse|polygon|polyline)\\\\b[^>]*>")
+        val styled = shapeTag.replace(body) { match ->
+            val clean = match.value
+                .replace(Regex("\\\\s(?:fill(?:-opacity)?|stroke(?:-opacity|-width|-linecap|-linejoin)?)=\\\"[^\\\"]*\\\""), "")
+                .removeSuffix("/>")
+                .removeSuffix(">");
+            if (style == 0) {
+                "$clean fill=\\\"none\\\" stroke=\\\"$accent\\\" stroke-width=\\\"5\\\" stroke-linecap=\\\"round\\\" stroke-linejoin=\\\"round\\\"/>"
+            } else {
+                "$clean fill-opacity=\\\".78\\\" stroke=\\\"#FFFFFF\\\" stroke-opacity=\\\".55\\\" stroke-width=\\\"2.2\\\"/>"
+            }
+        }
+        return head + styled
+    }
+
+    fun render(context: Context, iconName: String, option: Int, tintColor: Int? = null, artStyle: Int = 1): Bitmap? {
         val safeName = assetNameFor(iconName) ?: return null
         val variant = option.coerceIn(1, 5)
         val selectedName = "$safeName-v$variant"
         val accent = tintColor?.let {
             String.format(Locale.US, "#%06X", 0xFFFFFF and it)
         } ?: "#B87916"
-        val cacheKey = "$selectedName:$accent"
+        val style = artStyle.coerceIn(0, 2)
+        val cacheKey = "$selectedName:$accent:$style"
         bitmapCache[cacheKey]?.let { return it }
 
         var sourceBitmap: Bitmap? = null
@@ -68,7 +92,7 @@ internal object BubbleVectorIcons {
                 ?.takeIf { it.startsWith("<svg") && it.endsWith("</svg>") }
                 ?.replace("__NOOR_ACCENT__", accent)
                 ?: return null
-            val parsed = SVG.getFromString(artwork)
+            val parsed = SVG.getFromString(applyArtworkStyle(artwork, style, accent))
             val source = Bitmap.createBitmap(256, 256, Bitmap.Config.ARGB_8888)
             sourceBitmap = source
             parsed.renderToCanvas(Canvas(source))
