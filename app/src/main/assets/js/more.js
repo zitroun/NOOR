@@ -3,7 +3,36 @@
   'use strict';
   var A=window.ALI,$=function(s){return document.querySelector(s)};
   if(!A)return;
-  document.querySelectorAll('.more-card[data-go]').forEach(function(b){b.onclick=function(){A.tab(b.dataset.go)}});
+  // Capture navigation taps before feature-level handlers can swallow them.
+  // This is especially important inside Android's WebView and floating-bubble entry points.
+  function navigate(id){
+    id=String(id||'').trim();
+    var target=id&&document.getElementById(id);
+    if(!target){id='more';target=document.getElementById('more')}
+    if(typeof A.tab==='function')A.tab(id);
+    else if(target){
+      document.querySelectorAll('.view').forEach(function(v){v.classList.toggle('active',v===target)});
+      document.body.setAttribute('data-view',id);
+      try{window.scrollTo(0,0)}catch(_){}
+    }
+    return !!target;
+  }
+  window.NOORNavigateTo=navigate;
+  document.addEventListener('click',function(event){
+    var node=event.target&&event.target.closest?event.target.closest(
+      '.more-card[data-go],#openBubbleCustomization,.back-link,#openSettings,#openMore,[data-noor-tab]'
+    ):null;
+    if(!node)return;
+    var id=node.getAttribute('data-go')||node.getAttribute('data-noor-tab');
+    if(node.id==='openBubbleCustomization')id='bubbleCustomize';
+    else if(node.id==='openSettings')id='settings';
+    else if(node.id==='openMore'||node.classList.contains('back-link'))id='more';
+    if(!id)return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    navigate(id);
+  },true);
+  document.querySelectorAll('.more-card[data-go]').forEach(function(b){b.onclick=function(){navigate(b.dataset.go)}});
   var os=$('#openSettings');if(os)os.onclick=function(){A.tab('settings')};
   var om=$('#openMore');if(om)om.onclick=function(){A.tab('more')};
   var bc=$('#openBubbleCustomization');if(bc)bc.onclick=function(){A.tab('bubbleCustomize')};
