@@ -1481,6 +1481,7 @@ class MainActivity : Activity() {
         @JavascriptInterface fun getBubbleExtrasJson(): String = JSONObject()
             .put("mode", prefs.getString("bubbleMode", "custom"))
             .put("mainBubbleColor", prefs.getString("mainBubbleColor", "#176B5B"))
+            .put("bubbleIconColor", prefs.getString("bubbleIconColor", "#176B5B"))
             .put("sideIconStyle", prefs.getInt("bubbleSideIconStyle", 0).coerceIn(0, 16))
             .put("iconArtStyle", prefs.getInt("bubbleIconArtStyle", 1).coerceIn(0, 2))
             .put("scalePercent", prefs.getInt("bubbleScalePercent", 100).coerceIn(80, 140))
