@@ -54,6 +54,8 @@ assert.match(vector, /applyArtworkStyle\(artwork, style, accent\)/);
 assert.match(service, /BubbleVectorIcons\.render\(this, iconName, option,[\\s\\S]*bubbleIconArtStyle/);
 assert.match(activity, /setBubbleIconArtStyle\(style: Int\)/);
 assert.match(service, /setBubbleIconArtStyle\(style: Int\)/);
+assert.match(activity, /selected in 6\.\.8/);
+assert.match(service, /selected in 6\.\.8/);
 assert.match(service, /"khatma" -> listOf\("p2-7", "p1-8"\)/);
 assert.match(service, /"ask", "assistant" -> listOf\("p2-16", "p1-12"\)/);
 assert.doesNotMatch(service, /useNativeGlyph = activeSideIconStyle/);
