@@ -1795,7 +1795,7 @@ private class NoorSideIconDrawable(private val command: String, private val pack
             "content", "events" -> listOf("p2-5")
             "calendar" -> listOf("p2-6", "p1-4")
             "khatma" -> listOf("p2-7", "p1-8")
-            "wird", "worship" -> listOf("p2-8", "p2-7", "p1-9")
+            "wird", "worship" -> listOf("p2-8", "p2-7")
             "bookmark" -> listOf("p2-9")
             "search" -> listOf("p2-10")
             "favorite", "favorites" -> listOf("p2-11")
