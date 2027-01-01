@@ -11,7 +11,7 @@ h1,h2,h3,h4,summary{text-wrap:balance}
 .next-prayer{position:relative;overflow:hidden;padding-bottom:22px;border-radius:22px;display:flex!important;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 12px}
 .next-prayer>div:first-child{flex:1 1 180px;min-width:0}.next-prayer .np-name{font-size:1.35rem;line-height:1.3;font-weight:850;overflow-wrap:anywhere}
 .prayer-list{overflow:hidden}.prayer-row{position:relative;min-height:64px}.prayer-row+.prayer-row{border-top:1px solid var(--line)}
-.prayer-row.next{background:color-mix(in srgb,var(--brand) 9%,var(--card))!important}
+.prayer-row.next{background:var(--soft)!important;background:color-mix(in srgb,var(--brand) 9%,var(--card))!important}
 .segmented{display:flex!important;overflow-x:auto;scrollbar-width:none;gap:4px;padding:4px;-webkit-overflow-scrolling:touch}
 .segmented::-webkit-scrollbar{display:none}.segmented button{flex:1 1 0!important;min-width:0;white-space:normal;line-height:1.3;min-height:48px;padding:6px 3px;font-size:.82rem}
 select,input:not([type=checkbox]):not([type=radio]):not([type=color]):not([type=range]),textarea{min-height:46px;border-radius:14px}
@@ -32,7 +32,7 @@ select,input:not([type=checkbox]):not([type=radio]):not([type=color]):not([type=
 .toast{border-radius:999px;padding:12px 20px;font-weight:700;line-height:1.5;box-shadow:0 12px 32px rgba(0,0,0,.28)}
 .tabs,.sheet-backdrop,.toast,#quranReader .quran-topbar,#quranReader .quran-settings,#quranReader .quran-bottom-bar,#quranReader .quran-sheet{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 .tabs{background:var(--card)!important}
-#quranReader .quran-topbar,#quranReader .quran-bottom-bar,#quranReader .quran-settings{background-color:color-mix(in srgb,var(--card) 97%,transparent)!important}
+#quranReader .quran-topbar,#quranReader .quran-bottom-bar,#quranReader .quran-settings{background-color:var(--card)!important;background-color:color-mix(in srgb,var(--card) 97%,transparent)!important}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 @media(max-width:360px){.brand .sub{display:none}}
 
