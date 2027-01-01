@@ -37,8 +37,6 @@ jobs:
           python-version: "3.12"
       - name: Audit current CSS complexity
         run: node scripts/css-audit.js
-      - name: Audit current CSS complexity
-        run: node scripts/css-audit.js
       - name: Generate page and letter aligned Warsh index
         run: node scripts/build-warsh-letter-map.js
       - name: Validate JavaScript syntax
@@ -73,8 +71,6 @@ jobs:
           python tests/offline-command-router.test.py
           python tests/native-feature-contracts.test.py
           python tests/overlay-window-contracts.test.py
-          python tests/noor-product-contracts.test.py
-          python tests/offline-command-router.test.py
 
   build:
     if: github.event_name != 'pull_request'
@@ -130,6 +126,8 @@ jobs:
         with:
           gradle-version: "8.14.3"
 
+      - name: Audit current CSS complexity
+        run: node scripts/css-audit.js
       - name: Generate page and letter aligned Warsh index
         run: node scripts/build-warsh-letter-map.js
 
