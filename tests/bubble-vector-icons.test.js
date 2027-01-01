@@ -50,7 +50,7 @@ const pickedResolver=service.slice(service.indexOf('private fun userPickedGaller
 assert(sharedGroups.includes('private fun galleryGroupsFor(command: String)'), 'All gallery service keys must live in one shared resolver');
 assert(loadResolver.includes('val groups = galleryGroupsFor(command)')&&pickedResolver.includes('val groups = galleryGroupsFor(command)'), 'Rendering and saved-selection detection must use the same shared service mapping');
 for (const command of ['khatma','bookmark','search','favorite','notes','tasks','family','analytics','downloads','audio','themes','backup','more','about','tafsir']) {
-  assert(pickedResolver.includes('"'+command+'"'), 'Saved gallery artwork must override native glyphs for '+command);
+  assert(sharedGroups.includes('"'+command+'"'), 'Shared gallery resolver must map saved artwork for '+command);
 }
 console.log('NOOR static icon pack passed: 180 prepared illustrations, 36 service slots × 5 designs.');
 assert(service.includes('scaleType = ImageView.ScaleType.FIT_CENTER'), 'Trimmed gallery artwork must preserve its complete illustration without center-cropping details');
