@@ -15,9 +15,10 @@ const polish = read('app/src/main/assets/noor-polish.css');
 const overlay = read('app/src/main/assets/js/overlay-interactions.js');
 
 function group(name) {
-  const match = gallery.match(new RegExp('var ' + name + ' = (\\\\[.*?\\\\]);', 's'));
-  assert.ok(match, name + ' must be defined');
-  return JSON.parse(match[1]);
+  const line = gallery.split('\n').find((row) => row.startsWith('var ' + name + ' = '));
+  assert.ok(line, name + ' must be defined');
+  const start = line.indexOf('=') + 1;
+  return JSON.parse(line.slice(start, line.lastIndexOf(';')).trim());
 }
 
 const first = group('ICON_GROUPS_1');
