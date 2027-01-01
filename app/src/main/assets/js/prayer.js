@@ -5,7 +5,7 @@
   var $=function(s){return document.querySelector(s)};
   var NAMES={Fajr:'الفجر',Dhuhr:'الظهر',Asr:'العصر',Maghrib:'المغرب',Isha:'العشاء'};
   var ORDER=['Fajr','Dhuhr','Asr','Maghrib','Isha'];
-  var DEFAULTS={wilaya:'14',lat:35.37,lon:1.32,method:'algeria',adj:{Fajr:0,Dhuhr:0,Asr:0,Maghrib:0,Isha:0},before:10,after:20,followup:true,adhanEnabled:false};
+  var DEFAULTS={wilaya:'14',lat:35.37,lon:1.32,method:'algeria',adj:{Fajr:0,Dhuhr:0,Asr:0,Maghrib:0,Isha:0},before:10,after:20,followup:true,adhanEnabled:false,adhanVolume:100};
   var HORIZON_DAYS=365;
   var syncTimer=null,syncing=false,syncAgain=false,lastDayKey='',firedMinute='';
 
@@ -32,6 +32,29 @@
   }
   function persist(c){
     try{var st=readState();st.settings=st.settings||{};st.settings.prayer=c;st._rev=(Number(st._rev)||0)+1;localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}
+  }
+  function distanceKm(a,b,c,d){var rad=Math.PI/180,lat1=a*rad,lat2=c*rad,dl=(c-a)*rad,dg=(d-b)*rad,x=Math.sin(dl/2)*Math.sin(dl/2)+Math.cos(lat1)*Math.cos(lat2)*Math.sin(dg/2)*Math.sin(dg/2);return 6371*2*Math.atan2(Math.sqrt(x),Math.sqrt(Math.max(0,1-x)))}
+  function useCurrentLocation(){
+    var button=$('#prayerUseCurrentLocation');
+    function finish(){if(button){button.disabled=false;button.textContent='استخدام موقعي الحالي'}}
+    if(!navigator.geolocation){say('تحديد الموقع غير مدعوم في هذا الجهاز. يمكنك اختيار الولاية يدوياً.');return}
+    if(button){button.disabled=true;button.textContent='جارٍ تحديد الموقع…'}
+    try{
+      navigator.geolocation.getCurrentPosition(function(pos){
+        var lat=Number(pos.coords.latitude),lon=Number(pos.coords.longitude);
+        if(!isFinite(lat)||!isFinite(lon)||Math.abs(lat)>90||Math.abs(lon)>180){say('تعذر قراءة إحداثيات الموقع. اختاري الولاية يدوياً.');finish();return}
+        var c=cfg();c.lat=lat;c.lon=lon;c.wilaya='0';
+        var nearest=null,best=Infinity;
+        P.WILAYAS.forEach(function(w){var d=distanceKm(lat,lon,Number(w.lat),Number(w.lon));if(d<best){best=d;nearest=w}});
+        if(nearest&&best<=80)c.wilaya=String(nearest.id);
+        persist(c);fillControls();render();scheduleSync();
+        say('تم تحديث مواقيت الصلاة حسب موقعك الحالي'+(nearest&&best<=80?' — '+nearest.ar:'')+'. يمكنك تغيير الولاية يدوياً في أي وقت.');
+        finish();
+      },function(err){
+        var msg=err&&err.code===1?'لم يُسمح بالوصول إلى الموقع. فعّلي إذن الموقع من إعدادات التطبيق أو اختاري الولاية يدوياً.':err&&err.code===3?'انتهت مهلة تحديد الموقع. حاولي قرب نافذة أو في مكان مفتوح.':'تعذر تحديد الموقع حالياً. تحققي من تشغيل خدمة الموقع أو اختاري الولاية يدوياً.';
+        say(msg);finish();
+      },{enableHighAccuracy:false,timeout:15000,maximumAge:300000});
+    }catch(err){say('تعذر بدء تحديد الموقع. اختاري الولاية يدوياً.');finish()}
   }
   function timesFor(date,c){return P.compute(date,c.lat,c.lon,c.method,c.adj)}
 
@@ -158,7 +181,7 @@
 
   /* ---------- settings UI ---------- */
   function buildControls(){
-    var sel=$('#prayerWilaya');if(!sel)return;
+    var sel=$('#prayerWilaya');if(!sel)return;var locate=$('#prayerUseCurrentLocation');if(locate)locate.onclick=useCurrentLocation;
     sel.innerHTML=P.WILAYAS.map(function(w){return '<option value="'+w.id+'">'+w.id+' - '+w.ar+'</option>'}).join('')+'<option value="0">إحداثيات مخصصة…</option>';
     var adj=$('#prayerAdj');
     adj.innerHTML=ORDER.map(function(k){return '<label class="fld" style="margin:0"><span>'+NAMES[k]+'</span><input type="number" inputmode="numeric" step="1" min="-30" max="30" data-k="'+k+'" aria-label="تصحيح '+NAMES[k]+' بالدقائق" dir="ltr"></label>'}).join('');
@@ -171,6 +194,7 @@
     ['#prayerLat','#prayerLon'].forEach(function(id){$(id).onchange=collect});
     $('#prayerMethod').onchange=collect;
     adj.querySelectorAll('input').forEach(function(i){i.onchange=collect});
+    var volumeInput=$('#prayerAdhanVolume'),volumeLabel=$('#prayerAdhanVolumeValue');if(volumeInput){volumeInput.oninput=function(){if(volumeLabel)volumeLabel.textContent=volumeInput.value+'%'};volumeInput.onchange=collect}
     ['#prayerBefore','#prayerAfter','#prayerFollowup','#prayerAdhanEnabled'].forEach(function(id){$(id).addEventListener('change',collect)});
     $('#prayerAdhanEnabled').addEventListener('change',function(e){
       if(!e.target.checked||!hasNative())return;
@@ -190,9 +214,27 @@
       say('استعادة الصوت الافتراضي متاحة في تطبيق أندرويد.');
     };
     if(nearbyMosques)nearbyMosques.onclick=function(){
-      var url='https://www.google.com/maps/search/?api=1&query=mosque+near+me';
-      if(window.AndroidUsage&&typeof AndroidUsage.openNearbyMosques==='function'){try{AndroidUsage.openNearbyMosques()}catch(e){say('تعذر فتح الخرائط')}return}
-      try{window.open(url,'_blank','noopener')}catch(e){say('تعذر فتح الخرائط')}
+      if(!navigator.geolocation||typeof navigator.geolocation.getCurrentPosition!=='function'){
+        say('تعذر تحديد موقعك. تحققي من تفعيل خدمة الموقع في الهاتف.');
+        return;
+      }
+      nearbyMosques.disabled=true;
+      say('جارٍ تحديد موقعك للعثور على المساجد القريبة…');
+      navigator.geolocation.getCurrentPosition(function(position){
+        nearbyMosques.disabled=false;
+        var lat=Number(position.coords.latitude),lon=Number(position.coords.longitude);
+        if(!isFinite(lat)||!isFinite(lon)||lat < -90||lat > 90||lon < -180||lon > 180){say('تعذر قراءة إحداثيات موقعك بدقة. تحققي من خدمة الموقع ثم حاولي مجدداً.');return}
+        if(window.AndroidUsage&&typeof AndroidUsage.openNearbyMosquesAt==='function'){
+          try{AndroidUsage.openNearbyMosquesAt(lat,lon)}catch(e){say('تعذر فتح الخرائط')}
+          return;
+        }
+        var url='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('mosques near '+lat+','+lon);
+        try{window.open(url,'_blank','noopener')}catch(e){say('تعذر فتح الخرائط')}
+      },function(error){
+        nearbyMosques.disabled=false;
+        var message=error&&error.code===1?'يجب السماح لنور بالوصول إلى الموقع لعرض المساجد القريبة.':error&&error.code===3?'انتهت مهلة تحديد الموقع. حاولي مرة أخرى.':'تعذر تحديد موقعك. تحققي من تفعيل خدمة الموقع.';
+        say(message);
+      },{enableHighAccuracy:false,timeout:15000,maximumAge:120000});
     };
     var stop=$('#prayerAdhanStop');
     if(hasNative()){stop.classList.remove('hidden');stop.onclick=function(){try{AndroidUsage.stopAdhan()}catch(e){}}}
@@ -207,6 +249,8 @@
     document.querySelectorAll('#prayerAdj input').forEach(function(i){i.value=c.adj[i.dataset.k]||0});
     $('#prayerBefore').value=c.before;$('#prayerAfter').value=c.after;
     $('#prayerFollowup').checked=!!c.followup;$('#prayerAdhanEnabled').checked=!!c.adhanEnabled;
+    var volume=Math.round(clamp(c.adhanVolume,0,100,100));if(hasNative()&&typeof AndroidUsage.getAdhanVolume==='function'){try{volume=Math.round(clamp(AndroidUsage.getAdhanVolume(),0,100,volume))}catch(_){}}
+    var volumeInput=$('#prayerAdhanVolume'),volumeLabel=$('#prayerAdhanVolumeValue');if(volumeInput)volumeInput.value=volume;if(volumeLabel)volumeLabel.textContent=volume+'%';
   }
   function clamp(v,a,b,d){v=Number(v);return isFinite(v)?Math.min(b,Math.max(a,v)):d}
   function collect(){
@@ -217,6 +261,7 @@
     document.querySelectorAll('#prayerAdj input').forEach(function(i){c.adj[i.dataset.k]=Math.round(clamp(i.value,-30,30,0))});
     c.before=Math.round(clamp($('#prayerBefore').value,0,120,10));c.after=Math.round(clamp($('#prayerAfter').value,0,180,20));
     c.followup=$('#prayerFollowup').checked;c.adhanEnabled=$('#prayerAdhanEnabled').checked;
+    var volumeInput=$('#prayerAdhanVolume');if(volumeInput){c.adhanVolume=Math.round(clamp(volumeInput.value,0,100,100));try{if(hasNative()&&typeof AndroidUsage.setAdhanVolume==='function')AndroidUsage.setAdhanVolume(c.adhanVolume)}catch(_){}}
     persist(c);render();scheduleSync();
   }
 

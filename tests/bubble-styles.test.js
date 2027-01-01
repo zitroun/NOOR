@@ -1,0 +1,31 @@
+const fs=require('fs'),path=require('path'),assert=require('assert');
+const root=path.resolve(__dirname,'..'),read=p=>fs.readFileSync(path.join(root,p),'utf8');
+const html=read('app/src/main/assets/index.html'),picker=read('app/src/main/assets/js/bubble-styles.js'),main=read('app/src/main/java/dz/alislah/app/MainActivity.kt'),service=read('app/src/main/java/dz/alislah/app/FloatingBubbleService.kt'),css=read('app/src/main/assets/app.css'),atlas=read('app/src/main/assets/bubble_icons/gallery/atlas.js'),nativeIcons=read('app/src/main/java/dz/alislah/app/BubbleVectorIcons.kt'),customize=read('app/src/main/assets/js/bubble-customize.js');
+assert(html.includes('src="js/bubble-styles.js"'),'picker script must be loaded');
+assert(picker.includes('var names=')&&picker.includes('names.length'),'picker must expose the preset catalog');
+const styleSelect=html.match(/<select id="bubbleSideIconStyle"[^>]*>([\s\S]*?)<\/select>/);
+assert(styleSelect,'bubble style selector must exist');
+assert.strictEqual((styleSelect[1].match(/<option value="/g)||[]).length,17,'settings selector must expose all 17 style IDs');
+assert(html.includes('اختر من 17 نمطاً'),'helper text must describe the full 17-style catalog');
+assert(!html.includes('اختر من 9 تيمات'),'stale 9-style helper text must not return');
+assert(customize.includes('NOORBubbleStyles.sync()'),'saved style must synchronize the visual picker');
+assert(customize.includes("styleSelect.addEventListener('change'") && customize.includes("call('setBubbleSideIconStyle',style)"),'selecting any bubble preset must immediately persist it to Android without requiring the separate Save button');
+assert(nativeIcons.includes('ATLAS_ASSET = "bubble_icons/gallery/atlas.js"'),'native overlay must load the packaged icon atlas');
+assert(atlas.includes('window.NOOR_STATIC_ICON_ASSETS = '),'static atlas must expose the expected native marker');
+const atlasJson=JSON.parse(atlas.slice(atlas.indexOf('window.NOOR_STATIC_ICON_ASSETS = ')+'window.NOOR_STATIC_ICON_ASSETS = '.length).trim().replace(/;\s*$/,''));
+assert.strictEqual(Object.keys(atlasJson).length,180,'atlas must contain 36 services × 5 designs');
+for(const pack of [1,2]) for(let i=1;i<=(pack===1?12:24);i++) for(let v=1;v<=5;v++) assert(atlasJson['p'+pack+'-'+i+'-v'+v],'missing native icon '+pack+'-'+i+'-'+v);
+assert.strictEqual((picker.match(/'[^']+'/g)||[]).length>0,true);
+assert(main.includes('@JavascriptInterface fun setBubbleSideIconStyle(style: Int) {') && main.includes('prefs.edit().putInt("bubbleSideIconStyle", style.coerceIn(0, 16)).apply()'),'main Android bridge must persist all 17 style IDs in the actual setter');
+assert(main.includes('@JavascriptInterface fun setBubbleSwipeAction(action: String)'),'main Android bridge must expose the swipe-action setting used by bubble customization');
+assert(service.includes('coerceIn(0, 16)'),'native bubble service must preserve all 17 style IDs');
+assert.strictEqual((picker.match(/\['#[0-9a-f]{3,8}'/gi)||[]).length,17,'picker must define 17 visual palettes');
+assert(service.includes('NoorSideIconDrawable(a.command, activeSideIconStyle)'),'styles 6-16 must use native vector glyphs');
+assert(css.includes('.noor-bubble-style-grid')&&css.includes('.noor-bubble-preview.shape-12'),'picker preview styling must exist');
+console.log('NOOR 17 bubble styles contract PASS');
+
+// The 180-artwork icon atlas is rendered only after the user expands its collapsed gallery.
+assert.match(customize, /iconGallery\.addEventListener\('toggle',function\(\)\{if\(iconGallery\.open\)renderIconGallery\(\)\}\)/, 'Opening the icon gallery must populate its designs on demand.');
+assert.match(customize, /event\.detail === 'bubbleCustomize'[\s\S]{0,180}if\(gallery&&gallery\.open\)renderIconGallery\(\)/, 'Re-entering customization must refresh an already expanded gallery.');
+assert.ok(!/loadIconSelections\(\);\s*renderIconGallery\(\);\s*load\(\)/.test(customize), 'The icon gallery must not render all artwork during app startup.');
+console.log('Bubble icon gallery lazy-render contracts passed');

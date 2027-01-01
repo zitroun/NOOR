@@ -1,15 +1,25 @@
 const fs=require('fs');
+const assert=require('node:assert/strict');
 const reader=fs.readFileSync('app/src/main/assets/js/quran-reader.js','utf8');
 const html=fs.readFileSync('app/src/main/assets/index.html','utf8');
 const css=fs.readFileSync('app/src/main/assets/app.css','utf8');
+const polish=fs.readFileSync('app/src/main/assets/noor-polish.css','utf8');
 const extra=fs.readFileSync('app/src/main/assets/js/quran-tajweed-extra.js','utf8');
 const warsh=fs.readFileSync('app/src/main/assets/js/warsh-tajweed-data.js','utf8');
 const givenWarsh=fs.readFileSync('app/src/main/assets/js/given-warsh-tajweed-data.js','utf8');
 const nativeActivity=fs.readFileSync('app/src/main/java/dz/alislah/app/MainActivity.kt','utf8');
 const androidManifest=fs.readFileSync('app/src/main/AndroidManifest.xml','utf8');
 
+// Regression: Warsh visibility is shared by download completion and edition switching.
+const warshVisibilityFn=reader.indexOf('function updateWarshReciterVisibility()');
+const openEditionFn=reader.indexOf('async function openEdition(e)');
+if(warshVisibilityFn<0||openEditionFn<0||warshVisibilityFn>openEditionFn)throw new Error('Warsh reciter visibility helper must be in the reader IIFE scope before openEdition');
+if(!reader.includes('var quranAudioPanel=null,warshRecitersBox=null;')||!reader.includes('quranAudioPanel=host.querySelector(\'#quranAudioPanel\');')||!reader.includes('warshRecitersBox=document.createElement(\'section\');'))throw new Error('Warsh visibility targets must be shared safely with the reader-level helper');
+if(reader.indexOf('function updateWarshReciterVisibility()',openEditionFn)>0)throw new Error('Warsh visibility helper must not be block-scoped inside settings initialization');
+if(!reader.includes('updateWarshReciterVisibility();try{localStorage.setItem(\'noor_quran_edition_v1\',e)'))throw new Error('Edition switching must refresh Warsh reciter visibility before loading the saved edition');
+
 for(const feature of [
- 'await openEdition(e)','quran-settings','quranPage','quranEditionLabel',
+ 'await openEdition(e)','quran-settings','quranPage','quranEditionLabel','function hasValidEditionData(e,x)','if(!hasValidEditionData(e,savedEdition))','بيانات هذه الرواية غير مكتملة أو تالفة',
  'hafsData_v18.json','warshData_v10.json','hafs.18.woff2','warsh.10.woff2',
  'indexedDB','noor_quran_bookmarks_v1','quranPageSelect','quranSearch',
  'quran-bottom-bar','quranBarIndex','quranBarBookmark','quranBarSearch',
@@ -51,8 +61,10 @@ for(const verses of Object.values(warshMap.rules))for(const words of Object.valu
 if(suppliedSpans!==14139)throw new Error('Supplied Warsh map coverage changed unexpectedly: '+suppliedSpans);
 
 if(!reader.includes("return window.NOOR_TAJWEED_EXTRA.legendHtml('warsh')"))throw new Error('Supplied palette must show its own rule key');
-if(!reader.includes('warshTajweed.legend.map'))throw new Error('QTE must show its own eight-rule key');
+if(!reader.includes("window.NOOR_TAJWEED_EXTRA.legendHtml('qte')")||!extra.includes("if(ed==='qte')")||!extra.includes('WARSH_ONLY.indexOf(rule[0])>=0'))throw new Error('QTE must show its own eight-rule key and independent switches');
 if(!reader.includes("['qte','given','dar'].indexOf(savedPalette)>=0"))throw new Error('Palette persistence must accept the three distinct Warsh display modes');
+if(!reader.includes("var initialWarshDar=true;try{initialWarshDar=localStorage.getItem('noor_quran_warsh_dar_v1')!=='0'}catch(_){}")||reader.includes("if(initialPalette==='dar')initialWarshQte=true"))throw new Error('Dar enable state must persist independently from QTE');
+if(!reader.includes("state.tajweedPalette==='dar'?'noor_quran_warsh_dar_v1':'noor_quran_warsh_qte_v1'"))throw new Error('Warsh palette toggle must save its own independent enable state');
 if(!reader.includes("if(['qte','given','dar'].indexOf(v)<0)return;"))throw new Error('UI must expose QTE, supplied and Dar reference modes');
 if(!reader.includes('value="dar"')||reader.includes('darAlMaarifahKeyHtml()'))throw new Error('Dar reference mode must be explicitly selectable without invented letter mappings');
 if(!reader.includes("state.tajweedPalette==='dar'?'ألوان دار المعرفة — مواضع ورش المتاحة'"))throw new Error('Dar palette legend heading must identify the active colour mode');
@@ -77,12 +89,18 @@ if(!reader.includes('noor_quran_tajweed_color_recovery_v1')||!reader.includes("l
 if(!html.includes('src="js/warsh-tajweed-data.js"')||!html.includes('src="js/quran-tajweed-extra.js"'))throw new Error('Both independent annotation sources must be loaded');
 
 
-// Mushaf compositor must preserve printed line spans and use natural, unexpanded Arabic word spacing.
+// Viewport fitting must happen only after the page is visible and the active palette/theme are applied.
+const pageMarkupAt=reader.indexOf("container.innerHTML='<div class=\"quran-page-head\">");
+const visibleAt=reader.indexOf("container.style.display='block';",pageMarkupAt);
+const paletteAt=reader.indexOf("host.classList.add('quran-palette-'+state.tajweedPalette)",pageMarkupAt);
+const themeAt=reader.indexOf('applyPageTheme();',pageMarkupAt);
+const fitAt=reader.indexOf('fitMushafWordsToPage(container);',pageMarkupAt);
+if(pageMarkupAt<0||visibleAt<pageMarkupAt||paletteAt<visibleAt||themeAt<paletteAt||fitAt<themeAt)throw new Error('Mushaf fitting must run after visible page, palette and theme initialization');
+// The active Mushaf compositor creates viewport-width word groups; it does not currently honor source line_start/line_end metadata. Keep its viewport-fit contract bounded and its Arabic spacing natural.
 // The current compositor uses at most three bounded viewport measurements and records fit metadata without changing the saved font preference.
 if(!reader.includes('for(var pass=0;pass<3;pass++)')||!reader.includes('data-viewport-fit-scale')||!reader.includes("setAttribute('data-viewport-overflow'"))throw new Error('Mushaf page must use bounded measured viewport fitting without changing saved font preference');
-if(!reader.includes('function quranContentWidth(')||reader.includes('availableWidth*.16'))throw new Error('Mushaf line width must derive from the actual page and text gutters');
-if(!reader.includes('function quranSplitWords(words,firstLine,lastLine,lineWidths,maxWidth,ctx)'))throw new Error('Mushaf words must be balanced within source line spans');
-if(!reader.includes('lineWidths[absoluteLine-1]')||!reader.includes('var dp=Array.from({length:lineCount+1}'))throw new Error('Ayah partition must account for occupied width on every affected line');
+if(!reader.includes('function quranContentWidth(')||reader.includes('availableWidth*.16'))throw new Error('Mushaf word-group width must derive from the actual page and text gutters');
+if(reader.includes('quranSplitWords(')||reader.includes('lineWidths[absoluteLine-1]'))throw new Error('Unused legacy line-partition helper must not be mistaken for the active continuous-flow renderer');
 if(!reader.includes("data-layout=\"continuous\"")||!reader.includes("function quranRichWords(")||!reader.includes("function quranWordWidth("))throw new Error('Mushaf must use continuous word-flow composition without brittle line metadata');
 if(!reader.includes("addBlock('<span class=\"quran-surah-heading\">")||!reader.includes("addBlock('<span class=\"quran-basmala\">")||!reader.includes('if(x.surah!==9)'))throw new Error('Surah title and basmala must be composed as independent opening blocks');
 if(!css.includes('overflow:visible!important')||css.includes('clip-path:inset(-.18em 0 -.18em 0)'))throw new Error('Arabic marks must remain unclipped above and below the line');
@@ -91,7 +109,7 @@ if(!css.includes('text-align:right!important')||!css.includes('white-space:nowra
 // Edition-specific page totals: navigation, resume, and khatma must follow the
 // actual downloaded text rather than assuming every edition is exactly 604 pages.
 if(!reader.includes('function totalPages(){return Math.max(1,Number(state.maxPage)||604)}'))throw new Error('Reader must expose a safe page-count helper');
-if(!reader.includes('state.maxPage=Math.max.apply(null,state.rows.map(function(x){return Number(x.page)||1}))'))throw new Error('Reader must derive page count from downloaded edition rows');
+if(!reader.includes('state.maxPage=Math.max.apply(null,state.rows.map(function(x){return Number(x.pageEnd)||(Number(x.lineEnd)<Number(x.lineStart)?Number(x.page)+1:Number(x.page)||1)}))'))throw new Error('Reader must derive page count from downloaded edition rows');
 if(reader.includes('if(state.page<604)')||reader.includes('if(dx<0&&state.page<604)')||reader.includes('state.page>=604'))throw new Error('Reader navigation still hard-codes a 604-page limit');
 if(!reader.includes('Math.ceil(totalPages()/n)'))throw new Error('Khatma daily page target must follow edition page count');
 if(!reader.includes('state.page/totalPages()*100'))throw new Error('Reader must expose current page progress');
@@ -150,7 +168,7 @@ for(const token of [
 if(reader.includes('tajweedToggle.disabled=darReference')||reader.includes('مفتاح مرجعي — دون تلوين موضعي'))throw new Error('Dar palette must no longer be disabled as a reference-only key');
 
 const darCatalog=fs.readFileSync('app/src/main/assets/js/dar-almaarifah-warsh-catalog.js','utf8');
-if(!reader.includes('darCatalog.rules.map')||!darCatalog.includes('مد البدل')||!darCatalog.includes('wheel28')||!darCatalog.includes('verifiedLetterSpans:70')||!css.includes('#a60b58')||!css.includes('#de0275')||!css.includes('#e68713')||!css.includes('#e0ae0a')||!css.includes('#006990')||!css.includes('#0a9a39')||!css.includes('#9f9f9f'))throw new Error('Dar 28-rule catalogue, verified-span disclosure or publisher colour mapping is missing');
+if(!reader.includes('darLegendHtml(darCatalog)')||!reader.includes('catalog.rules.map')||!darCatalog.includes('مد البدل')||!darCatalog.includes('wheel28')||!darCatalog.includes('verifiedLetterSpans:70')||!css.includes('#a60b58')||!css.includes('#de0275')||!css.includes('#e68713')||!css.includes('#e0ae0a')||!css.includes('#006990')||!css.includes('#0a9a39')||!css.includes('#9f9f9f'))throw new Error('Dar 28-rule catalogue, verified-span disclosure or publisher colour mapping is missing');
 // Teacher/learner assignments are local, schema-validated, and exchanged manually.
 for(const token of ['noor_quran_classroom_v1',"schema:'noor.quran.classroom.v1'",'function classroomCreateAssignment()','function classroomImport()','function classroomExport()','function classroomUpdate(id,action)','data-quran-classroom-action="complete"','data-quran-classroom-action="review"','id="quranClassroomMode"','id="quranClassroomCreate"','id="quranClassroomImport"','id="quranClassroomExport"','تم استيراد التكليفات وتحديث التقدم'])if(!reader.includes(token))throw new Error('Teacher/learner Quran assignment contract missing: '+token);
 if(!css.includes('.quran-classroom-panel')||!css.includes('.quran-classroom-item'))throw new Error('Teacher/learner assignment styling is missing');
@@ -192,7 +210,7 @@ for(const feature of ['function quranRichWords(','function quranWordWidth(','fun
 if(!reader.includes('quranWordWidth(word,ctx)')||!reader.includes('var lineHtml=lines.map(function(parts,index){')||!reader.includes('parts.join(\' \')'))throw new Error('Mushaf must measure words and render each composed line in reading order');
 if(!reader.includes('addBlock(\'<span class="quran-surah-heading">')||!reader.includes('addBlock(\'<span class="quran-basmala">')||!reader.includes('if(x.surah!==9)'))throw new Error('Surah headings and basmala must be independent opening blocks');
 if(!reader.includes('function fitMushafWordsToPage(container)')||!reader.includes('getBoundingClientRect()')||!reader.includes("flow.setAttribute('data-viewport-overflow'"))throw new Error('Rendered Mushaf words must be fitted against actual WebView geometry');
-if(!reader.includes("container.innerHTML='<div class=\"quran-page-head\"")||!reader.includes("container.classList.toggle('quran-opening-page'")||reader.includes('fitMushafWordsToPage(container);'))throw new Error('Continuous-flow renderer must mount the composed page directly without the removed per-word viewport fitting pass');
+if(!reader.includes("container.innerHTML='<div class=\"quran-page-head\"")||!reader.includes("container.classList.toggle('quran-opening-page'")||!reader.includes('fitMushafWordsToPage(container);'))throw new Error('Continuous-flow renderer must mount the composed page and run viewport fitting after theme activation');
 if(!css.includes('.quran-mushaf-line{display:block')||!css.includes('text-align:right!important')||!css.includes('white-space:nowrap!important')||!css.includes('.quran-mushaf-flow .quran-word'))throw new Error('Mushaf must keep indivisible Arabic words in natural RTL flow');
 if(!css.includes('overflow:visible!important')||!css.includes('NOOR 1.4.7 — keep the rendered Arabic word stream inside the real viewport')||!css.includes('.quran-page-text{box-sizing:border-box!important;width:100%!important;min-width:0!important'))throw new Error('Mushaf viewport must preserve Arabic marks and fit the real text box');
 
@@ -365,13 +383,16 @@ if(!reader.includes("host.querySelector('#quranBarAutoScroll').onclick")||!reade
 console.log('Full-screen Mushaf status metadata, Tajweed palette and quick toolbar contracts passed');
 
 
-// Two explicit Mushaf line-layout modes: optimized balancing and exact legacy wrapping.
+// Printed Mushaf lines plus two flexible layouts remain selectable.
 for (const feature of [
   "noor_quran_layout_mode_v1",
-  "initialLayoutMode=readSetting('noor_quran_layout_mode_v1','optimized',['optimized','current'])",
+  "initialLayoutMode=readSetting('noor_quran_layout_mode_v1','printed',['printed','optimized','current'])",
   "layoutMode:initialLayoutMode",
   "function flush(){",
   "state.layoutMode!=='optimized'",
+  "state.layoutMode==='printed'",
+  "function partitionMushafWordsByLines(",
+  "function renderPrintedMushafLines(rows)",
   "data-layout-mode=\"'+esc(state.layoutMode)+'\"",
   "layoutModeSelect.addEventListener('change'",
   "pageRenderCache.clear()"
@@ -379,6 +400,169 @@ for (const feature of [
 for (const feature of [
   'quran-layout-mode-control',
   'data-layout-mode="optimized"',
-  'data-layout-mode="current"'
+  'data-layout-mode="current"',
+  '.quran-mushaf-lines{'
 ]) if (!css.includes(feature)) throw new Error('Mushaf layout mode style missing: '+feature);
-console.log('Mushaf optimized/current layout mode persistence and cache invalidation contracts passed');
+console.log('Mushaf printed/optimized/current layout mode persistence and cache invalidation contracts passed');
+
+// A completed edition is an open action, not a misleading second download button.
+if(!reader.includes("button.dataset.downloaded=ok?'true':'false'")||!reader.includes("button.textContent=ok?'فتح المصحف':exists?'إعادة التنزيل':'تحميل'"))throw new Error('Downloaded, incomplete and absent Quran editions must expose distinct open/retry/download actions');
+if(!reader.includes("if(b.dataset.downloaded==='true')openEdition(b.dataset.download);else download(b.dataset.download)"))throw new Error('Downloaded edition button must open the stored edition instead of downloading it again');
+console.log('Downloaded-edition open-state regression tests passed');
+if(!reader.includes("function removeEditionData(key)")||!reader.includes("async function removeEdition(e)"))throw new Error('Quran edition removal must delete only the selected IndexedDB record');
+if(!reader.includes("host.querySelectorAll('[data-delete]')")||!reader.includes("removeEdition(b.dataset.delete)"))throw new Error('Each downloaded edition must expose a working delete action');
+if(!reader.includes("if(state.edition===e&&state.rows.length){toast('افتحي الرواية الأخرى قبل حذف هذه النسخة');return}"))throw new Error('The active Quran edition must be protected from accidental deletion');
+if(!reader.includes("data-delete=\"'+e+'\" hidden"))throw new Error('Delete action must remain hidden until the edition is confirmed downloaded');
+console.log('Per-edition Quran deletion safety tests passed');
+if(!reader.includes("active=active.filter(isHafsRuleOn)")||!reader.includes("hafsRuleSwitches[hafs.dataset.hafsToggle]"))throw new Error('Hafs rule toggles must filter rendered engine marks and persist each rule independently');
+if(!reader.includes("if(previousEdition&&previousEdition!==e){status(previousEdition);state.rows=[];")||!reader.includes("renderReader();status(e);"))throw new Error('Active edition delete action must refresh both prior and newly opened edition states');
+if(!reader.includes("else if(data.type==='removed')"))throw new Error('Downloaded-edition deletion state must synchronize to other reader windows');
+console.log('Hafs independent-rule and cross-window edition-state tests passed');
+if(!reader.includes('wordWidthCache=new Map()')||!reader.includes("key=ctx.font+'|'+(state.fontReady?'ready':'fallback')+'|'+plain+'|'+(isNumber?'number':'word'),cached=wordWidthCache.get(key)")||!reader.includes('wordWidthCache.size>12000'))throw new Error('Quran page layout must cache word measurements with a bounded memory limit');
+console.log('Quran word-measurement cache performance contract passed');
+if(!polish.includes('#quran.view.active{animation:none}')||!polish.includes('#quranReader .quran-bottom-bar{backdrop-filter:none;-webkit-backdrop-filter:none}'))throw new Error('Mushaf navigation must avoid unnecessary fade and fixed-bar blur');
+const suppliedPalette={
+ maddNatural:['#e0a800','#ffd23f'],maddNaturalMiniature:['#a07c00','#b5a642'],madd_leen:['#f28c1c','#ffa24a'],maddSukoon:['#d4500c','#ff7a3d'],maddSeparated:['#f0455f','#ff7388'],maddConnected:['#e5198a','#ff5cb3'],silah_meem:['#bf3fc4','#e080ea'],maddNecessary:['#8e0f4d','#d63a86'],idghamGhunnah:['#0b9f55','#34d98a'],generalGhunnah:['#55b82a','#8fe05a'],ikhfaaLight:['#12a69a','#4fe0d0'],ikhfaaHeavy:['#0b6b3f','#2fa86a'],iqlaab:['#b7c92a','#dcec5e'],tafkhim:['#0b6aa2','#4aa8e8'],lam_mughallazah:['#3b4fc9','#8da0ff'],qalqalah:['#19b0f0','#7fd8ff'],khilaf_harf:['#8e3fc7','#c49cf5'],taqlil:['#8a3f26','#d99a7a'],lamShamsiyah:['#a3a8b3','#8c93a6'],alifTafriq:['#b8a99a','#b3a592'],idghamBilaGhunnah:['#7d8494','#6f778c'],idgham:['#7d8494','#6f778c'],idghamMutajanisayn:['#8fa3ad','#7fa0ad'],idghamMutaqaribayn:['#b0a3c0','#a79bc2'],hamzatWasl:['#c4c8d0','#5f6680'],raa_muraqqaqah:['#000000','#ffffff'],izhar:['#0d2a73','#9ec5ff'],maddIwad:['#5a2a0a','#ffd9b3'],madd_badal:['#3a0f5c','#e3c7ff'],idghamMutamathilayn:['#0b4a3a','#b8f0d8']
+};
+for(const [rule,pair] of Object.entries(suppliedPalette)){
+ const light='#quranReader.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-'+rule+'{color:'+pair[0]+'!important;-webkit-text-fill-color:'+pair[0]+'!important}';
+ const dark='#quranReader.quran-dark.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-'+rule+'{color:'+pair[1]+'!important;-webkit-text-fill-color:'+pair[1]+'!important}';
+ const night='#quranReader.quran-theme-night.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-'+rule+'{color:'+pair[1]+'!important;-webkit-text-fill-color:'+pair[1]+'!important}';
+ assert.ok(polish.includes(light),'Provided-file light color mismatch for '+rule);
+ assert.ok(polish.includes(dark),'Provided-file dark color mismatch for '+rule);
+ assert.ok(polish.includes(night),'Provided-file night-theme color mismatch for '+rule);
+ assert.ok(polish.includes('--k-'+rule+':'+pair[0]+';'),'Provided-file legend swatch variable mismatch for '+rule);
+ assert.ok(polish.includes('--k-'+rule+':'+pair[1]+';'),'Provided-file dark legend swatch variable mismatch for '+rule);
+}
+assert.ok(reader.includes('المعطى — ألوان الملف المرفق')&&reader.includes('الاختلاف هنا في لوحة الألوان لا في مصدر الأحكام'),'Provided preset must be described honestly as the supplied color palette over QTE annotations');
+assert.ok(givenWarsh.includes('locations/rules match QTE')&&givenWarsh.includes('30 light/dark color tokens'),'Provided annotation provenance and separate color palette must remain explicit');
+for(const alias of ['--k-lamShamsiyah:#a3a8b3;','--k-droppedLetter:#b8a99a;','--k-hamzatWaslSilent:#c4c8d0;'])assert.ok(polish.includes(alias),'Missing supplied-file compatibility alias '+alias);
+
+
+// A downloaded edition must cover every printed page; partial page indexes must never masquerade as a valid download.
+if(!reader.includes('var pages=Object.create(null),seenAyat=Object.create(null),validRows=0;')||!reader.includes('Object.keys(pages).length===604')||!reader.includes('pageEnd=Number(row&&row.pageEnd)||(Number(row&&row.lineEnd)<Number(row&&row.lineStart)?page+1:page)'))throw new Error('Downloaded Mushaf validation must reject missing/invalid page and ayah coverage while inferring legacy page ranges');
+if(!reader.includes('لا توجد آيات مسجلة لهذه الصفحة في بيانات الرواية المحمّلة'))throw new Error('An empty page must display a recovery message instead of silently leaving a blank Mushaf');
+if(!reader.includes("Object.keys(index).forEach(function(page){index[page].sort(function(a,b){return (Number(a.surah)-Number(b.surah))||(Number(a.ayah)-Number(b.ayah))})})"))throw new Error('Mushaf page rows must be sorted by canonical surah and ayah order before rendering');
+console.log('Mushaf full-page coverage and empty-page recovery contracts passed');
+
+
+ // Execute the real edition validator with representative full and damaged editions.
+ const validatorStart=reader.indexOf('function hasValidEditionData(e,x)');
+  const validatorEnd=reader.indexOf('\n function isDownloaded(e)',validatorStart);
+ if(validatorStart<0||validatorEnd<0)throw new Error('Cannot isolate the real Mushaf edition validator for behavior tests');
+ const validatorSource=reader.slice(validatorStart,validatorEnd).trim();
+ const validateEdition=Function('editions','return '+validatorSource)({hafs:{expected:6214},warsh:{expected:6214}});
+ const validRows=Array.from({length:6214},(_,i)=>({text:'آية',page:(i%604)+1,pageEnd:(i%604)+1,lineStart:1,lineEnd:1,surah:Math.floor(i/55)+1,ayah:(i%55)+1}));
+ const validEdition={rows:validRows,font:new Uint8Array(12000)};
+ if(!validateEdition('warsh',validEdition))throw new Error('A complete 604-page Warsh edition must pass validation');
+ const crossPageRows=validRows.map((row,i)=>i===100?Object.assign({},row,{page:101,pageEnd:102,lineStart:14,lineEnd:1}):row);
+if(!validateEdition('warsh',{rows:crossPageRows,font:new Uint8Array(12000)}))throw new Error('A valid verse spanning printed pages must count both pages');
+const legacyCrossPageRows=crossPageRows.map((row,i)=>{if(i!==100)return row;var copy=Object.assign({},row);delete copy.pageEnd;return copy});
+if(!validateEdition('warsh',{rows:legacyCrossPageRows,font:new Uint8Array(12000)}))throw new Error('Legacy downloaded Warsh metadata must infer page breaks from descending line spans');
+const invalidLineRows=validRows.map((row,i)=>i===100?Object.assign({},row,{lineStart:0,lineEnd:1}):row);
+if(validateEdition('warsh',{rows:invalidLineRows,font:new Uint8Array(12000)}))throw new Error('An edition with invalid printed line bounds must be rejected');
+ const missingPageRows=validRows.map(row=>Object.assign({},row,{page:row.page===604?603:row.page,pageEnd:row.pageEnd===604?603:row.pageEnd}));
+ if(validateEdition('warsh',{rows:missingPageRows,font:new Uint8Array(12000)}))throw new Error('An edition missing page 604 must be rejected');
+ const invalidAyahRows=validRows.map((row,i)=>i===20?Object.assign({},row,{text:''}):row);
+ if(validateEdition('warsh',{rows:invalidAyahRows,font:new Uint8Array(12000)}))throw new Error('An edition containing an empty ayah must be rejected');
+ if(validateEdition('warsh',{rows:validRows,font:new Uint8Array(100)}))throw new Error('An incomplete font must be rejected');
+ console.log('Mushaf validator behavior tests passed for full, missing-page, empty-ayah and truncated-font editions');
+
+const pageIndexStart=reader.indexOf('function buildPageRowsIndex(){'),pageIndexEnd=reader.indexOf('function saved(){',pageIndexStart);
+if(pageIndexStart<0||pageIndexEnd<0)throw new Error('Cannot isolate the Mushaf page-fragment index builder');
+const pageIndexBuilder=Function('state','pageRenderCache','var pageRowsIndex={};'+reader.slice(pageIndexStart,pageIndexEnd)+'buildPageRowsIndex();return pageRowsIndex;');
+const crossingRow={surah:2,ayah:44,page:85,pageEnd:86,lineStart:14,lineEnd:1,text:'نص آية ممتدة'};
+const pageFragments=pageIndexBuilder({rows:[crossingRow]},{clear:function(){}});
+if(!pageFragments[85]||!pageFragments[86])throw new Error('A cross-page ayah must be indexed on both printed pages');
+if(pageFragments[85][0].lineStart!==14||pageFragments[85][0].lineEnd!==15||pageFragments[85][0]._sourceLineOffset!==0)throw new Error('The first page fragment must occupy its remaining printed lines');
+if(pageFragments[86][0].lineStart!==1||pageFragments[86][0].lineEnd!==1||pageFragments[86][0]._sourceLineOffset!==2)throw new Error('The continuation fragment must begin at line one on the next page');
+const partitionStart=reader.indexOf('function partitionMushafWordsByLines('),partitionEnd=reader.indexOf('function renderPrintedMushafLines(',partitionStart);
+if(partitionStart<0||partitionEnd<0)throw new Error('Printed-line word partitioner is missing');
+const partitionWords=Function('quranWordWidth','return ('+reader.slice(partitionStart,partitionEnd).trim()+')')(function(word){return String(word).length});
+const words=['one','two','three','four','five','six'];
+const groups=partitionWords(words,3,{measureText:function(){return {width:1}}},20,0);
+if(groups.length!==3||groups.flat().join('|')!==words.join('|'))throw new Error('Printed-line partition must preserve every Quran word exactly once and in source order');
+console.log('Mushaf cross-page fragment indexing and printed-line word partition behavior passed');
+
+
+
+// Renderer failures and empty markup must become visible recovery states, not silent blank pages.
+if(!reader.includes("if(typeof text!=='string'||!text.trim())throw new Error('empty page markup')")||!reader.includes('NOOR Quran page render failed')||!reader.includes('تعذر تجهيز محتوى هذه الصفحة للعرض'))throw new Error('Mushaf renderer must catch failures and expose a visible recovery message');
+console.log('Mushaf renderer exception recovery contract passed');
+
+if(!reader.includes("empty.style.display='block'")||!reader.includes("container.style.display='block';container.innerHTML='<div class=\"quran-empty\">تعذر تجهيز محتوى هذه الصفحة"))throw new Error('Mushaf recovery messages must force the page container visible');
+console.log('Mushaf recovery visibility contract passed');
+
+
+// A missing/corrupt edition must explicitly reveal its recovery message even if the page was hidden before opening it.
+if(!reader.includes("if(emptyPage){emptyPage.style.display='block';emptyPage.innerHTML='<div class=\"quran-empty\">'"))throw new Error('openEdition invalid-data recovery must force quranPage visible');
+console.log('Mushaf unavailable-edition visibility contract passed');
+
+
+// Asynchronous edition/font loads must not let an older request overwrite the latest selected Mushaf.
+if(!reader.includes('var editionOpenRequest=0;')||!reader.includes('var requestId=++editionOpenRequest,previousEdition=state.edition;'))throw new Error('Mushaf edition switching must sequence asynchronous requests');
+if(!reader.includes('if(requestId!==editionOpenRequest||state.edition!==e)return;'))throw new Error('A stale Mushaf edition request must stop after each asynchronous boundary');
+const rowsReady=reader.indexOf('var editionRows=savedEdition.rows;state.rows=editionRows;buildPageRowsIndex();');
+const fallbackRender=reader.indexOf('renderReader();status(e);',rowsReady);
+const fontWait=reader.indexOf('var fontReady=await loadFont(e,savedEdition.font);',rowsReady);
+if(rowsReady<0||fallbackRender<rowsReady||fontWait<fallbackRender)throw new Error('Verified Mushaf text must render with the system-font fallback before waiting for the embedded font');
+if(!reader.includes('if(fontReady){state.fontReady=true;pageRenderCache.clear();renderReader();}'))throw new Error('The embedded Mushaf font must upgrade the already visible page when it finishes loading');
+if(!reader.includes('Promise.race([loading,new Promise(function(resolve){timer=setTimeout(function(){resolve(null)},8000)})])')||!reader.includes('if(!loaded)return false;document.fonts.add(loaded);return true'))throw new Error('Mushaf font loading must time out safely and retain the already rendered system-font page');
+if(!reader.includes('if(requestId!==editionOpenRequest||state.edition!==e)return;'))throw new Error('A stale font request must not overwrite the latest selected Mushaf edition');
+console.log('Mushaf rapid-edition-switch race contract passed');
+
+
+// Never persist an incomplete or malformed Mushaf payload as a successful download.
+if(!reader.includes("if(!hasValidEditionData(e,{rows:normalized,font:font}))throw new Error('بيانات الرواية لا تغطي صفحات المصحف الـ604 كاملة أو تحتوي سجلات غير صالحة؛ لم تُحفظ النسخة')"))throw new Error('Mushaf downloads must pass the shared full-edition validator before IndexedDB persistence');
+console.log('Mushaf pre-persistence download validation contract passed');
+
+
+// Duplicate surah/ayah rows must not make a damaged download look complete.
+if(!reader.includes("var ayahKey=surah+':'+ayah;if(seenAyat[ayahKey])return false;seenAyat[ayahKey]=true")||!reader.includes('return validRows===editions[e].expected&&Object.keys(seenAyat).length===editions[e].expected&&Object.keys(pages).length===604'))throw new Error('Mushaf validation must reject duplicate ayah records and enforce exact row counts');
+console.log('Mushaf duplicate-ayah validation contract passed');
+
+
+// Switching editions must not leave the previous edition's content visible under the new label.
+if(!reader.includes("if(previousEdition&&previousEdition!==e){status(previousEdition);state.rows=[];pageRowsIndex=Object.create(null);pageRenderCache.clear();state.fontReady=false;state.page=1;state.selectedAyah=null;var switchingPage=host.querySelector('#quranPage');if(switchingPage){switchingPage.style.display='block';switchingPage.innerHTML='<div class=\"quran-empty\">جارٍ فتح رواية '"))throw new Error('Mushaf edition changes must clear stale rows and show a loading state');
+console.log('Mushaf edition-switch loading state contract passed');
+
+
+// A corrupt saved edition must remain deletable so the user can recover without clearing app data.
+if(!reader.includes("get(e).then(function(savedEdition){var ok=hasValidEditionData(e,savedEdition),exists=!!savedEdition"))throw new Error('Edition status must distinguish absent data from a corrupt saved record');
+if(!reader.includes('remove.hidden=!exists;remove.disabled=exists&&state.edition===e&&state.rows.length>0'))throw new Error('The delete action must stay available for corrupt inactive/empty editions');
+if(!reader.includes("exists?'نسخة ناقصة — احذفيها':'غير محمّل'"))throw new Error('The user must be told when a saved Quran edition is incomplete');
+console.log('Mushaf corrupt-edition deletion recovery contract passed');
+
+if(!reader.includes("button.textContent=ok?'فتح المصحف':exists?'إعادة التنزيل':'تحميل'"))throw new Error('An incomplete saved edition must offer an explicit redownload action');
+
+// The viewport fitter must be executed for each freshly rendered Mushaf page, not merely defined.
+const fitCall=reader.indexOf('fitMushafWordsToPage(container);');
+const pageMarkup=reader.indexOf('var openingPage=first.surah===1&&first.ayah===1');
+const themeApply=reader.indexOf('applyPageTheme();',pageMarkup);
+if(pageMarkup<0||themeApply<0||fitCall<=pageMarkup||fitCall<=themeApply)throw new Error('Mushaf viewport fitting must run after page markup is inserted and page theme is applied');
+if(!reader.includes("flow.setAttribute('data-viewport-fit-scale',(size/initial).toFixed(3))")||!reader.includes("flow.setAttribute('data-viewport-overflow',overflow?'true':'false')"))throw new Error('Mushaf viewport fitting must expose scale and remaining-overflow diagnostics');
+console.log('Mushaf viewport word-fit invocation and diagnostics contracts passed');
+
+// Avoid browser/WebView full justification on each single-block Quran line;
+// it stretches the only line and creates unnatural gaps between words.
+if(!css.includes('#quranReader .quran-mushaf-line:not(.quran-mushaf-special)')||!css.includes('text-align-last:right!important')||!css.includes('word-spacing:normal!important'))throw new Error('Mushaf lines must preserve natural RTL word spacing instead of stretching every line');
+console.log('Mushaf natural word-spacing contract passed');
+
+// Quran reader regex literals must use single escapes; doubled escapes match backslashes instead of whitespace/digits.
+if(!reader.includes(String.raw`x.text.replace(/[\u00a0\s]*[٠-٩۰-۹0-9]+$/u`))throw new Error('Mushaf verse cleanup must remove whitespace and the trailing ayah number');
+if(!reader.includes(String.raw`String(t||'').replace(/[\s\u00a0]*[٠-٩۰-۹0-9]+$/u`))throw new Error('Quran index text normalization must remove the ayah number');
+if(!reader.includes(String.raw`.replace(/^\s*سورة\s*/`))throw new Error('Surah headings must remove the Arabic surah prefix using real whitespace');
+if(!reader.includes(String.raw`ref=/^(\d{1,3})\s*[:：،\-\/. ]\s*(\d{1,3})$/`))throw new Error('Quran reference search must parse surah:ayah input using digit and whitespace classes');
+const quranRef='2:255'.match(/^(\d{1,3})\s*[:：،\-\/. ]\s*(\d{1,3})$/);
+if(!quranRef||quranRef[1]!=='2'||quranRef[2]!=='255')throw new Error('Quran reference parser must resolve 2:255');
+if('  سورة البقرة'.replace(/^\s*سورة\s*/,'')!=='البقرة')throw new Error('Surah title cleanup must trim the prefix and spaces');
+if('الْحَمْدُ لِلَّهِ ١'.replace(/[\s\u00a0]*[٠-٩۰-۹0-9]+$/u,'')!=='الْحَمْدُ لِلَّهِ')throw new Error('Ayah text cleanup must remove Arabic trailing verse numbers');
+console.log('Mushaf regex escaping and Quran reference search contracts passed');
+
+// Page ranges and printed line spans must survive normalization and split a cross-page Warsh ayah into ordered fragments.
+if(!reader.includes(String.raw`pageMatch=String(x.page||'1').match(/^(\d+)(?:-(\d+))?$/)`))throw new Error('Quran page-range metadata must parse start and end pages');
+if(!reader.includes("pageEnd:pageEnd"))throw new Error('Normalized Quran rows must retain their final page');
+if(!reader.includes("_sourceLineCount:total")||!reader.includes("_sourceLineOffset:offset")||!reader.includes("_pageSegment:segment"))throw new Error('Ayat crossing a printed page boundary must split their source line range across page fragments');
+if(!reader.includes("state.layoutMode==='printed'?rows:rows.filter(function(row){return row._pageSegment!=='end'})"))throw new Error('Non-printed layouts must not duplicate the continuation fragment of a cross-page ayah');
+if(!reader.includes("Number(x.pageEnd)||(Number(x.lineEnd)<Number(x.lineStart)?Number(x.page)+1:Number(x.page)||1)"))throw new Error('The last printed page of a cross-page ayah must be included in page navigation');
+console.log('Printed-line page-range and cross-page Warsh continuation contracts passed');

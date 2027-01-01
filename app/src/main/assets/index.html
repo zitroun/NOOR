@@ -1,14 +1,16 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0f4f43"><meta name="color-scheme" content="light dark"><title>نور | NOOR – رفيقك الإسلامي</title><link rel="stylesheet" href="app.css"><script>try{var __s=JSON.parse(localStorage.getItem("noor_v1")||"{}").settings||{};if(__s.theme==="light"||__s.theme==="dark")document.documentElement.setAttribute("data-theme",__s.theme);var __f={small:"90%",large:"115%",xlarge:"130%"}[__s.fontScale];if(__f)document.documentElement.style.fontSize=__f}catch(e){}</script><script src="js/gender.js"></script><style id="noor-islamic-shell">
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0f4f43"><meta name="color-scheme" content="light dark"><title>نور | NOOR – رفيقك الإسلامي</title><link rel="stylesheet" href="app.css"><link rel="stylesheet" href="noor-polish.css"><script>try{var __s=JSON.parse(localStorage.getItem("noor_v1")||"{}").settings||{};if(__s.theme==="light"||__s.theme==="dark")document.documentElement.setAttribute("data-theme",__s.theme);var __f={small:"90%",large:"115%",xlarge:"130%"}[__s.fontScale];if(__f)document.documentElement.style.fontSize=__f}catch(e){}</script><script src="js/gender.js"></script><style id="noor-islamic-shell">
 #legacyEyeSettings {display:none!important}
 #noorPrivacySettings #autoShareUsageRow,#noorPrivacySettings #questionCloudRow,#noorReminderSettings #backupReminderRow {display:none!important}
 /* NOOR: floating-bubble-first shell. Legacy productivity views stay out of the product UI. */
 #tasks,#habits,#family,#dashboard,#report,#focustimer {display:none!important}
-.hero,.stats,.tabs,.top-actions {display:none!important}
-.app {padding-top:max(10px,env(safe-area-inset-top));padding-bottom:max(12px,env(safe-area-inset-bottom))}
+.hero,.stats,.top-actions {display:none!important}
+body[data-view="quran"] .tabs {display:none!important}
+.app {padding-top:max(10px,env(safe-area-inset-top));padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
+body[data-view="quran"] .app {padding-bottom:0!important}
 #more .more-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
 .brand .logo {background:linear-gradient(145deg,#0d765f,#19a982);color:#fff;border-radius:50%;display:grid;place-items:center;font-size:1.45rem}
 #alislahFloat {display:none!important}
-</style></head><body data-view="prayer"><div class="app">
+</style></head><body data-view="more"><div class="app">
 <header class="top">
   <div class="brand"><div class="logo" aria-hidden="true">☾</div><div><h1>نور | NOOR</h1><div class="sub">رفيقك للصلاة والذكر والقرآن</div></div></div>
   <button class="noor-center-launch" id="openNoorCenter" type="button" aria-label="مركز الوصول السريع لنور" title="ابحث عن خدمة">⌕</button><button class="noor-center-launch" id="openMore" type="button" aria-label="المزيد" title="المزيد">☰</button>
@@ -46,7 +48,7 @@
   <p class="muted">علّمي العادة عند إنجازها اليوم، وتابعي سلسلة أيامك المتتالية 🔥</p>
   <div id="habitsList" class="habitgrid"></div></div></section>
 
-<section class="view active" id="prayer">
+<section class="view" id="prayer">
   <div class="panel">
     <div class="row"><div><h3 style="margin:0">🕌 مواقيت الصلاة</h3><div class="muted" id="prayerLocationLabel"></div></div><button class="btn soft" id="prayerNearbyMosques" type="button">مساجد قريبة</button></div>
     <div class="next-prayer" id="prayerNext"><div><div class="muted">الصلاة القادمة</div><div class="np-name" id="prayerNextName">—</div></div><div class="np-in" id="prayerNextIn">—</div></div>
@@ -56,7 +58,7 @@
   <div class="panel" id="ramadanCard" style="display:none"></div>
   <details class="panel fold" id="regularityMap" style="display:none"><summary>📊 انتظامي في الصلاة هذا الشهر</summary><div id="regularityMapContent"></div></details>
   <details class="panel fold" id="prayerLocPanel"><summary>📍 الموقع وطريقة الحساب</summary>
-    <label class="fld"><span>الولاية</span><select id="prayerWilaya" aria-label="الولاية"></select></label>
+    <div class="field prayer-location-actions"><label class="fld" style="margin:0;flex:1"><span>الولاية (اختيار يدوي)</span><select id="prayerWilaya" aria-label="الولاية"></select></label><button class="btn soft" id="prayerUseCurrentLocation" type="button">📍 استخدام موقعي الحالي</button></div>
     <div class="field two hidden" id="prayerCustom"><label class="fld" style="margin:0"><span>خط العرض</span><input id="prayerLat" type="number" inputmode="decimal" step="0.01" min="-90" max="90" dir="ltr"></label><label class="fld" style="margin:0"><span>خط الطول</span><input id="prayerLon" type="number" inputmode="decimal" step="0.01" min="-180" max="180" dir="ltr"></label></div>
     <label class="fld"><span>طريقة الحساب</span><select id="prayerMethod" aria-label="طريقة الحساب"><option value="algeria">وزارة الشؤون الدينية — الجزائر</option><option value="mwl">رابطة العالم الإسلامي</option><option value="makkah">أم القرى</option><option value="egypt">الهيئة المصرية</option><option value="tunisia">تونس</option><option value="morocco">المغرب</option><option value="isna">أمريكا الشمالية</option><option value="france">اتحاد المنظمات الإسلامية بفرنسا</option><option value="karachi">كراتشي</option></select></label>
     <p class="muted" style="margin:0 0 8px">تُحسب المواقيت داخل التطبيق دون إنترنت. إن اختلفت دقيقة أو دقيقتان عن مسجدك فاضبطي التصحيح لكل صلاة:</p>
@@ -64,6 +66,7 @@
   </details>
   <div class="panel"><h3>🔔 الأذان والتنبيهات</h3>
     <div class="toggle-row"><span><strong>تفعيل الأذان وتنبيهات الصلاة</strong><small>في نسخة أندرويد يُشغَّل تسجيل الأذان وتصل التنبيهات حتى والتطبيق مغلق، ويتجدد الجدول كلما فتحتِ التطبيق. يتبع الصوت مستوى صوت المنبّه.</small></span><input id="prayerAdhanEnabled" class="switch" type="checkbox" aria-label="تفعيل الأذان وتنبيهات الصلاة"></div>
+    <label class="fld adhan-volume-control"><span>مستوى صوت الأذان فقط <output id="prayerAdhanVolumeValue">100%</output></span><input id="prayerAdhanVolume" type="range" min="0" max="100" step="5" value="100" aria-label="مستوى صوت الأذان فقط"></label><small class="muted">هذا التحكم يغيّر مستوى الأذان دون تغيير مستوى صوت الموسيقى والوسائط. أزرار الصوت في الهاتف تتحكم في مستوى المنبّه، أو الوسائط عند اختيار الوضع الموحّد.</small>
     <div class="field" style="margin-top:8px"><button class="btn soft" id="prayerAdhanTest" type="button" style="flex:1">🔊 اختبار الأذان</button><button class="btn hidden" id="prayerAdhanStop" type="button" style="flex:1">⏹ إيقاف الأذان</button></div>
     <div class="field two"><button class="btn soft" id="prayerChooseAdhan" type="button">اختيار صوت أذان من الجهاز</button><button class="btn soft" id="prayerResetAdhan" type="button">استعادة صوت نور</button></div>
     <small class="muted" id="prayerAdhanFileStatus">يمكنك اختيار ملف صوتي تملكين حق استخدامه؛ يبقى محفوظاً على جهازك.</small>
@@ -194,7 +197,7 @@
     <div class="field"><button class="btn" id="clearChat" type="button" style="flex:1">مسح المحادثة</button><button class="btn danger" id="reset" type="button" style="flex:1">مسح كل البيانات</button></div>
   </details>
   <details class="panel fold"><summary>ℹ️ حول نور</summary>
-    <div class="about"><div class="logo" aria-hidden="true">🌿</div><div><strong>نور</strong><div class="muted">الإصدار <span id="appVersion">1.5.6</span></div></div></div>
+    <div class="about"><div class="logo" aria-hidden="true">🌿</div><div><strong>نور</strong><div class="muted">الإصدار <span id="appVersion">1.5.7</span></div></div></div>
     <p class="muted">بياناتك محلية على جهازك. لا يُرسل شيء للإنترنت إلا عندما تسألين المساعد أو تفعّلين المشاركة بنفسك، ويمكنك إيقافها في أي وقت. المعلومات الواردة ليست بديلًا عن استشارة مختص.</p>
   </details>
 </section>
@@ -202,9 +205,9 @@
 <section class="view" id="bubbleCustomize">
   <div class="panel" id="bubbleCustomizationPanel">
     <h3>🫧 تخصيص الفقاعة ووضع القيادة</h3>
-    <div class="field" style="margin-top:8px"><label class="fld" style="margin:0"><span>نمط أيقونات الفقاعات الجانبية</span><select id="bubbleSideIconStyle" aria-label="نمط أيقونات الفقاعات الجانبية"><option value="0">الكلاسيكي — الألوان الأصلية</option><option value="1">الطابع الإسلامي — أخضر وزخارف ذهبية</option><option value="2">الطبيعة الهادئة — أخضر فاتح وأيقونات نباتية اللون</option><option value="3">الوضع الليلي — كحلي وتوهج سماوي</option><option value="4">الألوان المتدرجة — فقاعات متدرجة زاهية</option><option value="5">الفخامة الذهبية — أسود وذهبي</option><option value="6">الخطوط الملكية — رسومات خطية جديدة</option><option value="7">الأيقونات العصرية — رموز هندسية ممتلئة</option><option value="8">الزجاج الملوّن — أيقونات ثنائية اللون</option></select></label><small class="muted">اختر من 9 تيمات؛ آخر ثلاثة تغيّر رسومات الرموز نفسها، وليس ألوانها فقط. تبقى التيمات الستة السابقة محفوظة.</small></div>
-<div class="bubble-icon-gallery" id="bubbleIconGallery">
-   <h4>معرض 180 أيقونة مصوّرة</h4>
+    <div class="field" style="margin-top:8px"><label class="fld" style="margin:0"><span>نمط أيقونات الفقاعات الجانبية</span><select id="bubbleSideIconStyle" aria-label="نمط أيقونات الفقاعات الجانبية"><option value="0">الكلاسيكي — الألوان الأصلية</option><option value="1">الطابع الإسلامي — أخضر وزخارف ذهبية</option><option value="2">الطبيعة الهادئة — أخضر فاتح وأيقونات نباتية اللون</option><option value="3">الوضع الليلي — كحلي وتوهج سماوي</option><option value="4">الألوان المتدرجة — فقاعات متدرجة زاهية</option><option value="5">الفخامة الذهبية — أسود وذهبي</option><option value="6">الخطوط الملكية — رسومات خطية جديدة</option><option value="7">الأيقونات العصرية — رموز هندسية ممتلئة</option><option value="8">الزجاج الملوّن — أيقونات ثنائية اللون</option><option value="9">الفجر</option><option value="10">الزجاج الشفاف</option><option value="11">السداسي</option><option value="12">نجمة الرُّبع</option><option value="13">المربع الناعم</option><option value="14">الرمال</option><option value="15">الشفق</option><option value="16">الإطار الواضح</option></select></label><small class="muted">اختر من 17 نمطاً؛ الأنماط الجديدة تضيف أشكالاً ورسومات أصلية، وليس ألوانها فقط. تبقى التيمات الستة السابقة محفوظة.</small></div>
+<details class="bubble-icon-gallery" id="bubbleIconGallery">
+   <summary class="bubble-icon-gallery-summary">معرض الأيقونات المصوّرة <span>180 تصميماً · 36 خدمة</span></summary>
    <label class="fld" style="display:flex;align-items:center;gap:10px;margin:8px 0"><span>لون الإطار الخارجي للأيقونة</span><input id="bubbleIconColor" type="color" value="#176B5B" aria-label="لون رسومات الأيقونات"></label>
    <div id="bubbleIconColorChoices" class="bubble-icon-color-choices" aria-label="ألوان الأيقونات">
      <button type="button" data-icon-color="#176B5B" aria-label="أخضر" style="--swatch:#176B5B"></button>
@@ -224,10 +227,10 @@
    <button type="button" id="bubbleIconRestoreOriginal" class="bubble-icon-restore">استعادة التصاميم الافتراضية</button>
    <div id="bubbleIconGroups" class="bubble-icon-groups"></div>
    <p id="bubbleIconStatus" class="muted" aria-live="polite">تُحفظ الاختيارات على الهاتف وتُطبّق على الفقاعات.</p>
- </div>
+ </details>
  <style>
  .bubble-icon-gallery{margin:14px 0;padding:12px;border:1px solid var(--line,#d8e5df);border-radius:16px;background:var(--surface,#fff)}
- .bubble-icon-gallery h4{margin:0 0 6px}
+ .bubble-icon-gallery-summary{display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;font-weight:700;color:var(--brand,#176b5b);list-style:none}.bubble-icon-gallery-summary::-webkit-details-marker{display:none}.bubble-icon-gallery-summary:after{content:'⌄';font-size:1.1rem}.bubble-icon-gallery[open]>.bubble-icon-gallery-summary{margin-bottom:10px}.bubble-icon-gallery-summary span{font-size:.75rem;color:var(--muted);font-weight:400}
  .bubble-icon-color-choices{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0}
  .bubble-icon-color-choices button{width:27px;height:27px;min-width:27px;border:2px solid var(--line,#d8e5df);border-radius:50%;background:var(--swatch);box-shadow:inset 0 0 0 2px rgba(255,255,255,.55)}
  .bubble-icon-color-choices button.active{outline:2px solid var(--brand,#176b5b);outline-offset:2px}
@@ -278,7 +281,7 @@
   </div>
 </section>
 
-<section class="view" id="more">
+<section class="view active" id="more">
   <div class="panel" id="fridayCard" style="display:none"></div>
 
 
@@ -347,16 +350,17 @@
 </section>
 
 
-<div class="footer">نور NOOR · الإصدار <span id="appVersion2">1.5.6</span> · بياناتك المحلية تبقى على جهازك</div>
+<div class="footer">نور NOOR · الإصدار <span id="appVersion2">1.5.7</span> · بياناتك المحلية تبقى على جهازك</div>
 </div>
 
 <nav class="tabs" aria-label="التنقل الإسلامي الرئيسي">
-  <button class="tab active" data-tab="prayer" type="button"><span class="ti">🕌</span><span class="tl">الصلاة</span></button>
+  <button class="tab" data-tab="prayer" type="button"><span class="ti">🕌</span><span class="tl">الصلاة</span></button>
   <button class="tab" data-tab="adhkar" type="button"><span class="ti">🤲</span><span class="tl">الأذكار</span></button>
   <button class="tab" data-tab="worship" type="button"><span class="ti">📖</span><span class="tl">القرآن والورد</span></button>
   <button class="tab" data-tab="calendar" type="button"><span class="ti">🌙</span><span class="tl">التقويم</span></button>
   <button class="tab" data-tab="qibla" type="button"><span class="ti">🧭</span><span class="tl">القبلة</span></button>
   <button class="tab" data-tab="assistant" type="button"><span class="ti">✨</span><span class="tl">المساعد</span></button>
+  <button class="tab active" data-tab="more" type="button"><span class="ti">☰</span><span class="tl">المزيد</span></button>
 </nav>
 
 <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
@@ -440,6 +444,7 @@
 <script src="js/more.js"></script>
 <script src="bubble_icons/gallery/atlas.js"></script>
 <script src="js/bubble-customize.js"></script>
+<script src="js/bubble-styles.js"></script>
 <script src="js/dashboard.js"></script>
 <script src="js/zakat.js"></script>
 <script src="js/ramadan.js"></script>

@@ -118,6 +118,7 @@ class FloatingBubbleService : Service() {
     private var quickAskVoiceFail: ((String) -> Unit)? = null
     private var quickAskVoicePending = false
     private var bubbleHiddenByFullscreen = false
+    @Volatile private var foregroundQueryRunning = false
     private val fullscreenCheck = object : Runnable {
         override fun run() {
             try {
@@ -131,11 +132,24 @@ class FloatingBubbleService : Service() {
                     val allowed = hasUsageStatsPermission()
                     if (!enabled || !allowed) setBubbleHiddenByFullscreen(false)
                     else {
-                        val foreground = ForegroundTracker.currentPackage(this@FloatingBubbleService)
-                        if (foreground != null) {
-                            val hide = FullscreenRules.shouldHide(true, foreground, packageName,
-                                ForegroundTracker.isGameOrVideo(this@FloatingBubbleService, foreground))
-                            setBubbleHiddenByFullscreen(hide)
+                        // UsageStats is a binder call plus an event scan; never run it on the UI thread.
+                        if (!foregroundQueryRunning) {
+                            foregroundQueryRunning = true
+                            Thread {
+                                var hide: Boolean? = null
+                                try {
+                                    val foreground = ForegroundTracker.currentPackage(this@FloatingBubbleService)
+                                    if (foreground != null) {
+                                        hide = FullscreenRules.shouldHide(true, foreground, packageName,
+                                            ForegroundTracker.isGameOrVideo(this@FloatingBubbleService, foreground))
+                                    }
+                                } catch (_: Exception) { }
+                                handler.post {
+                                    foregroundQueryRunning = false
+                                    val result = hide
+                                    if (result != null && !serviceDestroying) setBubbleHiddenByFullscreen(result)
+                                }
+                            }.start()
                         }
                     }
                 }
@@ -812,9 +826,28 @@ class FloatingBubbleService : Service() {
             try { windowManager.updateViewLayout(root,lp) } catch (_:Exception) {}
             persistMiniWindowState()
         }
-        val close=miniButton("×","إغلاق النافذة",Color.rgb(168,54,49)) { closeMiniWindow(key) }
-        header.addView(title); header.addView(expand); header.addView(toFront); header.addView(toBack)
-        header.addView(pin); header.addView(minimize); header.addView(close)
+        val close = TextView(this).apply {
+            text = "×"
+            textSize = 24f
+            gravity = Gravity.CENTER
+            setTextColor(Color.WHITE)
+            contentDescription = "إغلاق النافذة"
+            background = android.graphics.drawable.GradientDrawable().apply {
+                shape = android.graphics.drawable.GradientDrawable.OVAL
+                setColor(Color.rgb(180, 45, 42))
+                setStroke((1.5f * d).toInt().coerceAtLeast(1), Color.WHITE)
+            }
+            elevation = 8 * d
+            layoutParams = LinearLayout.LayoutParams((38 * d).toInt(), (38 * d).toInt()).apply {
+                marginStart = (3 * d).toInt()
+                marginEnd = (3 * d).toInt()
+            }
+            setOnClickListener { closeMiniWindow(key) }
+        }
+        // Keep the close affordance at the physical top-left even in the Arabic RTL UI.
+        header.layoutDirection = View.LAYOUT_DIRECTION_LTR
+        header.addView(close); header.addView(title); header.addView(expand); header.addView(toFront)
+        header.addView(toBack); header.addView(pin); header.addView(minimize)
         root.addView(header)
         root.addView(web,LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,0,1f))
         root.addView(footer,LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,ViewGroup.LayoutParams.WRAP_CONTENT))
@@ -1600,6 +1633,76 @@ class FloatingBubbleService : Service() {
         quickAskRecognizer = null
     }
 
+/** Hexagon and eight-point star backgrounds for the corresponding bubble presets. */
+private class NoorPolygonDrawable(
+    private val kind: Int,
+    private val fillTop: Int,
+    private val fillBottom: Int,
+    private val strokeColor: Int,
+    private val strokeWidthPx: Float
+) : android.graphics.drawable.Drawable() {
+    private val fillPaint = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply {
+        style = android.graphics.Paint.Style.FILL
+        pathEffect = android.graphics.CornerPathEffect(if (kind == 0) 10f else 5f)
+    }
+    private val linePaint = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply {
+        style = android.graphics.Paint.Style.STROKE
+        strokeJoin = android.graphics.Paint.Join.ROUND
+        pathEffect = android.graphics.CornerPathEffect(if (kind == 0) 10f else 5f)
+    }
+    private val path = android.graphics.Path()
+    private fun rebuild() {
+        path.reset()
+        val b = bounds
+        val cx = b.exactCenterX()
+        val cy = b.exactCenterY()
+        val radius = kotlin.math.min(b.width(), b.height()) / 2f - strokeWidthPx
+        if (radius <= 0f) return
+        if (kind == 0) {
+            for (i in 0 until 6) {
+                val angle = Math.toRadians(-90.0 + 60.0 * i)
+                val x = (cx + radius * kotlin.math.cos(angle)).toFloat()
+                val y = (cy + radius * kotlin.math.sin(angle)).toFloat()
+                if (i == 0) path.moveTo(x, y) else path.lineTo(x, y)
+            }
+        } else {
+            val inner = radius * 0.765f
+            for (i in 0 until 16) {
+                val r = if (i % 2 == 0) radius else inner
+                val angle = Math.toRadians(-90.0 + 22.5 * i)
+                val x = (cx + r * kotlin.math.cos(angle)).toFloat()
+                val y = (cy + r * kotlin.math.sin(angle)).toFloat()
+                if (i == 0) path.moveTo(x, y) else path.lineTo(x, y)
+            }
+        }
+        path.close()
+        fillPaint.shader = android.graphics.LinearGradient(
+            0f, b.top.toFloat(), 0f, b.bottom.toFloat(),
+            fillTop, fillBottom, android.graphics.Shader.TileMode.CLAMP
+        )
+    }
+    override fun onBoundsChange(bounds: android.graphics.Rect) { super.onBoundsChange(bounds); rebuild() }
+    override fun draw(canvas: android.graphics.Canvas) {
+        if (path.isEmpty) rebuild()
+        canvas.drawPath(path, fillPaint)
+        if (strokeWidthPx > 0f) {
+            linePaint.color = strokeColor
+            linePaint.strokeWidth = strokeWidthPx
+            canvas.drawPath(path, linePaint)
+        }
+    }
+    override fun getOutline(outline: android.graphics.Outline) {
+        val b = bounds
+        if (kind == 0 && !path.isEmpty && android.os.Build.VERSION.SDK_INT >= 21) {
+            try { outline.setConvexPath(path); return } catch (_: Exception) { }
+        }
+        outline.setOval(b.left, b.top, b.right, b.bottom)
+    }
+    override fun setAlpha(alpha: Int) { fillPaint.alpha = alpha; linePaint.alpha = alpha }
+    override fun setColorFilter(filter: android.graphics.ColorFilter?) { fillPaint.colorFilter = filter; linePaint.colorFilter = filter }
+    @Deprecated("Deprecated in Android") override fun getOpacity() = android.graphics.PixelFormat.TRANSLUCENT
+}
+
 private class NoorSideIconDrawable(private val command: String, private val pack: Int) : android.graphics.drawable.Drawable() {
     private val p = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply { style = android.graphics.Paint.Style.STROKE; strokeCap = android.graphics.Paint.Cap.ROUND; strokeJoin = android.graphics.Paint.Join.ROUND }
     private val a = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply { style = android.graphics.Paint.Style.FILL }
@@ -1610,9 +1713,32 @@ private class NoorSideIconDrawable(private val command: String, private val pack
     @Deprecated("Deprecated in Android") override fun getOpacity() = android.graphics.PixelFormat.TRANSLUCENT
     override fun draw(c: android.graphics.Canvas) {
         val b = bounds; val save = c.save(); c.translate(b.left.toFloat(), b.top.toFloat()); c.scale(b.width()/100f, b.height()/100f)
-        p.color = if (pack == 6) android.graphics.Color.WHITE else android.graphics.Color.rgb(28,47,69)
-        p.strokeWidth = if (pack == 7) 11f else 6f
-        a.color = if (pack == 6) android.graphics.Color.rgb(255,211,112) else android.graphics.Color.rgb(255,178,74)
+        // Enlarge the glyph around its centre so the artwork fills the bubble instead of floating in a wide empty margin.
+        c.scale(1.12f, 1.12f, 50f, 50f)
+        val strokeRgb = when (pack) {
+            6, 9, 10, 16 -> android.graphics.Color.WHITE
+            7, 8 -> android.graphics.Color.rgb(28,47,69)
+            11, 12 -> android.graphics.Color.rgb(245,211,117)
+            13 -> android.graphics.Color.rgb(18,92,72)
+            14 -> android.graphics.Color.rgb(88,56,18)
+            15 -> android.graphics.Color.rgb(186,255,235)
+            else -> android.graphics.Color.WHITE
+        }
+        val accentRgb = when (pack) {
+            6 -> android.graphics.Color.rgb(255,211,112)
+            7, 8 -> android.graphics.Color.rgb(255,178,74)
+            9 -> android.graphics.Color.rgb(255,236,179)
+            10 -> android.graphics.Color.rgb(125,235,255)
+            11, 12 -> android.graphics.Color.WHITE
+            13 -> android.graphics.Color.rgb(232,168,56)
+            14 -> android.graphics.Color.rgb(176,92,28)
+            15 -> android.graphics.Color.rgb(255,160,235)
+            16 -> android.graphics.Color.rgb(255,214,102)
+            else -> android.graphics.Color.rgb(255,211,112)
+        }
+        p.color = strokeRgb
+        p.strokeWidth = when (pack) { 7 -> 11f; 9 -> 7f; 10, 11, 15 -> 6.5f; 13 -> 8.5f; 14 -> 9f; 16 -> 7.5f; else -> 6f }
+        a.color = accentRgb
         if (pack == 8) { c.drawCircle(50f,50f,44f,a); p.color = android.graphics.Color.rgb(28,47,69) }
         fun line(x:Float,y:Float,x2:Float,y2:Float) { c.drawLine(x,y,x2,y2,p) }
         fun circle(x:Float,y:Float,r:Float,paint:android.graphics.Paint=p) { c.drawCircle(x,y,r,paint) }
@@ -1641,7 +1767,7 @@ private class NoorSideIconDrawable(private val command: String, private val pack
         val cacheKey = safeName + ":" + (tintColor?.toString() ?: "original")
         return bubbleIconCache[cacheKey] ?: run {
             val decoded = try { assets.open("bubble_icons/$safeName").use { BitmapFactory.decodeStream(it) } } catch (_: Exception) { null }
-            val source = decoded ?: Bitmap.createBitmap(96, 96, Bitmap.Config.ARGB_8888)
+            val source = BubbleVectorIcons.trimTransparent(decoded ?: Bitmap.createBitmap(96, 96, Bitmap.Config.ARGB_8888), 0.025f)
             val bitmap = if (tintColor == null) source else {
                 val output = Bitmap.createBitmap(source.width, source.height, Bitmap.Config.ARGB_8888)
                 val canvas = android.graphics.Canvas(output)
@@ -1656,9 +1782,8 @@ private class NoorSideIconDrawable(private val command: String, private val pack
         }
     }
 
-    /** Resolve saved category IDs to the selected pre-designed full-colour illustration asset. */
-    private fun loadSelectedBubbleIcon(command: String, fallbackFile: String, tintColor: Int? = null): Bitmap {
-        val groups = when (command) {
+    /** Shared service-to-gallery mapping used by both rendering and selection precedence. */
+    private fun galleryGroupsFor(command: String): List<String> = when (command) {
             "prayer" -> listOf("p2-1", "p1-1", "p1-12")
             "quran" -> listOf("p2-2", "p1-2", "p1-8")
             "qibla" -> listOf("p2-3", "p1-5")
@@ -1686,6 +1811,10 @@ private class NoorSideIconDrawable(private val command: String, private val pack
             "tafsir" -> listOf("p1-10")
             else -> emptyList()
         }
+
+    /** Resolve saved category IDs to the selected pre-designed full-colour illustration asset. */
+    private fun loadSelectedBubbleIcon(command: String, fallbackFile: String, tintColor: Int? = null): Bitmap {
+        val groups = galleryGroupsFor(command)
         val saved = try {
             org.json.JSONObject(prefs().getString("bubbleIconSelectionsJson", "{}") ?: "{}")
         } catch (_: Exception) { org.json.JSONObject() }
@@ -1698,6 +1827,17 @@ private class NoorSideIconDrawable(private val command: String, private val pack
         if (iconName != null) BubbleVectorIcons.render(this, iconName, option, selectedIconTint ?: tintColor)?.let { return it }
         return loadBubbleIcon(fallbackFile, tintColor)
     }
+    /** True only when the user explicitly selected a gallery illustration for this service. */
+    private fun userPickedGalleryIcon(command: String): Boolean {
+        // The shared resolver ensures a saved choice wins over native fallback
+        // glyphs for every service represented in the icon gallery.
+        val groups = galleryGroupsFor(command)
+        if (groups.isEmpty()) return false
+        val saved = try { org.json.JSONObject(prefs().getString("bubbleIconSelectionsJson", "{}") ?: "{}") }
+            catch (_: Exception) { org.json.JSONObject() }
+        return groups.any { saved.optInt(it, 0) in 1..5 }
+    }
+
     /** Live prayer timer and shrinking ring inside the prayer orbit bubble. */
     private inner class PrayerOrbitBubbleView(context: android.content.Context, iconStyle: Int = 0) : TextView(context) {
         private val density = resources.displayMetrics.density
@@ -1722,9 +1862,10 @@ private class NoorSideIconDrawable(private val command: String, private val pack
             typeface = Typeface.DEFAULT_BOLD
             setPadding((2*density).toInt(), (2*density).toInt(), (2*density).toInt(), (2*density).toInt())
             setLineSpacing(0f, 0.92f)
-            val prayerDrawable: android.graphics.drawable.Drawable = if (iconStyle >= 6) NoorSideIconDrawable("prayer", iconStyle)
-                else BitmapDrawable(resources, Bitmap.createScaledBitmap(loadSelectedBubbleIcon("prayer", "prayer.png", prayerTint), (22*density).toInt(), (22*density).toInt(), true))
-            prayerDrawable.setBounds(0, 0, (22*density).toInt(), (22*density).toInt())
+            val prayerIconSize = (36*density).toInt()
+            val prayerDrawable: android.graphics.drawable.Drawable = if (iconStyle >= 6 && !userPickedGalleryIcon("prayer")) NoorSideIconDrawable("prayer", iconStyle)
+                else BitmapDrawable(resources, Bitmap.createScaledBitmap(loadSelectedBubbleIcon("prayer", "prayer.png", prayerTint), prayerIconSize, prayerIconSize, true))
+            prayerDrawable.setBounds(0, 0, prayerIconSize, prayerIconSize)
             setCompoundDrawables(null, prayerDrawable, null, null)
             compoundDrawablePadding = (1*density).toInt()
         }
@@ -1811,7 +1952,7 @@ private class NoorSideIconDrawable(private val command: String, private val pack
         val order = BubbleOrbitRules.order(baseActions.map { it.command }, usage, prayerSoon)
         val actions = baseActions.sortedBy { order.indexOf(it.command).let { index -> if (index < 0) Int.MAX_VALUE else index } }
         val buttons = mutableListOf<View>()
-        activeSideIconStyle = prefs().getInt("bubbleSideIconStyle", 0).coerceIn(0, 8)
+        activeSideIconStyle = prefs().getInt("bubbleSideIconStyle", 0).coerceIn(0, 16)
         actions.forEach { a ->
             val themeIconTint = when (activeSideIconStyle) {
                 1 -> Color.rgb(245, 211, 117)       // Islamic emerald + gold
@@ -1822,6 +1963,11 @@ private class NoorSideIconDrawable(private val command: String, private val pack
                 6 -> Color.WHITE
                 7 -> Color.rgb(16, 76, 88)
                 8 -> Color.rgb(28, 47, 69)
+                9, 10, 16 -> Color.WHITE
+                11, 12 -> Color.rgb(245, 211, 117)
+                13 -> Color.rgb(18, 92, 72)
+                14 -> Color.rgb(88, 56, 18)
+                15 -> Color.rgb(186, 255, 235)
                 else -> null
             }
             val themeFill = when (activeSideIconStyle) {
@@ -1833,6 +1979,13 @@ private class NoorSideIconDrawable(private val command: String, private val pack
                 6 -> Color.rgb(28, 35, 61)
                 7 -> Color.rgb(235, 248, 245)
                 8 -> Color.rgb(255, 245, 224)
+                9 -> Color.rgb(226, 80, 120)
+                10 -> Color.argb(174, 15, 23, 42)
+                11, 12 -> Color.rgb(16, 128, 98)
+                13 -> Color.rgb(220, 239, 227)
+                14 -> Color.rgb(250, 232, 184)
+                15 -> Color.rgb(24, 24, 72)
+                16 -> Color.argb(140, 6, 24, 22)
                 else -> a.color
             }
             val themeStroke = when (activeSideIconStyle) {
@@ -1844,6 +1997,13 @@ private class NoorSideIconDrawable(private val command: String, private val pack
                 6 -> Color.rgb(255, 211, 112)
                 7 -> Color.rgb(19, 153, 126)
                 8 -> Color.rgb(255, 178, 74)
+                9 -> Color.rgb(255, 214, 170)
+                10 -> Color.argb(153, 255, 255, 255)
+                11, 12 -> Color.rgb(239, 197, 92)
+                13 -> Color.rgb(150, 200, 170)
+                14 -> Color.rgb(184, 128, 44)
+                15 -> Color.rgb(120, 230, 214)
+                16 -> Color.WHITE
                 else -> Color.WHITE
             }
             val b: View = if (a.command == "prayer") {
@@ -1854,23 +2014,42 @@ private class NoorSideIconDrawable(private val command: String, private val pack
                 }
             } else {
                 ImageView(this).apply {
+                    val useNativeGlyph = activeSideIconStyle >= 6 && !userPickedGalleryIcon(a.command)
+                    // Gallery SVG/PNG artwork is alpha-trimmed before it reaches this view.
+                    // Fit-center preserves the complete illustration (including tall/wide
+                    // designs) while the removed transparent margins keep it visually large.
+                    // Center-crop is unsafe here because it can cut meaningful icon details.
                     scaleType = ImageView.ScaleType.FIT_CENTER
-                    val inset = (if (activeSideIconStyle == 2) 13 else 11)*d
-                    setPadding(inset.toInt(), inset.toInt(), inset.toInt(), inset.toInt())
-                    setImageBitmap(loadSelectedBubbleIcon(a.command, a.iconFile, themeIconTint))
+                    val inset = if (useNativeGlyph) (1.5f*d).toInt() else 0
+                    setPadding(inset, inset, inset, inset)
+                    if (useNativeGlyph) setImageDrawable(NoorSideIconDrawable(a.command, activeSideIconStyle))
+                    else setImageBitmap(loadSelectedBubbleIcon(a.command, a.iconFile, themeIconTint))
                 }
             }
             b.contentDescription = a.label
             b.isClickable = true
             b.isFocusable = true
-            val circle = android.graphics.drawable.GradientDrawable().apply {
-                shape = if (activeSideIconStyle == 4) android.graphics.drawable.GradientDrawable.RECTANGLE else android.graphics.drawable.GradientDrawable.OVAL
-                cornerRadius = if (activeSideIconStyle == 4) 24*d else 0f
-                if (activeSideIconStyle == 4) {
-                    orientation = android.graphics.drawable.GradientDrawable.Orientation.TL_BR
-                    colors = intArrayOf(Color.rgb(255, 92, 151), Color.rgb(105, 76, 235), Color.rgb(24, 190, 190))
-                } else setColor(themeFill)
-                setStroke((if (activeSideIconStyle == 1 || activeSideIconStyle == 5) 3f else 2f).times(d).toInt().coerceAtLeast(1), themeStroke)
+            val circle: android.graphics.drawable.Drawable = when (activeSideIconStyle) {
+                11 -> NoorPolygonDrawable(0, Color.rgb(16,128,98), Color.rgb(8,92,72), themeStroke, 3f*d)
+                12 -> NoorPolygonDrawable(1, Color.rgb(20,118,88), Color.rgb(10,78,60), themeStroke, 2.5f*d)
+                else -> android.graphics.drawable.GradientDrawable().apply {
+                    shape = if (activeSideIconStyle == 4 || activeSideIconStyle == 13) android.graphics.drawable.GradientDrawable.RECTANGLE else android.graphics.drawable.GradientDrawable.OVAL
+                    cornerRadius = if (activeSideIconStyle == 4 || activeSideIconStyle == 13) 24*d else 0f
+                    if (activeSideIconStyle == 4) {
+                        orientation = android.graphics.drawable.GradientDrawable.Orientation.TL_BR
+                        colors = intArrayOf(Color.rgb(255, 92, 151), Color.rgb(105, 76, 235), Color.rgb(24, 190, 190))
+                    } else if (activeSideIconStyle == 9) {
+                        orientation = android.graphics.drawable.GradientDrawable.Orientation.TL_BR
+                        colors = intArrayOf(Color.rgb(255,176,92), Color.rgb(226,80,120), Color.rgb(96,62,178))
+                    } else if (activeSideIconStyle == 14) {
+                        orientation = android.graphics.drawable.GradientDrawable.Orientation.TL_BR
+                        colors = intArrayOf(Color.rgb(250,232,184), Color.rgb(222,170,80))
+                    } else if (activeSideIconStyle == 15) {
+                        orientation = android.graphics.drawable.GradientDrawable.Orientation.TL_BR
+                        colors = intArrayOf(Color.rgb(24,24,72), Color.rgb(98,52,168), Color.rgb(14,130,140))
+                    } else setColor(themeFill)
+                    setStroke((if (activeSideIconStyle == 1 || activeSideIconStyle == 5 || activeSideIconStyle == 16) 4f else 2f).times(d).toInt().coerceAtLeast(1), themeStroke)
+                }
             }
             val mask = android.graphics.drawable.GradientDrawable().apply {
                 shape = android.graphics.drawable.GradientDrawable.OVAL
@@ -1890,6 +2069,13 @@ private class NoorSideIconDrawable(private val command: String, private val pack
                 when (a.command) {
                     "closeWindows" -> { hideQuickMenu(); hideAssistantOverlay(); hideReminderViews(); closeAllMiniWindows() }
                     "ask" -> openMiniWindow("ask")
+                    "quran" -> {
+                        // The Quran bubble is a launcher for the real full-screen reader,
+                        // never a resizable service overlay.
+                        hideAssistantOverlay()
+                        closeAllMiniWindows()
+                        launchMainAppToTab("quran")
+                    }
                     else -> openMiniWindow(a.command)
                 }
             }
@@ -3216,6 +3402,14 @@ private class NoorSideIconDrawable(private val command: String, private val pack
         }
     }
 
+    private fun launchMainAppToTab(tab: String) {
+        val intent = Intent(this, MainActivity::class.java).apply {
+            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+            putExtra("openTab", tab)
+        }
+        try { startActivity(intent) } catch (_: Exception) { launchMainApp() }
+    }
+
     private fun launchMainApp() {
         val intent = Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
         try { startActivity(intent) } catch (_: Exception) { }
@@ -3615,10 +3809,13 @@ private class NoorSideIconDrawable(private val command: String, private val pack
         if (!quranFullscreen) root.addView(resizeHandle, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, (28*density).toInt()))
         val type = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY else @Suppress("DEPRECATION") WindowManager.LayoutParams.TYPE_PHONE
         val anchor = params
-        val minPanelWidth = (250*density).toInt()
-        val minPanelHeight = (300*density).toInt()
-        val maxPanelWidth = (screenWidth - 16*density).toInt().coerceAtLeast(minPanelWidth)
-        val maxPanelHeight = (screenHeight - 24*density).toInt().coerceAtLeast(minPanelHeight)
+        // Never let the minimum overlay size exceed the actual usable display area.
+        // This matters on compact phones and in landscape, where a fixed 300dp height
+        // can be taller than the whole available screen.
+        val maxPanelWidth = (screenWidth - 16*density).toInt().coerceAtLeast(1)
+        val maxPanelHeight = (screenHeight - 24*density).toInt().coerceAtLeast(1)
+        val minPanelWidth = (250*density).toInt().coerceAtLeast(1).coerceAtMost(maxPanelWidth)
+        val minPanelHeight = (300*density).toInt().coerceAtLeast(1).coerceAtMost(maxPanelHeight)
         val savedWidth = if (quranFullscreen) screenWidth else prefs().getInt("overlayPanelWidth", panelWidth).coerceIn(minPanelWidth, maxPanelWidth)
         val savedHeight = if (quranFullscreen) screenHeight else prefs().getInt("overlayPanelHeight", panelHeight).coerceIn(minPanelHeight, maxPanelHeight)
         val savedXRatio = prefs().getFloat("overlayPanelXRatio", -1f)
@@ -3664,8 +3861,8 @@ private class NoorSideIconDrawable(private val command: String, private val pack
             when (event.actionMasked) {
                 MotionEvent.ACTION_DOWN -> { startX=lp.width; startY=lp.height; touchX=event.rawX; touchY=event.rawY; true }
                 MotionEvent.ACTION_MOVE -> {
-                    val maxW=(resources.displayMetrics.widthPixels-16*density).toInt().coerceAtLeast(minPanelWidth)
-                    val maxH=(resources.displayMetrics.heightPixels-24*density).toInt().coerceAtLeast(minPanelHeight)
+                    val maxW=(resources.displayMetrics.widthPixels-16*density).toInt().coerceAtLeast(1)
+                    val maxH=(resources.displayMetrics.heightPixels-24*density).toInt().coerceAtLeast(1)
                     lp.width=(startX+event.rawX-touchX).toInt().coerceIn(minPanelWidth,maxW)
                     lp.height=(startY+event.rawY-touchY).toInt().coerceIn(minPanelHeight,maxH)
                     lp.x=lp.x.coerceIn(0,(resources.displayMetrics.widthPixels-lp.width).coerceAtLeast(0))

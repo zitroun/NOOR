@@ -37,11 +37,12 @@ for (const token of [
   "highlightQuranAudioAyah(row);setQuranMediaSession(row,reciter)",
   "clearQuranAudioHighlight();clearQuranSleepTimer(false);toast('تم إيقاف التلاوة')"
 ]) assert.ok(reader.includes(token), 'Missing Quran enhancement contract: '+token);
+for (const token of ['<span aria-hidden="true">⬇</span> الروايات','<span aria-hidden="true">📖</span> القراءة','<span aria-hidden="true">🎨</span> المظهر','<span aria-hidden="true">📚</span> التفسير','<span aria-hidden="true">🔊</span> الصوت','<span aria-hidden="true">🔖</span> الحفظ والبيانات']) assert.ok(reader.includes(token), 'Quran settings navigation must retain its compact visual tab labels: '+token);
 assert.ok(css.includes('.quran-word.quran-audio-current'));
 assert.ok(css.includes('.quran-theme-night .quran-page-text .quran-word.quran-audio-current'));
 assert.ok(css.includes('.quran-auto-scroll'));
 assert.ok(css.includes('.quran-sleep-timer'));
-for (const token of ['function quranSplitWords(','function renderMushafLines(rows)','function quranContentWidth(page,reading)','data-first-word=','data-last-word=','data-layout="continuous"']) assert.ok(reader.includes(token), 'Mushaf compositor contract changed: '+token);
+for (const token of ['function partitionMushafWordsByLines(','function renderPrintedMushafLines(rows)','function renderMushafLines(rows)','function quranContentWidth(page,reading)','data-first-word=','data-last-word=','data-layout="continuous"','data-layout="printed-lines"']) assert.ok(reader.includes(token), 'Mushaf compositor contract changed: '+token);
 for (const token of [
   'function tajweedWordLetters(word)',
   'function tajweedRulesOnElement(el)',
@@ -53,4 +54,10 @@ for (const token of [
   'data-tajweed-rule'
 ]) assert.ok(reader.includes(token), 'Missing per-letter Tajweed inspector feature: '+token);
 for (const token of ['.qab-letters{','.qab-letter{','.qab-letter-rule{','.qab-rule-explanation{']) assert.ok(css.includes(token), 'Missing per-letter Tajweed inspector style: '+token);
+// Android 8.1 commonly ships an older Chromium WebView; optional chaining is a parse-time
+// syntax error there and prevents the entire Quran reader script from loading.
+assert.ok(!reader.includes('?.'), 'Quran reader must not use optional chaining unsupported by Android 8.1 WebView.');
+assert.ok(reader.includes("var probeText=probe.textContent||'',probeWords=probeText.match(/\\S+/g);if(probeWords)probeWords.forEach("),
+  'Mushaf metadata word scanning must use syntax supported by Android 8.1 WebView.');
+new Function(reader); // Parse the complete reader script in the Node test runtime.
 console.log('Quran reader enhancements passed: accessible font option, audio ayah follow and layout regression guard.');

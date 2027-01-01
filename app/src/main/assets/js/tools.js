@@ -4,6 +4,10 @@
   var A=window.ALI,$=function(s){return document.querySelector(s)};
   if(!A)return;
   var S=function(){return A.data.settings};
+  // Controls may be absent in trimmed NOOR layouts; never let optional settings break initialization.
+  var setChecked=function(sel,v){var e=$(sel);if(e)e.checked=!!v};
+  var setValue=function(sel,v){var e=$(sel);if(e)e.value=v};
+  var on=function(sel,event,fn){var e=$(sel);if(e)e[event]=fn};
   var FS={small:'90%',normal:'100%',large:'115%',xlarge:'130%'};
   function applyFont(){document.documentElement.style.fontSize=FS[S().fontScale]||'100%'}
   function ensureNotif(){
@@ -18,46 +22,48 @@
   }
   var timeRe=/^\d{2}:\d{2}$/;
   function saveDigest(turnedOn){
+    var mOn=$('#digestMorningOn'),eOn=$('#digestEveningOn'),mT=$('#digestMorningTime'),eT=$('#digestEveningTime');
+    if(!mOn||!eOn||!mT||!eT)return;
     var d=digestObj();
-    d.morning.on=$('#digestMorningOn').checked;d.evening.on=$('#digestEveningOn').checked;
-    d.morning.time=timeRe.test($('#digestMorningTime').value)?$('#digestMorningTime').value:'07:30';
-    d.evening.time=timeRe.test($('#digestEveningTime').value)?$('#digestEveningTime').value:'21:00';
+    d.morning.on=mOn.checked;d.evening.on=eOn.checked;
+    d.morning.time=timeRe.test(mT.value)?mT.value:'07:30';
+    d.evening.time=timeRe.test(eT.value)?eT.value:'21:00';
     A.save();A.nat('setDigest',JSON.stringify(d));
     if(turnedOn)ensureNotif();
     if(!A.NATIVE&&turnedOn)A.toast('الملخص اليومي يعمل في نسخة أندرويد');
   }
   function fillControls(){
     var s=S(),d=digestObj();
-    $('#fontScale').value=s.fontScale||'normal';
-    $('#addressGender').value=s.addressGender==='female'?'female':'male';
-    $('#appLockEnabled').checked=!!s.appLock;
-    $('#digestMorningOn').checked=!!d.morning.on;$('#digestEveningOn').checked=!!d.evening.on;
-    $('#digestMorningTime').value=d.morning.time||'07:30';$('#digestEveningTime').value=d.evening.time||'21:00';
-    $('#backupReminder').checked=!!s.backupReminder;$('#encryptBackup').checked=!!s.encryptBackup;
-    try{var raw=JSON.parse(localStorage.getItem('noor_v1')||'{}').settings||{};$('#eyeFilterLevel').value=Math.max(5,Math.min(60,Number(raw.eyeFilterLevel)||24))}catch(e){}
+    setValue('#fontScale',s.fontScale||'normal');
+    setValue('#addressGender',s.addressGender==='female'?'female':'male');
+    setChecked('#appLockEnabled',s.appLock);
+    setChecked('#digestMorningOn',d.morning.on);setChecked('#digestEveningOn',d.evening.on);
+    setValue('#digestMorningTime',d.morning.time||'07:30');setValue('#digestEveningTime',d.evening.time||'21:00');
+    setChecked('#backupReminder',s.backupReminder);setChecked('#encryptBackup',s.encryptBackup);
+    try{var raw=JSON.parse(localStorage.getItem('noor_v1')||'{}').settings||{};setValue('#eyeFilterLevel',Math.max(5,Math.min(60,Number(raw.eyeFilterLevel)||24)))}catch(e){}
   }
   function bind(){
-    $('#fontScale').onchange=function(e){S().fontScale=e.target.value;A.save();applyFont()};
-    $('#addressGender').onchange=function(e){var g=e.target.value==='female'?'female':'male';S().addressGender=g;A.save();if(window.ALI_G)window.ALI_G.set(g);A.toast(g==='female'?'تم اختيار صيغة المؤنث':'تم اختيار صيغة المذكر')};
-    $('#appLockEnabled').onchange=function(e){
-      var on=e.target.checked;
+    on('#fontScale','onchange',function(e){S().fontScale=e.target.value;A.save();applyFont()});
+    on('#addressGender','onchange',function(e){var g=e.target.value==='female'?'female':'male';S().addressGender=g;A.save();if(window.ALI_G)window.ALI_G.set(g);A.toast(g==='female'?'تم اختيار صيغة المؤنث':'تم اختيار صيغة المذكر')});
+    on('#appLockEnabled','onchange',function(e){
+      var enabled=e.target.checked;
       if(!A.NATIVE){e.target.checked=false;A.toast('قفل التطبيق متاح في نسخة أندرويد');return}
-      var res=A.nat('setAppLock',on);
-      if(on&&res!=='ok'){e.target.checked=false;A.toast(res==='no-secure'?'فعّلي قفل الشاشة (بصمة أو رمز) في الهاتف أولًا':'تعذر تفعيل القفل');return}
-      S().appLock=on;A.save();A.toast(on?'تم تفعيل قفل التطبيق':'تم إيقاف قفل التطبيق');
-    };
-    ['#digestMorningOn','#digestEveningOn'].forEach(function(id){$(id).onchange=function(e){saveDigest(e.target.checked)}});
-    ['#digestMorningTime','#digestEveningTime'].forEach(function(id){$(id).onchange=function(){saveDigest(false)}});
-    $('#backupReminder').onchange=function(e){S().backupReminder=e.target.checked;A.save();A.nat('setBackupReminder',e.target.checked);if(e.target.checked){ensureNotif();if(!A.NATIVE)A.toast('التذكير يعمل في نسخة أندرويد')}};
-    $('#encryptBackup').onchange=function(e){
+      var res=A.nat('setAppLock',enabled);
+      if(enabled&&res!=='ok'){e.target.checked=false;A.toast(res==='no-secure'?'فعّلي قفل الشاشة (بصمة أو رمز) في الهاتف أولًا':'تعذر تفعيل القفل');return}
+      S().appLock=enabled;A.save();A.toast(enabled?'تم تفعيل قفل التطبيق':'تم إيقاف قفل التطبيق');
+    });
+    ['#digestMorningOn','#digestEveningOn'].forEach(function(id){on(id,'onchange',function(e){saveDigest(e.target.checked)})});
+    ['#digestMorningTime','#digestEveningTime'].forEach(function(id){on(id,'onchange',function(){saveDigest(false)})});
+    on('#backupReminder','onchange',function(e){S().backupReminder=e.target.checked;A.save();A.nat('setBackupReminder',e.target.checked);if(e.target.checked){ensureNotif();if(!A.NATIVE)A.toast('التذكير يعمل في نسخة أندرويد')}});
+    on('#encryptBackup','onchange',function(e){
       if(e.target.checked&&!(A.NATIVE&&window.AndroidUsage&&typeof AndroidUsage.encryptBackup==='function')){e.target.checked=false;A.toast('التشفير متاح في نسخة أندرويد');return}
       S().encryptBackup=e.target.checked;A.save();
-    };
-    $('#eyeFilterLevel').oninput=function(e){
+    });
+    on('#eyeFilterLevel','oninput',function(e){
       var n=Math.max(5,Math.min(60,Number(e.target.value)||24));
       try{var d=JSON.parse(localStorage.getItem('noor_v1')||'{}');d.settings=d.settings||{};d.settings.eyeFilterLevel=n;d._rev=(Number(d._rev)||0)+1;localStorage.setItem('noor_v1',JSON.stringify(d))}catch(x){}
       A.nat('setEyeFilterLevel',n);
-    };
+    });
   }
 
   /* ---- snapshot for widget + digest notifications ---- */

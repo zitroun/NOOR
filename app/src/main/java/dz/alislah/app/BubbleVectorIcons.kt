@@ -17,6 +17,16 @@ internal object BubbleVectorIcons {
     private const val ATLAS_ASSET = "bubble_icons/gallery/atlas.js"
     private const val ATLAS_MARKER = "window.NOOR_STATIC_ICON_ASSETS = "
     private val bitmapCache = ConcurrentHashMap<String, Bitmap>()
+    private const val MAX_CACHED_BITMAPS = 96
+
+    /** Bound tint/variant cache growth while leaving in-use Bitmap references valid. */
+    private fun trimCache(protectedKey: String) {
+        if (bitmapCache.size <= MAX_CACHED_BITMAPS) return
+        for (key in bitmapCache.keys) {
+            if (bitmapCache.size <= MAX_CACHED_BITMAPS) break
+            if (key != protectedKey) bitmapCache.remove(key)
+        }
+    }
 
     @Volatile private var atlasCache: JSONObject? = null
 
@@ -51,18 +61,65 @@ internal object BubbleVectorIcons {
         val cacheKey = "$selectedName:$accent"
         bitmapCache[cacheKey]?.let { return it }
 
+        var sourceBitmap: Bitmap? = null
+        var fittedBitmap: Bitmap? = null
         return try {
             val artwork = loadAtlas(context)?.optString(selectedName, null)
                 ?.takeIf { it.startsWith("<svg") && it.endsWith("</svg>") }
                 ?.replace("__NOOR_ACCENT__", accent)
                 ?: return null
             val parsed = SVG.getFromString(artwork)
-            val bitmap = Bitmap.createBitmap(256, 256, Bitmap.Config.ARGB_8888)
-            parsed.renderToCanvas(Canvas(bitmap))
-            bitmapCache.putIfAbsent(cacheKey, bitmap) ?: bitmap
+            val source = Bitmap.createBitmap(256, 256, Bitmap.Config.ARGB_8888)
+            sourceBitmap = source
+            parsed.renderToCanvas(Canvas(source))
+            val fitted = trimTransparent(source, 0.025f)
+            fittedBitmap = fitted
+            // Keep only the cached crop. The uncropped 256px raster is no longer
+            // needed once trimTransparent has produced a tighter bitmap.
+            if (fitted !== source && !source.isRecycled) source.recycle()
+            sourceBitmap = null
+            val previous = bitmapCache.putIfAbsent(cacheKey, fitted)
+            val result = if (previous != null) {
+                // Concurrent first renders may race for the same cache key.
+                // Dispose of the losing bitmap rather than leaking another raster.
+                if (previous !== fitted && !fitted.isRecycled) fitted.recycle()
+                previous
+            } else fitted
+            // Ownership has moved to the cache (or the existing cache entry).
+            // A user dragging the tint slider can create many color variants;
+            // cap retained entries without recycling bitmaps still held by views.
+            trimCache(cacheKey)
+            fittedBitmap = null
+            result
         } catch (_: Exception) {
+            // Rendering or trimming may fail after allocation. Dispose of any
+            // bitmap whose ownership was not transferred to the shared cache.
+            if (fittedBitmap != null && !fittedBitmap.isRecycled) fittedBitmap.recycle()
+            if (sourceBitmap != null && sourceBitmap !== fittedBitmap && !sourceBitmap.isRecycled) sourceBitmap.recycle()
             null
         }
+    }
+
+    /** Remove transparent margins embedded in source artwork before FIT_CENTER. */
+    internal fun trimTransparent(source: Bitmap, outerPadding: Float = 0.025f): Bitmap {
+        if (source.width <= 2 || source.height <= 2) return source
+        val pixels = IntArray(source.width * source.height)
+        source.getPixels(pixels, 0, source.width, 0, 0, source.width, source.height)
+        var left = source.width; var top = source.height; var right = -1; var bottom = -1
+        for (y in 0 until source.height) {
+            val row = y * source.width
+            for (x in 0 until source.width) if ((pixels[row + x] ushr 24) > 12) {
+                if (x < left) left = x; if (x > right) right = x
+                if (y < top) top = y; if (y > bottom) bottom = y
+            }
+        }
+        if (right < left || bottom < top) return source
+        val padX = ((right - left + 1) * outerPadding).toInt().coerceAtLeast(1)
+        val padY = ((bottom - top + 1) * outerPadding).toInt().coerceAtLeast(1)
+        left = (left - padX).coerceAtLeast(0); top = (top - padY).coerceAtLeast(0)
+        right = (right + padX).coerceAtMost(source.width - 1); bottom = (bottom + padY).coerceAtMost(source.height - 1)
+        if (left == 0 && top == 0 && right == source.width - 1 && bottom == source.height - 1) return source
+        return Bitmap.createBitmap(source, left, top, right - left + 1, bottom - top + 1)
     }
 
     fun clearCache() {

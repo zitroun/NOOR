@@ -1,0 +1,275 @@
+/* NOOR UI polish layer — additive; preserves app.css and theme tokens. */
+:root{--noor-radius:20px;--noor-tap:46px;--noor-ring:rgba(23,107,91,.38)}
+body{line-height:1.7;-webkit-text-size-adjust:100%;text-rendering:optimizeLegibility}
+h1,h2,h3,h4,summary{text-wrap:balance}
+:where(button,a,input,select,textarea,summary,[tabindex]):focus-visible{outline:3px solid var(--noor-ring);outline-offset:2px;border-radius:12px}
+.top{align-items:center;gap:10px}.brand .logo{width:48px;height:48px;flex:none}
+.panel{border-radius:var(--noor-radius)}.panel>h3,.panel .row>div>h3{line-height:1.35}
+.fold>summary{display:flex!important;align-items:center;gap:10px;min-height:52px;padding-block:6px!important;cursor:pointer;list-style:none}
+.fold>summary::-webkit-details-marker{display:none}.fold[open]>summary{color:var(--brand)}
+.chip,.badge,.pill,.tag,.np-in,#prayerNearbyMosques,#quran .chip,#quranReader .chip{white-space:nowrap;flex:none}
+.next-prayer{position:relative;overflow:hidden;padding-bottom:22px;border-radius:22px;display:flex!important;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 12px}
+.next-prayer>div:first-child{flex:1 1 180px;min-width:0}.next-prayer .np-name{font-size:1.35rem;line-height:1.3;font-weight:850;overflow-wrap:anywhere}
+.prayer-list{overflow:hidden}.prayer-row{position:relative;min-height:64px}.prayer-row+.prayer-row{border-top:1px solid var(--line)}
+.prayer-row.next{background:color-mix(in srgb,var(--brand) 9%,var(--card))!important}
+.segmented{display:flex!important;overflow-x:auto;scrollbar-width:none;gap:4px;padding:4px;-webkit-overflow-scrolling:touch}
+.segmented::-webkit-scrollbar{display:none}.segmented button{flex:1 1 0!important;min-width:0;white-space:normal;line-height:1.3;min-height:48px;padding:6px 3px;font-size:.82rem}
+select,input:not([type=checkbox]):not([type=radio]):not([type=color]):not([type=range]),textarea{min-height:46px;border-radius:14px}
+.fld>span{font-size:.9rem;font-weight:700;margin-bottom:5px;display:block}
+#bubbleCustomizationPanel .fld,#bubbleIconGallery .fld{display:grid!important;grid-template-columns:minmax(0,1fr);gap:6px}
+#bubbleCustomizationPanel .field{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:8px}
+#bubbleCustomizationPanel select{width:100%;max-width:none}
+.more-card{min-height:122px}.more-card strong{line-height:1.35}
+#quranReader .quran-settings,#quranReader .quran-sheet{inset-inline:8px!important;width:auto!important;max-width:none!important;box-sizing:border-box}
+#quranReader .quran-phone-tajweed:empty{display:none!important}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding-inline:20px;border-radius:15px;font-weight:750;line-height:1.2;background:var(--card);color:var(--ink);border:1.5px solid var(--line-strong);box-shadow:none;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .16s,border-color .16s,transform .1s}
+.btn:active{transform:scale(.975)}.btn.primary{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:var(--on-brand);border-color:transparent}
+.btn.soft{background:var(--soft);color:var(--brand);border-color:transparent}.btn.danger{background:var(--red-soft);color:var(--red)}
+.btn.block{width:100%}.btn:disabled{opacity:.5;box-shadow:none;transform:none}
+.sheet{position:relative;border-radius:28px 28px 0 0;padding:30px 20px calc(20px + env(safe-area-inset-bottom));border:1px solid var(--line);border-bottom:0;box-shadow:0 -18px 50px rgba(0,0,0,.28)}
+.sheet h2{font-size:1.28rem;line-height:1.35;margin:4px 0 8px;font-weight:850}.sheet .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.sheet .actions .btn{width:100%;min-width:0}.sheet .actions .btn:only-child{grid-column:1/-1}
+.toast{border-radius:999px;padding:12px 20px;font-weight:700;line-height:1.5;box-shadow:0 12px 32px rgba(0,0,0,.28)}
+.tabs,.sheet-backdrop,.toast,#quranReader .quran-topbar,#quranReader .quran-settings,#quranReader .quran-bottom-bar,#quranReader .quran-sheet{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.tabs{background:var(--card)!important}
+#quranReader .quran-topbar,#quranReader .quran-bottom-bar,#quranReader .quran-settings{background-color:color-mix(in srgb,var(--card) 97%,transparent)!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+@media(max-width:360px){.brand .sub{display:none}}
+
+/* NOOR review: compact, touch-first settings and a clearer customization workspace. */
+#quranReader .quran-settings{max-height:78vh;overflow:hidden;border:1px solid var(--line);border-radius:20px;box-shadow:0 14px 38px rgba(12,35,28,.18)}
+#quranReader .quran-settings>summary{position:sticky;top:0;z-index:4;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:50px;padding:10px 14px;font-weight:800;list-style:none;cursor:pointer}
+#quranReader .quran-settings>summary::-webkit-details-marker{display:none}
+#quranReader .quran-settings-body{max-height:calc(78vh - 52px);overflow-y:auto;overscroll-behavior:contain;padding:10px;scrollbar-width:thin}
+#quranReader .quran-settings-head{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 4px;background:var(--card)}
+#quranReader .quran-settings-nav{display:flex;gap:7px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;padding:8px 2px 10px;position:sticky;top:42px;z-index:2;background:var(--card)}
+#quranReader .quran-settings-nav button{flex:0 0 auto;min-width:82px;min-height:42px;padding:8px 12px;border:1px solid var(--line);border-radius:13px;background:var(--soft);color:var(--ink);font-weight:750;white-space:nowrap}
+#quranReader .quran-settings-nav button.is-active{background:var(--brand);border-color:var(--brand);color:#fff}
+#quranReader .quran-edition{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+#quranReader .quran-edition>div:first-child{min-width:0;display:grid;gap:5px}
+#quranReader .quran-edition-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px}
+#quranReader .quran-edition-actions .btn{min-height:42px;padding-inline:12px}
+#quranReader .quran-progress{grid-column:1/-1;min-width:0;overflow-wrap:anywhere}
+#bubbleCustomizationPanel{display:grid;gap:14px;padding:12px}
+#bubbleCustomizationPanel>h3{margin:0;padding:4px 2px 12px;border-bottom:1px solid var(--line);font-size:1.12rem;line-height:1.4}
+#bubbleCustomizationPanel>.field,#bubbleCustomizationPanel .bubble-icon-gallery{min-width:0;margin:0;padding:13px;border:1px solid var(--line);border-radius:17px;background:var(--card)}
+#bubbleCustomizationPanel .bubble-icon-gallery h4{font-size:1rem;margin:0 0 10px}
+#bubbleCustomizationPanel .bubble-icon-pack-tabs{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+#bubbleCustomizationPanel .bubble-icon-pack-tabs button{min-width:0;min-height:44px;line-height:1.3;font-weight:750}
+#bubbleCustomizationPanel .bubble-icon-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#bubbleCustomizationPanel .bubble-icon-group{min-width:0;padding:10px;border:1px solid var(--line);border-radius:14px;background:var(--surface,var(--card))}
+#bubbleCustomizationPanel .bubble-icon-options{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#bubbleCustomizationPanel .bubble-icon-option{min-width:0;padding:2px;border-radius:12px}
+#bubbleCustomizationPanel .bubble-icon-option .atlas-icon-vector{width:100%;height:auto;min-height:72px;display:grid;place-items:center}
+#bubbleCustomizationPanel .bubble-icon-option .atlas-icon-vector img{width:100%;height:100%;object-fit:contain;border-radius:10px}
+#bubbleCustomizationPanel .bubble-icon-option em{font-size:10px;min-height:2.2em;display:grid;place-items:center}
+#bubbleCustomizationPanel .bubble-icon-option.selected{outline:2px solid var(--brand);outline-offset:1px}
+#noorBubbleStylePicker{margin:12px 0;padding:12px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+#noorBubbleStylePicker .noor-bubble-style-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#noorBubbleStylePicker .noor-bubble-style{min-width:0;min-height:90px;padding:8px 4px;border:1px solid var(--line);border-radius:13px;background:var(--surface,var(--card));color:var(--ink)}
+#noorBubbleStylePicker .noor-bubble-style.selected{border:2px solid var(--brand);background:var(--soft)}
+#noorBubbleStylePicker .noor-bubble-preview{width:44px;height:44px;margin:0 auto 6px;display:grid;place-items:center}
+@media(max-width:380px){#bubbleCustomizationPanel .bubble-icon-groups{grid-template-columns:minmax(0,1fr)}#noorBubbleStylePicker .noor-bubble-style-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#quranReader .quran-edition{grid-template-columns:minmax(0,1fr)}#quranReader .quran-edition-actions{justify-content:stretch}#quranReader .quran-edition-actions .btn{flex:1}}
+@media(prefers-reduced-motion:reduce){#quranReader .quran-settings-body{scroll-behavior:auto}}
+
+#quranReader .quran-page{padding:12px}
+#quranReader .quran-page-text{line-height:2.15;padding:16px 5px}
+/* The full-screen Mushaf should not fade/blink every time its tab is restored. */
+#quran.view.active{animation:none}
+#quranReader .quran-bottom-bar{backdrop-filter:none;-webkit-backdrop-filter:none}
+#quranReader .quran-settings{backdrop-filter:none;-webkit-backdrop-filter:none}
+/* Exact color tokens from the user-supplied Warsh HTML: light / dark palettes. */
+#quranReader.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-maddNatural{color:#e0a800!important;-webkit-text-fill-color:#e0a800!important}
+#quranReader.quran-dark.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-maddNatural{color:#ffd23f!important;-webkit-text-fill-color:#ffd23f!important}
+#quranReader.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-maddNaturalMiniature{color:#a07c00!important;-webkit-text-fill-color:#a07c00!important}
+#quranReader.quran-dark.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-maddNaturalMiniature{color:#b5a642!important;-webkit-text-fill-color:#b5a642!important}
+#quranReader.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-madd_leen{color:#f28c1c!important;-webkit-text-fill-color:#f28c1c!important}
+#quranReader.quran-dark.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-madd_leen{color:#ffa24a!important;-webkit-text-fill-color:#ffa24a!important}
+#quranReader.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-maddSukoon{color:#d4500c!important;-webkit-text-fill-color:#d4500c!important}
+#quranReader.quran-dark.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-maddSukoon{color:#ff7a3d!important;-webkit-text-fill-color:#ff7a3d!important}
+#quranReader.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-maddSeparated{color:#f0455f!important;-webkit-text-fill-color:#f0455f!important}
+#quranReader.quran-dark.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-maddSeparated{color:#ff7388!important;-webkit-text-fill-color:#ff7388!important}
+#quranReader.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-maddConnected{color:#e5198a!important;-webkit-text-fill-color:#e5198a!important}
+#quranReader.quran-dark.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-maddConnected{color:#ff5cb3!important;-webkit-text-fill-color:#ff5cb3!important}
+#quranReader.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-silah_meem{color:#bf3fc4!important;-webkit-text-fill-color:#bf3fc4!important}
+#quranReader.quran-dark.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-silah_meem{color:#e080ea!important;-webkit-text-fill-color:#e080ea!important}
+#quranReader.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-maddNecessary{color:#8e0f4d!important;-webkit-text-fill-color:#8e0f4d!important}
+#quranReader.quran-dark.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-maddNecessary{color:#d63a86!important;-webkit-text-fill-color:#d63a86!important}
+#quranReader.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-idghamGhunnah{color:#0b9f55!important;-webkit-text-fill-color:#0b9f55!important}
+#quranReader.quran-dark.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-idghamGhunnah{color:#34d98a!important;-webkit-text-fill-color:#34d98a!important}
+#quranReader.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-generalGhunnah{color:#55b82a!important;-webkit-text-fill-color:#55b82a!important}
+#quranReader.quran-dark.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-generalGhunnah{color:#8fe05a!important;-webkit-text-fill-color:#8fe05a!important}
+#quranReader.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-ikhfaaLight{color:#12a69a!important;-webkit-text-fill-color:#12a69a!important}
+#quranReader.quran-dark.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-ikhfaaLight{color:#4fe0d0!important;-webkit-text-fill-color:#4fe0d0!important}
+#quranReader.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-ikhfaaHeavy{color:#0b6b3f!important;-webkit-text-fill-color:#0b6b3f!important}
+#quranReader.quran-dark.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-ikhfaaHeavy{color:#2fa86a!important;-webkit-text-fill-color:#2fa86a!important}
+#quranReader.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-iqlaab{color:#b7c92a!important;-webkit-text-fill-color:#b7c92a!important}
+#quranReader.quran-dark.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-iqlaab{color:#dcec5e!important;-webkit-text-fill-color:#dcec5e!important}
+#quranReader.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-tafkhim{color:#0b6aa2!important;-webkit-text-fill-color:#0b6aa2!important}
+#quranReader.quran-dark.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-tafkhim{color:#4aa8e8!important;-webkit-text-fill-color:#4aa8e8!important}
+#quranReader.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-lam_mughallazah{color:#3b4fc9!important;-webkit-text-fill-color:#3b4fc9!important}
+#quranReader.quran-dark.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-lam_mughallazah{color:#8da0ff!important;-webkit-text-fill-color:#8da0ff!important}
+#quranReader.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-qalqalah{color:#19b0f0!important;-webkit-text-fill-color:#19b0f0!important}
+#quranReader.quran-dark.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-qalqalah{color:#7fd8ff!important;-webkit-text-fill-color:#7fd8ff!important}
+#quranReader.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-khilaf_harf{color:#8e3fc7!important;-webkit-text-fill-color:#8e3fc7!important}
+#quranReader.quran-dark.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-khilaf_harf{color:#c49cf5!important;-webkit-text-fill-color:#c49cf5!important}
+#quranReader.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-taqlil{color:#8a3f26!important;-webkit-text-fill-color:#8a3f26!important}
+#quranReader.quran-dark.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-taqlil{color:#d99a7a!important;-webkit-text-fill-color:#d99a7a!important}
+#quranReader.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-lamShamsiyah{color:#a3a8b3!important;-webkit-text-fill-color:#a3a8b3!important}
+#quranReader.quran-dark.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-lamShamsiyah{color:#8c93a6!important;-webkit-text-fill-color:#8c93a6!important}
+#quranReader.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-lamShamsiyyah{color:#a3a8b3!important;-webkit-text-fill-color:#a3a8b3!important}
+#quranReader.quran-dark.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-lamShamsiyyah{color:#8c93a6!important;-webkit-text-fill-color:#8c93a6!important}
+#quranReader.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-alifTafriq{color:#b8a99a!important;-webkit-text-fill-color:#b8a99a!important}
+#quranReader.quran-dark.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-alifTafriq{color:#b3a592!important;-webkit-text-fill-color:#b3a592!important}
+#quranReader.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-idghamBilaGhunnah{color:#7d8494!important;-webkit-text-fill-color:#7d8494!important}
+#quranReader.quran-dark.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-idghamBilaGhunnah{color:#6f778c!important;-webkit-text-fill-color:#6f778c!important}
+#quranReader.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-idgham{color:#7d8494!important;-webkit-text-fill-color:#7d8494!important}
+#quranReader.quran-dark.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-idgham{color:#6f778c!important;-webkit-text-fill-color:#6f778c!important}
+#quranReader.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-idghamMutajanisayn{color:#8fa3ad!important;-webkit-text-fill-color:#8fa3ad!important}
+#quranReader.quran-dark.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-idghamMutajanisayn{color:#7fa0ad!important;-webkit-text-fill-color:#7fa0ad!important}
+#quranReader.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-idghamMutaqaribayn{color:#b0a3c0!important;-webkit-text-fill-color:#b0a3c0!important}
+#quranReader.quran-dark.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-idghamMutaqaribayn{color:#a79bc2!important;-webkit-text-fill-color:#a79bc2!important}
+#quranReader.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-hamzatWasl{color:#c4c8d0!important;-webkit-text-fill-color:#c4c8d0!important}
+#quranReader.quran-dark.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-hamzatWasl{color:#5f6680!important;-webkit-text-fill-color:#5f6680!important}
+#quranReader.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-hamzatWaslSilent{color:#c4c8d0!important;-webkit-text-fill-color:#c4c8d0!important}
+#quranReader.quran-dark.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-hamzatWaslSilent{color:#5f6680!important;-webkit-text-fill-color:#5f6680!important}
+#quranReader.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-raa_muraqqaqah{color:#000000!important;-webkit-text-fill-color:#000000!important}
+#quranReader.quran-dark.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-raa_muraqqaqah{color:#ffffff!important;-webkit-text-fill-color:#ffffff!important}
+#quranReader.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-raaMuraqqaqah{color:#000000!important;-webkit-text-fill-color:#000000!important}
+#quranReader.quran-dark.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-raaMuraqqaqah{color:#ffffff!important;-webkit-text-fill-color:#ffffff!important}
+#quranReader.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-izhar{color:#0d2a73!important;-webkit-text-fill-color:#0d2a73!important}
+#quranReader.quran-dark.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-izhar{color:#9ec5ff!important;-webkit-text-fill-color:#9ec5ff!important}
+#quranReader.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-maddIwad{color:#5a2a0a!important;-webkit-text-fill-color:#5a2a0a!important}
+#quranReader.quran-dark.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-maddIwad{color:#ffd9b3!important;-webkit-text-fill-color:#ffd9b3!important}
+#quranReader.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-madd_badal{color:#3a0f5c!important;-webkit-text-fill-color:#3a0f5c!important}
+#quranReader.quran-dark.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-madd_badal{color:#e3c7ff!important;-webkit-text-fill-color:#e3c7ff!important}
+#quranReader.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-idghamMutamathilayn{color:#0b4a3a!important;-webkit-text-fill-color:#0b4a3a!important}
+#quranReader.quran-dark.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-idghamMutamathilayn{color:#b8f0d8!important;-webkit-text-fill-color:#b8f0d8!important}
+#quranReader.quran-theme-night.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-maddNatural{color:#ffd23f!important;-webkit-text-fill-color:#ffd23f!important}
+#quranReader.quran-theme-night.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-maddNaturalMiniature{color:#b5a642!important;-webkit-text-fill-color:#b5a642!important}
+#quranReader.quran-theme-night.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-madd_leen{color:#ffa24a!important;-webkit-text-fill-color:#ffa24a!important}
+#quranReader.quran-theme-night.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-maddSukoon{color:#ff7a3d!important;-webkit-text-fill-color:#ff7a3d!important}
+#quranReader.quran-theme-night.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-maddSeparated{color:#ff7388!important;-webkit-text-fill-color:#ff7388!important}
+#quranReader.quran-theme-night.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-maddConnected{color:#ff5cb3!important;-webkit-text-fill-color:#ff5cb3!important}
+#quranReader.quran-theme-night.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-silah_meem{color:#e080ea!important;-webkit-text-fill-color:#e080ea!important}
+#quranReader.quran-theme-night.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-maddNecessary{color:#d63a86!important;-webkit-text-fill-color:#d63a86!important}
+#quranReader.quran-theme-night.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-idghamGhunnah{color:#34d98a!important;-webkit-text-fill-color:#34d98a!important}
+#quranReader.quran-theme-night.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-generalGhunnah{color:#8fe05a!important;-webkit-text-fill-color:#8fe05a!important}
+#quranReader.quran-theme-night.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-ikhfaaLight{color:#4fe0d0!important;-webkit-text-fill-color:#4fe0d0!important}
+#quranReader.quran-theme-night.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-ikhfaaHeavy{color:#2fa86a!important;-webkit-text-fill-color:#2fa86a!important}
+#quranReader.quran-theme-night.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-iqlaab{color:#dcec5e!important;-webkit-text-fill-color:#dcec5e!important}
+#quranReader.quran-theme-night.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-tafkhim{color:#4aa8e8!important;-webkit-text-fill-color:#4aa8e8!important}
+#quranReader.quran-theme-night.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-lam_mughallazah{color:#8da0ff!important;-webkit-text-fill-color:#8da0ff!important}
+#quranReader.quran-theme-night.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-qalqalah{color:#7fd8ff!important;-webkit-text-fill-color:#7fd8ff!important}
+#quranReader.quran-theme-night.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-khilaf_harf{color:#c49cf5!important;-webkit-text-fill-color:#c49cf5!important}
+#quranReader.quran-theme-night.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-taqlil{color:#d99a7a!important;-webkit-text-fill-color:#d99a7a!important}
+#quranReader.quran-theme-night.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-lamShamsiyah{color:#8c93a6!important;-webkit-text-fill-color:#8c93a6!important}
+#quranReader.quran-theme-night.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-lamShamsiyyah{color:#8c93a6!important;-webkit-text-fill-color:#8c93a6!important}
+#quranReader.quran-theme-night.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-alifTafriq{color:#b3a592!important;-webkit-text-fill-color:#b3a592!important}
+#quranReader.quran-theme-night.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-idghamBilaGhunnah{color:#6f778c!important;-webkit-text-fill-color:#6f778c!important}
+#quranReader.quran-theme-night.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-idgham{color:#6f778c!important;-webkit-text-fill-color:#6f778c!important}
+#quranReader.quran-theme-night.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-idghamMutajanisayn{color:#7fa0ad!important;-webkit-text-fill-color:#7fa0ad!important}
+#quranReader.quran-theme-night.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-idghamMutaqaribayn{color:#a79bc2!important;-webkit-text-fill-color:#a79bc2!important}
+#quranReader.quran-theme-night.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-hamzatWasl{color:#5f6680!important;-webkit-text-fill-color:#5f6680!important}
+#quranReader.quran-theme-night.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-hamzatWaslSilent{color:#5f6680!important;-webkit-text-fill-color:#5f6680!important}
+#quranReader.quran-theme-night.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-raa_muraqqaqah{color:#ffffff!important;-webkit-text-fill-color:#ffffff!important}
+#quranReader.quran-theme-night.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-raaMuraqqaqah{color:#ffffff!important;-webkit-text-fill-color:#ffffff!important}
+#quranReader.quran-theme-night.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-izhar{color:#9ec5ff!important;-webkit-text-fill-color:#9ec5ff!important}
+#quranReader.quran-theme-night.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-maddIwad{color:#ffd9b3!important;-webkit-text-fill-color:#ffd9b3!important}
+#quranReader.quran-theme-night.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-madd_badal{color:#e3c7ff!important;-webkit-text-fill-color:#e3c7ff!important}
+#quranReader.quran-theme-night.quran-palette-given .quran-page-text .quran-tajweed.quran-tajweed-idghamMutamathilayn{color:#b8f0d8!important;-webkit-text-fill-color:#b8f0d8!important}
+/* Original supplied-file tokens used by the legend swatches and rule details. */
+#quranReader.quran-palette-given{
+  --k-maddNatural:#e0a800;
+  --k-maddNaturalMiniature:#a07c00;
+  --k-madd_leen:#f28c1c;
+  --k-maddSukoon:#d4500c;
+  --k-maddSeparated:#f0455f;
+  --k-maddConnected:#e5198a;
+  --k-silah_meem:#bf3fc4;
+  --k-maddNecessary:#8e0f4d;
+  --k-idghamGhunnah:#0b9f55;
+  --k-generalGhunnah:#55b82a;
+  --k-ikhfaaLight:#12a69a;
+  --k-ikhfaaHeavy:#0b6b3f;
+  --k-iqlaab:#b7c92a;
+  --k-tafkhim:#0b6aa2;
+  --k-lam_mughallazah:#3b4fc9;
+  --k-qalqalah:#19b0f0;
+  --k-khilaf_harf:#8e3fc7;
+  --k-taqlil:#8a3f26;
+  --k-lamShamsiyyah:#a3a8b3;
+  --k-alifTafriq:#b8a99a;
+  --k-idghamBilaGhunnah:#7d8494;
+  --k-idgham:#7d8494;
+  --k-idghamMutajanisayn:#8fa3ad;
+  --k-idghamMutaqaribayn:#b0a3c0;
+  --k-hamzatWasl:#c4c8d0;
+  --k-raa_muraqqaqah:#000000;
+  --k-izhar:#0d2a73;
+  --k-maddIwad:#5a2a0a;
+  --k-madd_badal:#3a0f5c;
+  --k-idghamMutamathilayn:#0b4a3a;
+  --k-lamShamsiyah:#a3a8b3;
+  --k-droppedLetter:#b8a99a;
+  --k-hamzatWaslSilent:#c4c8d0;
+}
+#quranReader.quran-dark.quran-palette-given,
+#quranReader.quran-theme-night.quran-palette-given{
+  --k-maddNatural:#ffd23f;
+  --k-maddNaturalMiniature:#b5a642;
+  --k-madd_leen:#ffa24a;
+  --k-maddSukoon:#ff7a3d;
+  --k-maddSeparated:#ff7388;
+  --k-maddConnected:#ff5cb3;
+  --k-silah_meem:#e080ea;
+  --k-maddNecessary:#d63a86;
+  --k-idghamGhunnah:#34d98a;
+  --k-generalGhunnah:#8fe05a;
+  --k-ikhfaaLight:#4fe0d0;
+  --k-ikhfaaHeavy:#2fa86a;
+  --k-iqlaab:#dcec5e;
+  --k-tafkhim:#4aa8e8;
+  --k-lam_mughallazah:#8da0ff;
+  --k-qalqalah:#7fd8ff;
+  --k-khilaf_harf:#c49cf5;
+  --k-taqlil:#d99a7a;
+  --k-lamShamsiyyah:#8c93a6;
+  --k-alifTafriq:#b3a592;
+  --k-idghamBilaGhunnah:#6f778c;
+  --k-idgham:#6f778c;
+  --k-idghamMutajanisayn:#7fa0ad;
+  --k-idghamMutaqaribayn:#a79bc2;
+  --k-hamzatWasl:#5f6680;
+  --k-raa_muraqqaqah:#ffffff;
+  --k-izhar:#9ec5ff;
+  --k-maddIwad:#ffd9b3;
+  --k-madd_badal:#e3c7ff;
+  --k-idghamMutamathilayn:#b8f0d8;
+  --k-lamShamsiyah:#8c93a6;
+  --k-droppedLetter:#b3a592;
+  --k-hamzatWaslSilent:#5f6680;
+}
+
+/* Review 26: use the bubble tile area for the actual icon artwork without cropping it. */
+#bubbleCustomizationPanel .bubble-icon-option{min-height:104px;display:grid;grid-template-rows:minmax(68px,1fr) auto;align-items:center;justify-items:center;gap:3px;overflow:hidden}
+#bubbleCustomizationPanel .bubble-icon-option .atlas-icon-vector{width:100%;height:76px;min-height:76px;display:grid;place-items:center;overflow:hidden}
+#bubbleCustomizationPanel .bubble-icon-option .atlas-icon-vector>svg,
+#bubbleCustomizationPanel .bubble-icon-option .atlas-icon-vector>img,
+#bubbleCustomizationPanel .bubble-icon-option>svg,
+#bubbleCustomizationPanel .bubble-icon-option>img{display:block;width:100%;height:100%;max-width:76px;max-height:76px;object-fit:contain;object-position:center}
+#bubbleCustomizationPanel .bubble-icon-option .atlas-icon-vector img{width:100%;height:100%;max-width:76px;max-height:76px;object-fit:contain;object-position:center}
+#bubbleCustomizationPanel .bubble-icon-option em{width:100%;min-width:0;overflow-wrap:anywhere;text-align:center}
+@media(max-width:380px){#bubbleCustomizationPanel .bubble-icon-options{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}#bubbleCustomizationPanel .bubble-icon-option{min-height:96px;padding:2px}#bubbleCustomizationPanel .bubble-icon-option .atlas-icon-vector{height:68px;min-height:68px}}
+
+
+/* Review 30/34: consistent, scroll-safe native-style service sheets and action sizing. */
+.sheet-backdrop{align-items:flex-end!important;justify-content:center!important;padding:0!important;overflow:hidden!important;overscroll-behavior:contain}
+.sheet-backdrop>.sheet{width:100%!important;max-width:680px!important;max-height:88vh!important;min-height:0!important;overflow-y:auto!important;overscroll-behavior:contain!important;box-sizing:border-box!important;padding:24px 16px calc(18px + env(safe-area-inset-bottom,0px))!important;border-radius:24px 24px 0 0!important}
+.sheet-backdrop>.sheet>*{min-width:0;max-width:100%;box-sizing:border-box}
+.sheet .actions{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:stretch!important;gap:9px!important}
+.sheet .actions>.btn,.sheet .actions>button,.sheet .actions>a{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-width:0!important;min-height:48px!important;width:100%!important;padding:9px 10px!important;line-height:1.3!important;white-space:normal!important;text-align:center!important;overflow-wrap:anywhere!important;box-sizing:border-box!important}
+.sheet .actions>*:only-child{grid-column:1/-1!important}
+.sheet .actions>*:nth-child(odd):last-child{grid-column:1/-1!important}
+@media(max-width:360px){.sheet-backdrop>.sheet{padding-inline:12px!important}.sheet .actions{gap:7px!important}.sheet .actions>.btn,.sheet .actions>button,.sheet .actions>a{font-size:.88rem!important;padding-inline:7px!important}}
+@media(min-width:700px){.sheet-backdrop{align-items:center!important;padding:20px!important}.sheet-backdrop>.sheet{border-radius:24px!important;border-bottom:1px solid var(--line)!important;max-height:84vh!important}}

@@ -65,6 +65,9 @@ class MainActivity : Activity() {
     private var quranPreviousNavigationBarColor = Color.BLACK
     private val prefs by lazy { getSharedPreferences("noor_native", Context.MODE_PRIVATE) }
     private var pendingWebPermission: PermissionRequest? = null
+    private val pendingGeoCallbacks = mutableListOf<Pair<String, android.webkit.GeolocationPermissions.Callback>>()
+    private var geoPermissionRequestPending = false
+    private val GEOLOCATION_PERMISSION_REQUEST = 7809
     private val AUDIO_PERMISSION_REQUEST = 7801
     private val NOTIFICATION_PERMISSION_REQUEST = 7802
     private val ASSISTANT_OVERLAY_MIC_PERMISSION_REQUEST = 7806
@@ -142,7 +145,7 @@ class MainActivity : Activity() {
     }
 
     private fun applyAudioControlMode() {
-        val stream = if (prefs.getString("audioControlMode", "current") == "unified") AudioManager.STREAM_MUSIC else AudioManager.USE_DEFAULT_STREAM_TYPE
+        val stream = if (prefs.getString("audioControlMode", "current") == "unified") AudioManager.STREAM_MUSIC else AudioManager.STREAM_ALARM
         setVolumeControlStream(stream)
     }
 
@@ -165,12 +168,31 @@ class MainActivity : Activity() {
         webView.setBackgroundColor(bg)
         webView.settings.javaScriptEnabled = true
         webView.settings.domStorageEnabled = true
+        webView.settings.setGeolocationEnabled(true)
         webView.settings.safeBrowsingEnabled = true
         webView.settings.mixedContentMode = android.webkit.WebSettings.MIXED_CONTENT_NEVER_ALLOW
         // The page is loaded from file:///android_asset, which stays readable with these disabled.
         webView.settings.allowFileAccess = false
         webView.settings.allowContentAccess = false
         webView.webChromeClient = object : WebChromeClient() {
+            override fun onGeolocationPermissionsShowPrompt(origin: String?, callback: android.webkit.GeolocationPermissions.Callback?) {
+                val safeOrigin = origin ?: ""
+                if (!safeOrigin.startsWith("file:///android_asset")) {
+                    callback?.invoke(safeOrigin, false, false)
+                    return
+                }
+                if (Build.VERSION.SDK_INT < 23 || checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED || checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED) {
+                    callback?.invoke(safeOrigin, true, false)
+                } else {
+                    if (callback != null) pendingGeoCallbacks.add(safeOrigin to callback)
+                    // Several WebView geolocation calls can arrive before the Android permission dialog closes.
+                    // Keep every callback and request the runtime permission only once.
+                    if (!geoPermissionRequestPending) {
+                        geoPermissionRequestPending = true
+                        requestPermissions(arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION), GEOLOCATION_PERMISSION_REQUEST)
+                    }
+                }
+            }
             // Without this the <input type="file"> used by "restore backup" never opens in a WebView.
             override fun onShowFileChooser(view: WebView?, callback: ValueCallback<Array<Uri>>?, params: FileChooserParams?): Boolean {
                 fileCallback?.onReceiveValue(null)
@@ -993,6 +1015,15 @@ class MainActivity : Activity() {
             try { if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) startForegroundService(i) else startService(i) } catch (_: Exception) { }
             return
         }
+        if (requestCode == GEOLOCATION_PERMISSION_REQUEST) {
+            val granted = grantResults.indices.any { grantResults[it] == PackageManager.PERMISSION_GRANTED }
+            geoPermissionRequestPending = false
+            val callbacks = pendingGeoCallbacks.toList()
+            pendingGeoCallbacks.clear()
+            callbacks.forEach { (origin, callback) -> callback.invoke(origin, granted, false) }
+            if (!granted) android.widget.Toast.makeText(this, "لم يُمنح إذن الموقع؛ يمكنك اختيار الولاية يدوياً.", android.widget.Toast.LENGTH_LONG).show()
+            return
+        }
         if (requestCode == AUDIO_PERMISSION_REQUEST) {
             val granted = grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED
             val request = pendingWebPermission
@@ -1131,6 +1162,18 @@ class MainActivity : Activity() {
     }
 
     inner class NativeBridge {
+        @JavascriptInterface fun openWarshReciter(url: String): Boolean {
+            val uri = try { Uri.parse(url) } catch (_: Exception) { return false }
+            if (uri.scheme != "https" || uri.host != "www.assajda.com" || !uri.path.orEmpty().startsWith("/ar/")) return false
+            runOnUiThread {
+                try {
+                    startActivity(Intent(Intent.ACTION_VIEW, uri))
+                } catch (_: Exception) {
+                    jsToast("تعذر فتح صفحة القارئ؛ تحققي من وجود متصفح")
+                }
+            }
+            return true
+        }
         @JavascriptInterface fun setQuranImmersive(enabled: Boolean) { runOnUiThread { this@MainActivity.setQuranImmersive(enabled) } }
         @JavascriptInterface fun launchBubbleForTest(): String {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M && !Settings.canDrawOverlays(this@MainActivity)) {
@@ -1275,6 +1318,8 @@ class MainActivity : Activity() {
         @JavascriptInterface fun setAssistantVoiceMode(mode: String) { prefs.edit().putString("voiceMode", if (mode == "text" || mode == "voice" || mode == "both") mode else "both").apply() }
         @JavascriptInterface fun testAssistantVoice() { runOnUiThread { if (prefs.getString("assistantVoiceEngine", "old") == "neural") speakWithMixerTts("مرحبًا بك في الإصلاح. أنا مساعدك العربي الجديد، وأعمل محليًا دون اتصال بالإنترنت.") else { val i = Intent(this@MainActivity, FloatingBubbleService::class.java).apply { action = FloatingBubbleService.ACTION_SPEAK_TEST }; if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) startForegroundService(i) else startService(i) } } }
         @JavascriptInterface fun playAdhanTest() { runOnUiThread { PrayerScheduler.playAdhan(this@MainActivity, "اختبار") } }
+        @JavascriptInterface fun getAdhanVolume(): Int = PrayerVoiceService.getAdhanVolume(this@MainActivity)
+        @JavascriptInterface fun setAdhanVolume(percent: Int) { PrayerVoiceService.setAdhanVolume(this@MainActivity, percent) }
         @JavascriptInterface fun chooseAdhanAudio() {
             runOnUiThread {
                 val picker = Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
@@ -1292,9 +1337,14 @@ class MainActivity : Activity() {
                 jsToast("تمت استعادة صوت الأذان الافتراضي في نور")
             }
         }
-        @JavascriptInterface fun openNearbyMosques() {
+        @JavascriptInterface fun openNearbyMosquesAt(latitude: Double, longitude: Double) {
             runOnUiThread {
-                val maps = Uri.parse("https://www.google.com/maps/search/?api=1&query=mosque+near+me")
+                if (!latitude.isFinite() || !longitude.isFinite() || latitude !in -90.0..90.0 || longitude !in -180.0..180.0) {
+                    jsToast("تعذر تحديد موقعك بدقة. حاولي مرة أخرى.")
+                    return@runOnUiThread
+                }
+                val query = Uri.encode("mosques near $latitude,$longitude")
+                val maps = Uri.parse("https://www.google.com/maps/search/?api=1&query=$query")
                 try { startActivity(Intent(Intent.ACTION_VIEW, maps)) }
                 catch (_: Exception) { jsToast("تعذر فتح الخرائط") }
             }
@@ -1422,7 +1472,7 @@ class MainActivity : Activity() {
         @JavascriptInterface fun getBubbleExtrasJson(): String = JSONObject()
             .put("mode", prefs.getString("bubbleMode", "custom"))
             .put("mainBubbleColor", prefs.getString("mainBubbleColor", "#176B5B"))
-            .put("sideIconStyle", prefs.getInt("bubbleSideIconStyle", 0).coerceIn(0, 8))
+            .put("sideIconStyle", prefs.getInt("bubbleSideIconStyle", 0).coerceIn(0, 16))
             .put("scalePercent", prefs.getInt("bubbleScalePercent", 100).coerceIn(80, 140))
             .put("alphaPercent", prefs.getInt("bubbleAlphaPercent", 100).coerceIn(50, 100))
             .put("freeMove", prefs.getBoolean("bubbleFreeMove", false))
@@ -1444,7 +1494,7 @@ class MainActivity : Activity() {
             }
         }
         @JavascriptInterface fun setBubbleSideIconStyle(style: Int) {
-            prefs.edit().putInt("bubbleSideIconStyle", style.coerceIn(0, 8)).apply()
+            prefs.edit().putInt("bubbleSideIconStyle", style.coerceIn(0, 16)).apply()
             try { val i = Intent(this@MainActivity, FloatingBubbleService::class.java).apply { action = FloatingBubbleService.ACTION_REFRESH_BUBBLE_CONFIG }; if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) startForegroundService(i) else startService(i) } catch (_: Exception) { }
         }
         @JavascriptInterface fun setBubbleAppearance(scalePercent: Int, alphaPercent: Int, freeMove: Boolean) {
@@ -1453,6 +1503,14 @@ class MainActivity : Activity() {
                 .putBoolean("bubbleFreeMove", freeMove).apply()
             try {
                 val i = Intent(this@MainActivity, FloatingBubbleService::class.java).apply { action = FloatingBubbleService.ACTION_REFRESH_BUBBLE_CONFIG }
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) startForegroundService(i) else startService(i)
+            } catch (_: Exception) { }
+        }
+        @JavascriptInterface fun setBubbleSwipeAction(action: String) {
+            val selected = if (action in listOf("menu", "dashboard", "none")) action else "menu"
+            prefs.edit().putString("bubbleSwipeAction", selected).apply()
+            try {
+                val i = Intent(this@MainActivity, FloatingBubbleService::class.java).apply { this.action = FloatingBubbleService.ACTION_REFRESH_BUBBLE_CONFIG }
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) startForegroundService(i) else startService(i)
             } catch (_: Exception) { }
         }

@@ -518,7 +518,7 @@ body[data-alislah-context=late] #dashboardTop3{outline:1px solid color-mix(in sr
  display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;
  padding:6px 5px calc(6px + env(safe-area-inset-bottom,0px));
  background:var(--nav);border-top:1px solid var(--line);
- backdrop-filter:blur(18px);box-shadow:0 -5px 22px rgba(0,0,0,.08)
+ box-shadow:0 -5px 22px rgba(0,0,0,.08)
 }
 #quranReader .quran-bottom-bar button{
  display:flex;min-width:0;flex-direction:column;align-items:center;justify-content:center;gap:1px;
@@ -530,7 +530,7 @@ body[data-alislah-context=late] #dashboardTop3{outline:1px solid color-mix(in sr
 #quranReader .quran-settings{
  position:fixed;z-index:13;left:8px;right:8px;bottom:calc(70px + env(safe-area-inset-bottom,0px));
  border:1px solid var(--line);border-radius:18px;background:var(--nav);
- box-shadow:0 8px 35px rgba(0,0,0,.2);backdrop-filter:blur(18px);
+ box-shadow:0 8px 35px rgba(0,0,0,.2);
  max-width:760px;margin-inline:auto
 }
 #quranReader .quran-settings>summary{display:none!important}
@@ -4097,3 +4097,43 @@ input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea{bo
 #quranReader .quran-layout-mode-control small{color:var(--muted);line-height:1.6}
 #quranReader .quran-mushaf-flow[data-layout-mode="optimized"] .quran-mushaf-line{ text-align:justify; text-align-last:justify; }
 #quranReader .quran-mushaf-flow[data-layout-mode="current"] .quran-mushaf-line{ text-align:justify; text-align-last:justify; }
+
+
+/* Warsh reciter directory: external full-mushaf recordings, never mixed with Hafs audio. */
+#quranReader .quran-warsh-reciter-list{display:grid;gap:10px;margin:12px 0;padding:13px;border:1px solid var(--line);border-radius:15px;background:var(--soft-2)}
+#quranReader .quran-warsh-reciter-list[hidden],#quranReader #quranAudioPanel[hidden]{display:none!important}
+#quranReader .quran-warsh-reciter-list>b{font-weight:900;color:var(--ink)}
+#quranReader .quran-warsh-reciter-list>p{margin:0;color:var(--muted);font-size:.84rem;line-height:1.7}
+#quranReader .quran-warsh-reciter-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#quranReader .quran-warsh-reciter-links a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:9px 11px;border:1px solid var(--line);border-radius:11px;background:var(--card);color:var(--brand);font-weight:800;text-decoration:none;text-align:center}
+#quranReader .quran-warsh-reciter-links a:focus-visible{outline:3px solid var(--brand-2);outline-offset:2px}
+@media(max-width:480px){#quranReader .quran-warsh-reciter-links{grid-template-columns:minmax(0,1fr)}}
+
+
+/* NOOR 17-style bubble picker */
+.noor-bubble-style-picker{margin:12px 0 16px;padding:12px;border:1px solid var(--line,#d9e6df);border-radius:16px;background:var(--card,#fff)}
+.noor-bubble-style-heading{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.noor-bubble-style-heading span{font-size:.78rem;color:var(--muted,#687b73)}
+.noor-bubble-style-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.noor-bubble-style{min-width:0;min-height:92px;padding:8px 4px;border:1.5px solid var(--line,#d9e6df);border-radius:13px;background:var(--soft,#f5f8f6);color:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.noor-bubble-style.selected{border:2px solid var(--accent,#176b5b);background:rgba(23,107,91,.09);box-shadow:0 0 0 2px rgba(23,107,91,.1)}
+.noor-bubble-preview{width:42px;height:42px;border:3px solid var(--bubble-line);border-radius:50%;background:var(--bubble-fill);display:grid;place-items:center;color:var(--bubble-icon);font-size:21px;box-shadow:0 2px 5px rgba(0,0,0,.12)}
+.noor-bubble-preview.shape-4,.noor-bubble-preview.shape-13{border-radius:13px}
+.noor-bubble-preview.shape-10,.noor-bubble-preview.shape-16{box-shadow:inset 0 0 0 2px rgba(255,255,255,.16),0 2px 5px rgba(0,0,0,.12)}
+.noor-bubble-preview.shape-11{clip-path:polygon(25% 4%,75% 4%,100% 50%,75% 96%,25% 96%,0 50%);border-radius:0}
+.noor-bubble-preview.shape-12{clip-path:polygon(50% 0,61% 29%,85% 15%,71% 39%,100% 50%,71% 61%,85% 85%,61% 71%,50% 100%,39% 71%,15% 85%,29% 61%,0 50%,29% 39%,15% 15%,39% 29%);border-radius:0}
+.noor-bubble-preview.shape-14{border-radius:50%;box-shadow:0 2px 7px rgba(176,92,28,.25)}
+.noor-bubble-style-name{font-size:.75rem;line-height:1.3;text-align:center}
+@media(max-width:380px){.noor-bubble-style-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.noor-bubble-style{min-height:84px;padding:5px 2px}.noor-bubble-style-name{font-size:.68rem}}
+/* NOOR Quran settings navigation: compact icon-and-label tabs. */
+#quranReader .quran-settings-nav button{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:6px!important}
+#quranReader .quran-settings-nav button span[aria-hidden="true"]{font-size:1rem!important;line-height:1!important;flex:0 0 auto!important}
+
+/* Prevent WebView justification from creating oversized gaps between Quran words.
+   Each generated Mushaf line is its own block, so text-align:justify stretches its
+   final (and only) line. Keep natural word spacing and align the line to the RTL edge. */
+#quranReader .quran-mushaf-line:not(.quran-mushaf-special){
+ text-align:right!important;
+ text-align-last:right!important;
+ word-spacing:normal!important;
+}

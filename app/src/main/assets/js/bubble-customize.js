@@ -30,7 +30,7 @@
     if ($('bubbleMainColor')) $('bubbleMainColor').value = /^#[0-9a-f]{6}$/i.test(extra.mainBubbleColor || '') ? extra.mainBubbleColor : DEFAULT_COLOR;
     if ($('bubbleIconColor')) $('bubbleIconColor').value = /^#[0-9a-f]{6}$/i.test(extra.bubbleIconColor || '') ? extra.bubbleIconColor : DEFAULT_COLOR;
     if ($('bubbleIconColorChoices')) $('bubbleIconColorChoices').querySelectorAll('[data-icon-color]').forEach(function(b){b.classList.toggle('active',String(b.dataset.iconColor).toLowerCase()===String(extra.bubbleIconColor||DEFAULT_COLOR).toLowerCase())});
-    if ($('bubbleSideIconStyle')) $('bubbleSideIconStyle').value = String(Number(extra.sideIconStyle) || 0);
+    if ($('bubbleSideIconStyle')) $('bubbleSideIconStyle').value = String(Number(extra.sideIconStyle) || 0); if (window.NOORBubbleStyles) window.NOORBubbleStyles.sync();
     if ($('bubbleScale')) $('bubbleScale').value = Number(extra.scalePercent) || 100;
     if ($('bubbleAlpha')) $('bubbleAlpha').value = Number(extra.alphaPercent) || 100;
     if ($('bubbleFree')) $('bubbleFree').checked = !!extra.freeMove;
@@ -97,7 +97,7 @@
         var holder=document.createElement('span'); holder.className='atlas-icon-vector';
         var image=document.createElement('img');
         var artwork=window.NOOR_STATIC_ICON_ASSETS && window.NOOR_STATIC_ICON_ASSETS[g.id+'-v'+choice];
-        image.alt=g.name+' — تصميم '+choice; image.loading='eager'; image.decoding='async';
+        image.alt=g.name+' — تصميم '+choice; image.loading='lazy'; image.decoding='async';
         if (artwork) image.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(artwork.replace(/__NOOR_ACCENT__/g,accent));
         else image.alt='تعذر تحميل تصميم '+choice+' لخدمة '+g.name;
         holder.appendChild(image);
@@ -109,7 +109,13 @@
       row.appendChild(opts); host.appendChild(row);
     });
   }
-  function loadIconSelections(){var saved=readJson('getBubbleIconSelectionsJson');if(saved&&typeof saved==='object')iconSelections=saved;try{iconSelections=Object.assign({},JSON.parse(localStorage.getItem('noorBubbleIconSelections')||'{}'),iconSelections);}catch(_){}renderIconGallery();}
+  function renderIconGalleryIfOpen(){var gallery=$('bubbleIconGallery');if(gallery&&gallery.open)renderIconGallery();}
+  var galleryPreviewTimer = 0;
+  function scheduleIconGalleryPreview(){
+    if(galleryPreviewTimer)clearTimeout(galleryPreviewTimer);
+    galleryPreviewTimer=setTimeout(function(){galleryPreviewTimer=0;renderIconGalleryIfOpen();},120);
+  }
+  function loadIconSelections(){var saved=readJson('getBubbleIconSelectionsJson');if(saved&&typeof saved==='object')iconSelections=saved;try{iconSelections=Object.assign({},JSON.parse(localStorage.getItem('noorBubbleIconSelections')||'{}'),iconSelections);}catch(_){}renderIconGalleryIfOpen();}
   function sameIconSelections(a,b){var ak=Object.keys(a||{}).sort(),bk=Object.keys(b||{}).sort();if(ak.length!==bk.length)return false;for(var i=0;i<ak.length;i++){if(ak[i]!==bk[i]||Number(a[ak[i]])!==Number(b[bk[i]]))return false;}return true;}
   function saveIconSelections(){
     var payload=JSON.stringify(iconSelections), result=call('setBubbleIconSelectionsJson',payload), e=$('bubbleIconStatus');
@@ -127,9 +133,10 @@
     ['bubbleScale', 'bubbleAlpha'].forEach(function (id) {
       var el = $(id); if (el) el.addEventListener('input', outputs);
     });
-    var iconColor=$('bubbleIconColor');if(iconColor)iconColor.addEventListener('input',function(){call('setBubbleIconColor',iconColor.value);renderIconGallery();});var colorChoices=$('bubbleIconColorChoices');if(colorChoices)colorChoices.addEventListener('click',function(e){var b=e.target.closest('[data-icon-color]');if(!b)return;var color=b.dataset.iconColor;if(iconColor)iconColor.value=color;colorChoices.querySelectorAll('[data-icon-color]').forEach(function(x){x.classList.toggle('active',x===b)});call('setBubbleIconColor',color);renderIconGallery();});
+    var iconColor=$('bubbleIconColor');if(iconColor)iconColor.addEventListener('input',function(){call('setBubbleIconColor',iconColor.value);scheduleIconGalleryPreview();});var colorChoices=$('bubbleIconColorChoices');if(colorChoices)colorChoices.addEventListener('click',function(e){var b=e.target.closest('[data-icon-color]');if(!b)return;var color=b.dataset.iconColor;if(iconColor)iconColor.value=color;colorChoices.querySelectorAll('[data-icon-color]').forEach(function(x){x.classList.toggle('active',x===b)});call('setBubbleIconColor',color);scheduleIconGalleryPreview();});
+    var styleSelect=$('bubbleSideIconStyle');if(styleSelect)styleSelect.addEventListener('change',function(){var style=Number(styleSelect.value);if(!isFinite(style)||style<0||style>16){status('اختاري نمطاً من الأنماط السبعة عشر.',false);return;}call('setBubbleSideIconStyle',style);if(window.NOORBubbleStyles)window.NOORBubbleStyles.sync();status('تم تطبيق النمط '+(style+1)+' على الفقاعات الجانبية مباشرةً.',false);});
     var gallery=$('bubbleIconGroups');if(gallery)gallery.addEventListener('click',function(e){var b=e.target.closest('.bubble-icon-option');if(!b)return;iconSelections[b.dataset.group]=Number(b.dataset.option);renderIconGallery();saveIconSelections();});document.querySelectorAll('[data-icon-pack]').forEach(function(b){b.addEventListener('click',function(){iconPack=Number(b.dataset.iconPack);document.querySelectorAll('[data-icon-pack]').forEach(function(x){x.classList.toggle('active',x===b);});renderIconGallery();});});
-    var restoreIcons=$('bubbleIconRestoreOriginal');if(restoreIcons)restoreIcons.addEventListener('click',function(){var result=call('setBubbleIconSelectionsJson','{}');if(result==='saved'){iconSelections={};try{localStorage.setItem('noorBubbleIconSelections','{}')}catch(_){}renderIconGallery();var e=$('bubbleIconStatus');if(e)e.textContent='عادت التصاميم الافتراضية المصوّرة لكل الفقاعات؛ ويمكنك اختيار تصميم مستقل لكل خدمة.';}else{var e=$('bubbleIconStatus');if(e)e.textContent='تعذر استعادة الأيقونات الأصلية؛ افتحي التخصيص من تطبيق نور ثم حاولي مجدداً.';}});
+    var restoreIcons=$('bubbleIconRestoreOriginal');if(restoreIcons)restoreIcons.addEventListener('click',function(){var result=call('setBubbleIconSelectionsJson','{}');if(result==='saved'){iconSelections={};try{localStorage.setItem('noorBubbleIconSelections','{}')}catch(_){}renderIconGalleryIfOpen();var e=$('bubbleIconStatus');if(e)e.textContent='عادت التصاميم الافتراضية المصوّرة لكل الفقاعات؛ ويمكنك اختيار تصميم مستقل لكل خدمة.';}else{var e=$('bubbleIconStatus');if(e)e.textContent='تعذر استعادة الأيقونات الأصلية؛ افتحي التخصيص من تطبيق نور ثم حاولي مجدداً.';}});
     var saveButton = $('bubbleConfigSave');
     if (saveButton) saveButton.addEventListener('click', save);
     var resetButton = $('bubbleMainColorReset');
@@ -145,8 +152,9 @@
     var system = $('bubbleSystemSettings');
     if (system) system.addEventListener('click', function () { call('openSystemBubbleSettings'); });
     document.addEventListener('alislah:tab', function (event) {
-      if (event.detail === 'bubbleCustomize') load();
+      if (event.detail === 'bubbleCustomize') { load(); var gallery=$('bubbleIconGallery'); if(gallery&&gallery.open)renderIconGallery(); }
     });
+    var iconGallery=$('bubbleIconGallery');if(iconGallery)iconGallery.addEventListener('toggle',function(){if(iconGallery.open)renderIconGallery()});
     loadIconSelections();
     load();
   }

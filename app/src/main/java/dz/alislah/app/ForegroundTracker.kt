@@ -11,7 +11,7 @@ import android.content.pm.ApplicationInfo
  */
 object ForegroundTracker {
     private const val WINDOW_MS = 20_000L
-    private val categoryCache = HashMap<String, Boolean>()
+    private val categoryCache = java.util.concurrent.ConcurrentHashMap<String, Boolean>()
 
     fun currentPackage(context: Context): String? {
         val usm = context.getSystemService(Context.USAGE_STATS_SERVICE) as? UsageStatsManager ?: return null
