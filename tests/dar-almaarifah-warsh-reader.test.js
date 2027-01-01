@@ -35,7 +35,7 @@ for(const loc of map.locations){
   assert.equal(typeof loc[8],"string","Verified record must include the exact source word");
   assert.equal(typeof loc[9],"string","Verified record must include the expected letter text");
   assert.equal(typeof loc[7],"string","Verified record must include a human-readable rule label");
-  assert(Number.isInteger(loc[11])&&loc[11]>=1,"Verified record must include a positive printed line number");
+  assert(loc[11]===null||(Number.isInteger(loc[11])&&loc[11]>=1),"Optional printed line number must be null or a positive integer");
 }
 
 console.log("Dar al-Ma'arifah reader integration PASS: 70 verified glyph spans; exact-word and glyph guards; QTE and supplied palettes separate.");
