@@ -454,7 +454,11 @@ console.log('Mushaf full-page coverage and empty-page recovery contracts passed'
  const validRows=Array.from({length:6214},(_,i)=>({text:'آية',page:(i%604)+1,pageEnd:(i%604)+1,lineStart:1,lineEnd:1,surah:Math.floor(i/55)+1,ayah:(i%55)+1}));
  const validEdition={rows:validRows,font:new Uint8Array(12000)};
  if(!validateEdition('warsh',validEdition))throw new Error('A complete 604-page Warsh edition must pass validation');
- const missingPageRows=validRows.map(row=>Object.assign({},row,{page:row.page===604?603:row.page}));
+ const crossPageRows=validRows.map((row,i)=>i===100?Object.assign({},row,{page:101,pageEnd:102,lineStart:14,lineEnd:1}):row);
+if(!validateEdition('warsh',{rows:crossPageRows,font:new Uint8Array(12000)}))throw new Error('A valid verse spanning printed pages must count both pages');
+const invalidLineRows=validRows.map((row,i)=>i===100?Object.assign({},row,{lineStart:0,lineEnd:1}):row);
+if(validateEdition('warsh',{rows:invalidLineRows,font:new Uint8Array(12000)}))throw new Error('An edition with invalid printed line bounds must be rejected');
+ const missingPageRows=validRows.map(row=>Object.assign({},row,{page:row.page===604?603:row.page,pageEnd:row.pageEnd===604?603:row.pageEnd}));
  if(validateEdition('warsh',{rows:missingPageRows,font:new Uint8Array(12000)}))throw new Error('An edition missing page 604 must be rejected');
  const invalidAyahRows=validRows.map((row,i)=>i===20?Object.assign({},row,{text:''}):row);
  if(validateEdition('warsh',{rows:invalidAyahRows,font:new Uint8Array(12000)}))throw new Error('An edition containing an empty ayah must be rejected');
