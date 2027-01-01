@@ -21,7 +21,7 @@
  var initialRepeat=readSetting('noor_quran_audio_repeat_v1','1',['1','3','5','10']);
  var initialAudioSpeed=readSetting('noor_quran_audio_speed_v1','1',['0.75','1','1.25','1.5']);
  var initialFontMode=readSetting('noor_quran_font_mode_v1','mushaf',['mushaf','system']);
- var initialLayoutMode=readSetting('noor_quran_layout_mode_v1','optimized',['optimized','current']);
+ var initialLayoutMode=readSetting('noor_quran_layout_mode_v1','printed',['printed','optimized','current']);
  var editionOpenRequest=0;
   var state={edition:initialEdition,page:1,maxPage:604,fontSize:initialFontSize,dark:false,pageTheme:initialPageTheme,fontMode:initialFontMode,rows:[],fontReady:false,selectedAyah:null,tajweedEnabled:initialEdition==='warsh'?(initialPalette==='dar'?initialWarshDar:initialWarshQte):initialTajweed,tajweedPalette:initialPalette,layoutMode:initialLayoutMode};
  var quranAudioPanel=null,warshRecitersBox=null;
@@ -65,7 +65,7 @@
  function removeEditionData(key){return db().then(function(d){return new Promise(function(resolve,reject){var tx=d.transaction(STORE,'readwrite');tx.objectStore(STORE).delete(key);tx.oncomplete=function(){d.close();resolve()};tx.onerror=function(){d.close();reject(tx.error)}})})}
  function put(key,value){return db().then(function(d){return new Promise(function(resolve,reject){var tx=d.transaction(STORE,'readwrite');tx.objectStore(STORE).put(value,key);tx.oncomplete=function(){d.close();resolve()};tx.onerror=function(){d.close();reject(tx.error)}})})}
  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
- function normalize(x,edition){return {id:Number(x.id)||0,surah:Number(x.sora||x.sura_no||x.sora_no)||1,surahName:String(x.sora_name_ar||x.sura_name_ar||''),ayah:Number(x.aya_no)||1,page:parseInt(String(x.page||'1'),10)||1,juz:Number(x.jozz)||1,lineStart:Number(x.line_start)||0,lineEnd:Number(x.line_end)||0,text:String(x.aya_text||''),search:String(x.aya_text_emlaey||x.aya_text||'').replace(/[ًٌٍَُِّْٰۭٓۡۢـ]/g,'')}}
+ function normalize(x,edition){var pageMatch=String(x.page||'1').match(/^(\d+)(?:-(\d+))?$/),page=pageMatch?Number(pageMatch[1]):parseInt(String(x.page||'1'),10)||1,pageEnd=pageMatch&&pageMatch[2]?Number(pageMatch[2]):page;return {id:Number(x.id)||0,surah:Number(x.sora||x.sura_no||x.sora_no)||1,surahName:String(x.sora_name_ar||x.sura_name_ar||''),ayah:Number(x.aya_no)||1,page:page,pageEnd:pageEnd,juz:Number(x.jozz)||1,lineStart:Number(x.line_start)||0,lineEnd:Number(x.line_end)||0,text:String(x.aya_text||''),search:String(x.aya_text_emlaey||x.aya_text||'').replace(/[ًٌٍَُِّْٰۭٓۡۢـ]/g,'')}}
 
  function warshIsBase(cp){return (cp>=0x0621&&cp<=0x063a)||(cp>=0x0641&&cp<=0x064a)||cp===0x0671||cp===0x06d2||cp===0x06cc}
  function warshIsMark(cp){return (cp>=0x0610&&cp<=0x061a)||(cp>=0x064b&&cp<=0x065f)||cp===0x0670||(cp>=0x06d6&&cp<=0x06ed)||(cp>=0x08d3&&cp<=0x08ff)}
@@ -249,7 +249,7 @@ function renderDarAlMaarifahText(sourceText,displayText,surah,ayah){
  }
  function loadFont(edition,buffer){try{var def=editions[edition];if(!def||!buffer||!window.FontFace)return Promise.resolve(false);var face=new FontFace(def.fontName,buffer),timer=0,loading=face.load();return Promise.race([loading,new Promise(function(resolve){timer=setTimeout(function(){resolve(null)},8000)})]).then(function(loaded){if(timer)clearTimeout(timer);if(!loaded)return false;document.fonts.add(loaded);return true},function(){if(timer)clearTimeout(timer);return false})}catch(_){return Promise.resolve(false)}}
  function quranFontFamily(){if(state.fontMode==='system')return 'sans-serif';return state.fontReady?'"'+editions[state.edition].fontName+'"':'serif'}
- function hasValidEditionData(e,x){if(!editions[e]||!x||!Array.isArray(x.rows)||x.rows.length<editions[e].expected||!x.font)return false;var fontBytes=Number(x.font.byteLength||x.font.length)||0;if(fontBytes<10000)return false;var first=x.rows[0],last=x.rows[x.rows.length-1];if(!(first&&last&&first.text&&last.text&&Number(first.page)>0&&Number(last.page)>0&&Number(first.surah)>0&&Number(last.surah)>0))return false;var pages=Object.create(null),seenAyat=Object.create(null),validRows=0;for(var i=0;i<x.rows.length;i++){var row=x.rows[i],page=Number(row&&row.page),surah=Number(row&&row.surah),ayah=Number(row&&row.ayah);if(!row||!row.text||!Number.isInteger(page)||page<1||page>604||!Number.isInteger(surah)||surah<1||surah>114||!Number.isInteger(ayah)||ayah<1)return false;var ayahKey=surah+':'+ayah;if(seenAyat[ayahKey])return false;seenAyat[ayahKey]=true;pages[page]=true;validRows++}return validRows===editions[e].expected&&Object.keys(seenAyat).length===editions[e].expected&&Object.keys(pages).length===604}
+ function hasValidEditionData(e,x){if(!editions[e]||!x||!Array.isArray(x.rows)||x.rows.length<editions[e].expected||!x.font)return false;var fontBytes=Number(x.font.byteLength||x.font.length)||0;if(fontBytes<10000)return false;var first=x.rows[0],last=x.rows[x.rows.length-1];if(!(first&&last&&first.text&&last.text&&Number(first.page)>0&&Number(last.page)>0&&Number(first.surah)>0&&Number(last.surah)>0))return false;var pages=Object.create(null),seenAyat=Object.create(null),validRows=0;for(var i=0;i<x.rows.length;i++){var row=x.rows[i],page=Number(row&&row.page),pageEnd=Number(row&&row.pageEnd)||page,surah=Number(row&&row.surah),ayah=Number(row&&row.ayah),lineStart=Number(row&&row.lineStart),lineEnd=Number(row&&row.lineEnd);if(!row||!row.text||!Number.isInteger(page)||page<1||page>604||!Number.isInteger(pageEnd)||pageEnd<page||pageEnd>604||!Number.isInteger(surah)||surah<1||surah>114||!Number.isInteger(ayah)||ayah<1||!Number.isInteger(lineStart)||lineStart<1||lineStart>15||!Number.isInteger(lineEnd)||lineEnd<1||lineEnd>15||(pageEnd===page&&lineEnd<lineStart))return false;var ayahKey=surah+':'+ayah;if(seenAyat[ayahKey])return false;seenAyat[ayahKey]=true;for(var p=page;p<=pageEnd;p++)pages[p]=true;validRows++}return validRows===editions[e].expected&&Object.keys(seenAyat).length===editions[e].expected&&Object.keys(pages).length===604}
  function isDownloaded(e){return get(e).then(function(x){return hasValidEditionData(e,x)})}
  function status(e){var el=host.querySelector('[data-status="'+e+'"]'),button=host.querySelector('[data-download="'+e+'"]'),remove=host.querySelector('[data-delete="'+e+'"]');get(e).then(function(savedEdition){var ok=hasValidEditionData(e,savedEdition),exists=!!savedEdition;if(el){el.textContent=ok?'محمّل وجاهز دون إنترنت':exists?'نسخة ناقصة — احذفيها':'غير محمّل';el.className='chip '+(ok?'qdl-done':'gray')}if(button){button.dataset.downloaded=ok?'true':'false';button.textContent=ok?'فتح المصحف':exists?'إعادة التنزيل':'تحميل';button.setAttribute('aria-label',(ok?'فتح':exists?'إعادة تنزيل':'تحميل')+' رواية '+(e==='warsh'?'ورش عن نافع':'حفص عن عاصم'))}if(remove){remove.hidden=!exists;remove.disabled=exists&&state.edition===e&&state.rows.length>0}}).catch(function(){if(button){button.dataset.downloaded='false';button.textContent='تحميل'}if(remove)remove.hidden=true})}
  async function removeEdition(e){if(!editions[e])return;if(state.edition===e&&state.rows.length){toast('افتحي الرواية الأخرى قبل حذف هذه النسخة');return}if(!window.confirm('حذف بيانات رواية '+(e==='warsh'?'ورش عن نافع':'حفص عن عاصم')+' والخط المحفوظ؟'))return;var button=host.querySelector('[data-delete="'+e+'"]');if(button)button.disabled=true;try{await removeEditionData(e);progress(e,'حُذفت النسخة المحفوظة من هذا الجهاز',0);status(e);publishSync({type:'removed',edition:e,message:'حُذفت النسخة المحفوظة'});toast('تم حذف الرواية المحددة دون التأثير على الرواية الأخرى')}catch(err){toast('تعذر حذف النسخة: '+(err&&err.message||'خطأ في التخزين'))}finally{if(button)button.disabled=false}}
@@ -271,8 +271,8 @@ function renderDarAlMaarifahText(sourceText,displayText,surah,ayah){
   finally{button.disabled=false}
  }
  function totalPages(){return Math.max(1,Number(state.maxPage)||604)}
- function pageRows(){return pageRowsIndex[state.page]||[]}
- function buildPageRowsIndex(){var index=Object.create(null);state.rows.forEach(function(row){var key=Number(row.page)||1;(index[key]||(index[key]=[])).push(row)});Object.keys(index).forEach(function(page){index[page].sort(function(a,b){return (Number(a.surah)-Number(b.surah))||(Number(a.ayah)-Number(b.ayah))})});pageRowsIndex=index;pageRenderCache.clear()}
+ function pageRows(){var rows=pageRowsIndex[state.page]||[];return state.layoutMode==='printed'?rows:rows.filter(function(row){return row._pageSegment!=='end'})}
+ function buildPageRowsIndex(){var index=Object.create(null);state.rows.forEach(function(row){var first=Number(row.page)||1,last=Number(row.pageEnd)||first,start=Number(row.lineStart)||1,end=Number(row.lineEnd)||start;if(last<=first){(index[first]||(index[first]=[])).push(Object.assign({},row,{_sourceLineCount:Math.max(1,end-start+1),_sourceLineOffset:0,_pageSegment:'single'}));return}var total=(15-start+1)+(last-first-1)*15+end,offset=0;for(var page=first;page<=last;page++){var lineStart=page===first?start:1,lineEnd=page===last?end:15,count=Math.max(1,lineEnd-lineStart+1),segment=page===first?'start':page===last?'end':'middle';(index[page]||(index[page]=[])).push(Object.assign({},row,{page:page,pageEnd:page,lineStart:lineStart,lineEnd:lineEnd,_sourceLineCount:total,_sourceLineOffset:offset,_pageSegment:segment}));offset+=count}});Object.keys(index).forEach(function(page){index[page].sort(function(a,b){return (Number(a.surah)-Number(b.surah))||(Number(a.ayah)-Number(b.ayah))})});pageRowsIndex=index;pageRenderCache.clear()}
  function saved(){try{return JSON.parse(localStorage.getItem('noor_quran_bookmarks_v1')||'{}')}catch(_){return {}}}
  function bookmarkList(edition){var value=saved()[edition];if(Array.isArray(value))return value;if(value&&value.surah&&value.ayah)return [value];return []}
  var BOOKMARK_GROUPS_KEY='noor_quran_bookmark_groups_v1';
@@ -538,7 +538,54 @@ function renderDarAlMaarifahText(sourceText,displayText,surah,ayah){
   }catch(_){}
   return Math.max(150,Math.floor(base-pageGutter-textGutter-4));
  }
+ function partitionMushafWordsByLines(words,lineCount,ctx,maxWidth,initialWidth){
+  var count=Math.max(1,Math.min(30,Number(lineCount)||1)),groups=Array.from({length:count},function(){return []}),widths=words.map(function(word){return quranWordWidth(word,ctx)}),space=ctx.measureText(' ').width,cursor=0;
+  for(var line=0;line<count&&cursor<words.length;line++){
+   var remaining=words.length-cursor,remainingLines=count-line,remainingWidth=0;
+   for(var n=cursor;n<words.length;n++)remainingWidth+=widths[n];
+   remainingWidth+=Math.max(0,remaining-1)*space;
+   var target=remainingWidth/remainingLines,available=Math.max(1,maxWidth-(line===0?initialWidth:0)),used=0,group=[];
+   while(cursor<words.length){
+    var next=used+(group.length?space:0)+widths[cursor];
+    if(group.length&&next>available)break;
+    if(group.length&&remaining>remainingLines&&Math.abs(next-target)>Math.abs(used-target))break;
+    group.push(words[cursor++]);used=next;
+    if(used>=available)break;
+    remaining=words.length-cursor;
+    if(remaining<=remainingLines-1)break;
+   }
+   groups[line]=group;
+  }
+  while(cursor<words.length)groups[count-1].push(words[cursor++]);
+  return groups;
+ }
+ function renderPrintedMushafLines(rows){
+  var lines=Array.from({length:15},function(){return []}),lineWidths=Array.from({length:15},function(){return 0}),page=host.querySelector('#quranPage'),reading=host.querySelector('.quran-reading-area'),maxWidth=quranContentWidth(page,reading),canvas=document.createElement('canvas'),ctx=canvas.getContext('2d'),fontFamily=quranFontFamily(),fontSize=Math.max(14,Number(state.fontSize)||25),firstWord='',lastWord='',wordCount=0;
+  ctx.font=fontSize+'px '+fontFamily;
+  var spaceWidth=ctx.measureText(' ').width;
+  rows.forEach(function(x){
+   if(x.ayah===1&&x._pageSegment!=='end'){
+    var surahLine=Math.max(1,x.lineStart-(x.surah===9?1:2));
+    lines[surahLine-1].push('<span class="quran-surah-heading">سورة '+esc(x.surahName||('السورة '+x.surah))+'</span>');
+    if(x.surah!==9){var basmallahLine=Math.max(1,x.lineStart-1);lines[basmallahLine-1].push('<span class="quran-basmala">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</span>')}
+   }
+   var pure=x.text.replace(/[\u00a0\s]*[٠-٩۰-۹0-9]+$/u,''),displayText=state.edition==='warsh'?fixWarshKfgqpcDisplay(pure):pure,html=(state.tajweedEnabled?renderTajweedText(pure,x.surah,x.ayah):esc(displayText))+esc(x.text.slice(pure.length)),words=quranRichWords(html,x);
+   var totalLines=Number(x._sourceLineCount)||Math.max(1,Number(x.lineEnd)-Number(x.lineStart)+1),offset=Number(x._sourceLineOffset)||0,initialWidth=lineWidths[Math.max(0,Number(x.lineStart)-1)]||0,parts=partitionMushafWordsByLines(words,totalLines,ctx,maxWidth,initialWidth),visibleCount=Math.max(1,Number(x.lineEnd)-Number(x.lineStart)+1);
+   for(var i=0;i<visibleCount;i++){
+    var sourceIndex=offset+i,part=parts[sourceIndex]||[];
+    if(!part.length)continue;
+    var lineNumber=Number(x.lineStart)+i,lineIndex=Math.max(0,Math.min(14,lineNumber-1)),width=part.reduce(function(sum,word){return sum+quranWordWidth(word,ctx)},0)+Math.max(0,part.length-1)*spaceWidth;
+    lines[lineIndex].push(part.join(' '));lineWidths[lineIndex]+=width+(lines[lineIndex].length>1?spaceWidth:0);
+    part.forEach(function(word){var probe=document.createElement('span');probe.innerHTML=word;var text=probe.textContent||'',partsOfWord=text.match(/\S+/g);if(partsOfWord)partsOfWord.forEach(function(value){if(!firstWord)firstWord=value;lastWord=value;wordCount++})});
+   }
+  });
+  var pageStart=rows[0].surah+':'+rows[0].ayah,pageEnd=rows[rows.length-1].surah+':'+rows[rows.length-1].ayah;
+  var lineHtml=lines.map(function(parts,index){var special=parts.some(function(part){return /quran-(?:surah-heading|basmala)/.test(part)});return '<div class="quran-mushaf-line'+(special?' quran-mushaf-special':'')+'" data-line="'+(index+1)+'">'+parts.join(' ')+'</div>'}).join('');
+  return '<div class="quran-mushaf-lines" data-layout="printed-lines" data-line-count="15" data-layout-mode="printed" data-page-start="'+esc(pageStart)+'" data-page-end="'+esc(pageEnd)+'" data-first-word="'+esc(firstWord)+'" data-last-word="'+esc(lastWord)+'" data-word-count="'+wordCount+'" style="font-size:'+fontSize+'px">'+lineHtml+'</div>';
+ }
+ 
  function renderMushafLines(rows){
+  if(state.layoutMode==='printed')return renderPrintedMushafLines(rows);
   var page=host.querySelector('#quranPage'),reading=host.querySelector('.quran-reading-area');
   var maxWidth=quranContentWidth(page,reading),canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
   var fontFamily=quranFontFamily();
@@ -593,7 +640,7 @@ function renderDarAlMaarifahText(sourceText,displayText,surah,ayah){
  }
  function fitMushafWordsToPage(container){
   var text=container&&container.querySelector('.quran-page-text');
-  var flow=container&&container.querySelector('.quran-mushaf-flow');
+  var flow=container&&container.querySelector('.quran-mushaf-flow, .quran-mushaf-lines');
   if(!text||!flow||!flow.querySelectorAll)return;
   var words=flow.querySelectorAll('.quran-word');
   if(!words.length)return;
@@ -698,7 +745,7 @@ function renderReader(){
   if(!hasValidEditionData(e,savedEdition)){state.rows=[];pageRowsIndex=Object.create(null);pageRenderCache.clear();state.fontReady=false;state.maxPage=604;state.page=1;state.selectedAyah=null;var editionLabel=host.querySelector('#quranEditionLabel');if(editionLabel)editionLabel.textContent='رواية '+editions[e].label;var emptyPage=host.querySelector('#quranPage');if(emptyPage){emptyPage.style.display='block';emptyPage.innerHTML='<div class="quran-empty">'+(savedEdition?'بيانات هذه الرواية غير مكتملة أو تالفة. احذفي النسخة ثم أعيدي تنزيلها.':'هذه الرواية غير محمّلة بعد. افتحي الإعدادات ثم اختاري تحميل الرواية للقراءة دون إنترنت.')+'</div>'}var emptyInfo=host.querySelector('#quranPageInfo');if(emptyInfo)emptyInfo.textContent=savedEdition?'النسخة غير مكتملة':'الرواية غير محمّلة';progress(e,savedEdition?'النسخة غير مكتملة — احذفيها وأعيدي تنزيلها':'حمّلي هذه الرواية أولاً لبدء القراءة',0);status(e);return}
   // Render the verified text data immediately with a safe system-font fallback.
   // Do not make the whole Mushaf page wait for FontFace decoding to finish.
-  var editionRows=savedEdition.rows;state.rows=editionRows;buildPageRowsIndex();state.maxPage=Math.max.apply(null,state.rows.map(function(x){return Number(x.page)||1}));state.fontReady=false;
+  var editionRows=savedEdition.rows;state.rows=editionRows;buildPageRowsIndex();state.maxPage=Math.max.apply(null,state.rows.map(function(x){return Number(x.pageEnd)||Number(x.page)||1}));state.fontReady=false;
   var bm=saved()[e],last=0;try{last=parseInt(localStorage.getItem('noor_quran_last_v2_'+e),10)||0}catch(_){}state.page=last>0&&last<=totalPages()?last:(bm&&bm.page&&bm.page<=totalPages()?bm.page:1);
   var sel=host.querySelector('#quranPageSelect');sel.innerHTML=Array.from({length:state.maxPage},function(_,i){return '<option value="'+(i+1)+'">'+(i+1)+'</option>'}).join('');
   host.querySelector('#quranSurahSelect').innerHTML=surahOptions();host.querySelector('#quranReadTools').hidden=false;if(switchQuranSettingsTab)switchQuranSettingsTab('quranSettingsRead',false);host.querySelector('#quranJuzSelect').innerHTML=Array.from({length:30},function(_,i){return '<option value=\"'+(i+1)+'\">الجزء '+(i+1)+'</option>'}).join('');renderReader();status(e);
@@ -853,12 +900,12 @@ function onQuranPageShown(){try{localStorage.setItem('noor_quran_last_v2_'+state
   }
   var themeLabel=moveQuranSetting('#quranSettingsAppearance',appearancePanel);if(themeLabel)themeLabel.removeAttribute('id');
   var layoutModeControl=document.createElement('label');layoutModeControl.className='fld quran-layout-mode-control';
-  layoutModeControl.innerHTML='<span>طريقة توزيع الكلمات والأسطر</span><select id="quranLayoutMode"><option value="optimized">التحسين — توزيع متوازن</option><option value="current">كما هي الآن — الطريقة الحالية</option></select><small>التحسين يعيد موازنة مواضع فواصل الأسطر دون تغيير النص أو بيانات التجويد.</small>';
+  layoutModeControl.innerHTML='<span>طريقة توزيع الكلمات والأسطر</span><select id="quranLayoutMode"><option value="printed">حسب أسطر المصحف المطبوعة — 15 سطراً</option><option value="optimized">التحسين — توزيع متوازن</option><option value="current">كما هي الآن — الطريقة الحالية</option></select><small>وضع الأسطر المطبوعة يستخدم بيانات بداية ونهاية السطر لكل آية، ويقسم الآيات العابرة للصفحات بين الصفحة السابقة واللاحقة دون تكرارها.</small>';
   appearancePanel.appendChild(layoutModeControl);
   var layoutModeSelect=layoutModeControl.querySelector('#quranLayoutMode');
   layoutModeSelect.value=state.layoutMode;
   layoutModeSelect.addEventListener('change',function(){
-   state.layoutMode=layoutModeSelect.value==='current'?'current':'optimized';
+   state.layoutMode=['printed','optimized','current'].indexOf(layoutModeSelect.value)>=0?layoutModeSelect.value:'printed';
    try{localStorage.setItem('noor_quran_layout_mode_v1',state.layoutMode)}catch(_){}
    pageRenderCache.clear();
    if(state.rows.length)renderReader();
