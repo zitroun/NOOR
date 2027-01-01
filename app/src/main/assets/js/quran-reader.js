@@ -1121,12 +1121,12 @@ function onQuranPageShown(){try{localStorage.setItem('noor_quran_last_v2_'+state
   // Preview zoom with lightweight style updates during the gesture. Rebuilding the
   // complete Mushaf DOM on every animation frame causes avoidable jank on Android 8.1.
   if(!pinchFrame){var update=function(){
-   pinchFrame=0;if(!pinchStart||!pinchChanged)return;pinchChanged=false;
+   pinchFrame=0;if(!pinchStart||!pinchChanged)return;pinchChanged=false;var previewSize=pinchLastFont;
    var pageText=quranPageGesture.querySelector('.quran-page-text');
    var flow=quranPageGesture.querySelector('.quran-mushaf-flow, .quran-mushaf-lines');
-   if(pageText)pageText.style.fontSize=next+'px';
-   if(flow)flow.style.setProperty('font-size',next+'px','important');
-   quranPageGesture.style.setProperty('--quran-font-size',next+'px');
+   if(pageText)pageText.style.fontSize=previewSize+'px';
+   if(flow)flow.style.setProperty('font-size',previewSize+'px','important');
+   quranPageGesture.style.setProperty('--quran-font-size',previewSize+'px');
   };pinchFrame=window.requestAnimationFrame?window.requestAnimationFrame(update):window.setTimeout(update,16)}
  },{passive:false});
  quranPageGesture.addEventListener('touchend',function(e){
