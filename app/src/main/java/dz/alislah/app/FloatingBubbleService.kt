@@ -103,6 +103,7 @@ class FloatingBubbleService : Service() {
     // closed, fully loaded window is retained so reopening the same service is immediate.
     private var prewarmedMiniWebView: WebView? = null
     @Volatile private var bubbleIconWarmupRunning = false
+    private var bubbleIconWarmupScheduleToken = 0
     private var prewarmedMiniWebViewReady = false
     private var prewarmedMiniWebViewLoading = false
     private var prewarmedMiniWebViewFailed = false
@@ -1828,6 +1829,10 @@ private class NoorSideIconDrawable(private val command: String, private val pack
             else -> emptyList()
         }
 
+    private fun scheduleBubbleIconCacheWarmup() {
+        val token = ++bubbleIconWarmupScheduleToken
+        handler.postDelayed({ if (token == bubbleIconWarmupScheduleToken) prewarmBubbleIconCache() }, 220)
+    }
     /** Resolve saved category IDs to the selected pre-designed full-colour illustration asset. */
     /** Render the first orbit icons off the UI thread so the first bubble open stays smooth. */
     private fun prewarmBubbleIconCache(onComplete: (() -> Unit)? = null) {
@@ -3226,7 +3231,7 @@ private class NoorSideIconDrawable(private val command: String, private val pack
                     if (index !in 1..max || parsed.optInt(key, 0) !in 1..5) return "invalid-choice"
                 }
                 prefs().edit().putString("bubbleIconSelectionsJson", parsed.toString()).apply()
-                handler.post { refreshSavedBubbleIcons() }
+                handler.post { refreshSavedBubbleIcons(); scheduleBubbleIconCacheWarmup() }
                 "saved"
             } catch (_: Exception) { "invalid-json" }
         }
@@ -3245,7 +3250,7 @@ private class NoorSideIconDrawable(private val command: String, private val pack
             val clean = color.trim()
             if (clean.matches(Regex("#[0-9a-fA-F]{6}"))) {
                 prefs().edit().putString("bubbleIconColor", clean.uppercase(java.util.Locale.ROOT)).apply()
-                handler.post { refreshSavedBubbleIcons() }
+                handler.post { refreshSavedBubbleIcons(); scheduleBubbleIconCacheWarmup() }
             }
         }
         @JavascriptInterface fun setMainBubbleColor(color: String) {
