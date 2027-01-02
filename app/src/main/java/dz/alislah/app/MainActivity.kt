@@ -182,7 +182,9 @@ class MainActivity : Activity() {
                     return
                 }
                 if (Build.VERSION.SDK_INT < 23 || checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED || checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED) {
-                    callback?.invoke(safeOrigin, true, false)
+                    // Persist WebView's own origin grant as well as the Android runtime permission.
+                    // Without retain=true WebView asks for geolocation again on every request.
+                    callback?.invoke(safeOrigin, true, true)
                 } else {
                     if (callback != null) pendingGeoCallbacks.add(safeOrigin to callback)
                     // Several WebView geolocation calls can arrive before the Android permission dialog closes.
@@ -1020,7 +1022,8 @@ class MainActivity : Activity() {
             geoPermissionRequestPending = false
             val callbacks = pendingGeoCallbacks.toList()
             pendingGeoCallbacks.clear()
-            callbacks.forEach { (origin, callback) -> callback.invoke(origin, granted, false) }
+            // Persist the WebView origin decision after Android grants runtime location access.
+            callbacks.forEach { (origin, callback) -> callback.invoke(origin, granted, granted) }
             if (!granted) android.widget.Toast.makeText(this, "لم يُمنح إذن الموقع؛ يمكنك اختيار الولاية يدوياً.", android.widget.Toast.LENGTH_LONG).show()
             return
         }
@@ -1404,6 +1407,7 @@ class MainActivity : Activity() {
                 .put("version", try { packageManager.getPackageInfo(packageName, 0).versionName ?: "" } catch (_: Exception) { "" })
                 .put("notifications", notif)
                 .put("microphone", mic)
+                .put("locationPermission", Build.VERSION.SDK_INT < 23 || checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED || checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED)
                 .put("overlayEnabled", prefs.getBoolean("overlayEnabled", false))
                 .put("overlayPermission", Build.VERSION.SDK_INT < 23 || Settings.canDrawOverlays(this@MainActivity))
                 .put("usage", hasUsagePermission())
