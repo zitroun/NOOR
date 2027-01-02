@@ -347,7 +347,10 @@ for(const feature of [
  'saveQuranFontSize()',
  "localStorage.setItem('noor_quran_font_size_v1'",
  "addEventListener('touchcancel'",
- 'if(pinchStart&&pinchChanged)',
+ 'if(!pinchStart||!pinchChanged)return',
+ 'var previewSize=pinchLastFont',
+ "pageText.style.fontSize=previewSize+'px'",
+ "flow.style.setProperty('font-size',previewSize+'px','important')",
  'if(pinchStart&&(!e.touches||e.touches.length<2))'
 ])if(!reader.includes(feature))throw new Error('Two-finger Mushaf zoom behavior missing: '+feature);
 console.log('Two-finger pinch zoom, persistence and swipe separation tests passed');
