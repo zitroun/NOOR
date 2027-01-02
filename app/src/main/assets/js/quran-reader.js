@@ -186,30 +186,51 @@
  }
 function renderDarAlMaarifahText(sourceText,displayText,surah,ayah){
   var locations=darMapByAyah[String(surah)+':'+String(ayah)]||[];
-  if(!locations.length)return esc(displayText);
   var sourceParts=String(sourceText).split(/(\s+)/u),displayParts=String(displayText).split(/(\s+)/u);
   if(sourceParts.length!==displayParts.length)return esc(displayText);
-  var wordIndex=0;
+  var inferred=Object.create(null),wordIndex=0,offset=0;
+  function addInference(wi,li,rule,color,label){if(!isDarRuleOn(rule))return;var key=String(wi)+':'+String(li);if(!inferred[key])inferred[key]={rule:rule,color:color,label:label};}
+  var categoryRules={
+   lamShamsiyah:['r01','gray','اللام الشمسية وما لا يلفظ'],droppedLetter:['r01','gray','الحرف غير الملفوظ'],hamzatWaslSilent:['r01','gray','همزة الوصل غير الملفوظة'],
+   idghamBilaGhunnah:['r02','gray','الإدغام الكامل بلا غنة'],ikhfaaLight:['r03','green','الإخفاء'],ikhfaaHeavy:['r03','green','الإخفاء'],
+   idghamGhunnah:['r04','green','الإدغام بغنة'],iqlaab:['r05','green','الإقلاب'],qalqalah:['r28','light_blue','القلقلة'],
+   tafkhim:['r27','dark_blue','تفخيم أحرف الاستعلاء'],maddNecessary:['r12','deep_magenta','المد اللازم'],
+   maddConnected:['r14','pink','المد الواجب المتصل'],maddSeparated:['r15','pink','المد المنفصل'],
+   maddNaturalMiniature:['r19','yellow','المد الطبيعي الصغير'],maddNatural:['r19','yellow','المد الطبيعي'],
+   maddAaridLisSukoon:['r17','orange','المد العارض للسكون']
+  };
+  var spans=[];try{if(window.NOOR_TAJWEED_ENGINE)spans=window.NOOR_TAJWEED_ENGINE.tajweedSpans(sourceText,{surahId:surah,ayahId:ayah})||[]}catch(_){}
+  var tokens=[],cursor=0;
+  sourceParts.forEach(function(part){var tokenStart=cursor;cursor+=part.length;if(!part||/^\s+$/u.test(part)||/^[٠-٩۰-۹0-9]+$/u.test(part))return;tokens.push({wordIndex:wordIndex++,text:part,start:tokenStart});});
+  var warshVerse=warshTajweed&&warshTajweed.rules&&warshTajweed.rules[String(surah)]&&warshTajweed.rules[String(surah)][String(ayah)]||{};
+  tokens.forEach(function(token){
+   var clusters=warshClusters(token.text),letterIndex=0,clusterRanges=[],local=0;
+   clusters.forEach(function(cluster){var a=token.start+local,b=a+cluster.text.length;if(cluster.letter)clusterRanges.push({index:letterIndex++,start:a,end:b});local+=cluster.text.length;});
+   spans.forEach(function(span){var mapped=categoryRules[span.category];if(!mapped)return;clusterRanges.forEach(function(cl){if(cl.start<span.end&&cl.end>span.start)addInference(token.wordIndex,cl.index,mapped[0],mapped[1],mapped[2]);});});
+   (warshVerse[String(token.wordIndex)]||[]).forEach(function(range){
+    var code=String(range[0]),first=Number(range[1]),last=Number(range[2]),mapped=null;if(first<0){first=0;last=999}
+    if(code==='b')mapped=['r02','gray','الإدغام'];else if(code==='c')mapped=['r20','black','مد البدل'];else if(code==='g')mapped=['r25','black','ترقيق الراء'];else if(code==='l')mapped=['r26','dark_blue','تفخيم لام لفظ الجلالة'];else if(code==='y')mapped=['r18','orange','مد اللين'];else if(code==='o')mapped=['r19','yellow','صلة ميم الجمع'];
+    if(mapped)clusterRanges.forEach(function(cl){if(cl.index>=first&&cl.index<=last)addInference(token.wordIndex,cl.index,mapped[0],mapped[1],mapped[2]);});
+   });
+   var general=spans.filter(function(span){return span.category==='generalGhunnah';});
+   general.forEach(function(span){clusterRanges.forEach(function(cl){if(cl.start<span.end&&cl.end>span.start){var ch=cl.start;var base=cl.index;var rule=token.text.slice(cl.start-token.start,cl.end-token.start).charAt(0)==='م'?'r11':'r10';addInference(token.wordIndex,base,rule,'green',rule==='r11'?'الميم المشددة':'النون المشددة');}});});
+  });
+  var wordCursor=0;
   return sourceParts.map(function(sourcePart,partIndex){
-   var shownPart=displayParts[partIndex]||sourcePart;
-   if(!sourcePart||/^\s+$/u.test(sourcePart))return esc(shownPart);
-   if(/^[٠-٩۰-۹0-9]+$/u.test(sourcePart))return esc(shownPart);
-   var hits=locations.filter(function(loc){return Number(loc[2])===wordIndex&&loc[8]===sourcePart&&isDarRuleOn(String(loc[6]));});
-   wordIndex++;
-   if(!hits.length)return esc(shownPart);
-   var originalCount=warshClusters(sourcePart).filter(function(x){return x.letter}).length;
-   var displayClusters=warshClusters(shownPart);
-   var displayCount=displayClusters.filter(function(x){return x.letter}).length;
-   if(originalCount!==displayCount)return esc(shownPart);
-   var byLetter=Object.create(null),conflicts=Object.create(null);
-   hits.forEach(function(loc){for(var n=Number(loc[3]);n<=Number(loc[4]);n++){if(byLetter[n]&&byLetter[n][5]!==loc[5])conflicts[n]=true;else byLetter[n]=loc;}});
+   var shownPart=displayParts[partIndex]||sourcePart;if(!sourcePart||/^\s+$/u.test(sourcePart)||/^[٠-٩۰-۹0-9]+$/u.test(sourcePart))return esc(shownPart);
+   var currentWord=wordCursor++,verified=locations.filter(function(loc){return Number(loc[2])===currentWord&&loc[8]===sourcePart&&isDarRuleOn(String(loc[6]));});
+   var displayClusters=warshClusters(shownPart),sourceClusters=warshClusters(sourcePart);
+   if(sourceClusters.filter(function(x){return x.letter}).length!==displayClusters.filter(function(x){return x.letter}).length)return esc(shownPart);
    var letterIndex=0;
    return displayClusters.map(function(cluster){
     if(!cluster.letter)return esc(cluster.text);
-    var index=letterIndex++,loc=byLetter[index];
-    if(!loc||conflicts[index])return esc(cluster.text);
-    if(loc[9]&&cluster.text.charAt(0)!==String(loc[9]).charAt(0))return esc(cluster.text);
-    return '<span class="quran-dar-letter quran-dar-'+esc(loc[5])+'" data-dar-rule="'+esc(loc[6])+'" title="'+esc(loc[7]+' · الصفحة '+loc[10])+'">'+esc(cluster.text)+'</span>';
+    var index=letterIndex++,inference=inferred[String(currentWord)+':'+String(index)],loc=null;
+    verified.forEach(function(candidate){if(index>=Number(candidate[3])&&index<=Number(candidate[4]))loc=candidate;});
+    var rule=loc?String(loc[6]):inference&&inference.rule,color=loc?String(loc[5]):inference&&inference.color,label=loc?String(loc[7]):inference&&inference.label;
+    if(!rule||!color||!isDarRuleOn(rule))return esc(cluster.text);
+    if(loc&&loc[9]&&cluster.text.charAt(0)!==String(loc[9]).charAt(0))return esc(cluster.text);
+    var provenance=loc?'موثق بصرياً':'استنتاج آلي من خريطة التجويد';
+    return '<span class="quran-dar-letter quran-dar-'+esc(color)+'" data-dar-rule="'+esc(rule)+'" data-dar-source="'+(loc?'verified':'inferred')+'" title="'+esc(label+' · '+provenance+(loc?' · الصفحة '+loc[10]:''))+'">'+esc(cluster.text)+'</span>';
    }).join('');
   }).join('');
  }
@@ -739,8 +760,8 @@ function renderReader(){
   var tajweedPanel=host.querySelector('#quranTajweedPanel');if(tajweedPanel)tajweedPanel.hidden=false;
   var legend=host.querySelector('.quran-tajweed-legend-items');if(legend)legend.innerHTML=tajweedLegendHtml();
   var legendSummary=host.querySelector('.quran-tajweed-legend>summary');if(legendSummary)legendSummary.textContent=state.edition==='warsh'?(state.tajweedPalette==='qte'?'مفتاح QTE — قواعده فقط':state.tajweedPalette==='dar'?'ألوان دار المعرفة — مواضع ورش المتاحة':'مفتاح المعطى — قواعده فقط'):'مفتاح قواعد التجويد';
-  var paletteDescription=host.querySelector('#quranTajweedPaletteDescription');if(paletteDescription)paletteDescription.textContent=state.edition==='warsh'?(state.tajweedPalette==='qte'?'QTE: يعرض مواضع ورش من محرك Quran Tajweed Engine بلوحته اللونية الأصلية.':state.tajweedPalette==='dar'?'تُعرض 70 علامة حرفية مثبتة بصرياً فقط على 18 صفحة؛ بقية المواضع لا تُلوّن حتى اعتماد حروفها.':'المعطى: يستخدم مواضع QTE نفسها الموجودة في ملفك المرفق، لكن بألوان الملف الأصلية؛ الاختلاف هنا في لوحة الألوان لا في مصدر الأحكام.'):'قواعد عامة للتجويد، وهي طبقة تعليمية آلية وليست بديلاً عن المصحف المعتمد أو التلقي.';
-  var paletteSource=host.querySelector('#quranTajweedPaletteSource');if(paletteSource)paletteSource.textContent=state.edition==='warsh'?(state.tajweedPalette==='qte'?'مصدر QTE: 14,139 نطاقاً حرفياً موثقاً في بيانات ورش، موزعة على 6,214 آية.':state.tajweedPalette==='dar'?'سجل دار المعرفة: '+(darPublisherMap?darPublisherMap.verifiedGlyphSpanCount.toLocaleString('ar')+' حرفاً مؤكداً عبر '+darPublisherMap.reviewedPrintedPages.length.toLocaleString('ar')+' صفحة مراجعة، مع شواهد للأحكام '+darPublisherMap.representedRules+'/'+darPublisherMap.totalRules+'. الباقي لم يعتمد بعد.':'الخريطة غير محملة.')+'':'مصدر المعطى: ملف HTML المرفق يحتوي مواضع QTE نفسها (14,139 نطاقاً) مع دليل ألوان مستقل؛ ليست مجموعة أحكام مستقلة عن QTE.'):'محرك Quran Tajweed Engine مفتوح المصدر بترخيص MIT.';
+  var paletteDescription=host.querySelector('#quranTajweedPaletteDescription');if(paletteDescription)paletteDescription.textContent=state.edition==='warsh'?(state.tajweedPalette==='qte'?'QTE: يعرض مواضع ورش من محرك Quran Tajweed Engine بلوحته اللونية الأصلية.':state.tajweedPalette==='dar'?'تُعرض العلامات الـ70 المثبتة بصرياً، وتُضاف إليها مواضع مستنتجة آلياً من خريطة ورش ومحرك الأحكام لتلوين المصحف كاملاً؛ المواضع المستنتجة ليست توثيقاً بصرياً من الناشر.':'المعطى: يستخدم مواضع QTE نفسها الموجودة في ملفك المرفق، لكن بألوان الملف الأصلية؛ الاختلاف هنا في لوحة الألوان لا في مصدر الأحكام.'):'قواعد عامة للتجويد، وهي طبقة تعليمية آلية وليست بديلاً عن المصحف المعتمد أو التلقي.';
+  var paletteSource=host.querySelector('#quranTajweedPaletteSource');if(paletteSource)paletteSource.textContent=state.edition==='warsh'?(state.tajweedPalette==='qte'?'مصدر QTE: 14,139 نطاقاً حرفياً موثقاً في بيانات ورش، موزعة على 6,214 آية.':state.tajweedPalette==='dar'?'سجل دار المعرفة: '+(darPublisherMap?darPublisherMap.verifiedGlyphSpanCount.toLocaleString('ar')+' حرفاً مؤكداً بصرياً، مع مواضع إضافية مستنتجة آلياً من خريطة ورش على امتداد المصحف. تظهر تلميحات المصدر عند لمس الحرف.':'الخريطة غير محملة.')+'':'مصدر المعطى: ملف HTML المرفق يحتوي مواضع QTE نفسها (14,139 نطاقاً) مع دليل ألوان مستقل؛ ليست مجموعة أحكام مستقلة عن QTE.'):'محرك Quran Tajweed Engine مفتوح المصدر بترخيص MIT.';
   var tajweedToggle=host.querySelector('#quranTajweedToggle');if(tajweedToggle){tajweedToggle.disabled=false;tajweedToggle.checked=state.tajweedEnabled}var toggleLabel=host.querySelector('#quranTajweedToggleLabel');if(toggleLabel)toggleLabel.textContent=state.edition==='warsh'?(state.tajweedPalette==='qte'?'تلوين ورش — قواعد QTE فقط':state.tajweedPalette==='dar'?'تلوين ورش — ألوان دار المعرفة':'تلوين ورش — ألوان الملف المرفق'):'تلوين أحكام التجويد'
   onQuranPageShown();
  }

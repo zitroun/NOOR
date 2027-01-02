@@ -161,7 +161,7 @@ for(const token of [
  "['qte','given','dar'].indexOf(savedPalette)>=0",
  '<option value="dar">دار المعرفة — تلوين مواضع ورش</option>',
  "state.tajweedPalette==='dar'",
- "تُعرض 70 علامة حرفية مثبتة بصرياً فقط",
+ "تُعرض العلامات الـ70 المثبتة بصرياً، وتُضاف إليها مواضع مستنتجة آلياً",
  "if(v==='dar'&&state.edition!=='warsh')",
  "state.tajweedPalette==='qte'||state.tajweedPalette==='given'"
 ])if(!reader.includes(token))throw new Error('Missing active Dar al-Ma\'arifah palette contract: '+token);
