@@ -22,10 +22,12 @@ assert(reader.includes("split(/(\\s+)/u)") && reader.includes("/^\\s+$/u"),"Dar 
 assert(reader.includes("state.tajweedPalette==='qte'")&&reader.includes("state.tajweedPalette==='given'"),"QTE and supplied palettes must remain selectable independently");
 const darRoute=reader.indexOf("if(state.edition==='warsh'&&state.tajweedPalette==='dar')return renderDarAlMaarifahText(sourceText,text,surah,ayah);"); const qteApply=reader.indexOf("applyWarshAnnotationMap(text,surah,ayah,marks);",reader.indexOf("function renderTajweedText")); assert(darRoute>=0&&qteApply>darRoute,"Dar renderer must short-circuit before independent QTE/given mappings");
 
-assert(reader.includes("if(originalCount!==displayCount)return esc(shownPart)"),"A changed display word with a different letter-cluster count must remain uncolored");
-assert(reader.includes("if(!loc||conflicts[index])return esc(cluster.text)"),"Conflicting publisher annotations must never be colored arbitrarily");
+assert(reader.includes("if(sourceClusters.filter(function(x){return x.letter}).length!==displayClusters.filter(function(x){return x.letter}).length)return esc(shownPart)"),"A changed display word with a different letter-cluster count must remain uncolored");
+assert(reader.includes("var rule=loc?String(loc[6]):inference&&inference.rule"),"Verified publisher spans must override inferred locations");
 assert(reader.includes("cluster.text.charAt(0)!==String(loc[9]).charAt(0)"),"A verified glyph span must match the expected base letter before coloring");
-assert(reader.includes("isDarRuleOn(String(loc[6]))"),"Independent Dar al-Ma'arifah rule switches must be applied before rendering");
+assert(reader.includes("data-dar-source=\"'+(loc?'verified':'inferred')+'\""),"Dar renderer must distinguish verified and inferred spans");
+assert(reader.includes("categoryRules")&&reader.includes("window.NOOR_TAJWEED_ENGINE.tajweedSpans(sourceText")&&reader.includes("warshVerse[String(token.wordIndex)]"),"Full-edition inferred layer must combine the shared rule detector and Warsh annotation map");
+assert(reader.includes("isDarRuleOn(rule)"),"Independent Dar al-Ma'arifah rule switches must be applied before rendering");
 for(const loc of map.locations){
   assert.equal(loc.length,12,"Every verified glyph record must retain the 12-field production schema");
   assert(Number.isInteger(loc[0])&&loc[0]>=1&&loc[0]<=114,"Verified record must identify a valid surah");
