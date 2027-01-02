@@ -65,3 +65,14 @@ assert.ok(reader.includes("var probeText=probe.textContent||'',probeWords=probeT
   'Mushaf metadata word scanning must use syntax supported by Android 8.1 WebView.');
 new Function(reader); // Parse the complete reader script in the Node test runtime.
 console.log('Quran reader enhancements passed: accessible font option, audio ayah follow and layout regression guard.');
+
+
+// Pinch zoom previews by changing existing styles; full page reflow happens only at gesture end.
+const pinchStart = reader.indexOf("quranPageGesture.addEventListener('touchmove'");
+const pinchEnd = reader.indexOf("quranPageGesture.addEventListener('touchend'", pinchStart);
+const pinchBlock = reader.slice(pinchStart, pinchEnd);
+assert.ok(pinchBlock.includes("var previewSize=pinchLastFont"), 'The scheduled preview must use the latest pinch size.');
+assert.ok(pinchBlock.includes("pageText.style.fontSize=previewSize+'px'"), 'Pinch preview must update the existing page text.');
+assert.ok(pinchBlock.includes("flow.style.setProperty('font-size',previewSize+'px','important')"), 'Pinch preview must update existing line flow.');
+assert.ok(!pinchBlock.includes('renderReader()'), 'Pinch movement must not rebuild the complete page DOM.');
+assert.ok(reader.includes("if(pinchChanged||state.fontSize!==pinchBaseFont){pinchChanged=false;saveQuranFontSize();renderReader()}"), 'A final persisted refit must happen when the gesture ends.');
