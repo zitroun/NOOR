@@ -43,7 +43,7 @@
       navigator.geolocation.getCurrentPosition(function(pos){
         var lat=Number(pos.coords.latitude),lon=Number(pos.coords.longitude);
         if(!isFinite(lat)||!isFinite(lon)||Math.abs(lat)>90||Math.abs(lon)>180){say('تعذر قراءة إحداثيات الموقع. اختاري الولاية يدوياً.');finish();return}
-        var c=cfg();c.lat=lat;c.lon=lon;c.wilaya='0';
+        var c=cfg();c.lat=lat;c.lon=lon;c.wilaya='0';c.locationAutoResolved=true;
         var nearest=null,best=Infinity;
         P.WILAYAS.forEach(function(w){var d=distanceKm(lat,lon,Number(w.lat),Number(w.lon));if(d<best){best=d;nearest=w}});
         if(nearest&&best<=80)c.wilaya=String(nearest.id);
@@ -55,6 +55,16 @@
         say(msg);finish();
       },{enableHighAccuracy:false,timeout:15000,maximumAge:300000});
     }catch(err){say('تعذر بدء تحديد الموقع. اختاري الولاية يدوياً.');finish()}
+  }
+  function hasExplicitLocationChoice(){
+    var st=readState(),saved=st.settings&&st.settings.prayer;
+    if(!saved)return false;
+    if(saved.locationAutoResolved)return true;
+    if(typeof saved.city==='string'&&saved.city.trim())return true;
+    if(saved.wilaya!==undefined&&String(saved.wilaya)!==String(DEFAULTS.wilaya))return true;
+    if(saved.lat!==undefined&&Math.abs(Number(saved.lat)-DEFAULTS.lat)>0.001)return true;
+    if(saved.lon!==undefined&&Math.abs(Number(saved.lon)-DEFAULTS.lon)>0.001)return true;
+    return false;
   }
   function timesFor(date,c){return P.compute(date,c.lat,c.lon,c.method,c.adj)}
 
@@ -143,7 +153,7 @@
     var lab=$('#prayerLocationLabel');
     if(lab)lab.textContent=wilayaLabel(c)+' · '+(H?H.text(now):'')+' · '+now.toLocaleDateString('ar',{weekday:'long',day:'numeric',month:'long'});
     var box=$('#prayerTimes');if(!box)return;
-    if(!t){box.innerHTML='<div class="empty">تعذّر حساب المواقيت لهذا الموقع. جرّبي موقعًا آخر.</div>';return}
+    if(!t){box.innerHTML='<div class="empty">تعذّر حساب المواقيت لهذا الموقع. جرّبي موقعًا آخر.</div>';var sunrise=$('#prayerSunrise');if(sunrise)sunrise.textContent='';updateNext();return}
     ensureRows(box);
     var done=new Set(logToday());
     ORDER.forEach(function(k){
@@ -187,7 +197,7 @@
     adj.innerHTML=ORDER.map(function(k){return '<label class="fld" style="margin:0"><span>'+NAMES[k]+'</span><input type="number" inputmode="numeric" step="1" min="-30" max="30" data-k="'+k+'" aria-label="تصحيح '+NAMES[k]+' بالدقائق" dir="ltr"></label>'}).join('');
     fillControls();
     sel.onchange=function(){
-      var c=cfg();c.wilaya=sel.value;
+      var c=cfg();c.wilaya=sel.value;c.locationAutoResolved=true;
       if(sel.value!=='0'){var w=P.WILAYAS.find(function(x){return String(x.id)===sel.value});if(w){c.lat=w.lat;c.lon=w.lon}}
       persist(c);fillControls();render();scheduleSync();
     };
@@ -312,6 +322,11 @@
   function init(){
     if(!$('#prayer')||!P)return;
     buildControls();render();consumeNativePrayerResponses();
+    // On Android, silently resolve the current location on first use once the OS permission is already granted.
+    // Never trigger another runtime permission prompt merely because the prayer screen is reopened.
+    if(hasNative()){
+      try{var nativeStatus=JSON.parse(AndroidUsage.getNativeStatus()||'{}');if(nativeStatus.locationPermission&&!cfg().locationAutoResolved&&!hasExplicitLocationChoice())setTimeout(useCurrentLocation,500)}catch(_){ }
+    }
     setInterval(tick,20000);setInterval(consumeNativePrayerResponses,30000);
     document.addEventListener('visibilitychange',function(){if(!document.hidden){render();consumeNativePrayerResponses();scheduleSync()}});
     document.addEventListener('alislah:tab',function(e){if(e.detail==='prayer')render()});
